@@ -1230,6 +1230,27 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
 .as-btn { display: block; text-align: center; padding: 13px; border-radius: 12px; border: none; background: #3fae5a; color: #fff; font: inherit; font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer; }
 .as-btn.alt { background: #2b352d; font-size: 14px; }
 .as-btn.ghost { background: transparent; color: var(--muted); font-weight: 600; padding: 8px; }
+
+/* Adventure: the road to the boss */
+.adv-path { display: flex; align-items: center; gap: 0; margin: 0; padding: 12px 20px 0; }
+.adv-path i { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800;
+  background: #222a24; color: #7b847d; border: 1px solid #3a463c; }
+.adv-path b { flex: 1; height: 2px; background: #3a463c; min-width: 4px; }
+.adv-path i.done { background: var(--accent-d); color: #fff; border-color: var(--accent); }
+.adv-path i.done + b { background: var(--accent-d); }
+.adv-path i.now { background: var(--accent); color: var(--on-accent); border-color: var(--accent-hi); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); animation: advnow 1.6s ease-in-out infinite; }
+.adv-path i.boss { width: 28px; height: 28px; font-size: 16px; background: #3a1f1f; color: #ffb4a8; border-color: #a2483d; }
+.adv-path i.boss.now { background: #c8553d; color: #fff; }
+@keyframes advnow { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 15%, transparent); } }
+@media (max-width: 620px) { .adv-path i { width: 20px; height: 20px; font-size: 10px; } .adv-path i.boss { width: 24px; height: 24px; font-size: 13px; } }
+.adv-fight-float { display: none; }
+@media (max-width: 620px) {
+  .adv-fight-float { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 140; display: flex; align-items: center; gap: 8px;
+    padding: 13px 34px; border: none; border-radius: 999px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer;
+    background: linear-gradient(180deg, var(--accent-hi), var(--accent)); color: var(--on-accent); box-shadow: 0 8px 24px rgba(0,0,0,.5), 0 3px 0 var(--accent-d); transition: opacity .2s, transform .2s; }
+  .adv-fight-float.hide { opacity: 0; pointer-events: none; transform: translate(-50%, 20px); }
+  #advOv:not(.on) .adv-fight-float { display: none; }
+}
 </style>
 </head>
 <body>
@@ -1389,7 +1410,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
       <button class="getapp-banner" id="getAppBanner" data-getapp hidden><span class="ga-ic">📱</span><span><b>Get Chess II for Android</b><small>Its own icon, full screen, works offline</small></span><span class="ga-go">Get it</span></button>
           <div class="row modes-row" data-show="bot"><label>Game mode</label><div class="modes" data-key="variant">
             <button class="opt mode hero" data-v="campaign"><svg class="mi"><use href="#i-trophy"/></svg><span class="mt"><b>Campaign</b><small>Climb the park ladder: all 20 regulars, 5 lives, start with a power and earn more</small></span><span class="strip" id="heroStrip"></span></button>
-            <button class="opt mode" data-v="adventure"><svg class="mi"><use href="#i-coin"/></svg><span class="mt"><b>Adventure <em class="beta">BETA</em></b><small>Start with a king. Shop, build, conquer</small></span></button>
+            <button class="opt mode" data-v="adventure"><svg class="mi"><use href="#i-coin"/></svg><span class="mt"><b>Adventure</b><small>Start with a king. Shop, build, conquer</small></span></button>
             <button class="opt mode" data-v="powers"><svg class="mi"><use href="#i-double"/></svg><span class="mt"><b>Powers</b><small>Capture the king, any powers</small></span></button>
             <button class="opt mode" data-v="classic"><svg class="mi"><use href="#i-pawn"/></svg><span class="mt"><b>Classic</b><small>Standard FIDE chess</small></span></button>
             <button class="mode daily" id="dailyBtn" title="Daily Challenge: the same match for everyone today"><svg class="mi"><use href="#i-calendar"/></svg><span class="mt"><b id="dailyTitle">Daily</b><small id="dailyText"></small></span></button></div>
@@ -1623,7 +1644,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
 <div class="overlay" id="advOv">
   <div class="advcamp">
     <div class="adv-top">
-      <div class="adv-title"><svg><use href="#i-shop"/></svg><div><h3>Adventure <em class="beta">BETA</em></h3><span id="advStage"></span></div></div>
+      <div class="adv-title"><svg><use href="#i-shop"/></svg><div><h3>Adventure</h3><span id="advStage"></span></div></div>
       <div class="adv-stats"><span class="goldtag" id="advGold"></span><span class="lives" id="advLives"></span><button class="mini" id="advCheat" hidden>+500 gold</button></div>
       <button class="icon-btn" id="advClose" title="Back to menu">✕</button>
     </div>
@@ -3446,8 +3467,15 @@ const $$ = s => document.querySelectorAll(s);
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '4.13';
+const VERSION = '4.14';
 const CHANGELOG = [
+  { v: '4.14', date: '20 Dec 2026', title: 'Adventure 1.0', items: [
+    'Adventure is out of beta. Re-balanced to a medium difficulty with simulated runs: a strong player who times their powers well now clears the whole park about half the time, and every run still ends with the Groundskeeper-tier boss',
+    'Each stage\'s challenger plays at a set strength (from ~400 up to ~1750 for the final boss); their army keeps pace with yours a little more gently, and a second enemy queen only shows up from stage 7',
+    'Halfway rest: clearing stage 5 wins back a lost life',
+    'A road map across the top of the camp shows the 10 stages, where you are and the boss at the end',
+    'Everything new is in the stall: Magnet, Ascend and Rewind, with rarity colours; run badges have their own names so they no longer clash with Trophies',
+    'Phones: the Fight! button stays on screen while you shop'] },
   { v: '4.13', date: '19 Dec 2026', title: 'Get the app, and Ascend', items: [
     'Chess II for Android: a proper app download. Find "Get the app" in Board settings, on the banner at the top of the menu on Android phones, or on the website and GitHub page',
     'New Legendary power, Ascend: crown one of your pawns that has crossed the middle of the board as a queen. Cooldown 40',
@@ -5708,7 +5736,7 @@ function syncMenu() {
   $('#myPowerNote').textContent = 'tap to toggle · take as many as you like';
   $('#myPowerDesc').innerHTML = mine.length === 1 ? `<b style="color:${POWERS[mine[0]].color}">${POWERS[mine[0]].name}</b> · ${typeLabel(mine[0])} · ${POWERS[mine[0]].desc}`
     : mine.length ? `<b>${mine.length} powers</b>: ${mine.map(k => POWERS[k].name).join(', ')}` : 'No powers: plain king-capture chess';
-  $('#variantDesc').innerHTML = adv ? 'Adventure is in <b>beta</b>: the balance will keep changing.' : '';
+  $('#variantDesc').innerHTML = adv ? '10 battles, 3 lives. Build your army between fights; a sharp player who times their powers well can win the whole run.' : '';
   renderCampaign();
   $('#bPlay').textContent = camp ? (CAMP.over ? 'New campaign' : `Play stage ${CAMP.stage + 1}: ${CHARS[CAMPAIGN[CAMP.stage]].name}`)
     : adv ? (ADV.over ? 'Start a new run' : `Open camp: stage ${ADV.stage + 1}`) : 'Play';
@@ -5768,7 +5796,7 @@ function offerReward(then) {
   $('#rewardOv').classList.add('on');
 }
 
-// ---------- adventure (beta): a roguelike run that starts with nothing but a king ----------
+// ---------- adventure: a roguelike run that starts with nothing but a king ----------
 const ADV_PRICE = { P: 10, N: 30, B: 30, R: 50, Q: 100 };
 // every piece but the pawn gets dearer with each copy you already own, so no army of queens and rooks
 const ADV_STEP = { P: 0, N: 10, B: 10, R: 15, Q: 50 };
@@ -5786,6 +5814,10 @@ const ECON = {
 // each stage draws a hidden opponent from the regulars near its target rating
 const ADV_TARGET = [400, 550, 700, 850, 1000, 1200, 1400, 1600, 1800, 2000];
 const ADV_BASE = [70, 100, 140, 180, 220, 260, 300, 340, 390, 440];          // minimum enemy army, in shop gold
+// how strongly each stage's challenger actually plays (their character keeps its name, style and power).
+// Tuned with simulated runs: a strong player who uses powers well clears the run about half the time.
+const ADV_PLAY = [400, 550, 700, 850, 1000, 1150, 1300, 1450, 1600, 1750];
+const ADV_HEAL = 5;   // clearing stage 5 gives back a lost life
 const ADV_STAGES = ADV_TARGET.map((r, i) => ({ rating: r, base: ADV_BASE[i] }));
 const advPool = st => { const r = ADV_TARGET[st], all = Object.values(CHARS).filter(c => c.rating !== 'max');
   if (st === ADV_TARGET.length - 1) return all.filter(c => c.rating >= 1950).map(c => c.id);
@@ -5798,9 +5830,9 @@ const STYLE_ARMY = { queenlover: { Q: 3 }, knight: { N: 3 }, positional: { B: 2 
 // build the enemy's army for this attempt: a budget that keeps up with your army, flavoured by their style
 function advMakeFoeArmy() {
   const st = ADV.stage, ch = CHARS[ADV.foe], mine = ADV.roster.filter(r => r.sq >= 0).reduce((a, r) => a + ADV_PRICE[r.t], 0);
-  let budget = Math.max(ADV_BASE[st], Math.round(mine * (0.75 + 0.06 * st)));
+  let budget = Math.max(ADV_BASE[st], Math.round(mine * (0.8 + 0.03 * st)));   // their army keeps pace with yours, a little ahead late on
   const w = Object.assign({ P: 3, N: 1, B: 1, R: 0.8, Q: 0.35 }, STYLE_ARMY[ch.style] || {});
-  const army = [], cap = { P: 8, N: 3, B: 3, R: 3, Q: 1 + Math.floor(st / 4) }, cnt = { P: 0, N: 0, B: 0, R: 0, Q: 0 };
+  const army = [], cap = { P: 8, N: 3, B: 3, R: 3, Q: st >= 6 ? 2 : 1 }, cnt = { P: 0, N: 0, B: 0, R: 0, Q: 0 };
   while (army.length < 15) {
     const ok = Object.keys(w).filter(t => ADV_PRICE[t] <= budget && cnt[t] < cap[t]); if (!ok.length) break;
     let x = Math.random() * ok.reduce((a, t) => a + w[t], 0), t = ok[0];
@@ -5820,17 +5852,18 @@ function advPickFoe() {
   ADV.foeExtra = extras[Math.floor(Math.random() * extras.length)];
 }
 
+// run badges (their own names, so they never clash with the Trophies of the same idea)
 const ADV_ACH = {
-  firstblood: ['First Blood', 'Win your first battle'], blitz: ['Blitzkrieg', 'Win in 15 moves or fewer'],
-  flawless: ['Untouchable', 'Win without losing a single piece'], giant: ['Giant Slayer', 'Beat a bigger army than your own'],
+  firstblood: ['Opening Win', 'Win your first battle of a run'], blitz: ['Lightning Raid', 'Win a battle in 15 moves or fewer'],
+  flawless: ['Clean Sweep', 'Win a battle without losing a single piece'], giant: ['Underdog', 'Beat a bigger army than your own'],
   minimal: ['Minimalist', 'Win with 4 pieces or fewer besides your king'], tycoon: ['Tycoon', 'Hold 300 gold at once'],
-  champion: ['Park Champion', 'Beat the Groundskeeper'],
+  champion: ['King of the Park', 'Win the final battle'],
 };
 const ADV_NEW = () => ({ stage: 0, gold: 100, lives: 3, roster: [], powers: [], econ: [], offers: null, rerolls: 0, over: false, champion: false, ach: {}, wins: 0, battles: 0, earned: 0 });
 let ADV = ADV_NEW();
 try { Object.assign(ADV, JSON.parse(localStorage.getItem('chess2.adventure') || '{}')); } catch (e) {}
 const saveAdv = () => { try { localStorage.setItem('chess2.adventure', JSON.stringify(ADV)); } catch (e) {} };
-const advStage = () => ({ ...ADV_STAGES[Math.min(ADV.stage, ADV_STAGES.length - 1)], id: ADV.foe || 'mo', army: ADV.foeArmy || '', rating: CHARS[ADV.foe] ? CHARS[ADV.foe].rating : 1000 });
+const advStage = () => { const i = Math.min(ADV.stage, ADV_STAGES.length - 1), c = CHARS[ADV.foe]; return { ...ADV_STAGES[i], id: ADV.foe || 'mo', army: ADV.foeArmy || '', rating: Math.min(c && c.rating !== 'max' ? c.rating : 2000, ADV_PLAY[i]) }; };
 const advBotPowers = () => advFoePowers();
 const pieceVal = t => ({ P: 1, N: 3, B: 3, R: 5, Q: 9 })[t];
 const armyVal = list => list.reduce((a, t) => a + pieceVal(t), 0);
@@ -5892,9 +5925,22 @@ function openCamp() {
   $('#menu').classList.remove('on'); $('#endOv').classList.remove('on');
   renderCamp(); $('#advOv').classList.add('on');
 }
+// phones: a floating Fight! button while the real one is scrolled out of sight
+function advFloat() {
+  let f = $('#advFightFloat');
+  if (!f) {
+    f = document.createElement('button'); f.id = 'advFightFloat'; f.className = 'adv-fight-float hide'; f.type = 'button';
+    f.innerHTML = '⚔ Fight!'; f.onclick = () => $('#advFight').click(); $('#advOv').appendChild(f);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => f.classList.toggle('hide', e.isIntersecting)), { root: $('.advcamp'), threshold: 0.6 }).observe($('#advFight'));
+    else f.classList.remove('hide');
+  }
+}
 function renderCamp() {
+  advFloat();
   const st = advStage(), ch = CHARS[st.id];
   $('#advStage').textContent = `Stage ${ADV.stage + 1} of ${ADV_STAGES.length} · ${ADV.wins} won · ${ADV.earned} gold earned`;
+  let path = $('#advPath'); if (!path) { path = document.createElement('div'); path.id = 'advPath'; path.className = 'adv-path'; $('.adv-top').after(path); }
+  path.innerHTML = ADV_PLAY.map((r, i) => `<i class="${i < ADV.stage ? 'done' : i === ADV.stage ? 'now' : ''}${i === ADV_TARGET.length - 1 ? ' boss' : ''}" title="Stage ${i + 1} · ~${r}">${i < ADV.stage ? '✓' : i === ADV_TARGET.length - 1 ? '♚' : i + 1}</i>`).join('<b></b>');
   $('#advGold').innerHTML = `<svg><use href="#i-coin"/></svg>${ADV.gold}`;
   $('#advLives').innerHTML = [0, 1, 2].map(i => `<svg class="${i < ADV.lives ? 'on' : ''}"><use href="#i-heart"/></svg>`).join('');
   $('#advCheat').hidden = S.devMode !== 'on';
@@ -5915,7 +5961,7 @@ function renderCamp() {
   $('#advGear').innerHTML = gear.length ? gear.join('') : '<span class="pchip none">nothing yet</span>';
   $('#advAch').innerHTML = Object.entries(ADV_ACH).map(([k, [n, d]]) => `<span class="ach${ADV.ach[k] ? ' got' : ''}" title="${d}">🏅 ${n}</span>`).join('');
   // the enemy
-  const target = ADV_TARGET[ADV.stage], np = advFoePowers().length;
+  const target = advStage().rating, np = advFoePowers().length;
   $('#advFoe').innerHTML = `<div class="mystery">?</div><div><b>A mystery challenger</b> <span style="color:${ratingCol(target)}">~${target}</span>
     <small>Rumour: this one ${RUMOURS[ch.style] || "is hard to read"}. ${np ? `They bring <b>${np} power${np > 1 ? 's' : ''}</b>.` : 'No powers yet.'} Their army grows with yours.</small></div>`;
   // board: enemy on top, your two ranks below
@@ -6018,7 +6064,8 @@ function advResult(outcome) {
   let head;
   if (outcome === 'win') {
     if (ADV.stage >= ADV_STAGES.length - 1) { ADV.champion = true; ADV.over = true; head = '🏆 <b>You conquered the park!</b> Adventure complete.'; }
-    else { ADV.stage++; head = `Stage cleared! The next challenger is a mystery…`; }
+    else { ADV.stage++; head = `Stage cleared! The next challenger is a mystery…`;
+      if (ADV.stage === ADV_HEAL && ADV.lives < 3) { ADV.lives++; head = `Halfway there! You rest and win back a life (${ADV.lives} now). The next challenger is a mystery…`; } }
     ADV.offers = null; ADV.rerolls = 0; ADV.foe = null;
   } else if (ADV.lives <= 0) { ADV.over = true; head = `Out of lives at stage ${ADV.stage + 1}. ${ADV.wins} wins, ${ADV.earned} gold earned.`; }
   else head = outcome === 'loss' ? `${ADV.lives} ${ADV.lives === 1 ? 'life' : 'lives'} left. Regroup and try again.` : 'A draw: no life lost.';
@@ -6029,10 +6076,10 @@ function advResult(outcome) {
 }
 function renderAdvPanel() {
   const st = advStage(), ch = CHARS[st.id] || CHARS.mo;
-  $('#advPanel').innerHTML = `<div class="camp-head"><h4>Adventure <em class="beta">BETA</em></h4><div class="lives">${[0, 1, 2].map(i => `<svg class="${i < ADV.lives ? 'on' : ''}"><use href="#i-heart"/></svg>`).join('')}</div></div>
+  $('#advPanel').innerHTML = `<div class="camp-head"><h4>Adventure</h4><div class="lives">${[0, 1, 2].map(i => `<svg class="${i < ADV.lives ? 'on' : ''}"><use href="#i-heart"/></svg>`).join('')}</div></div>
     <p class="camp-note">Both sides start with <b>only a king</b>. Spend gold on pieces, powers and relics, place your army, and fight 10 opponents whose armies grow every stage. Win fast, win big, and lose nothing for bonus gold. Money-making relics pay you after every battle.</p>
     <div class="adv-sum"><span class="goldtag"><svg><use href="#i-coin"/></svg>${ADV.gold}</span><span>Stage <b>${ADV.stage + 1}</b>/10</span><span>Army <b>${ADV.roster.length}</b></span><span>Gear <b>${ADV.powers.length + ADV.econ.length}</b></span></div>
-    <div class="foe small"><div class="mystery">?</div><div>${ADV.over ? (ADV.champion ? '<b>Run complete!</b>' : '<b>Run over</b>') : `Next: <b>a mystery challenger</b> ~${ADV_TARGET[ADV.stage]}`}<small>${ADV.over ? 'Start a new run' : `You may field ${advDeployMax()} pieces`}</small></div></div>
+    <div class="foe small"><div class="mystery">?</div><div>${ADV.over ? (ADV.champion ? '<b>Run complete!</b>' : '<b>Run over</b>') : `Next: <b>a mystery challenger</b> ~${ADV_PLAY[Math.min(ADV.stage, 9)]}`}<small>${ADV.over ? 'Start a new run' : `You may field ${advDeployMax()} pieces`}</small></div></div>
     <button class="mini" id="advReset">Start a new run</button>`;
   $('#advReset').onclick = async () => { if (ADV.battles && !(await askYesNo('Abandon this run and start over?', 'Start over'))) return; ADV = ADV_NEW(); saveAdv(); Sound.play('blip'); syncMenu(); };
 }
@@ -6258,7 +6305,7 @@ $('#fbForm').onsubmit = async e => {
 const WELCOME = [
   '<b>Campaign</b> is the main event: beat 20 park regulars, from Little Bao (300) to the Groundskeeper, with 5 lives. You start with a power and earn another every third win',
   '<b>Powers</b> are cheats with cooldowns: Freeze a piece, Detonate a square, Swap two pieces, move twice... Click a power, then the board. With powers on you win by <b>capturing the king</b>',
-  '<b>Adventure</b> (beta) is a roguelike: start with only a king, buy an army and survive 10 battles. <b>Classic</b> is plain FIDE chess against 21 characters',
+  '<b>Adventure</b> is a roguelike: start with only a king, buy an army and survive 10 battles. <b>Classic</b> is plain FIDE chess against 21 characters',
   'Talk back to your opponent in the chat box. Found a bug or have an idea? Press the <b>feedback</b> button beside the board: every message is read',
 ];
 function showNews() {

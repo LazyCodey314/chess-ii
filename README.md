@@ -29,7 +29,7 @@ Regular chess, but you bring **powers** into the match. Freeze an attacker, shie
 |---|---|
 | 🏆 **Campaign** | Beat 20 park regulars, from Little Bao (300) to the Groundskeeper (2000), with 5 lives. Start with a power of your choice and earn another every third win. From stage 2 the bots use their own powers. |
 | 📅 **Daily Challenge** | One seeded match a day, the same for every player: same opponent, same side, same powers. Only the first try counts. Keep a streak and share your result. |
-| 🪙 **Adventure** (beta) | A roguelike. Both sides start with only a king. Buy pieces, powers and relics, place your army and survive 10 battles against a hidden challenger. |
+| 🪙 **Adventure** | A roguelike. Both sides start with only a king. Buy pieces, powers and relics, place your army and survive 10 battles against a hidden challenger. |
 | ⚡ **Powers** | Any mix of 25 powers and relics, from Common to gold Legendary against any of 21 characters. |
 | ♟ **Classic** | Standard FIDE chess against 21 characters, or a friend on the same screen. |
 
