@@ -1,0 +1,15 @@
+name: 💡 Idea or balance suggestion
+description: A new power, a mode, or a power that feels too strong or too weak
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should change, and why would it be more fun?
+    validations:
+      required: true
+  - type: input
+    id: power
+    attributes:
+      label: Power or mode it is about (if any)

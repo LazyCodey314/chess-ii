@@ -1,30 +1,57 @@
-# Chess II
+<p align="center"><img src="icon-192.png" width="96" alt="Chess II icon"></p>
+<h1 align="center">Chess II</h1>
+<p align="center"><b>Chess with superpowers.</b> Freeze, Detonate, Double Move. A 20-opponent campaign, a final boss, a Daily Challenge and a roguelike mode.</p>
+<p align="center">
+  <a href="https://lazycodey314.github.io/chess-ii/play/"><b>▶ Play free in your browser</b></a> ·
+  <a href="https://lazycodey314.github.io/chess-ii/play/?daily">📅 Today's Daily Challenge</a> ·
+  <a href="#-android-and-iphone">📱 Android &amp; iPhone</a> ·
+  <a href="https://lazycodey314.github.io/chess-ii/">Website</a>
+</p>
+<p align="center">
+  <img alt="Free" src="https://img.shields.io/badge/price-free-d9a441">
+  <img alt="Platforms" src="https://img.shields.io/badge/plays%20on-PC%20%7C%20Android%20%7C%20iPhone-3fae5a">
+  <img alt="Engine" src="https://img.shields.io/badge/engine-Stockfish-555">
+  <img alt="Status" src="https://img.shields.io/badge/status-playtest-e34b3a">
+</p>
 
-**Chess with superpowers.** A free browser chess game where you can freeze pieces, detonate squares, swap, blink and move twice, climb a campaign of 20 characters and face a final boss.
+![Chess II: a powers match in the park](media/midgame.jpg)
 
-### ▶ [Play now in your browser](https://lazycodey314.github.io/chess-ii/)
-No download, no account. Works on desktop, tablet and phone.
-
-![Chess II](media/midgame.jpg)
+## Why Chess II?
+Regular chess, but you bring **powers** into the match. Freeze an attacker, shield your queen, blink your king out of a mating net, detonate a crowded square. With powers on, **you win by capturing the king**, so every trick is visible on the board. Each power has a cooldown, and every one was balanced with simulated bot-versus-bot games.
 
 ## Modes
-- **Campaign**: beat 20 park regulars, from Little Bao (300) to the Groundskeeper (2000), with 5 lives. Start with a power of your choice and earn another after every third win. From stage 2 the bots use their own powers.
-- **Powers**: pick any of 22 powers and relics. With powers on you win by capturing the king.
-- **Adventure (beta)**: a roguelike. Both sides start with only a king. Buy pieces, powers and relics, place your army and survive 10 battles against a hidden challenger.
-- **Classic**: standard FIDE chess against 21 characters, or a friend on the same screen.
+| Mode | What it is |
+|---|---|
+| 🏆 **Campaign** | Beat 20 park regulars, from Little Bao (300) to the Groundskeeper (2000), with 5 lives. Start with a power of your choice and earn another every third win. From stage 2 the bots use their own powers. |
+| 📅 **Daily Challenge** | One seeded match a day, the same for every player: same opponent, same side, same powers. Only the first try counts. Keep a streak and share your result. |
+| 🪙 **Adventure** (beta) | A roguelike. Both sides start with only a king. Buy pieces, powers and relics, place your army and survive 10 battles against a hidden challenger. |
+| ⚡ **Powers** | Any mix of 22 powers and relics against any of 21 characters. |
+| ♟ **Classic** | Standard FIDE chess against 21 characters, or a friend on the same screen. |
 
-## Features
-- 22 powers and relics: Freeze, Detonate, Swap, Knight Leap, Blink, Gust, Demote, Lightning, Transform, Royal Leap, Pawn Rush and more, each with a cooldown.
-- 21 opponents with their own play style, opening repertoire, voice, music and trash talk. Add a free Google Gemini key and they answer you in character.
-- A boss cutscene for the Groundskeeper and the Machine God (Stockfish with every power).
-- Premoves, an evaluation bar, adaptive music, 4 piece sets, park themes.
+## The powers
+| Uses your turn | Free action | Relics (always on) |
+|---|---|---|
+| Double Move · King's Haste · Swap · Knight Leap · Detonate · Reinforce · Transform · Blink · Escape · Rally · Lightning · Demote · Gust · Royal Leap | Sacrifice · Shield · Freeze | Pawn Rush · Bishop Step · Retreat · Phalanx · Cavalry |
 
-![Boss fight](media/boss.jpg)
+In the game, press **?** (or **H**) to see exactly what each power in your match does.
+
+![The Groundskeeper](media/boss.jpg)
+
+## 📱 Android and iPhone
+Chess II installs like an app: its own icon, full screen, no browser bar, and it works offline.
+- **Android:** open the [game](https://lazycodey314.github.io/chess-ii/play/) in **Chrome**, tap **📱 Install on Android** at the bottom of the menu (or ⋮ → **Install app**).
+- **iPhone / iPad:** open it in **Safari** → Share → **Add to Home Screen**.
 
 ## Feedback
-This is a playtest. Press the **feedback** button beside the board (or "Send feedback" on the menu): bug reports, balance complaints and ideas all go straight to the developer and shape the next patch.
+This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
+
+## What's new
+- **4.8**: new landing page, `?daily` links, smoother phone and installed-app experience (Back button, no accidental zoom, sound pauses in the background), iPhone music, in-game help.
+- **4.6**: Daily Challenge, share button, 6× faster website.
+- **4.5**: phone and tablet layout, Double Move rebalance (94% → 78% win rate in simulations), welcome card.
+- Full changelog: in the game, menu → **Updates**.
 
 ## Credits
-- Engine: Stockfish 10 compiled to WebAssembly (stockfish.js by Nathan Rugg), GPLv3. See `licenses/`.
+- Engine: Stockfish compiled to WebAssembly (stockfish.js by Nathan Rugg), GPLv3. See [`licenses/`](licenses/NOTICE.txt).
 - Pieces via Lichess: Cburnett (GPLv2+), Merida (GPLv2+), Chessnut (Apache 2.0), Fantasy (MIT).
 - Music: Makai-symphony, MUSIC4VIDEO.

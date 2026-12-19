@@ -1,0 +1,26 @@
+name: 🐞 Bug report
+description: Something broke or looked wrong in Chess II
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, and what went wrong? Screenshots help a lot.
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [Campaign, Daily Challenge, Adventure, Powers, Classic, Menu / other]
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. Android phone, Chrome · Windows PC, Edge · iPhone, Safari
+  - type: input
+    id: version
+    attributes:
+      label: Game version
+      description: Shown at the bottom of the menu (e.g. v4.8)

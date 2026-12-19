@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ▶ Play Chess II
+    url: https://lazycodey314.github.io/chess-ii/play/
+    about: The game, free in your browser
+  - name: 🗣 Quick feedback form (no GitHub account needed)
+    url: https://docs.google.com/forms/d/e/1FAIpQLSfdoLmLvTCCsU34RKzRA6i6ZNxAGO5J1aN56y6c5JF2AqlTUw/viewform
+    about: The same form the in-game feedback button uses
