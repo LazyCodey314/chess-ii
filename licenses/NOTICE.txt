@@ -1,0 +1,13 @@
+Chess II - third-party notices
+
+Engine: Stockfish 10 compiled to WebAssembly (stockfish.js by Nathan Rugg).
+  Licence: GNU GPL v3 (full text in Stockfish-GPLv3.txt).
+  Source code: https://github.com/nmrugg/stockfish.js and https://github.com/official-stockfish/Stockfish
+
+Piece sets (via Lichess, https://github.com/lichess-org/lila/tree/master/public/piece):
+  Cburnett - Colin M.L. Burnett, GPLv2+
+  Merida - Armando Hernandez Marroquin, GPLv2+
+  Chessnut - Alexis Luengas, Apache 2.0
+  Fantasy - Maurizio Monge, MIT
+
+Music: Makai-symphony, MUSIC4VIDEO (credited in the game's menu).
