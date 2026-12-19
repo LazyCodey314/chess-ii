@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lazycodey314.github.io/chess-ii/sitemap.xml
