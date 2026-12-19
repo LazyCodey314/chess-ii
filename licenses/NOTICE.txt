@@ -11,3 +11,5 @@ Piece sets (via Lichess, https://github.com/lichess-org/lila/tree/master/public/
   Fantasy - Maurizio Monge, MIT
 
 Music: Makai-symphony, MUSIC4VIDEO (credited in the game's menu).
+
+Online PvP: PeerJS 1.5.5 - Michelle Bu, Eric Zhang and contributors, MIT (see PeerJS-MIT.txt).

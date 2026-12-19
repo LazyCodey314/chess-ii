@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chess II: chess with superpowers, free in your browser</title>
-<meta name="description" content="Chess II is a free browser chess game with 22 powers: freeze, detonate, swap, double move. Climb a 20-opponent campaign, beat the final boss, play the Daily Challenge. Works on PC, Android and iPhone.">
+<meta name="description" content="Chess II is a free browser chess game with 23 powers: freeze, detonate, swap, double move. Climb a 20-opponent campaign, beat the final boss, play the Daily Challenge. Works on PC, Android and iPhone.">
 <link rel="canonical" href="https://lazycodey314.github.io/chess-ii/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chess II: chess with superpowers">
-<meta property="og:description" content="Freeze, Detonate, Double Move. 22 powers, 20 rivals, a final boss and a Daily Challenge. Free in your browser and on Android.">
+<meta property="og:description" content="Freeze, Detonate, Double Move. 23 powers, 20 rivals, a final boss and a Daily Challenge. Free in your browser and on Android.">
 <meta property="og:url" content="https://lazycodey314.github.io/chess-ii/">
 <meta property="og:image" content="https://lazycodey314.github.io/chess-ii/media/cover.jpg">
 <meta property="og:image:width" content="630"><meta property="og:image:height" content="500">
@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Chess II","url":"https://lazycodey314.github.io/chess-ii/","description":"A free browser chess game with 22 powers, a 20-opponent campaign, a final boss, a daily challenge and a roguelike Adventure mode.","genre":["Strategy","Board game","Roguelike"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","image":"https://lazycodey314.github.io/chess-ii/media/cover.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"VideoGame","name":"Chess II","url":"https://lazycodey314.github.io/chess-ii/","description":"A free browser chess game with 23 powers, a 20-opponent campaign, a final boss, a daily challenge and a roguelike Adventure mode.","genre":["Strategy","Board game","Roguelike"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","image":"https://lazycodey314.github.io/chess-ii/media/cover.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
   :root { --bg: #121a15; --bg2: #18221c; --card: #1d2921; --line: #2c3a31; --text: #f1ece0; --muted: #b9b4a6; --faint: #868f84; --accent: #d9a441; --red: #e34b3a; }
@@ -98,6 +98,7 @@
     <div class="ctas">
       <a class="btn primary" href="play/">▶ Play free in your browser</a>
       <a class="btn ghost" href="play/?daily">📅 Today's Daily Challenge</a>
+      <a class="btn ghost" href="play/?pvp">⚔ Challenge a friend online</a>
     </div>
     <div class="meta">No download, no account · PC, Android and iPhone · works offline once installed</div>
   </div>
@@ -105,13 +106,14 @@
 </div></div>
 
 <section id="modes"><div class="wrap">
-  <h2>Four ways to play</h2>
+  <h2>Five ways to play</h2>
   <p class="sub">Every mode runs on a full chess engine (Stockfish for the strongest opponents) with your powers layered on top.</p>
   <div class="grid">
+    <div class="card"><div class="ic">⚔</div><h3>Online PvP <small style="color:#7cc4f0">NEW</small></h3><p>Fight a friend on another device. Draft your powers, take random ones, or mirror the same set, then play live with a clock and chat. Share a room code or link. No account needed.</p></div>
     <div class="card"><div class="ic">🏆</div><h3>Campaign</h3><p>Beat 20 opponents from a 300-rated kid to a 2000-rated boss, with 5 lives. Start with a power of your choice and earn another every third win.</p></div>
     <div class="card"><div class="ic">📅</div><h3>Daily Challenge</h3><p>One seeded match a day, the same for every player. Only your first try counts. Build a streak and share your result.</p></div>
     <div class="card"><div class="ic">🪙</div><h3>Adventure <small style="color:#b38cff">BETA</small></h3><p>A roguelike: both sides start with only a king. Buy pieces, powers and relics, place your army and survive 10 battles.</p></div>
-    <div class="card"><div class="ic">⚡</div><h3>Powers</h3><p>Pick any mix of 22 powers and relics and play any of the 21 characters. With powers on, you win by capturing the king.</p></div>
+    <div class="card"><div class="ic">⚡</div><h3>Powers</h3><p>Pick any mix of 23 powers and relics and play any of the 21 characters. With powers on, you win by capturing the king.</p></div>
     <div class="card"><div class="ic">♟</div><h3>Classic</h3><p>Standard FIDE chess against 21 characters with their own styles and openings, or a friend on the same screen.</p></div>
     <div class="card"><div class="ic">💬</div><h3>Rivals who talk back</h3><p>Every opponent has a voice, music and trash talk. Add a free Google Gemini key and they answer you in character.</p></div>
   </div>
@@ -119,10 +121,10 @@
 
 <section class="alt" id="powers"><div class="wrap two">
   <div>
-    <h2>22 powers. Each with a cooldown.</h2>
+    <h2>23 powers. Each with a cooldown.</h2>
     <p class="sub">Click a power, then the board. Some use your turn, some are free actions, and relics are always on. Every power was balanced with simulated bot-versus-bot games.</p>
     <div class="powers">
-      <span class="pill"><b>Freeze</b> stop a piece for 2 turns</span><span class="pill"><b>Shield</b> make a piece uncapturable</span><span class="pill"><b>Detonate</b> blow up a square</span><span class="pill"><b>Double Move</b> one piece moves twice</span><span class="pill"><b>Swap</b> trade two pieces</span><span class="pill"><b>Knight Leap</b> any piece jumps</span><span class="pill"><b>Blink</b> teleport two squares</span><span class="pill"><b>Gust</b> push a piece away</span><span class="pill"><b>Demote</b> rook → bishop → knight</span><span class="pill"><b>Lightning</b> strike a pawn</span><span class="pill"><b>Royal Leap</b> king jumps like a knight</span><span class="pill"><b>Pawn Rush</b> relic</span><span class="pill"><b>Cavalry</b> relic</span><span class="pill">+ 9 more</span>
+      <span class="pill"><b>Rewind</b> undo your last move</span><span class="pill"><b>Freeze</b> stop a piece for 2 turns</span><span class="pill"><b>Shield</b> make a piece uncapturable</span><span class="pill"><b>Detonate</b> blow up a square</span><span class="pill"><b>Double Move</b> one piece moves twice</span><span class="pill"><b>Swap</b> trade two pieces</span><span class="pill"><b>Knight Leap</b> any piece jumps</span><span class="pill"><b>Blink</b> teleport two squares</span><span class="pill"><b>Gust</b> push a piece away</span><span class="pill"><b>Demote</b> rook → bishop → knight</span><span class="pill"><b>Lightning</b> strike a pawn</span><span class="pill"><b>Royal Leap</b> king jumps like a knight</span><span class="pill"><b>Pawn Rush</b> relic</span><span class="pill"><b>Cavalry</b> relic</span><span class="pill">+ 9 more</span>
     </div>
   </div>
   <img class="shot" src="media/boss.jpg" alt="The Groundskeeper boss intro" width="1280" height="720" loading="lazy">

@@ -1025,6 +1025,79 @@ button, .opt, .nbtn, .ch, .mp, .mode, a { touch-action: manipulation; }
   #creditsInstall, #installWrap { display: none !important; }
 }
 
+/* ---------- online PvP ---------- */
+.pvp-cta { display: flex; align-items: center; gap: 12px; width: 100%; margin: 2px 0 12px; padding: 11px 14px; border-radius: 12px; cursor: pointer; text-align: left; font: inherit; color: var(--text);
+  border: 1px solid #3d7fae; background: linear-gradient(120deg, #1a3346, #1c2a22); box-shadow: 0 0 0 0 #4aa3df55; transition: transform .12s, box-shadow .2s; }
+.pvp-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -6px #4aa3df88; }
+.pvp-cta > svg { width: 30px; height: 30px; fill: #7cc4f0; flex: none; }
+.pvp-cta span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pvp-cta b { font-size: 15px; }
+.pvp-cta small { color: var(--faint); font-size: 12px; }
+.pvp-cta > i { font-style: normal; font-size: 26px; color: #7cc4f0; }
+.pvp-cta .beta { background: #4aa3df; color: #08202f; }
+#pvpOv { z-index: 135; }
+.pvp { position: relative; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow-y: auto; }
+.pvp .close { position: absolute; top: 10px; right: 10px; }
+.pvp-in { width: 100%; box-sizing: border-box; background: #141a16; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--text); font: inherit; font-size: 15px; outline: none; user-select: text; -webkit-user-select: text; }
+.pvp-in:focus { border-color: var(--accent); }
+.pvp-cols { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; margin-top: 14px; }
+.pvp-box { background: #18201b; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; }
+.pvp-box h4 { margin: 0 0 2px; font-size: 15px; }
+.pvp-desc { color: var(--faint); font-size: 12.5px; margin: 8px 0 0; min-height: 2.6em; }
+.pvp-go { margin-top: 14px; width: 100%; }
+.pvp-codein { margin-top: 10px; text-align: center; font-size: 26px; font-weight: 800; letter-spacing: 8px; text-transform: uppercase; }
+.pvp-code { margin: 14px auto 4px; text-align: center; font-size: 46px; font-weight: 900; letter-spacing: 12px; color: #7cc4f0; font-family: ui-monospace, Menlo, Consolas, monospace; user-select: all; -webkit-user-select: all; }
+.pvp-link { text-align: center; font-size: 12px; color: var(--faint); word-break: break-all; user-select: all; -webkit-user-select: all; }
+.pvp-status, .pvp-msg { text-align: center; color: var(--faint); margin: 14px 0 4px; font-size: 14px; }
+.pvp-msg { color: var(--text); font-size: 15px; line-height: 1.5; margin-top: 26px; }
+.spin { display: inline-block; width: 12px; height: 12px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; vertical-align: -1px; margin-right: 4px; animation: pvpspin .8s linear infinite; }
+@keyframes pvpspin { to { transform: rotate(360deg); } }
+.pvp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; max-height: min(52vh, 460px); overflow-y: auto; padding: 2px; }
+.pk { display: grid; grid-template-columns: 30px 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left; padding: 8px 9px; border-radius: 10px; cursor: pointer; font: inherit; color: var(--text);
+  background: #18201b; border: 1px solid var(--line); transition: border-color .12s, background .12s, transform .1s; }
+.pk .ic { grid-row: 1 / 3; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: color-mix(in srgb, var(--pc) 22%, transparent); }
+.pk .ic svg { width: 20px; height: 20px; fill: var(--pc); }
+.pk b { font-size: 13px; } .pk small { color: var(--faint); font-size: 11px; }
+.pk em { display: none; }
+.pk:hover { border-color: var(--pc); }
+.pk:hover em, .pk.on em { display: block; grid-column: 1 / 3; font-style: normal; font-size: 11px; color: var(--faint); margin-top: 6px; line-height: 1.35; }
+.pk.on { border-color: var(--pc); background: color-mix(in srgb, var(--pc) 16%, #18201b); box-shadow: inset 0 0 0 1px var(--pc); }
+.pk:disabled { cursor: default; opacity: .55; } .pk.on:disabled { opacity: 1; }
+@media (max-width: 620px) { .pvp-cols { grid-template-columns: 1fr; } .pvp-code { font-size: 38px; letter-spacing: 8px; } .pvp-grid { grid-template-columns: repeat(2, 1fr); } }
+.pvp-go { height: 44px; border: none; border-radius: 9px; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; margin-top: auto !important;
+  background: linear-gradient(180deg, var(--accent-hi), var(--accent)); color: var(--on-accent); box-shadow: 0 4px 0 var(--accent-d), inset 0 1px 0 rgba(255,255,255,.35); }
+.pvp-box .pvp-go { margin-top: 14px !important; }
+.pvp-box:last-child .pvp-go { margin-top: 12px !important; }
+.pvp-go:hover { filter: brightness(1.06); } .pvp-go:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--accent-d); }
+.pvp-go:disabled { filter: grayscale(.6) brightness(.8); cursor: default; }
+.pvp-grid { max-height: min(60vh, 520px); }
+.pvp .news-btns button { color: var(--text); }
+@media (max-width: 980px) { .toast { white-space: normal; width: max-content; max-width: min(92vw, calc(var(--fit, 100vw) - 16px)); flex-wrap: wrap; justify-content: center; text-align: center; line-height: 1.35; font-size: 13px; } }
+/* ---------- trophies ---------- */
+.tro-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.tro-stats div { background: #18201b; border: 1px solid var(--line); border-radius: 10px; padding: 9px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.tro-stats b { font-size: 19px; color: var(--accent); }
+.tro-stats span { font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: .3px; }
+.tro-bar { height: 8px; border-radius: 6px; background: #18201b; margin: 12px 0; overflow: hidden; border: 1px solid var(--line); }
+.tro-bar i { display: block; height: 100%; width: var(--p, 0%); background: linear-gradient(90deg, var(--accent-d), var(--accent-hi)); transition: width .5s; }
+.tro-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.tro { display: grid; grid-template-columns: 38px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 9px 11px; border-radius: 10px; background: #161c18; border: 1px solid var(--line); }
+.tro i { grid-row: 1 / 3; font-style: normal; font-size: 24px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #222a24; filter: grayscale(1) brightness(.6); }
+.tro b { font-size: 13.5px; color: var(--faint); } .tro small { font-size: 11.5px; color: #7b847d; line-height: 1.3; }
+.tro.got { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 13%, #161c18), #161c18); }
+.tro.got i { filter: none; background: color-mix(in srgb, var(--accent) 28%, #222a24); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 50%, transparent); }
+.tro.got b { color: var(--text); } .tro.got small { color: var(--faint); }
+.end-troph { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 6px; }
+.end-troph:empty { display: none; }
+.tro-pop { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; text-align: left;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 30%, #1b231e), #1b231e); border: 1px solid var(--accent); animation: tropop .6s cubic-bezier(.2,1.6,.4,1) both .5s; }
+.tro-pop i { font-style: normal; font-size: 26px; }
+.tro-pop span { display: flex; flex-direction: column; } .tro-pop small { font-size: 10.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--accent); font-weight: 800; }
+.tro-pop b { font-size: 15px; }
+.tro-pop + .tro-pop { animation-delay: .75s; } .tro-pop + .tro-pop + .tro-pop { animation-delay: 1s; }
+@keyframes tropop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@media (max-width: 620px) { .tro-stats { grid-template-columns: repeat(3, 1fr); } .tro-grid { grid-template-columns: 1fr 1fr; } .tro { grid-template-columns: 30px 1fr; padding: 8px; } .tro i { width: 30px; height: 30px; font-size: 18px; } }
+
 </style>
 </head>
 <body>
@@ -1080,6 +1153,8 @@ button, .opt, .nbtn, .ch, .mp, .mode, a { touch-action: manipulation; }
     <symbol id="i-royal" viewBox="0 0 24 24"><path d="M4 9l3 3 5-7 5 7 3-3-1.5 9h-13zm1 11h14v2H5z"/></symbol>
     <symbol id="i-phalanx" viewBox="0 0 24 24"><path d="M12 6a2.5 2.5 0 0 1 1.6 4.4C15 11 15.5 12.3 15.5 13.5H13.7L14 17h-4l.3-3.5H8.5c0-1.2.5-2.5 1.9-3.1A2.5 2.5 0 0 1 12 6zM8 18h8v3H8zM1 13l4-3v2h2v2H5v2zm22 0l-4 3v-2h-2v-2h2v-2z"/></symbol>
     <symbol id="i-cavalry" viewBox="0 0 24 24"><path d="M7 21v-2c0-2.5 1.6-4 3.4-5.3L8 12.6 6 14l-2-2 4.6-6.2C10 4 12 3 14 3h1l1 2 1.5 1C19 8 20 11 20 14v7zm9-12.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></symbol>
+    <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M11 6v12L2.5 12zm9.5 0v12L12 12z"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="M3 3l7.2 7.2-1.4 1.4L3 5.8zM21 3v2.8L10.6 16.2l1.4 1.4-1.4 1.4-2.1-2.1-3.2 3.2-1.4-1.4 3.2-3.2-2.1-2.1 1.4-1.4 1.4 1.4L18.2 3zM14.8 13.4l1.4 1.4 1.4-1.4 1.4 1.4-2.1 2.1 3.2 3.2-1.4 1.4-3.2-3.2-2.1 2.1-1.4-1.4 1.4-1.4-1.4-1.4z"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 14a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm.2-10C9.9 6 8.5 7.3 8.4 9.3h2.1c.1-.9.7-1.5 1.6-1.5.9 0 1.5.6 1.5 1.3 0 .7-.4 1.1-1.3 1.7-1 .7-1.5 1.4-1.4 2.7v.6h2v-.4c0-.8.3-1.2 1.3-1.8 1-.7 1.6-1.4 1.6-2.7C15.8 7.3 14.3 6 12.2 6z"/></symbol>
     <symbol id="i-feedback" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 3v5h2V6zm0 7v2h2v-2z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></symbol>
@@ -1171,7 +1246,7 @@ button, .opt, .nbtn, .ch, .mp, .mode, a { touch-action: manipulation; }
     <div class="menu-head">
       <h2><img src="pieces/cburnett/wN.svg" alt=""><span id="menuTitle">Chess II</span></h2>
       <div class="tabs" id="tabs">
-        <button data-tab="play" class="on">Play</button><button data-tab="board">Board</button><button data-tab="sound">Sound</button><button data-tab="powers">Powers</button><button data-tab="ai">AI chat</button><button data-tab="updates">Updates<i class="dot" id="updDot"></i></button>
+        <button data-tab="play" class="on">Play</button><button data-tab="board">Board</button><button data-tab="sound">Sound</button><button data-tab="powers">Powers</button><button data-tab="ai">AI chat</button><button data-tab="trophies">Trophies</button><button data-tab="updates">Updates<i class="dot" id="updDot"></i></button>
       </div>
       <button class="icon-btn close" id="menuClose" title="Close">✕</button>
     </div>
@@ -1189,6 +1264,7 @@ button, .opt, .nbtn, .ch, .mp, .mode, a { touch-action: manipulation; }
           <div class="row"><label>Opponent</label><div class="seg" data-key="mode">
             <button class="opt" data-v="bot"><svg><use href="#i-bot"/></svg>Computer</button>
             <button class="opt" data-v="2p"><svg><use href="#i-user"/></svg>Friend (same screen)</button></div></div>
+          <button class="pvp-cta" id="bPvp" type="button"><svg><use href="#i-swords"/></svg><span><b>Online PvP <em class="beta">NEW</em></b><small>Fight a friend on another device: draft, random or mirror powers</small></span><i>›</i></button>
 
           <div class="row" data-show="bot" data-hide-camp><label>Play as</label><div class="seg" data-key="side">
             <button class="opt" data-v="w"><img data-pc="wK" alt="">White</button>
@@ -1295,6 +1371,11 @@ button, .opt, .nbtn, .ch, .mp, .mode, a { touch-action: manipulation; }
       </div>
     </section>
 
+    <section class="tab" data-tab="trophies" hidden>
+      <div class="tro-stats" id="troStats"></div>
+      <div class="tro-bar" id="troBar"><i></i></div>
+      <div class="tro-grid" id="troGrid"></div>
+    </section>
     <section class="tab" data-tab="updates" hidden>
       <div class="dev-head"><div><b>Chess II</b> <code id="verTag"></code><small>Build history, newest first</small></div>
         <div class="tg"><span>Developer mode<small>Campaign: jump to any stage · Adventure: +500 gold button</small></span><div class="seg pills" data-key="devMode"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div></div>
@@ -1323,6 +1404,57 @@ button, .opt, .nbtn, .ch, .mp, .mode, a { touch-action: manipulation; }
     <p class="fb-msg" id="fbMsg" hidden></p>
     <div class="news-btns"><button type="button" id="fbCancel">Close</button><button type="submit" class="primary" id="fbSend">Send feedback</button></div>
   </form>
+</div>
+
+<!-- Online PvP lobby -->
+<div class="overlay" id="pvpOv">
+  <div class="news pvp">
+    <button class="icon-btn close" id="pvpClose" type="button" title="Close">✕</button>
+    <div class="news-badge"><svg><use href="#i-swords"/></svg>Online PvP</div>
+    <div class="pvp-s" data-s="home">
+      <h3>Fight for your life</h3>
+      <p class="news-date">Two players, two devices, a direct connection. Make a room and send the code, or join one.</p>
+      <label class="fb-label" for="pvpName">Your name</label>
+      <input id="pvpName" class="pvp-in" maxlength="20" placeholder="Player" autocomplete="off">
+      <div class="pvp-cols">
+        <div class="pvp-box">
+          <h4>Create a room</h4>
+          <div class="fb-label">Powers</div>
+          <div class="fb-chips" id="pvpFmt"><button type="button" data-v="draft">Draft</button><button type="button" data-v="random">Random</button><button type="button" data-v="mirror">Mirror</button><button type="button" data-v="none">None</button></div>
+          <p class="pvp-desc" id="pvpFmtDesc"></p>
+          <div id="pvpNRow"><div class="fb-label">Powers each</div><div class="fb-chips" id="pvpN"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div></div>
+          <div class="fb-label">Clock</div>
+          <div class="fb-chips" id="pvpClock"></div>
+          <button class="primary pvp-go" id="pvpHost" type="button">Create room</button>
+        </div>
+        <div class="pvp-box">
+          <h4>Join a room</h4>
+          <input id="pvpCode" class="pvp-in pvp-codein" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="primary pvp-go" id="pvpJoin" type="button">Join</button>
+          <p class="pvp-desc">Got an invite link? Just open it and you join straight away.</p>
+        </div>
+      </div>
+    </div>
+    <div class="pvp-s" data-s="wait" hidden>
+      <h3>Room open</h3>
+      <p class="news-date">Send this code or the link to your opponent.</p>
+      <div class="pvp-code" id="pvpShowCode"></div>
+      <div class="pvp-link" id="pvpLink"></div>
+      <div class="news-btns"><button type="button" id="pvpCopy">Copy link</button><button type="button" class="primary" id="pvpShare">Share</button></div>
+      <p class="pvp-status"><i class="spin"></i> Waiting for an opponent… keep this page open.</p>
+      <div class="news-btns"><button type="button" id="pvpCancel">Close room</button></div>
+    </div>
+    <div class="pvp-s" data-s="draft" hidden>
+      <h3>Draft your powers</h3>
+      <p class="news-date">Pick <b id="pvpPickN"></b>. <span id="pvpOppStat"></span></p>
+      <div class="pvp-grid" id="pvpGrid"></div>
+      <div class="news-btns"><button type="button" class="primary" id="pvpReady" disabled>Lock in</button></div>
+    </div>
+    <div class="pvp-s" data-s="msg" hidden>
+      <p class="pvp-msg" id="pvpMsg"></p>
+      <div class="news-btns"><button type="button" id="pvpBack">Back</button></div>
+    </div>
+  </div>
 </div>
 
 <!-- Help -->
@@ -1398,6 +1530,7 @@ button, .opt, .nbtn, .ch, .mp, .mode, a { touch-action: manipulation; }
     <div class="end-stats" id="endStats"></div>
     <div class="end-btns"><button class="primary" id="eRematch">Rematch</button><button id="eNew">New game</button></div>
     <div class="end-camp" id="endCamp"></div>
+    <div class="end-troph" id="endTroph"></div>
     <div class="end-links"><button class="end-close" id="eClose">View board</button><button class="end-close" id="eShare" hidden>Share this win</button><button class="end-close" id="eFeedback">Tell the developer what you think</button></div>
   </div>
 </div>
@@ -3170,8 +3303,14 @@ const $$ = s => document.querySelectorAll(s);
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '4.8';
+const VERSION = '4.9';
 const CHANGELOG = [
+  { v: '4.9', date: '19 Dec 2026', title: 'Online PvP, Rewind and Trophies', items: [
+    'Online PvP: fight a friend on another phone or computer. Make a room, send the code or link, and play live with a clock, chat, draw offers and rematches. No account and no server: the two games connect directly',
+    'Three ways to play powers online: Draft (each of you picks 1 to 3 powers), Random (different random sets) or Mirror (the same random set for both). Or turn powers off for a straight live game',
+    'New power, Rewind: an undo you earn. It takes back your last move and the reply, and you play again. Cooldown 18; bots never get it; not available online',
+    'Trophies: 24 achievements across every mode (Blitzkrieg, Regicide, Deicide, Duelist, Hat Trick…), with your lifetime stats in the new Trophies tab and an unlock card at the end of a game',
+    'Long tips now wrap on phones instead of running off the screen'] },
   { v: '4.8', date: '19 Dec 2026', title: 'A new home page and a smoother app', items: [
     'Chess II has a proper website now: lazycodey314.github.io/chess-ii shows the modes, the powers and how to install it; the game itself lives at /play/',
     'Daily Challenge links (from the share button) open today\'s challenge straight away',
@@ -3311,8 +3450,10 @@ const POWERS = {
   royal:  { name: 'Royal Leap', icon: 'i-royal', color: '#f4b942', type: 'turn', cd: 6, desc: 'Your king jumps like a knight to an empty square.' },
   phalanx:{ name: 'Phalanx', icon: 'i-phalanx', color: '#a1887f', type: 'relic', cd: 0, desc: 'Relic: pawns may slide one square sideways (no capture).' },
   cavalry:{ name: 'Cavalry', icon: 'i-cavalry', color: '#bc8f5f', type: 'relic', cd: 0, desc: 'Relic: knights may also step one square in any direction (no capture).' },
+  rewind: { name: 'Rewind', icon: 'i-rewind', color: '#4aa3df', type: 'instant', cd: 18, desc: 'Take back your last move and your opponent\'s reply, then play on. Your other cooldowns stay as they are. Never given to bots.' }
 };
 const isRelic = k => POWERS[k] && POWERS[k].type === 'relic';
+const BOT_POWERS = () => Object.keys(POWERS).filter(k => k !== 'rewind');   // Rewind is a player-only power
 // the campaign climbs every regular in the park, weakest to strongest
 const CAMPAIGN = Object.values(CHARACTERS).filter(c => c.rating !== 'max').sort((a, b) => a.rating - b.rating).map(c => c.id);
 let CAMP = { stage: 0, lives: 5, kit: [], over: false, champion: false, wins: 0, losses: 0 };
@@ -4050,7 +4191,7 @@ function fmtClock(ms) {
 }
 const isBotSide = c => G.mode === 'bot' && c !== G.player;
 const isGod = () => isPowers() && G.charId === 'machine' && !G.campaign && !G.adventure;
-const botLabel = () => { const c = botChar(); if (G.adventure) return [c.name, '~' + botRating()];
+const botLabel = () => { const c = botChar(); if (G.net) return [c.name, Net.connected() ? 'Online' : 'Disconnected']; if (G.adventure) return [c.name, '~' + botRating()];
   return [isGod() ? 'The Machine God' : c.name, c.rating === 'max' ? (isPowers() ? 'every power · max' : 'Stockfish') : '~' + c.rating]; };
 function sideName(c) {
   if (G.mode === '2p') return [c === WHITE ? 'White' : 'Black', ''];
@@ -4116,7 +4257,7 @@ function sanHtml(h) {
   if ('NBRQK'.includes(san[0])) html = fig(san[0]) + html.slice(1);
   return html;
 }
-const RESULT_TEXT = { checkmate: 'by checkmate', stalemate: 'by stalemate', 'dead position': 'dead position (no mate possible)',
+const RESULT_TEXT = { 'opponent left': 'your opponent left the match', checkmate: 'by checkmate', stalemate: 'by stalemate', 'dead position': 'dead position (no mate possible)',
   'threefold repetition': 'by threefold repetition', 'fivefold repetition': 'by fivefold repetition', '50-move rule': 'by the 50-move rule',
   '75-move rule': 'by the 75-move rule', resignation: 'by resignation', timeout: 'on time', 'timeout vs insufficient material': 'time ran out, but the opponent cannot checkmate',
   agreement: 'by agreement', 'king captured': 'by capturing the king', 'no moves': 'no moves left' };
@@ -4145,13 +4286,14 @@ function renderMoves() {
 }
 function gameInfoText() {
   const tc = !G.clockOn ? 'No clock' : (G.inc ? `${G.baseMin} min + ${G.inc / 1000}s` : `${G.baseMin} min`);
-  const v = G.daily ? `📅 Daily #${G.daily.n}` : G.adventure ? `Adventure ${ADV.stage + 1}/10` : G.campaign ? `🏆 Campaign ${CAMP.stage + 1}/${CAMPAIGN.length}` : isPowers() ? '⚡ Powers' : 'Classic';
+  const v = G.net ? `⚔ Online · ${PVP_FMT[G.net.cfg.fmt].name}` : G.daily ? `📅 Daily #${G.daily.n}` : G.adventure ? `Adventure ${ADV.stage + 1}/10` : G.campaign ? `🏆 Campaign ${CAMP.stage + 1}/${CAMPAIGN.length}` : isPowers() ? '⚡ Powers' : 'Classic';
+  if (G.net) return `vs ${botLabel()[0]} · ${v} · ${tc}`;
   return G.mode === 'bot' ? `vs ${botLabel()[0]} (${botLabel()[1]}) · ${v} · ${tc}` : `Two players · ${tc}`;
 }
 function renderControls() {
   const live = G.view === null;
-  $('#bUndo').disabled = G.campaign || G.adventure || G.over || !G.hist.length || (G.mode === 'bot' && G.hist.length < 2 && G.pos.turn === G.player);
-  $('#bHint').disabled = G.campaign || G.adventure || G.over || !live || !isPlayersTurn();
+  $('#bUndo').disabled = !!G.net || G.campaign || G.adventure || G.over || !G.hist.length || (G.mode === 'bot' && G.hist.length < 2 && G.pos.turn === G.player);
+  $('#bHint').disabled = !!G.net || G.campaign || G.adventure || G.over || !live || !isPlayersTurn();
   $('#bResign').disabled = G.over || !G.hist.length;
   const d = $('#bDraw');
   G.claim = (!G.over && isPlayersTurn()) ? G.pos.drawClaim(G.legal) : null;
@@ -4165,7 +4307,7 @@ function renderAll(opts = {}) { renderPieces(opts); renderMarks(); renderCards()
 
 // ---------- turn logic ----------
 const isPowers = () => !!G.powersOn && G.mode === 'bot';
-const isPlayersTurn = () => !G.over && (G.mode === '2p' || G.pos.turn === G.player);
+const isPlayersTurn = () => !G.over && (G.mode === '2p' || G.pos.turn === G.player) && !(G.net && G.net.busy);   // online: wait until their whole turn has played out
 const myColor = () => G.mode === '2p' ? G.pos.turn : G.player;
 function clearSelection() { G.sel = null; G.dests = []; }
 // moves the player may make now (during a Double Move, neither move may capture the king)
@@ -4317,6 +4459,7 @@ function armPower(k) {
     banner(doubleBanner(), POWERS[k].color); clearSelection(); renderMarks(); renderPowerBar(); renderControls();
     return;
   }
+  if (k === 'rewind') { doRewind(); return; }
   if (!powerTargetsFor(k).length) { toast(`${POWERS[k].name}: no target right now`, 1600); return; }
   if (k === 'rally') { usePower('rally', -1); return; }      // no target: fires at once
   G.arm = { kind: k, first: -1 }; clearSelection();
@@ -4389,7 +4532,7 @@ function renderPowerBar() {
     const cls = ['pw', relic ? 'passive' : '', cd ? 'cool' : '', armed ? 'armed' : '', ready ? 'ready' : '', pw.type === 'free' ? 'free' : ''].join(' ');
     const tip = `${pw.name}: ${pw.desc}${pw.cd ? ` Cooldown: ${pw.cd} turns.` : ''}${cd ? ` Ready in ${cd} turn${cd > 1 ? 's' : ''}.` : ''}`;
     return `<button class="${cls}" data-pw="${k}" style="--pc:${pw.color};--cdp:${pw.cd ? cd / pw.cd * 100 : 0}%" data-cd="${cd || ''}"${!ok && !relic ? ' disabled' : ''} title="${tip}">` +
-      `<span class="ic"><svg><use href="#${pw.icon}"/></svg></span><span class="pn">${pw.name}</span>${relic ? '<em>relic</em>' : pw.type === 'free' ? '<em>free</em>' : ''}</button>`;
+      `<span class="ic"><svg><use href="#${pw.icon}"/></svg></span><span class="pn">${pw.name}</span>${relic ? '<em>relic</em>' : pw.type === 'free' ? '<em>free</em>' : pw.type === 'instant' ? '<em>undo</em>' : ''}</button>`;
   }).join('');
   const theirs = (G.botPowers || []).map(k => {
     const pw = POWERS[k], cd = G.botCd[k] || 0;
@@ -4492,6 +4635,7 @@ function botLimits() {
   return { limit, minDelay, max };
 }
 function botMove() {
+  if (G.net) { Net.myTurnDone(); return; }   // online: send my turn, then wait for theirs
   const id = ++G.searchId; G.thinking = true; renderCards(); renderControls();
   const { limit, minDelay, max } = botLimits();
   const t0 = performance.now();
@@ -4519,8 +4663,10 @@ function botMove() {
   ask('bot', { rating: botRating(), style: botChar().style, time: limit, powers: botReadyPowers() }, res => done(res));
 }
 // the bot's power turn: a few steps shown one by one (free action then a move, or move-pass-move)
-function runBotActions(list, power) {
+function runBotActions(list, power, fast) {
   const id = G.searchId, c = botChar();
+  const run = G.net ? (G.net.run = (G.net.run || 0) + 1) : 0;
+  if (G.net) G.net.busy = true;
   botEndTurn(power);
   if (power) {
     Sound.play('flick');
@@ -4531,6 +4677,10 @@ function runBotActions(list, power) {
   const finish = () => {
     if (id !== G.searchId || G.over) return;
     setTimeout(() => { if (!G.double) banner(''); }, 900);
+    if (G.net && G.net.run !== run) return;   // a newer remote turn is being played: it finishes the job
+    if (G.net) { G.net.mark = G.hist.length; G.net.busy = false;
+      if (G.clockOn && G.net.clk !== null && G.net.clk !== undefined) { G.clocks[G.player ^ 1] = G.net.clk; G.net.clk = null; G.lastTick = performance.now(); renderClocks(); }
+      if (G.net.pendingEnd) { const e = G.net.pendingEnd; G.net.pendingEnd = null; G.net.remoteEnd = true; endGame(e.result, e.reason); return; } }
     if (G.pos.turn !== G.player) followUpMove(); else afterCommit();
   };
   const step = () => {
@@ -4538,16 +4688,18 @@ function runBotActions(list, power) {
     if (i >= list.length) { finish(); return; }
     const tok = list[i++], m = G.pos.findUci(tok, G.legal);
     const ok = m && (!m.power || m.power === 'pass' || G.pos.powerValid(m)) && (m.power || G.legal.includes(m));
-    if (!ok) { finish(); return; }
+    if (!ok) { if (G.net) Net.desync(tok); finish(); return; }
     if (m.power) powerFx(m);
     commit(m, -1, { bot: true, noFollow: true });
+    if (G.net) G.net.mark = G.hist.length;
     if (G.over) return;
-    setTimeout(step, m.power === 'pass' ? 120 : m.power ? 650 : Math.max(380, ANIM_MS[S.anim] + 250));
+    setTimeout(step, m.power === 'pass' ? (fast ? 40 : 120) : m.power ? (fast ? 450 : 650) : fast ? Math.max(200, ANIM_MS[S.anim] + 60) : Math.max(380, ANIM_MS[S.anim] + 250));
   };
-  setTimeout(step, 420);
+  setTimeout(step, fast ? 30 : 420);
 }
 // after a free action that wasn't followed by a move: the bot still has to move
 function followUpMove() {
+  if (G.net) { G.thinking = true; renderCards(); return; }
   const id = ++G.searchId; G.thinking = true; renderCards();
   const { limit } = botLimits();
   ask('bot', { rating: botRating(), style: botChar().style, time: Math.max(150, limit * 0.5), powers: [] }, res => {
@@ -4693,6 +4845,7 @@ function syncAiStatus() {
 $('#chatForm').addEventListener('submit', e => {
   e.preventDefault();
   const inp = $('#chatInput'), msg = inp.value.trim(); if (!msg || G.mode !== 'bot') return;
+  if (G.net) { inp.value = ''; chatAdd('you', msg); Sound.play('ui'); Net.send({ t: 'chat', text: msg.slice(0, 240) }); return; }
   inp.value = ''; chatAdd('you', msg); Sound.play('ui');
   const answer = text => Chat.speak(text, /\b(noob|trash|easy|ez|suck|loser)\b/i.test(msg) ? 'smug' : 'talk');
   const typing = document.createElement('div'); typing.className = 'cm them typing'; typing.innerHTML = '<i></i><i></i><i></i>';
@@ -4746,7 +4899,7 @@ const Chat = (() => {
     if (G.mode !== 'bot' || !text) return;
     const card = (G.orient ^ 1) === (G.player ^ 1) ? cards.top : cards.bottom, b = card.querySelector('.bubble');
     if (S.chat !== 'off') { hide(); b.textContent = text; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); timer = setTimeout(hide, Math.min(7000, 2400 + text.length * 50)); }
-    if (S.voice === 'off') Sound.play('blip'); else Sound.voice(VOICES[botChar().id], text, mood);
+    if (S.voice === 'off' || G.net) Sound.play('blip'); else Sound.voice(VOICES[botChar().id], text, mood);
     chatAdd('them', text);
   }
   function say(evt, vars = {}, chance = 1) {
@@ -4805,6 +4958,8 @@ function fillEvalGaps(done) {
 }
 
 function endGame(result, reason) {
+  if (G.over) return;
+  if (G.net) Net.onEnd(result, reason);
   closePromo();
   G.over = true; G.thinking = false; G.premoves = []; G.searchId++; G.result = result; G.reason = reason;
   document.body.classList.remove('boss-fight');
@@ -4828,10 +4983,14 @@ function endGame(result, reason) {
     $('#endFoe').hidden = false; } else $('#endFoe').hidden = true;
   $('.end').classList.toggle('won', outcome === 'win'); $('.end').classList.toggle('lost', outcome === 'loss');
   if (outcome === 'win' && G.mode === 'bot') setTimeout(confetti, 650);
-  $('#eShare').hidden = !(outcome === 'win' && G.mode === 'bot');
+  $('#eShare').hidden = !(outcome === 'win' && G.mode === 'bot' && !G.net);
+  if (G.net) { $('#eRematch').textContent = Net.rematchLabel(); }
   if (G.campaign) campaignResult(outcome);
   if (G.daily) dailyResult(outcome);
   if (G.adventure) advResult(outcome);
+  const fresh = evalTrophies(outcome, reason);
+  $('#endTroph').innerHTML = fresh.map(t => `<div class="tro-pop"><i>${t.ic}</i><span><small>Trophy unlocked</small><b>${t.name}</b></span></div>`).join('');
+  if (fresh.length) setTimeout(() => Sound.play('ready'), 900);
   $('#endTitle').textContent = title; $('#endReason').textContent = RESULT_TEXT[reason] || reason; $('#endIcon').innerHTML = icon;
   const showStats = () => {
     const st = gameStats(), es = $('#endStats');
@@ -4851,7 +5010,7 @@ function tickClock() {
   if (!G.clockOn || G.over || G.hist.length < 2) { G.lastTick = now; return; }
   const side = G.pos.turn;
   G.clocks[side] -= now - G.lastTick; G.lastTick = now;
-  if (G.clocks[side] <= 0) {
+  if (G.clocks[side] <= (G.net && side !== G.player ? -2000 : 0)) {   // online: give the opponent's last message time to arrive
     G.clocks[side] = 0;
     const opp = side ^ 1;   // Art. 6.9: loses on time unless the opponent could never mate
     if (G.pos.canMate(opp)) endGame(opp === WHITE ? '1-0' : '0-1', 'timeout');
@@ -5035,19 +5194,43 @@ function toggleMusic() { S.music = S.music === 'on' ? 'off' : 'on'; saveSettings
 $('#bEval').onclick = toggleEval;
 $('#bMusic').onclick = toggleMusic;
 
+// take back to the start of your previous turn (a Double Move counts as one turn); returns that turn's snapshot
+function takeBackTurn() {
+  let snap = null;
+  while (G.hist.length) {
+    const h = G.hist[G.hist.length - 1];
+    G.pos.unmake(); G.hist.pop();
+    if (h.snap) { snap = h.snap; if (snap.double !== 1 && !snap.afterFree) break; }
+  }
+  return snap;
+}
+// Rewind power: the takeback, earned and paid for with a long cooldown (works in Campaign and Daily too)
+function doRewind() {
+  if (G.net) return;
+  if (!G.hist.some(h => h.mover === G.player && h.snap)) { toast('Rewind: nothing to take back yet', 1600); return; }
+  const keep = { ...G.cd };
+  G.searchId++; G.thinking = false; G.premoves = []; G.hint = null; SFBot.stop(); closePromo(); G.arm = null;
+  const snap = takeBackTurn();
+  if (!snap) { renderAll(); return; }
+  G.cd = keep; G.cd.rewind = POWERS.rewind.cd; G.botCd = { ...snap.botCd };
+  G.double = 0; G.haste = false; G.usedThisTurn = null; G.freeDone = false;
+  G.stats.rewinds = (G.stats.rewinds || 0) + 1;
+  banner(''); G.legal = G.pos.legal(); G.view = null; G.viewPos = null; clearSelection();
+  G.lastTick = performance.now();
+  Sound.play('flick'); setTimeout(() => Sound.play('move'), 90);
+  toast('⏪ Rewind: your last move and the reply are undone', 1800);
+  Chat.say('playerPower', { power: 'Rewind' }, 0.7);
+  renderAll(); renderPowerBar(); requestEval();
+  if (G.pos.turn !== G.player) botMove();
+}
 $('#bUndo').onclick = () => {
-  if (G.over || !G.hist.length) return;
+  if (G.net || G.over || !G.hist.length) return;
   G.searchId++; G.thinking = false; G.premoves = []; G.hint = null; SFBot.stop();
   closePromo(); G.arm = null; Chat.hide();
   if (G.mode === '2p') { G.pos.unmake(); G.hist.pop(); }
   else {
-    // take back to the start of your previous turn (a Double Move counts as one turn)
-    let snap = null, popped = 0;
-    while (G.hist.length) {
-      const h = G.hist[G.hist.length - 1];
-      G.pos.unmake(); G.hist.pop(); popped++;
-      if (h.snap) { snap = h.snap; if (snap.double !== 1 && !snap.afterFree) break; }
-    }
+    G.assisted = true;
+    const snap = takeBackTurn();
     if (!snap) { renderAll(); return; }
     G.cd = { ...snap.cd }; G.botCd = { ...snap.botCd }; G.double = snap.double === 2 ? 0 : snap.double; G.haste = G.double ? snap.haste : false;
     G.usedThisTurn = snap.double === 2 ? null : snap.used; G.freeDone = false;
@@ -5062,8 +5245,8 @@ $('#bUndo').onclick = () => {
 };
 
 $('#bHint').onclick = () => {
-  if (!isPlayersTurn() || G.view !== null) return;
-  const len = G.hist.length; $('#bHint').disabled = true;
+  if (G.net || !isPlayersTurn() || G.view !== null) return;
+  const len = G.hist.length; $('#bHint').disabled = true; G.assisted = true;
   const show = uci => {
     if (G.hist.length !== len || G.over || !uci || uci === '(none)') { renderControls(); return; }
     G.hint = { from: E.sqFromName(uci.slice(0, 2)), to: E.sqFromName(uci.slice(2, 4)) };
@@ -5081,6 +5264,7 @@ $('#bDraw').onclick = () => {
     if (!G.over) endGame('1/2-1/2', c.reason);
     return;
   }
+  if (G.net) { Net.offerDraw(); return; }
   if (G.mode === '2p') {
     const who = G.pos.turn === WHITE ? 'White' : 'Black', other = G.pos.turn === WHITE ? 'Black' : 'White';
     Sound.play('notify');
@@ -5152,12 +5336,13 @@ function paintSlider(el) { const p = (el.value - el.min) / (el.max - el.min) * 1
 function showTab(t) {
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   $$('.menu .tab').forEach(sec => sec.hidden = sec.dataset.tab !== t);
+  if (t === 'trophies') renderTrophies();
   if (t === 'updates') { S.seen = VERSION; saveSettings(); $('#updDot').hidden = true; }
 }
 const portraitUrl = ch => 'data:image/svg+xml,' + encodeURIComponent(ch.portrait);
 const powerChip = (k, extra = '') => { const pw = POWERS[k];
   return `<span class="pchip" style="--pc:${pw.color}" title="${pw.name}: ${pw.desc}"><svg><use href="#${pw.icon}"/></svg>${pw.name}${extra}</span>`; };
-const typeLabel = k => ({ turn: 'uses your turn', free: 'free action', relic: 'relic · always on' })[POWERS[k].type];
+const typeLabel = k => ({ turn: 'uses your turn', free: 'free action', relic: 'relic · always on', instant: 'instant · undoes a move' })[POWERS[k].type];
 function buildMenu() {
   $('#chars').innerHTML = Object.values(CHARS).sort((x, y) => (x.rating === 'max' ? 9999 : x.rating) - (y.rating === 'max' ? 9999 : y.rating)).map(ch => `<button class="ch" data-ch="${ch.id}" style="--cbg:${ch.colors.bg};--cac:${ch.colors.accent}" title="${ch.name}, ${ch.title}">
       <img src="${portraitUrl(ch)}" alt=""><b>${ch.name}</b><small>${ch.rating === 'max' ? 'Max' : ch.rating}</small></button>`).join('');
@@ -5271,7 +5456,7 @@ function syncMenu() {
   // opponent
   $$('#chars .ch').forEach(b => b.classList.toggle('on', b.dataset.ch === S.char));
   const ch = CHARS[S.char], st = BOTAI.STYLES[ch.style] || BOTAI.STYLES.balanced;
-  const sig = ch.id === 'machine' && powers ? '<span class="pchip" style="--pc:#d23cff"><svg><use href="#i-double"/></svg>all ${Object.keys(POWERS).length} powers</span>' : ch.power ? powerChip(ch.power) : '<span class="pchip none">no powers</span>';
+  const sig = ch.id === 'machine' && powers ? '<span class="pchip" style="--pc:#d23cff"><svg><use href="#i-double"/></svg>all ${BOT_POWERS().length} powers</span>' : ch.power ? powerChip(ch.power) : '<span class="pchip none">no powers</span>';
   $('#charInfo').innerHTML = `<img src="${portraitUrl(ch)}" alt="" style="--cbg:${ch.colors.bg}"><div><h4>${ch.name} <span style="color:${ratingCol(ch.rating)}">${ch.rating === 'max' ? 'Stockfish' : '~' + ch.rating}</span></h4>
     <em>${ch.title}</em><p>${ch.blurb}</p><div class="cmeta"><span class="style">${ch.rating === 'max' ? 'Plays perfect chess' : st.name + ' style'}</span>${powers ? sig : ''}</div>
     ${ch.rating === 'max' && powers ? '<div class="cnote god">⚡ <b>The Machine God</b>: in Powers mode it wields <b>every power and relic</b> at full strength (with this game\'s engine, since Stockfish doesn\'t know the powers).</div>' : ''}</div>`;
@@ -5348,7 +5533,7 @@ const ADV_STEP = { P: 0, N: 10, B: 10, R: 15, Q: 50 };
 const advPrice = t => ADV_PRICE[t] + ADV_STEP[t] * ADV.roster.filter(r => r.t === t).length;
 const ADV_TYPE = { P, N, B, R, Q };
 const ADV_COST = { double: 120, haste: 50, swap: 60, leap: 55, boom: 80, reinf: 45, sac: 30, shield: 50, freeze: 55, rush: 35, bstep: 30, retreat: 35,
-  transform: 50, blink: 45, escape: 45, rally: 40, smite: 50, demote: 65, gust: 40, royal: 45, phalanx: 30, cavalry: 35 };
+  transform: 50, blink: 45, escape: 45, rally: 40, smite: 50, demote: 65, gust: 40, royal: 45, phalanx: 30, cavalry: 35, rewind: 70 };
 // money-makers: each one pays for itself after a few battles
 const ECON = {
   piggy:    { name: 'Piggy Bank', color: '#e58fb1', cost: 45, desc: '+12 gold after every battle, win or lose. Pays for itself in 4 battles.' },
@@ -5389,7 +5574,7 @@ const advFoePowers = () => { const st = ADV.stage, ch = CHARS[ADV.foe]; if (st <
   return out; };
 function advPickFoe() {
   const pool = advPool(ADV.stage); ADV.foe = pool[Math.floor(Math.random() * pool.length)] || 'mo';
-  const extras = Object.keys(POWERS).filter(k => !isRelic(k) && k !== 'double' && k !== CHARS[ADV.foe].power);
+  const extras = BOT_POWERS().filter(k => !isRelic(k) && k !== 'double' && k !== CHARS[ADV.foe].power);
   ADV.foeExtra = extras[Math.floor(Math.random() * extras.length)];
 }
 
@@ -5639,7 +5824,7 @@ if (STANDALONE) {
 // ---------- in-game help: the rules and every power in this match ----------
 function powerRow(k) {
   const p = POWERS[k]; if (!p) return '';
-  const tag = isRelic(k) ? 'always on' : `${E.Position.isFree(k) ? 'free action' : 'uses your turn'} · cooldown ${p.cd}`;
+  const tag = isRelic(k) ? 'always on' : p.type === 'instant' ? `instant · cooldown ${p.cd}` : `${E.Position.isFree(k) ? 'free action' : 'uses your turn'} · cooldown ${p.cd}`;
   return `<div class="help-row"><svg style="color:${p.color}"><use href="#${p.icon}"/></svg><div><b>${p.name}</b><span class="tag">${tag}</span><small>${p.desc}</small></div></div>`;
 }
 function openHelp() {
@@ -5681,7 +5866,7 @@ function dailySpec(n = dailyNo()) {
   const pick = arr => arr[Math.floor(rnd() * arr.length)];
   const foes = Object.values(CHARS).filter(c => c.id !== 'machine' && c.id !== 'keeper' && c.rating >= 900 && c.rating <= 1700).sort((x, y) => x.rating - y.rating);
   const foe = pick(foes);
-  const pool = Object.keys(POWERS).filter(k => !isRelic(k) && k !== foe.power), mine = [];
+  const pool = Object.keys(POWERS).filter(k => !isRelic(k) && k !== foe.power && k !== 'rewind'), mine = [];   // the pool is frozen so past and present dailies never change
   while (mine.length < 2) { const k = pick(pool); if (!mine.includes(k)) mine.push(k); }
   const relics = Object.keys(POWERS).filter(isRelic); if (rnd() < 0.5) mine.push(pick(relics));
   return { n, foe: foe.id, side: rnd() < 0.5 ? WHITE : BLACK, powers: mine };
@@ -5834,30 +6019,36 @@ function applyScene() {
 }
 
 function startGame(rematch) {
+  const net = netStart; netStart = null;   // an online match: set up by Net.begin()
+  if (!net && G.net) Net.leave();
+  G.net = net ? { mark: 0, remoteEnd: false, drawSent: -1, cfg: net.cfg } : null;
+  if (net) dailyRun = false;
   const daily = dailyRun;   // the daily challenge overrides the menu's mode, opponent, side, powers and clock
-  if (!daily && S.mode === 'bot' && S.variant === 'campaign' && !CAMP.over && !CAMP.kit.length) CAMP.rewardDue = true;   // a roguelike run never starts empty-handed
-  if (!daily && S.mode === 'bot' && S.variant === 'campaign' && CAMP.rewardDue && !CAMP.over) { offerReward(() => startGame(rematch)); return; }
+  if (!net && !daily && S.mode === 'bot' && S.variant === 'campaign' && !CAMP.over && !CAMP.kit.length) CAMP.rewardDue = true;   // a roguelike run never starts empty-handed
+  if (!net && !daily && S.mode === 'bot' && S.variant === 'campaign' && CAMP.rewardDue && !CAMP.over) { offerReward(() => startGame(rematch)); return; }
   G.searchId++; SFBot.stop(); SF.stop(); Chat.hide();
-  G.mode = daily ? 'bot' : S.mode;
-  G.campaign = !daily && G.mode === 'bot' && S.variant === 'campaign';
-  G.adventure = !daily && G.mode === 'bot' && S.variant === 'adventure';
+  G.mode = daily || net ? 'bot' : S.mode;
+  G.campaign = !net && !daily && G.mode === 'bot' && S.variant === 'campaign';
+  G.adventure = !net && !daily && G.mode === 'bot' && S.variant === 'adventure';
   if (G.campaign && CAMP.over) resetCampaign();
   G.daily = daily ? dailySpec() : null;
-  G.charId = G.campaign ? CAMPAIGN[CAMP.stage] : G.adventure ? advStage().id : G.daily ? G.daily.foe : S.char;
+  G.charId = net ? 'net' : G.campaign ? CAMPAIGN[CAMP.stage] : G.adventure ? advStage().id : G.daily ? G.daily.foe : S.char;
   G.ratingOverride = G.adventure ? advStage().rating : 0;
-  if (G.adventure) G.player = WHITE;
+  if (net) G.player = net.color;
+  else if (G.adventure) G.player = WHITE;
   else if (G.daily) G.player = G.daily.side;
   else if (G.mode === 'bot') {
     if (S.side === 'random' || G.campaign) G.player = rematch && !G.campaign ? G.player ^ 1 : (Math.random() < 0.5 ? WHITE : BLACK);
     else G.player = S.side === 'w' ? WHITE : BLACK;
   } else G.player = WHITE;
-  G.variant = G.daily ? 'powers' : G.mode === 'bot' ? S.variant : 'classic';
+  G.variant = net ? (net.powersOn ? 'powers' : 'classic') : G.daily ? 'powers' : G.mode === 'bot' ? S.variant : 'classic';
   // powers: Powers mode = your chosen power(s) + the opponent's signature; Campaign = your kit (+ theirs from stage 3)
-  if (G.adventure) { G.myPowers = ADV.powers.slice(); G.botPowers = S.botPowers === 'on' ? advBotPowers() : []; }
+  if (net) { G.myPowers = net.mine.slice(); G.botPowers = net.theirs.slice(); }
+  else if (G.adventure) { G.myPowers = ADV.powers.slice(); G.botPowers = S.botPowers === 'on' ? advBotPowers() : []; }
   else if (G.campaign) { G.myPowers = CAMP.kit.slice(); G.botPowers = S.botPowers === 'on' ? campBotPowers(CAMP.stage) : []; }
   else if (G.daily) { G.myPowers = G.daily.powers.slice(); const ch = CHARS[G.charId]; G.botPowers = ch.power ? [ch.power] : []; }
   else if (G.variant === 'powers') { G.myPowers = myPowerSet(); const ch = CHARS[G.charId];
-    G.botPowers = S.botPowers !== 'on' ? [] : ch.id === 'machine' ? Object.keys(POWERS) : ch.power ? [ch.power] : []; }   // the Machine God has them all
+    G.botPowers = S.botPowers !== 'on' ? [] : ch.id === 'machine' ? BOT_POWERS() : ch.power ? [ch.power] : []; }   // the Machine God has them all
   else { G.myPowers = []; G.botPowers = []; }
   G.powersOn = G.mode === 'bot' && (G.variant === 'powers' || G.adventure || (G.campaign && (G.myPowers.length > 0 || G.botPowers.length > 0)));
   G.orient = G.player;
@@ -5870,11 +6061,13 @@ function startGame(rematch) {
   G.arrows = []; G.marks.clear(); G.openingName = ''; clearSelection(); hideToast(); banner('');
   G.cd = {}; G.botCd = {}; for (const k of G.myPowers) G.cd[k] = 0; for (const k of G.botPowers) G.botCd[k] = 0;
   prevCd = {}; G.arm = null; G.double = 0; G.haste = false; G.usedThisTurn = null; G.freeDone = false; G.botMood = null;
+  G.assisted = false; G.stats = {};
   G.evalHist = []; G.stung = {}; G.eval = null; G.reason = ''; G.gameId = (G.gameId || 0) + 1;
   $('#endOv').classList.remove('on'); $('#endCamp').classList.remove('on'); $('#endCamp').innerHTML = ''; $('#eRematch').textContent = 'Rematch';
   document.body.classList.toggle('campaign', G.campaign || G.adventure);
   closePromo();
-  if (S.base === 'none' || G.daily) { G.clockOn = false; G.inc = 0; G.clocks = [0, 0]; }   // the daily is played without a clock
+  if (net) { const c = net.cfg; G.clockOn = c.base > 0; G.inc = G.clockOn ? c.inc * 1000 : 0; G.baseMin = c.base; G.clocks = G.clockOn ? [c.base * 60000, c.base * 60000] : [0, 0]; }
+  else if (S.base === 'none' || G.daily) { G.clockOn = false; G.inc = 0; G.clocks = [0, 0]; }   // the daily is played without a clock
   else {
     const mn = S.base === 'custom' ? S.cMin : +S.base;
     G.clockOn = true; G.inc = (+S.inc || 0) * 1000; G.baseMin = mn; G.clocks = [mn * 60000, mn * 60000];
@@ -5885,7 +6078,8 @@ function startGame(rematch) {
   Sound.play('start'); Music.start(G.mode === 'bot' ? (isGod() ? 'machine' : CHAR_THEME[G.charId] || null) : null);
   const sid = G.searchId;
   chatReset();
-  const intro = G.mode === 'bot' && S.intro !== 'off' ? showVs() : 0;
+  const intro = G.mode === 'bot' && S.intro !== 'off' && !G.net ? showVs() : 0;
+  if (G.net) toast(`Online match vs <b>${esc(CHARS.net.name)}</b>. You play ${G.player === WHITE ? 'White' : 'Black'}${G.myPowers.length ? '' : ' · no powers'}`, 3200);
   if (G.powersOn && (G.myPowers || []).some(k => !isRelic(k)) && !S.tipPowers) {   // first powers game: show how powers work, once
     S.tipPowers = 1; saveSettings();
     setTimeout(() => { if (sid === G.searchId && !G.over) toast('Tip: tap a power under the board, then the piece or square it targets. Press ? for what every power does', 6000); }, (intro || 0) + 900);
@@ -5951,24 +6145,380 @@ document.addEventListener('pointerdown', e => { if (e.target.closest('button, .o
 
 // Rematch / Next stage (campaign: a reward first after a win)
 $('#eRematch').onclick = () => {
+  if (G.net) { Net.rematch(); return; }
   $('#endOv').classList.remove('on');
   if (G.adventure) { if (ADV.over) openMenu(false); else openCamp(); return; }
   if (G.campaign && CAMP.over) { openMenu(false); return; }
   startGame(true);
 };
 
+// ---------- Trophies: achievements across every mode, plus lifetime stats ----------
+const TROPHIES = [
+  { id: 'first',    ic: '🥇', name: 'First Blood',          desc: 'Win your first game' },
+  { id: 'classic',  ic: '♟️', name: 'By the Book',          desc: 'Win a Classic game' },
+  { id: 'powers',   ic: '⚡', name: 'Superpowered',         desc: 'Win a Powers game' },
+  { id: 'mate',     ic: '♚', name: 'Clean Finish',          desc: 'Win by checkmate' },
+  { id: 'regicide', ic: '👑', name: 'Regicide',             desc: 'Win by capturing the king' },
+  { id: 'quick',    ic: '⏱️', name: 'Blitzkrieg',           desc: 'Win in 20 of your moves or fewer' },
+  { id: 'queen',    ic: '💎', name: 'Untouchable Queen',    desc: 'Win a game of 25+ moves without losing your queen' },
+  { id: 'combo',    ic: '🌀', name: 'Power Trip',           desc: 'Use 3 different powers in one game, and win it' },
+  { id: 'boom',     ic: '💥', name: 'Chain Reaction',       desc: 'Remove 3 or more pieces with one Detonate' },
+  { id: 'rewind',   ic: '⏪', name: 'Do-Over',              desc: 'Win a game after using Rewind' },
+  { id: 'time',     ic: '⌛', name: 'Time Lord',            desc: 'Win on time' },
+  { id: 'pure',     ic: '🧠', name: 'No Training Wheels',   desc: 'Beat a 1500+ opponent with no takebacks or hints' },
+  { id: 'giant',    ic: '🗡️', name: 'Giant Slayer',         desc: 'Beat an opponent rated 1800 or more' },
+  { id: 'keeper',   ic: '🌳', name: 'Groundskeeper Down',   desc: 'Beat the Groundskeeper' },
+  { id: 'god',      ic: '🤖', name: 'Deicide',              desc: 'Beat the Machine God' },
+  { id: 'collect',  ic: '📇', name: 'Collector',            desc: 'Beat 10 different characters' },
+  { id: 'camp',     ic: '🏆', name: 'Park Champion',        desc: 'Win the Campaign' },
+  { id: 'adv',      ic: '🗺️', name: 'Conqueror',            desc: 'Finish Adventure mode' },
+  { id: 'daily',    ic: '📅', name: 'Daily Grinder',        desc: 'Win a Daily Challenge' },
+  { id: 'streak',   ic: '🔥', name: 'Hat Trick',            desc: 'Win the Daily Challenge 3 days in a row' },
+  { id: 'duel',     ic: '⚔️', name: 'Duelist',              desc: 'Win an online PvP match' },
+  { id: 'glad',     ic: '🛡️', name: 'Gladiator',            desc: 'Win 5 online PvP matches' },
+  { id: 'g10',      ic: '🎲', name: 'Regular',              desc: 'Finish 10 games' },
+  { id: 'g50',      ic: '🏟️', name: 'Park Fixture',         desc: 'Finish 50 games' }
+];
+let TRO = { got: {}, games: 0, wins: 0, losses: 0, draws: 0, ow: 0, ol: 0, od: 0, beaten: {} };
+try { const t = JSON.parse(localStorage.getItem('chess2.trophies') || 'null'); if (t && t.got) TRO = { ...TRO, ...t }; } catch (e) {}
+const saveTro = () => { try { localStorage.setItem('chess2.trophies', JSON.stringify(TRO)); } catch (e) {} };
+// called from endGame: returns the trophies unlocked by this game
+function evalTrophies(outcome, reason) {
+  if (G.mode !== 'bot') return [];
+  TRO.games++;
+  if (outcome === 'win') TRO.wins++; else if (outcome === 'loss') TRO.losses++; else TRO.draws++;
+  if (G.net) { if (outcome === 'win') TRO.ow++; else if (outcome === 'loss') TRO.ol++; else TRO.od++; }
+  const win = outcome === 'win', mine = G.hist.filter(h => h.snap), Qc = (G.player << 3) + Q;
+  const used = new Set(mine.filter(h => h.move.power && h.move.power !== 'pass').map(h => h.move.power));
+  const lostQ = G.hist.some(h => h.mover !== G.player && ((h.move.captured === Qc) || (h.blown && h.blown.includes(Qc)))) || G.hist.some(h => h.sacked === Q && h.sackedBy === G.player);
+  const rating = G.net ? 0 : botChar().rating === 'max' ? 3000 : botRating();
+  if (win && !G.net && G.charId) TRO.beaten[G.charId] = 1;
+  const has = {
+    first: win, classic: win && !isPowers() && !G.adventure, powers: win && isPowers(),
+    mate: win && reason === 'checkmate', regicide: win && reason === 'king captured', quick: win && mine.length <= 20 && ['checkmate', 'king captured'].includes(reason),
+    queen: win && mine.length >= 25 && !lostQ, combo: win && used.size >= 3,
+    boom: mine.some(h => h.move.power === 'boom' && h.blown && h.blown.length >= 3), rewind: win && !!(G.stats && G.stats.rewinds),
+    time: win && reason === 'timeout', pure: win && !G.net && rating >= 1500 && !G.assisted, giant: win && !G.net && rating >= 1800,
+    keeper: win && G.charId === 'keeper', god: win && isGod(), collect: Object.keys(TRO.beaten).length >= 10,
+    camp: !!(G.campaign && CAMP.champion), adv: !!(G.adventure && ADV.champion),
+    daily: win && !!G.daily, streak: !!G.daily && DAILY.streak >= 3,
+    duel: win && !!G.net, glad: TRO.ow >= 5, g10: TRO.games >= 10, g50: TRO.games >= 50
+  };
+  const fresh = TROPHIES.filter(t => has[t.id] && !TRO.got[t.id]);
+  for (const t of fresh) TRO.got[t.id] = Date.now();
+  saveTro();
+  return fresh;
+}
+function renderTrophies() {
+  const n = Object.keys(TRO.got).length, pct = TRO.games ? Math.round(TRO.wins / TRO.games * 100) : 0;
+  $('#troStats').innerHTML = [[`${n}/${TROPHIES.length}`, 'trophies'], [TRO.games, 'games'], [TRO.wins, 'wins'], [pct + '%', 'win rate'], [`${TRO.ow}–${TRO.ol}`, 'online W–L'], [Object.keys(TRO.beaten).length, 'rivals beaten']]
+    .map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+  $('#troBar').style.setProperty('--p', (n / TROPHIES.length * 100) + '%');
+  $('#troGrid').innerHTML = TROPHIES.map(t => { const at = TRO.got[t.id];
+    return `<div class="tro${at ? ' got' : ''}" title="${at ? 'Earned ' + new Date(at).toLocaleDateString() : 'Locked'}"><i>${t.ic}</i><b>${t.name}</b><small>${t.desc}</small></div>`; }).join('');
+}
+
+// ---------- Online PvP: two browsers play each other directly (WebRTC through PeerJS; no game server) ----------
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+const PVP_FMT = {
+  draft:  { name: 'Draft',  desc: 'Each player picks their own powers before the match. Pick to counter.' },
+  random: { name: 'Random', desc: 'Each player gets a different random set of powers. Adapt on the fly.' },
+  mirror: { name: 'Mirror', desc: 'Both players get the same random powers. The fairest fight.' },
+  none:   { name: 'Classic', desc: 'No powers: standard chess, played live.' }
+};
+const PVP_CLOCKS = [['3+2', 3, 2], ['5+3', 5, 3], ['10+5', 10, 5], ['15+10', 15, 10], ['∞', 0, 0]];
+const PVP_POOL = () => BOT_POWERS();          // every power except Rewind
+let netStart = null;
+const Net = (() => {
+  const PREFIX = 'chess2-pvp-', CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }] };
+  let peer = null, conn = null, role = null, code = '', cfg = { fmt: 'draft', n: 2, clock: 1 }, oppName = 'Opponent', picks = { me: null, them: null };
+  let rem = { me: false, them: false }, lastHostWhite = null, joinTimer = null, lobby = 'home', oppVer = '';
+  try { const c = JSON.parse(localStorage.getItem('chess2.pvpCfg') || 'null'); if (c && PVP_FMT[c.fmt]) cfg = { ...cfg, ...c }; } catch (e) {}
+  const ov = () => $('#pvpOv');
+  const myName = () => (($('#pvpName').value || '').trim() || 'Player').slice(0, 20);
+  const connected = () => !!(conn && conn.open);
+  const send = m => { try { if (connected()) conn.send(m); } catch (e) {} };
+  const clockCfg = () => { const c = PVP_CLOCKS[cfg.clock] || PVP_CLOCKS[1]; return { base: c[1], inc: c[2] }; };
+  function screen(s, msg) {
+    lobby = s; $$('#pvpOv .pvp-s').forEach(el => el.hidden = el.dataset.s !== s);
+    if (msg !== undefined) $('#pvpMsg').innerHTML = msg;
+  }
+  function syncCfg() {
+    $$('#pvpFmt button').forEach(b => b.classList.toggle('on', b.dataset.v === cfg.fmt));
+    $$('#pvpN button').forEach(b => b.classList.toggle('on', +b.dataset.v === cfg.n));
+    $$('#pvpClock button').forEach(b => b.classList.toggle('on', +b.dataset.v === cfg.clock));
+    $('#pvpNRow').hidden = cfg.fmt === 'none';
+    $('#pvpFmtDesc').textContent = PVP_FMT[cfg.fmt].desc;
+    try { localStorage.setItem('chess2.pvpCfg', JSON.stringify(cfg)); } catch (e) {}
+  }
+  function open(joinCode) {
+    Sound.init();
+    try { $('#pvpName').value = localStorage.getItem('chess2.pvpName') || localStorage.getItem('chess2.fbName') || ''; } catch (e) {}
+    $('#pvpClock').innerHTML = PVP_CLOCKS.map((c, i) => `<button type="button" data-v="${i}">${c[0]}</button>`).join('');
+    syncCfg();
+    if (!connected()) screen('home');
+    ov().classList.add('on');
+    if (joinCode) { $('#pvpCode').value = joinCode.toUpperCase();
+      if ($('#pvpName').value.trim()) setTimeout(() => join(), 50);   // a saved name: join straight away
+      else { screen('home'); $('#pvpName').focus(); toast(`Invited to room <b>${esc(joinCode.toUpperCase())}</b>: type your name, then press Join`, 4000); } }
+  }
+  function close() { ov().classList.remove('on'); }
+  function saveName() { try { localStorage.setItem('chess2.pvpName', myName()); } catch (e) {} }
+  function loadPeer() {
+    if (window.Peer) return Promise.resolve();
+    const urls = (/^https?:$/.test(location.protocol) ? ['peerjs.min.js'] : []).concat('https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js');
+    return urls.reduce((p, url) => p.catch(() => new Promise((res, rej) => {
+      const s = document.createElement('script'); s.src = url; s.onload = () => window.Peer ? res() : rej(); s.onerror = rej; document.head.appendChild(s);
+    })), Promise.reject());
+  }
+  function fail(text) { cleanup(); screen('msg', text); }
+  function cleanup() {
+    clearTimeout(joinTimer); clearInterval(beat);
+    try { if (conn) conn.close(); } catch (e) {}
+    try { if (peer) peer.destroy(); } catch (e) {}
+    conn = null; peer = null; role = null; picks = { me: null, them: null }; rem = { me: false, them: false };
+  }
+  function leave() {
+    send({ t: 'bye' });
+    const c = conn; conn = null;   // don't treat our own leaving as the opponent's
+    try { if (c) setTimeout(() => c.close(), 150); } catch (e) {}
+    setTimeout(cleanup, 200);
+    if (G.net) { G.net = null; }
+  }
+  const mkCode = () => Array.from({ length: 5 }, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join('');
+  const link = () => SITE_URL + 'play/?room=' + code;
+  async function host() {
+    saveName(); cleanup(); role = 'host';
+    screen('msg', '<i class="spin"></i> Opening a room…');
+    try { await loadPeer(); } catch (e) { fail("Couldn't load the online module. Check your connection and try again."); return; }
+    code = mkCode();
+    peer = new Peer(PREFIX + code, { config: ICE, debug: 0, ...(window.PVP_SERVER || {}) });
+    role = 'host';
+    peer.on('open', () => { $('#pvpShowCode').textContent = code; $('#pvpLink').textContent = link(); screen('wait'); });
+    peer.on('error', e => { if (e.type === 'unavailable-id') host(); else if (!connected()) fail(`Couldn't open a room (${esc(e.type || 'network')}). Try again in a moment.`); });
+    peer.on('connection', c => {
+      if (connected()) { c.on('open', () => { c.send({ t: 'full' }); setTimeout(() => c.close(), 400); }); return; }
+      bind(c);
+    });
+  }
+  async function join() {
+    const want = ($('#pvpCode').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (want.length !== 5) { $('#pvpCode').focus(); toast('Room codes have 5 letters', 1600); return; }
+    saveName(); cleanup(); role = 'guest'; code = want;
+    screen('msg', `<i class="spin"></i> Joining room <b>${want}</b>…`);
+    try { await loadPeer(); } catch (e) { fail("Couldn't load the online module. Check your connection and try again."); return; }
+    peer = new Peer({ config: ICE, debug: 0, ...(window.PVP_SERVER || {}) }); role = 'guest';
+    peer.on('open', () => {
+      bind(peer.connect(PREFIX + want, { reliable: true }));
+      joinTimer = setTimeout(() => { if (!connected()) fail(`Couldn't reach room <b>${want}</b>. Check the code, or ask your friend to create a new room.`); }, 15000);
+    });
+    peer.on('error', e => { if (e.type === 'peer-unavailable') fail(`No room called <b>${want}</b>. Codes are case-insensitive; check for typos.`);
+      else if (!connected()) fail(`Connection problem (${esc(e.type || 'network')}). Try again.`); });
+  }
+  function bind(c) {
+    conn = c;
+    c.on('open', () => { clearTimeout(joinTimer); heartbeat(); if (role === 'guest') send({ t: 'hi', name: myName(), v: VERSION }); });
+    c.on('data', m => { if (c === conn && m && typeof m === 'object') onMsg(m); });
+    c.on('close', () => { if (c === conn) onClose(); });
+    c.on('error', () => {});
+  }
+  function onClose() {
+    conn = null;
+    if (G.net && !G.over) { G.net.remoteEnd = true; Sound.play('notify'); endGame(G.player === WHITE ? '1-0' : '0-1', 'opponent left'); }
+    else if (G.net) { $('#eRematch').textContent = 'Opponent left'; toast(`${esc(oppName)} left`, 2500); renderCards(); }
+    else if (ov().classList.contains('on') && lobby !== 'home') fail(`${esc(oppName)} left the room.`);
+    try { if (peer) peer.destroy(); } catch (e) {} peer = null;
+  }
+  function goDraft() {
+    picks = { me: null, them: null };
+    const n = cfg.n;
+    $('#pvpPickN').textContent = n === 1 ? '1 power' : `${n} powers`;
+    $('#pvpOppStat').textContent = `${oppName} is picking…`;
+    $('#pvpGrid').innerHTML = PVP_POOL().map(k => { const pw = POWERS[k];
+      return `<button type="button" class="pk" data-k="${k}" style="--pc:${pw.color}" title="${esc(pw.name + ': ' + pw.desc)}"><span class="ic"><svg><use href="#${pw.icon}"/></svg></span><b>${pw.name}</b><small>${isRelic(k) ? 'relic' : pw.type === 'free' ? 'free · cd ' + pw.cd : 'cd ' + pw.cd}</small><em>${esc(pw.desc)}</em></button>`; }).join('');
+    $('#pvpReady').disabled = true; $('#pvpReady').textContent = 'Lock in';
+    ov().classList.add('on'); screen('draft');
+  }
+  function toggleTile(b) {
+    if (picks.me) return;
+    const on = [...$$('#pvpGrid .pk.on')];
+    if (!b.classList.contains('on') && on.length >= cfg.n) on[0].classList.remove('on');
+    b.classList.toggle('on'); Sound.play('ui');
+    $('#pvpReady').disabled = $$('#pvpGrid .pk.on').length !== cfg.n;
+  }
+  function lockIn() {
+    const sel = [...$$('#pvpGrid .pk.on')].map(b => b.dataset.k); if (sel.length !== cfg.n) return;
+    picks.me = sel; $('#pvpReady').disabled = true; $('#pvpReady').textContent = 'Locked in ✓';
+    $$('#pvpGrid .pk').forEach(b => b.disabled = true);
+    send({ t: 'pick', powers: sel }); Sound.play('flick');
+    if (role === 'host' && picks.them) hostStart();
+  }
+  function rollSet(n) {
+    const pool = PVP_POOL().sort(() => Math.random() - 0.5).slice(0, n);
+    if (pool.every(isRelic)) pool[0] = PVP_POOL().filter(k => !isRelic(k))[Math.floor(Math.random() * 10)];
+    return pool;
+  }
+  function hostStart() {
+    const hostWhite = lastHostWhite === null ? Math.random() < 0.5 : !lastHostWhite; lastHostWhite = hostWhite;
+    let hp = [], gp = [];
+    if (cfg.fmt === 'draft') { hp = picks.me; gp = picks.them; }
+    else if (cfg.fmt === 'mirror') { hp = rollSet(cfg.n); gp = hp.slice(); }
+    else if (cfg.fmt === 'random') { hp = rollSet(cfg.n); gp = rollSet(cfg.n); }
+    const c = { fmt: cfg.fmt, n: cfg.n, ...clockCfg() };
+    send({ t: 'start', color: hostWhite ? BLACK : WHITE, mine: gp, theirs: hp, cfg: c });
+    begin({ color: hostWhite ? WHITE : BLACK, mine: hp, theirs: gp, cfg: c });
+  }
+  function begin(spec) {
+    rem = { me: false, them: false }; picks = { me: null, them: null };
+    CHARS.net = { id: 'net', name: oppName, title: 'Online opponent', rating: 0, style: 'balanced', power: null, blurb: '',
+      colors: { bg: '#4aa3df', accent: '#0e2a3d' },
+      portrait: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#4aa3df'/><circle cx='32' cy='25' r='12' fill='#e8f4fb'/><path d='M8 64 Q10 42 32 42 Q54 42 56 64 Z' fill='#e8f4fb'/><path d='M44 8 l6 6 m0 -6 l-6 6' stroke='#0e2a3d' stroke-width='3'/></svg>",
+      lines: {} };
+    close(); $('#menu').classList.remove('on'); $('#endOv').classList.remove('on');
+    netStart = { ...spec, powersOn: spec.cfg.fmt !== 'none' };
+    startGame(false);
+  }
+  let lastSeen = 0, beat = null;
+  function heartbeat() {
+    clearInterval(beat); lastSeen = performance.now();
+    beat = setInterval(() => {
+      if (!connected()) { clearInterval(beat); return; }
+      send({ t: 'ping' });
+      const quiet = performance.now() - lastSeen;
+      if (G.net && !G.over && quiet > 60000) { clearInterval(beat); try { conn.close(); } catch (e) {} onClose(); }
+      else if (G.net && !G.over && quiet > 15000 && !G.net.warned) { G.net.warned = true; toast(`Connection to ${esc(oppName)} lost… waiting`, 4000); }
+    }, 4000);
+  }
+  addEventListener('pagehide', () => { if (connected()) send({ t: 'bye' }); });
+  function onMsg(m) {
+    lastSeen = performance.now(); if (G.net && G.net.warned) { G.net.warned = false; hideToast(); }
+    switch (m.t) {
+      case 'ping': break;
+      case 'hi':
+        if (role !== 'host') return;
+        oppName = String(m.name || 'Opponent').slice(0, 20); oppVer = m.v || '';
+        Sound.play('notify');
+        send({ t: 'cfg', name: myName(), cfg: { fmt: cfg.fmt, n: cfg.n, clock: cfg.clock }, v: VERSION });
+        if (oppVer !== VERSION) toast(`${esc(oppName)} is on v${esc(oppVer)}. If something looks off, both refresh.`, 4000);
+        if (cfg.fmt === 'draft') goDraft(); else hostStart();
+        break;
+      case 'cfg':
+        if (role !== 'guest') return;
+        oppName = String(m.name || 'Opponent').slice(0, 20); cfg = { ...cfg, ...m.cfg };
+        Sound.play('notify');
+        if (m.v !== VERSION) toast(`Your game (v${VERSION}) differs from the host's (v${esc(m.v)}). Refresh the page if moves look wrong.`, 4500);
+        if (cfg.fmt === 'draft') goDraft(); else screen('msg', '<i class="spin"></i> Starting…');
+        break;
+      case 'draft': goDraft(); break;
+      case 'pick':
+        picks.them = (m.powers || []).filter(k => POWERS[k] && k !== 'rewind').slice(0, cfg.n);
+        $('#pvpOppStat').textContent = `${oppName} is ready ✓`; Sound.play('ui');
+        if (role === 'host' && picks.me) hostStart();
+        break;
+      case 'start':
+        if (role !== 'guest') return;
+        begin({ color: m.color, mine: m.mine.filter(k => POWERS[k]), theirs: m.theirs.filter(k => POWERS[k]), cfg: m.cfg });
+        break;
+      case 'turn': applyTurn(m); break;
+      case 'chat': if (G.net && m.text) { Chat.speak(String(m.text).slice(0, 240)); if (S.chatBox === 'off') toast(`💬 ${esc(oppName)}: ${esc(String(m.text).slice(0, 120))}`, 3500); } break;
+      case 'end':
+        if (!G.net || G.over) return;
+        if (G.net.busy) { G.net.pendingEnd = m; return; }   // their last move is still being played out: end after it
+        G.net.remoteEnd = true; endGame(m.result, m.reason); break;
+      case 'draw?':
+        if (!G.net || G.over) return;
+        Sound.play('notify');
+        toast(`${esc(oppName)} offers a draw`, 0, [['Decline', '', () => send({ t: 'draw-no' })], ['Accept', 'yes', () => { if (!G.over) endGame('1/2-1/2', 'agreement'); }]]);
+        break;
+      case 'draw-no': toast(`${esc(oppName)} declined the draw`, 2000); renderControls(); break;
+      case 'rematch':
+        rem.them = true; Sound.play('notify');
+        if (rem.me) startRematch();
+        else { $('#eRematch').textContent = rematchLabel(); toast(`${esc(oppName)} wants a rematch`, 0, [['Not now', '', () => {}], ['Rematch', 'yes', () => rematch()]]); }
+        break;
+      case 'full': fail('That room already has two players. Ask your friend for a new code.'); break;
+      case 'bye': onClose(); break;
+    }
+  }
+  function myTurnDone() {
+    const entries = G.hist.slice(G.net.mark);
+    if (!entries.length) return;
+    const used = entries.find(h => h.move.power && h.move.power !== 'pass');
+    G.net.mark = G.hist.length;
+    send({ t: 'turn', toks: entries.map(h => h.uci), power: used ? used.move.power : null, clk: G.clocks[G.player], n: G.hist.length });
+    G.thinking = true; renderCards();
+  }
+  function applyTurn(m) {
+    if (!G.net || G.over) return;
+    if (G.hist.length + m.toks.length !== m.n) { desync('count'); return; }
+    G.net.clk = typeof m.clk === 'number' ? m.clk : null;   // their clock as they saw it: applied once the moves are played
+    G.lastTick = performance.now(); G.thinking = false;
+    runBotActions(m.toks, m.power && POWERS[m.power] ? m.power : null, true);
+  }
+  function desync(tok) {
+    toast('Sync problem: the boards disagree. Start a new match (both players should refresh).', 6000);
+    console.warn('pvp desync', tok);
+  }
+  function onEnd(result, reason) {
+    const unsent = G.hist.slice(G.net.mark);
+    if (unsent.some(h => h.snap)) { G.net.mark = G.hist.length; send({ t: 'turn', toks: unsent.map(h => h.uci), power: null, clk: G.clocks[G.player], n: G.hist.length }); }
+    if (!G.net.remoteEnd) send({ t: 'end', result, reason });
+  }
+  function offerDraw() {
+    if (G.over || !connected()) return;
+    if (G.net.drawSent >= 0 && G.hist.length - G.net.drawSent < 10) { toast('You can offer again in a few moves', 1800); return; }
+    G.net.drawSent = G.hist.length; send({ t: 'draw?' }); toast('Draw offered…', 2500);
+  }
+  const rematchLabel = () => !connected() ? 'Opponent left' : rem.me ? 'Waiting for opponent…' : rem.them ? 'Accept rematch' : 'Rematch';
+  function rematch() {
+    if (!connected()) { toast('Your opponent has left. Create a new room from the menu.', 2600); return; }
+    if (rem.me) return;
+    rem.me = true; send({ t: 'rematch' }); $('#eRematch').textContent = rematchLabel();
+    if (rem.them) startRematch();
+  }
+  function startRematch() {
+    rem = { me: false, them: false };
+    if (role !== 'host') { $('#eRematch').textContent = 'Starting…'; if (cfg.fmt !== 'draft') return; }
+    if (cfg.fmt === 'draft') { $('#endOv').classList.remove('on'); if (role === 'host') send({ t: 'draft' }); goDraft(); return; }
+    hostStart();
+  }
+  // lobby wiring
+  $('#pvpFmt').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cfg.fmt = b.dataset.v; syncCfg(); Sound.play('ui'); } });
+  $('#pvpN').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cfg.n = +b.dataset.v; syncCfg(); Sound.play('ui'); } });
+  $('#pvpClock').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cfg.clock = +b.dataset.v; syncCfg(); Sound.play('ui'); } });
+  $('#pvpHost').onclick = host;
+  $('#pvpJoin').onclick = join;
+  $('#pvpCode').addEventListener('keydown', e => { if (e.key === 'Enter') join(); });
+  $('#pvpGrid').addEventListener('click', e => { const b = e.target.closest('.pk'); if (b) toggleTile(b); });
+  $('#pvpReady').onclick = lockIn;
+  $('#pvpCopy').onclick = () => { const t = link(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Invite link copied', 1500), () => toast(t, 6000)); };
+  $('#pvpShare').onclick = () => { const t = link();
+    if (navigator.share) navigator.share({ title: 'Chess II', text: `Fight me in Chess II! Room ${code}`, url: t }).catch(() => {});
+    else $('#pvpCopy').onclick(); };
+  $('#pvpCancel').onclick = () => { leave(); screen('home'); };
+  $('#pvpBack').onclick = () => { cleanup(); screen('home'); };
+  $('#pvpClose').onclick = () => { if (lobby === 'draft' && connected()) { toast('Pick your powers first, or leave the room', 1800); return; } if (lobby === 'wait' || (lobby === 'msg' && peer)) leave(); close(); };
+  return { open, close, leave, send, connected, myTurnDone, onEnd, offerDraw, rematch, rematchLabel, desync, state: () => ({ role, code, lobby, cfg, oppName, picks }) };
+})();
+$('#bPvp').onclick = () => { $('#menu').classList.remove('on'); Net.open(); };
+
 // ---------- boot ----------
 G.cd = {}; G.botCd = {}; G.myPowers = []; G.botPowers = []; G.variant = 'classic'; G.stung = {}; G.charId = S.char;
 buildMenu(); syncMenu(); applyScene();
 G.theme = S.theme === 'random' ? randomTheme() : THEMES[S.theme];
 applyTheme(); buildSquares(); replaceAllPieces(); renderAll({ instant: true }); renderEvalBar();
+// ?pvp opens the online lobby (from the website's "Challenge a friend" button)
+if (/[?&]pvp\b/.test(location.search)) { if (S.seen !== VERSION) { S.seen = VERSION; saveSettings(); } setTimeout(() => Net.open(), 300); }
+// a link with ?room=CODE joins that online match
+{ const rm = /[?&]room=([A-Za-z0-9]{5})\b/.exec(location.search); if (rm) { if (S.seen !== VERSION) { S.seen = VERSION; saveSettings(); } setTimeout(() => Net.open(rm[1]), 300); } }
 // a link ending in ?daily (from a shared daily result) opens today's Daily Challenge straight away
 if (/[?&]daily\b/.test(location.search)) {
   if (S.seen !== VERSION) { S.seen = VERSION; saveSettings(); }
   setTimeout(() => { Sound.init(); dailyRun = true; $('#menu').classList.remove('on'); startGame(false); }, 300);
 } else if (S.seen !== VERSION) setTimeout(showNews, 350);
 // console helper for testing: __chess.loadFen('<fen>')
-window.__chess = { audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
+window.__chess = { TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
   pieceEls: () => pieceEls, loadFen(fen) {
   G.searchId++; G.pos = new E.Position(fen, G.pos.rules); G.startFen = fen; G.hist = []; G.legal = G.pos.legal(); G.over = false;
   G.view = null; G.premoves = []; G.openingName = ''; G.eval = null; G.evalHist = []; clearSelection(); replaceAllPieces(); renderAll({ instant: true }); requestEval();
