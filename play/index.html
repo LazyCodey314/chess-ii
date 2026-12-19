@@ -1098,6 +1098,54 @@ button, .opt, .nbtn, .ch, .mp, .mode, a { touch-action: manipulation; }
 @keyframes tropop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
 @media (max-width: 620px) { .tro-stats { grid-template-columns: repeat(3, 1fr); } .tro-grid { grid-template-columns: 1fr 1fr; } .tro { grid-template-columns: 30px 1fr; padding: 8px; } .tro i { width: 30px; height: 30px; font-size: 18px; } }
 
+/* ---------- v4.10 polish ---------- */
+/* VS intro: the foe side must not pick up the menu's .foe card style */
+.vs-side.foe { background: none; padding: 0; border-radius: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.vs-side.foe img { width: 100%; height: 100%; border-radius: 0; }
+/* power instructions: a tab on the board's top edge, never over your own back rank */
+.board-banner { bottom: auto; top: 0; transform: translate(-50%, -55%); box-shadow: 0 6px 18px rgba(0,0,0,.45); max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; }
+/* trophy unlocks on the end card: compact two-column chips */
+.end-troph { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; margin: 2px 16px 8px; }
+.tro-pop { padding: 6px 9px; gap: 8px; min-width: 0; }
+.tro-pop i { font-size: 20px; }
+.tro-pop b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tro-pop small { font-size: 9.5px; }
+.tro-pop span { min-width: 0; }
+.tro-pop:nth-child(n+2) { animation-delay: .65s; } .tro-pop:nth-child(n+3) { animation-delay: .8s; } .tro-pop:nth-child(n+4) { animation-delay: .95s; }
+/* phones: the powers and game buttons sit right under the board; moves and tools follow */
+@media (max-width: 980px) {
+  .panel > .powerbar { order: 1; border-top: none; }
+  .panel > .controls { order: 2; }
+  .panel > .panel-head { order: 3; }
+  .panel > .nav { order: 4; }
+  .panel > .moves { order: 5; }
+  .panel > .newgame { order: 6; }
+}
+.hl .blast { background: radial-gradient(circle, rgba(255,120,60,.55), rgba(255,70,40,.25) 70%); box-shadow: inset 0 0 0 2px rgba(255,110,60,.9); animation: blastpulse .7s ease-in-out infinite alternate; }
+.hl .blast.core { background: radial-gradient(circle, rgba(255,230,120,.65), rgba(255,120,40,.35) 70%); }
+@keyframes blastpulse { to { filter: brightness(1.35); } }
+/* phones: reward picks and the Adventure stall read as rows, not squeezed columns */
+@media (max-width: 620px) {
+  .rw-cards { grid-template-columns: 1fr; gap: 8px; }
+  .rw { display: grid; grid-template-columns: 48px 1fr; grid-template-rows: auto auto auto; column-gap: 12px; row-gap: 2px; text-align: left; align-items: start; padding: 12px; }
+  .rw .pic { grid-row: 1 / 4; width: 48px; height: 48px; border-radius: 12px; }
+  .rw .pic svg { width: 28px; height: 28px; }
+  .rw h5 { margin: 0; } .rw p { font-size: 12.5px; }
+  .rw:hover { transform: none; }
+  .rw-top h3 { font-size: 20px; }
+  .offers { grid-template-columns: 1fr; }
+}
+/* sound tab: use the full width; voices as a tidy grid with full names */
+section[data-tab="sound"] .menu-cols.one { max-width: none; }
+#voiceTest { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+#voiceTest .vt { justify-content: flex-start; gap: 8px; min-width: 0; padding-left: 8px; }
+#voiceTest .vt span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#voiceTest .vt img { width: 24px; height: 24px; border-radius: 6px; flex: none; }
+#sndTest { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; }
+@media (max-width: 620px) { #voiceTest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vs-row { align-items: flex-start; } .vs-mid { align-self: center; margin-top: -40px; }
+@media (max-width: 980px) { .menu-head .tabs { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 28px; } }
+
 </style>
 </head>
 <body>
@@ -1345,8 +1393,8 @@ button, .opt, .nbtn, .ch, .mp, .mode, a { touch-action: manipulation; }
     </section>
 
     <section class="tab" data-tab="powers" hidden>
-      <p class="tabnote">In <b>⚡ Powers</b> mode you win by <b>capturing the king</b> (there is no checkmate). You pick <b>one</b> power per game, and your opponent brings their own signature power.
-        <b>Turn</b> powers use your move; <b>free</b> powers don't (you still move afterwards); <b>relics</b> are always on. Cooldowns count your turns and were tuned with hundreds of simulated games.</p>
+      <p class="tabnote">In <b>⚡ Powers</b> mode you win by <b>capturing the king</b> (there is no checkmate). Pick as many powers as you like on the Play tab; your opponent brings their own signature power.
+        <b>Turn</b> powers use your move; <b>free</b> powers don't (you still move afterwards); <b>relics</b> are always on; <b>Rewind</b> takes back your last move. Cooldowns count your turns and were tuned with hundreds of simulated games.</p>
       <div class="powercards" id="powerCards"></div>
       <div class="tg wide"><span>Bots use powers<small>Your opponent uses their signature power in Powers mode</small></span><div class="seg pills" data-key="botPowers"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
     </section>
@@ -3303,13 +3351,20 @@ const $$ = s => document.querySelectorAll(s);
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '4.9';
+const VERSION = '4.10';
 const CHANGELOG = [
+  { v: '4.10', date: '19 Dec 2026', title: 'Polish pass', items: [
+    'Phones: your powers and the Resign / Draw buttons now sit right under the board; the move list moved below them',
+    'Detonate shows its blast before you commit: hover your piece to see exactly which enemy pieces go',
+    'Power instructions sit on the top edge of the board instead of covering your back rank',
+    'Cleaner match intro card, compact trophy unlocks on the end screen, and the first-game tip no longer covers the opponent\'s greeting',
+    'Phones: the starting-power pick and the Adventure stall read as tidy rows; menu tabs hint that they scroll',
+    'Sound tab: every voice listed by full name; small wording fixes in the help and Powers tab'] },
   { v: '4.9', date: '19 Dec 2026', title: 'Online PvP, Rewind and Trophies', items: [
     'Online PvP: fight a friend on another phone or computer. Make a room, send the code or link, and play live with a clock, chat, draw offers and rematches. No account and no server: the two games connect directly',
     'Three ways to play powers online: Draft (each of you picks 1 to 3 powers), Random (different random sets) or Mirror (the same random set for both). Or turn powers off for a straight live game',
     'New power, Rewind: an undo you earn. It takes back your last move and the reply, and you play again. Cooldown 18; bots never get it; not available online',
-    'Trophies: 24 achievements across every mode (Blitzkrieg, Regicide, Deicide, Duelist, Hat Trick…), with your lifetime stats in the new Trophies tab and an unlock card at the end of a game',
+    'Trophies: 24 achievements across every mode (Speedrun, Regicide, Deicide, Duelist, Hat Trick…), with your lifetime stats in the new Trophies tab and an unlock card at the end of a game',
     'Long tips now wrap on phones instead of running off the screen'] },
   { v: '4.8', date: '19 Dec 2026', title: 'A new home page and a smoother app', items: [
     'Chess II has a proper website now: lazycodey314.github.io/chess-ii shows the modes, the powers and how to install it; the game itself lives at /play/',
@@ -4124,6 +4179,12 @@ function renderMarks() {
   if (G.arm && G.view === null) {
     for (const t of powerTargets()) sqDiv(hlLayer, t, 'target').style.setProperty('--tc', POWERS[G.arm.kind].color);
     if (G.arm.first >= 0) sqDiv(hlLayer, G.arm.first, 'picked');
+    if (G.arm.kind === 'boom' && G.armHover >= 0 && powerTargets().includes(G.armHover)) {
+      const c = G.armHover, f = c & 7, r = c >> 3, me = p.b[c] >> 3;
+      sqDiv(hlLayer, c, 'blast core');
+      for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) { const ff = f + df, rr = r + dr, q = rr * 8 + ff;
+        if ((df || dr) && ff >= 0 && ff < 8 && rr >= 0 && rr < 8 && p.b[q] && (p.b[q] >> 3) !== me && (p.b[q] & 7) !== K && !isShielded(q, me)) sqDiv(hlLayer, q, 'blast'); }
+    }
   }
   if (S.showDests === 'on') for (const t of new Set(G.dests)) {
     const epCap = G.sel !== null && t === p.ep && (db[G.sel] & 7) === P && G.premoves.length === 0;
@@ -5083,7 +5144,10 @@ function moveDragEl(cx, cy) {
   drag.el.el.style.transform = `translate(${((cx - r.left) / sq - 0.5) * 100}%, ${((cy - r.top) / sq - 0.5) * 100}%)`;
 }
 
+boardEl.addEventListener('pointerleave', () => { if (G.armHover !== undefined && G.armHover !== -1) { G.armHover = -1; renderMarks(); } });
 boardEl.addEventListener('pointermove', e => {
+  // Detonate armed: preview the blast under the pointer
+  if (G.arm && G.arm.kind === 'boom' && !drag && e.pointerType !== 'touch') { const s = squareAt(e.clientX, e.clientY); if (s !== G.armHover) { G.armHover = s; renderMarks(); } }
   if (rdrag) { const s = squareAt(e.clientX, e.clientY); if (s !== rdrag.to) { rdrag.to = s; renderArrows(); } return; }
   if (!drag || S.input === 'click' || !drag.el) return;
   if (!drag.moved && Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 4) { drag.moved = true; boardEl.classList.add('dragging'); }
@@ -5335,6 +5399,7 @@ function randomTheme() {
 function paintSlider(el) { const p = (el.value - el.min) / (el.max - el.min) * 100; el.style.setProperty('--p', p + '%'); }
 function showTab(t) {
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  const on = $('#tabs button.on'); if (on && on.scrollIntoView) try { on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
   $$('.menu .tab').forEach(sec => sec.hidden = sec.dataset.tab !== t);
   if (t === 'trophies') renderTrophies();
   if (t === 'updates') { S.seen = VERSION; saveSettings(); $('#updDot').hidden = true; }
@@ -5398,7 +5463,7 @@ function buildMenu() {
   mv.oninput = () => { S.musicVol = +mv.value; if (S.musicVol > 0) S.music = 'on'; saveSettings(); Music.setVolume(); syncMenu(); };
   $('#musToggle').onclick = () => toggleMusic();
   $('#sndToggle').onclick = () => { S.sound = S.sound === 'on' ? 'off' : 'on'; saveSettings(); Sound.init(); Sound.setVolume(); syncMenu(); Sound.play('move'); };
-  $('#voiceTest').innerHTML = Object.values(CHARS).map(ch => `<button class="opt vt" data-vc="${ch.id}" title="${ch.name}"><img src="${portraitUrl(ch)}" alt="">${ch.name.split(' ')[0] === 'The' ? ch.name.split(' ')[1] : ch.name.split(' ')[0]}</button>`).join('');
+  $('#voiceTest').innerHTML = Object.values(CHARS).map(ch => `<button class="opt vt" data-vc="${ch.id}" title="${ch.name}"><img src="${portraitUrl(ch)}" alt=""><span>${ch.name.replace(/^The /, '')}</span></button>`).join('');
   $('#voiceTest').addEventListener('click', e => { const b = e.target.closest('[data-vc]'); if (!b) return; Sound.init();
     const ch = CHARS[b.dataset.vc], evs = ['greet', 'botPower', 'botWin', 'botLose', 'botLosesPiece'], ev = evs[Math.floor(Math.random() * evs.length)];
     const line = (ch.lines[ev] || ch.lines.greet)[0].replace(/\{(\w+)\}/g, (_, k) => k === 'power' ? 'Freeze' : k === 'piece' ? 'knight' : 'e4');
@@ -5835,7 +5900,7 @@ function openHelp() {
     'It is chess, but <b>you win by capturing the king</b>. Check is not enforced: leaving your king attacked is allowed, and losing it ends the game',
     'To use a power, <b>click its button</b> under the board (or press 1-9), then click the square or piece it targets. The banner above the board says what to click; press Esc to cancel',
     'A power that <b>uses your turn</b> replaces your move. A <b>free action</b> does not: you still move afterwards. Relics are always on',
-    'After use a power <b>cools down</b> for the number of your own turns shown on its button',
+    'After you use a power it <b>cools down</b> for the number of your own turns shown on its button',
     'Your opponent may have powers too: their buttons show above the board with their cooldowns',
   ] : [
     'Standard FIDE chess: checkmate wins, stalemate and the usual draws apply',
@@ -6082,7 +6147,7 @@ function startGame(rematch) {
   if (G.net) toast(`Online match vs <b>${esc(CHARS.net.name)}</b>. You play ${G.player === WHITE ? 'White' : 'Black'}${G.myPowers.length ? '' : ' · no powers'}`, 3200);
   if (G.powersOn && (G.myPowers || []).some(k => !isRelic(k)) && !S.tipPowers) {   // first powers game: show how powers work, once
     S.tipPowers = 1; saveSettings();
-    setTimeout(() => { if (sid === G.searchId && !G.over) toast('Tip: tap a power under the board, then the piece or square it targets. Press ? for what every power does', 6000); }, (intro || 0) + 900);
+    setTimeout(() => { if (sid === G.searchId && !G.over) toast('Tip: tap a power, then the piece or square it targets. Press ? for what every power does', 6000); }, (intro || 0) + 4200);
   }
   document.body.classList.toggle('boss-fight', isBoss());
   if (G.mode === 'bot' && !(intro && isBoss())) setTimeout(() => { if (sid === G.searchId && !G.hist.length) Chat.say('greet'); }, intro ? intro + 200 : 650);
@@ -6154,12 +6219,12 @@ $('#eRematch').onclick = () => {
 
 // ---------- Trophies: achievements across every mode, plus lifetime stats ----------
 const TROPHIES = [
-  { id: 'first',    ic: '🥇', name: 'First Blood',          desc: 'Win your first game' },
+  { id: 'first',    ic: '🥇', name: 'First Victory',          desc: 'Win your first game' },
   { id: 'classic',  ic: '♟️', name: 'By the Book',          desc: 'Win a Classic game' },
   { id: 'powers',   ic: '⚡', name: 'Superpowered',         desc: 'Win a Powers game' },
   { id: 'mate',     ic: '♚', name: 'Clean Finish',          desc: 'Win by checkmate' },
   { id: 'regicide', ic: '👑', name: 'Regicide',             desc: 'Win by capturing the king' },
-  { id: 'quick',    ic: '⏱️', name: 'Blitzkrieg',           desc: 'Win in 20 of your moves or fewer' },
+  { id: 'quick',    ic: '⏱️', name: 'Speedrun',           desc: 'Win in 20 of your moves or fewer' },
   { id: 'queen',    ic: '💎', name: 'Untouchable Queen',    desc: 'Win a game of 25+ moves without losing your queen' },
   { id: 'combo',    ic: '🌀', name: 'Power Trip',           desc: 'Use 3 different powers in one game, and win it' },
   { id: 'boom',     ic: '💥', name: 'Chain Reaction',       desc: 'Remove 3 or more pieces with one Detonate' },
