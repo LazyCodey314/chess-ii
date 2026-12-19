@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chess II</title>
+<title>Chess II: chess with superpowers</title>
+<meta name="description" content="A free browser chess game with 22 powers: freeze, detonate, swap, double move. Climb a campaign of 20 rivals and beat the final boss. No download.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chess II: chess with superpowers">
+<meta property="og:description" content="Freeze, Detonate, Double Move. 22 powers, 20 rivals, a final boss and a roguelike mode. Free in your browser.">
+<meta property="og:url" content="https://lazycodey314.github.io/chess-ii/">
+<meta property="og:image" content="https://lazycodey314.github.io/chess-ii/media/cover.jpg">
+<meta property="og:image:width" content="630"><meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141a16">
 <link rel="icon" href="pieces/cburnett/wN.svg">
 <style>
 :root {
@@ -1333,7 +1342,7 @@ body.boss-fight .dapple { opacity: 0 !important; }
     <div class="end-stats" id="endStats"></div>
     <div class="end-btns"><button class="primary" id="eRematch">Rematch</button><button id="eNew">New game</button></div>
     <div class="end-camp" id="endCamp"></div>
-    <div class="end-links"><button class="end-close" id="eClose">View board</button><button class="end-close" id="eFeedback">Tell the developer what you think</button></div>
+    <div class="end-links"><button class="end-close" id="eClose">View board</button><button class="end-close" id="eShare" hidden>Share this win</button><button class="end-close" id="eFeedback">Tell the developer what you think</button></div>
   </div>
 </div>
 
@@ -3130,6 +3139,8 @@ const TYPE_CH = ' PNBRQK';
 const VERSION = '4.5';
 const CHANGELOG = [
   { v: '4.5', date: '19 Dec 2026', title: 'Phones, tablets and a fairer Double Move', items: [
+    'Share your wins: a "Share this win" button on the victory screen copies a challenge for your friends (or opens your phone\'s share sheet)',
+    'Chess II now has a home on the web: https://lazycodey314.github.io/chess-ii/ (links show a preview card when shared)',
     'Chess II now plays properly on phones and tablets: the board fills the screen, the menu stacks into one column and the speech bubbles no longer squash beside the clock',
     'Double Move reworked: move one piece twice in a row, and the second step cannot capture. In test games the old version won 94% of the time; the new one sits with the other powers',
     'First-time players get a short welcome that explains Campaign, Powers and Adventure',
@@ -4752,6 +4763,7 @@ function endGame(result, reason) {
     $('#endFoe').hidden = false; } else $('#endFoe').hidden = true;
   $('.end').classList.toggle('won', outcome === 'win'); $('.end').classList.toggle('lost', outcome === 'loss');
   if (outcome === 'win' && G.mode === 'bot') setTimeout(confetti, 650);
+  $('#eShare').hidden = !(outcome === 'win' && G.mode === 'bot');
   if (G.campaign) campaignResult(outcome);
   if (G.adventure) advResult(outcome);
   $('#endTitle').textContent = title; $('#endReason').textContent = RESULT_TEXT[reason] || reason; $('#endIcon').innerHTML = icon;
@@ -5578,6 +5590,20 @@ $('#fbText').addEventListener('input', () => { if ($('#fbMsg').classList.contain
 $('#fbOv').addEventListener('mousedown', e => { if (e.target.id === 'fbOv' && !$('#fbText').value.trim()) closeFeedback(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#fbOv').classList.contains('on') && !$('#askOv').classList.contains('on')) closeFeedback(); });
 $('#bFeedback').onclick = openFeedback;
+const SITE_URL = 'https://lazycodey314.github.io/chess-ii/';
+function shareText() {
+  const ch = botChar(), foe = isGod() ? 'the Machine God' : `${ch.name} (${botLabel()[1]})`;
+  const mine = (G.myPowers || []).filter(k => POWERS[k]).map(k => POWERS[k].name);
+  const where = G.campaign ? (CAMP.champion ? ' and became Champion of the park' : ` on stage ${CAMP.stage}/${CAMPAIGN.length} of the campaign`) : G.adventure ? ' in Adventure mode' : '';
+  const how = isPowers() && mine.length ? ` using ${mine.slice(0, 3).join(', ')}` : '';
+  return `I beat ${foe}${where} in Chess II${how}${G.hist.length > 1 ? ` in ${Math.ceil(G.hist.filter(h => h.uci !== 'pass').length / 2)} moves` : ''}. Chess with superpowers, free in the browser: ${SITE_URL}`;
+}
+$('#eShare').onclick = async () => {
+  const text = shareText();
+  try { if (navigator.share) { await navigator.share({ title: 'Chess II', text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast('Copied! Paste it anywhere to challenge your friends', 2200); }
+  catch (e) { window.prompt('Copy this and share it:', text); }
+};
 $('#eFeedback').onclick = () => { $('#endOv').classList.remove('on'); openFeedback(); };
 $('#creditsFb').onclick = e => { e.preventDefault(); openFeedback(); };
 $('#fbForm').onsubmit = async e => {
