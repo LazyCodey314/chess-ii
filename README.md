@@ -8,6 +8,11 @@
   <a href="https://lazycodey314.github.io/chess-ii/">Website</a>
 </p>
 <p align="center">
+  <a href="https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk"><img alt="Download for Android" height="44" src="https://img.shields.io/badge/%F0%9F%93%B1%20Download%20for%20Android-APK-3fae5a?style=for-the-badge"></a>
+  &nbsp;
+  <a href="https://lazycodey314.github.io/chess-ii/play/"><img alt="Play in your browser" height="44" src="https://img.shields.io/badge/%E2%96%B6%20Play-in%20your%20browser-d9a441?style=for-the-badge"></a>
+</p>
+<p align="center">
   <img alt="Free" src="https://img.shields.io/badge/price-free-d9a441">
   <img alt="Platforms" src="https://img.shields.io/badge/plays%20on-PC%20%7C%20Android%20%7C%20iPhone-3fae5a">
   <img alt="Engine" src="https://img.shields.io/badge/engine-Stockfish-555">
@@ -25,13 +30,13 @@ Regular chess, but you bring **powers** into the match. Freeze an attacker, shie
 | 🏆 **Campaign** | Beat 20 park regulars, from Little Bao (300) to the Groundskeeper (2000), with 5 lives. Start with a power of your choice and earn another every third win. From stage 2 the bots use their own powers. |
 | 📅 **Daily Challenge** | One seeded match a day, the same for every player: same opponent, same side, same powers. Only the first try counts. Keep a streak and share your result. |
 | 🪙 **Adventure** (beta) | A roguelike. Both sides start with only a king. Buy pieces, powers and relics, place your army and survive 10 battles against a hidden challenger. |
-| ⚡ **Powers** | Any mix of 22 powers and relics against any of 21 characters. |
+| ⚡ **Powers** | Any mix of 25 powers and relics, from Common to gold Legendary against any of 21 characters. |
 | ♟ **Classic** | Standard FIDE chess against 21 characters, or a friend on the same screen. |
 
 ## The powers
 | Uses your turn | Free action | Relics (always on) |
 |---|---|---|
-| Double Move · King's Haste · Swap · Knight Leap · Detonate · Reinforce · Transform · Blink · Escape · Rally · Lightning · Demote · Gust · Royal Leap | Sacrifice · Shield · Freeze | Pawn Rush · Bishop Step · Retreat · Phalanx · Cavalry |
+| Double Move · King's Haste · Swap · Knight Leap · Detonate · Reinforce · Transform · Blink · Escape · Rally · Lightning · Demote · Gust · Royal Leap · Magnet · Ascend | Sacrifice · Shield · Freeze | Pawn Rush · Bishop Step · Retreat · Phalanx · Cavalry |
 
 In the game, press **?** (or **H**) to see exactly what each power in your match does.
 
@@ -39,13 +44,17 @@ In the game, press **?** (or **H**) to see exactly what each power in your match
 
 ## 📱 Android and iPhone
 Chess II installs like an app: its own icon, full screen, no browser bar, and it works offline.
-- **Android:** open the [game](https://lazycodey314.github.io/chess-ii/play/) in **Chrome**, tap **📱 Install on Android** at the bottom of the menu (or ⋮ → **Install app**).
+- **Android app (APK):** [download Chess-II-Android.apk](https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk) on your phone and open it. If Android asks, allow installs from your browser. The app always runs the latest version of the game.
+- **Android, no download:** open the [game](https://lazycodey314.github.io/chess-ii/play/) in **Chrome**, tap **📱 Install on Android** at the bottom of the menu (or ⋮ → **Install app**).
 - **iPhone / iPad:** open it in **Safari** → Share → **Add to Home Screen**.
 
 ## Feedback
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **4.13**: Android app download (APK), a clear "Get the app" button in the game, the Legendary Ascend power, a slimmer speech bubble on phones.
+- **4.12**: power rarity (Common, Rare, Epic, gold Legendary), Double Move and Knight Leap can capture again on longer cooldowns, the Magnet power, the Gilded piece set, Midnight, Coral and Marble boards.
+- **4.11**: no more screen jumps on Android, a lighter website, a memory-leak fix.
 - **4.8**: new landing page, `?daily` links, smoother phone and installed-app experience (Back button, no accidental zoom, sound pauses in the background), iPhone music, in-game help.
 - **4.6**: Daily Challenge, share button, 6× faster website.
 - **4.5**: phone and tablet layout, Double Move rebalance (94% → 78% win rate in simulations), welcome card.

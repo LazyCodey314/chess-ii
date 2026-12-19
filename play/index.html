@@ -1147,6 +1147,89 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
 @media (max-width: 980px) { .menu-head .tabs { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 28px; } }
 @media (max-width: 980px) { .panel > .moves { flex: none; max-height: 172px; min-height: 64px; overscroll-behavior: contain; } }
 
+
+/* v4.12 power rarity */
+.rar-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rc);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);border-radius:999px;padding:1px 7px;margin:0 6px 0 0;vertical-align:middle;line-height:15px;white-space:nowrap}
+.rw .rar-tag{position:absolute;top:8px;left:8px}
+.rw.rar-rare,.pcard.rar-rare,.offer.rar-rare{box-shadow:inset 0 0 0 1.5px #4aa3df88}
+.rw.rar-epic,.pcard.rar-epic,.offer.rar-epic,.pw.rar-epic{box-shadow:inset 0 0 0 1.5px #b47cf0aa}
+.rar-legendary{position:relative;box-shadow:inset 0 0 0 2px #f2c14e,0 0 16px rgba(242,193,78,.35)!important;overflow:hidden}
+.rar-legendary::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,228,150,.28) 48%,rgba(255,255,255,.12) 52%,transparent 64%);background-size:260% 100%;animation:goldsheen 3.4s linear infinite}
+.rar-legendary h5,.rar-legendary .pn,.rar-legendary .ot b{color:#f6d47a}
+.pw.rar-legendary.cool::after{animation:none;background-size:auto}
+.pw.rar-legendary:disabled:not(.cool)::after{animation:none;opacity:0}
+@keyframes goldsheen{from{background-position:130% 0}to{background-position:-130% 0}}
+@media (prefers-reduced-motion:reduce){.rar-legendary::after{animation:none}}
+.rw{position:relative}
+.pw.armed.rar-epic,.pw.armed.rar-legendary{box-shadow:inset 0 0 0 2.5px var(--pc),0 0 16px rgba(242,193,78,.35)!important}
+@media (max-width:700px){.rw .rar-tag{left:auto;right:10px;top:8px}}
+
+/* v4.12: Powers tab. Desktop keeps the card grid; phones get slim rows that open on tap */
+.pcard .pmore { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.pcard .psum, .pcard .pchev { display: none; }
+@media (max-width: 700px) {
+  .powercards { grid-template-columns: 1fr; gap: 6px; }
+  .pcard { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 10px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pcard::before { display: none; }
+  .pcard .pic { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+  .pcard .pic svg { width: 18px; height: 18px; }
+  .pcard h5 { flex: 1; min-width: 0; margin: 0; font-size: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pcard h5 .rar-tag { margin: 0; font-size: 9px; padding: 0 6px; }
+  .pcard .psum { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .pcard .pchev { display: block; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: -3px 4px 0 2px; transition: transform .2s; }
+  .pcard.open .pchev { transform: rotate(225deg); margin-top: 3px; }
+  .pcard .pmore { display: none; flex-basis: 100%; padding: 4px 0 2px 40px; }
+  .pcard.open .pmore { display: flex; animation: pmore .18s ease-out; }
+  .pcard p { font-size: 13px; }
+  .rar-legendary.pcard::after { animation-duration: 5s; }
+}
+@keyframes pmore { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* v4.12: phones fit up to 4 powers in one slim row under the board */
+@media (max-width: 700px) {
+  .pw-mine { display: grid; grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); gap: 5px; }
+  .pw-mine .pw { min-width: 0; height: 50px; gap: 2px; font-size: 10px; letter-spacing: -.1px; }
+  .pw-mine .pw .ic { width: 24px; height: 24px; border-radius: 7px; }
+  .pw-mine .pw .ic svg { width: 15px; height: 15px; }
+  .pw-mine .pw .pn { max-width: 100%; padding: 0 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pw-mine .pw em { top: 3px; right: 5px; font-size: 8.5px; }
+  .pw.cool::after { font-size: 18px; }
+}
+
+@media (max-width: 700px) { .tab[data-tab=powers] > p:first-child { font-size: 13px; line-height: 1.45; } }
+
+/* v4.13: "Get the app" */
+.getapp-banner { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 10px; padding: 10px 14px; border: 1px solid #3fae5a; border-radius: 12px;
+  background: linear-gradient(90deg, rgba(63,174,90,.22), rgba(63,174,90,.08)); color: #fff; text-align: left; cursor: pointer; font: inherit; }
+.getapp-banner[hidden] { display: none; }
+.getapp-banner .ga-ic { font-size: 26px; }
+.getapp-banner span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+.getapp-banner small { color: var(--muted); font-size: 12px; }
+.getapp-banner .ga-go { background: #3fae5a; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 13px; }
+.getapp-btn { background: #3fae5a !important; color: #fff !important; font-weight: 800; padding: 8px 16px; border-radius: 999px; }
+.tg.app-row[hidden] { display: none; }
+/* v4.13: phones, the opponent's speech bubble no longer hides the back rank */
+@media (max-width: 980px) {
+  #cardTop .bubble { top: calc(100% + 4px); left: 64px; right: 8px; padding: 5px 10px; font-size: 12.5px; line-height: 1.3; border-radius: 10px;
+    background: rgba(255,253,245,.82); backdrop-filter: blur(3px); max-height: 2.9em; overflow: hidden; }
+  #cardTop .bubble::before { border-bottom-color: rgba(255,253,245,.82); left: 10px; }
+  #cardTop .bubble.on { opacity: .9; }
+}
+.toast { z-index: 130; }
+
+.app-sheet { position: fixed; inset: 0; z-index: 400; display: flex; align-items: flex-end; justify-content: center; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.app-sheet.on { opacity: 1; pointer-events: auto; }
+.app-sheet .as-card { width: min(460px, 100%); margin: 0 auto max(12px, env(safe-area-inset-bottom)); background: #1d2620; border: 1px solid #3fae5a; border-radius: 16px; padding: 18px 18px 14px; color: #eee;
+  transform: translateY(20px); transition: transform .2s; display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 700px) { .app-sheet { align-items: center; } }
+.app-sheet.on .as-card { transform: none; }
+.app-sheet h3 { margin: 0; font-size: 19px; }
+.app-sheet ol { margin: 0; padding-left: 20px; line-height: 1.55; color: #d8d6d0; }
+.app-sheet p { margin: 0; line-height: 1.5; color: #d8d6d0; }
+.app-sheet small { color: var(--muted); text-align: center; }
+.as-btn { display: block; text-align: center; padding: 13px; border-radius: 12px; border: none; background: #3fae5a; color: #fff; font: inherit; font-weight: 800; font-size: 16px; text-decoration: none; cursor: pointer; }
+.as-btn.alt { background: #2b352d; font-size: 14px; }
+.as-btn.ghost { background: transparent; color: var(--muted); font-weight: 600; padding: 8px; }
 </style>
 </head>
 <body>
@@ -1199,6 +1282,8 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
     <symbol id="i-smite" viewBox="0 0 24 24"><path d="M14 1L4 14h6l-3 9 13-14h-7z"/></symbol>
     <symbol id="i-demote" viewBox="0 0 24 24"><path d="M5 4l3 3 4-4 4 4 3-3v6H5zm-1 8h16v2H4zm8 3l5 5h-3v3h-4v-3H7z"/></symbol>
     <symbol id="i-gust" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3h2a1 1 0 1 1 1 1H3zm0 4h16a3 3 0 1 1-3 3h2a1 1 0 1 0 1-1H3zm0 4h8v2H3z"/></symbol>
+    <symbol id="i-ascend" viewBox="0 0 24 24"><path d="M12 2l2.2 4.5 4.8.7-3.5 3.4.8 4.9L12 13.2l-4.3 2.3.8-4.9L5 7.2l4.8-.7zM7 18h10v2H7zm-2 3h14v1.6H5z"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M4 3h5v9a3 3 0 0 0 6 0V3h5v9a8 8 0 0 1-16 0zm0 0v3h5V3zm11 0v3h5V3z"/></symbol>
     <symbol id="i-royal" viewBox="0 0 24 24"><path d="M4 9l3 3 5-7 5 7 3-3-1.5 9h-13zm1 11h14v2H5z"/></symbol>
     <symbol id="i-phalanx" viewBox="0 0 24 24"><path d="M12 6a2.5 2.5 0 0 1 1.6 4.4C15 11 15.5 12.3 15.5 13.5H13.7L14 17h-4l.3-3.5H8.5c0-1.2.5-2.5 1.9-3.1A2.5 2.5 0 0 1 12 6zM8 18h8v3H8zM1 13l4-3v2h2v2H5v2zm22 0l-4 3v-2h-2v-2h2v-2z"/></symbol>
     <symbol id="i-cavalry" viewBox="0 0 24 24"><path d="M7 21v-2c0-2.5 1.6-4 3.4-5.3L8 12.6 6 14l-2-2 4.6-6.2C10 4 12 3 14 3h1l1 2 1.5 1C19 8 20 11 20 14v7zm9-12.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></symbol>
@@ -1301,6 +1386,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
     </div>
 
     <section class="tab" data-tab="play">
+      <button class="getapp-banner" id="getAppBanner" data-getapp hidden><span class="ga-ic">📱</span><span><b>Get Chess II for Android</b><small>Its own icon, full screen, works offline</small></span><span class="ga-go">Get it</span></button>
           <div class="row modes-row" data-show="bot"><label>Game mode</label><div class="modes" data-key="variant">
             <button class="opt mode hero" data-v="campaign"><svg class="mi"><use href="#i-trophy"/></svg><span class="mt"><b>Campaign</b><small>Climb the park ladder: all 20 regulars, 5 lives, start with a power and earn more</small></span><span class="strip" id="heroStrip"></span></button>
             <button class="opt mode" data-v="adventure"><svg class="mi"><use href="#i-coin"/></svg><span class="mt"><b>Adventure <em class="beta">BETA</em></b><small>Start with a king. Shop, build, conquer</small></span></button>
@@ -1370,6 +1456,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
           <div class="tg"><span>Premoves<small>Queue moves while the bot thinks</small></span><div class="seg pills" data-key="premove"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="tg"><span>Auto-queen<small>Promote to a queen without asking</small></span><div class="seg pills" data-key="autoQueen"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="tg"><span>Confirm resign</span><div class="seg pills" data-key="confirmResign"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
+          <div class="tg wide app-row"><span>📱 Chess II on your phone<small>Android app, or install from Chrome. Works offline</small></span><button class="mini getapp-btn" data-getapp>Get the app</button></div>
           <div class="tg"><span>Move list</span><div class="seg pills" data-key="notation"><button class="opt" data-v="figurine">♞ Icons</button><button class="opt" data-v="letters">N Letters</button></div></div>
         </div>
       </div>
@@ -1397,6 +1484,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
       <p class="tabnote">In <b>⚡ Powers</b> mode you win by <b>capturing the king</b> (there is no checkmate). Pick as many powers as you like on the Play tab; your opponent brings their own signature power.
         <b>Turn</b> powers use your move; <b>free</b> powers don't (you still move afterwards); <b>relics</b> are always on; <b>Rewind</b> takes back your last move. Cooldowns count your turns and were tuned with hundreds of simulated games.</p>
       <div class="powercards" id="powerCards"></div>
+      <div class="tg wide"><span>Power rarity<small>Common, Rare, Epic and gold Legendary powers. Rarer ones turn up less often in Campaign rewards and the Adventure stall</small></span><div class="seg pills" data-key="rarity"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
       <div class="tg wide"><span>Bots use powers<small>Your opponent uses their signature power in Powers mode</small></span><div class="seg pills" data-key="botPowers"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
     </section>
 
@@ -1940,6 +2028,7 @@ function ENGINE() {
     //   turn-using: 'swap', 'leap' (a→b knight jump), 'boom' (detonate a), 'reinf' (new pawn on a), 'pass' (Double Move helper)
     //   v4.2: 'transform' (free: a becomes type b), 'blink' (a→b, 2 squares, no capture), 'rally' (all pawns step), 'smite' (enemy pawn a),
     //         'demote' (enemy piece a one step weaker), 'gust' (enemy piece a pushed back), 'escape' (king teleports to a)
+    //   v4.11: 'magnet' (enemy piece a, not a pawn or king, pulled one square towards the mover)
     static isFree(kind) { return kind === 'sac' || kind === 'shield' || kind === 'freeze'; }   // v4.3: Transform uses your turn
     makePower(m) {
       const b = this.b, us = this.turn, them = us ^ 1;
@@ -1982,6 +2071,9 @@ function ENGINE() {
       else if (k === 'gust') { const d = us === WHITE ? 8 : -8, pawnBack = them === WHITE ? 0 : 7; let to = m.a + d;
         const t2 = to + d; if (t2 >= 0 && t2 < 64 && !b[t2] && !((b[m.a] & 7) === P && (t2 >> 3) === pawnBack)) to = t2;   // blown up to 2 squares
         b[to] = b[m.a]; b[m.a] = 0; if (this.frzSq === m.a) this.frzSq = to; this.castle &= CASTLE_MASK[m.a]; }
+      else if (k === 'ascend') { b[m.a] = (us << 3) + Q; }   // v4.13: an advanced pawn becomes a queen
+      else if (k === 'magnet') { const to = m.a + (us === WHITE ? -8 : 8);   // v4.11: pull an enemy piece one square towards you
+        b[to] = b[m.a]; b[m.a] = 0; if (this.frzSq === m.a) this.frzSq = to; this.castle &= CASTLE_MASK[m.a]; }
       for (let q = 0; q < 64; q++) if ((b[q] & 7) === K) this.kings[b[q] >> 3] = q;
       if (k !== 'pass') this.half = 0; else this.half++;
       if (!Position.isFree(k)) {
@@ -2013,7 +2105,7 @@ function ENGINE() {
       if (k === 'leap') {
         if (!own(m.a) || ((b[m.a] & 7) === K && !lone(us)) || m.b < 0 || m.b > 63 || own(m.b)) return false;
         if (!KNIGHT[m.a].includes(m.b)) return false;
-        if (b[m.b] && ((b[m.b] & 7) !== P || (this.shBy === us && this.shLeft > 0 && this.shSq === m.b))) return false;
+        if (b[m.b] && ((b[m.b] & 7) === K || (this.shBy === us && this.shLeft > 0 && this.shSq === m.b))) return false;   // v4.12: lands on and takes any piece but the king
         if ((b[m.a] & 7) === P && ((m.b >> 3) === 0 || (m.b >> 3) === 7)) return false;
         return m.a !== (this.frzColor === us && this.frzLeft > 0 ? this.frzSq : -1);
       }
@@ -2039,6 +2131,10 @@ function ENGINE() {
       if (k === 'demote') return enemyOk(m.a) && (b[m.a] & 7) !== P && (b[m.a] & 7) !== Q && !((b[m.a] & 7) === N && edge(m.a));   // v4.3: queens are immune
       if (k === 'gust') { const to = m.a + (us === WHITE ? 8 : -8);
         return enemyOk(m.a) && onB(to) && !b[to] && !((b[m.a] & 7) === P && (to >> 3) === (them === WHITE ? 0 : 7)); }
+      if (k === 'ascend') { const rr = us === WHITE ? m.a >> 3 : 7 - (m.a >> 3);   // your 5th, 6th or 7th rank
+        return own(m.a) && (b[m.a] & 7) === P && rr >= 4 && rr <= 6; }
+      if (k === 'magnet') { const to = m.a + (us === WHITE ? -8 : 8), t = b[m.a] & 7;
+        return enemyOk(m.a) && t !== P && t !== K && onB(to) && !b[to]; }
       return false;
     }
     // all valid targets for a power (single-square powers: list of squares; two-square powers: list of [a, b])
@@ -2192,6 +2288,8 @@ function ENGINE() {
         if (m.power === 'smite') return `Lightning ${sqName(m.a)}`;
         if (m.power === 'demote') return `Demote ${pc(m.a)}${sqName(m.a)}`;
         if (m.power === 'gust') return `Gust ${pc(m.a)}${sqName(m.a)}`;
+        if (m.power === 'magnet') return `Magnet ${pc(m.a)}${sqName(m.a)}`;
+        if (m.power === 'ascend') return `Ascend ${sqName(m.a)}=Q`;
         return '—';
       }
       const lm = legalMoves || this.legal();
@@ -2575,7 +2673,7 @@ function AI(E) {
   // ---- powers: try each ready power at the root and use it only if it clearly pays off ----
   // margins (centipawns gained over the best normal move) a power must beat before the bot spends it
   const MARGIN = { sac: 60, shield: 60, freeze: 80, swap: 40, leap: 60, boom: 140, reinf: 0, double: 120, haste: 40,
-    transform: 40, royal: 30, blink: 40, escape: 20, rally: 0, smite: 40, demote: 60, gust: 40 };
+    transform: 40, royal: 30, blink: 40, escape: 20, rally: 0, smite: 40, demote: 60, gust: 40, magnet: 40, ascend: 150 };
   function bestReply(pos, depth, noKingCapture) {    // best line for the side to move: { score, move }
     const kc = pos.rules.kingCapture, us = pos.turn;
     let moves = pos.legal(); if (noKingCapture) moves = moves.filter(m => !takesKing(m));
@@ -2613,7 +2711,7 @@ function AI(E) {
             pos.make(m); const r = bestReply(pos, d); pos.unmake();
             if (r.move) consider(r.score - baseScore - MARGIN[kind], { kind, first: m });
           }
-        } else if (['swap', 'leap', 'boom', 'reinf', 'blink', 'escape', 'rally', 'smite', 'demote', 'gust', 'transform', 'royal'].includes(kind)) {
+        } else if (['swap', 'leap', 'boom', 'reinf', 'blink', 'escape', 'rally', 'smite', 'demote', 'gust', 'magnet', 'ascend', 'transform', 'royal'].includes(kind)) {
           let opt = pos.powerOptions(kind);
           if (opt.length > 60) opt = opt.sort(() => Math.random() - 0.5).slice(0, 60);
           for (const o of opt) {
@@ -2628,7 +2726,7 @@ function AI(E) {
             pos.make(m1);
             if (pos.status().over) { pos.unmake(); continue; }
             pos.make({ power: 'pass', a: -1, b: -1 });
-            let seconds = pos.legal().filter(m => !takesKing(m) && (kind === 'double' ? !m.captured && m.from === m1.to : (m.piece & 7) === K));   // Double Move: the same piece moves again, without capturing
+            let seconds = pos.legal().filter(m => !takesKing(m) && (kind === 'double' ? m.from === m1.to : (m.piece & 7) === K));   // Double Move: the same piece moves again (it may capture)
             let bestSecond = null, bs = -INF;
             for (const m2 of sortMoves(seconds, -1, 0).slice(0, 18)) {
               pos.make(m2); const sc = -bestReply(pos, Math.max(1, d - 1)).score; pos.unmake();
@@ -3348,8 +3446,21 @@ const $$ = s => document.querySelectorAll(s);
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '4.11';
+const VERSION = '4.13';
 const CHANGELOG = [
+  { v: '4.13', date: '19 Dec 2026', title: 'Get the app, and Ascend', items: [
+    'Chess II for Android: a proper app download. Find "Get the app" in Board settings, on the banner at the top of the menu on Android phones, or on the website and GitHub page',
+    'New Legendary power, Ascend: crown one of your pawns that has crossed the middle of the board as a queen. Cooldown 40',
+    'Phones: your opponent\'s speech bubble is slimmer and see-through, so it no longer hides their back rank'] },
+  { v: '4.12', date: '19 Dec 2026', title: 'Rarity, gold Legendaries and the Magnet', items: [
+    'Legendary comeback: Double Move can capture on both steps again, and Knight Leap can land on any piece but the king. To pay for it, their cooldowns are now 50 and 30 turns. They are meant to feel strong',
+    'Power rarity: every power is Common, Rare, Epic or Legendary. Rarer powers are stronger and turn up less often as Campaign rewards and in the Adventure stall. Legendaries get a gold trim. Prefer it plain? Powers tab → Power rarity → Off',
+    'New power, Magnet (Rare): pull an enemy piece (not a pawn or the king) one square towards you. Drag a rook into a fork or a queen into range. Cooldown 6',
+    'New piece set, Gilded: an original set drawn for Chess II, ivory and onyx with gold trim. Pick it in Board → Pieces',
+    'Three new boards: Midnight, Coral and Marble',
+    'Phones: the Powers tab is now a tidy list, rarest first. Tap a power to open its details',
+    'Phones: up to four powers fit in one slim row under the board',
+    'The Daily Challenge keeps its power pool, so Magnet never shows up there and every daily stays the same match'] },
   { v: '4.11', date: '19 Dec 2026', title: 'Faster, steadier', items: [
     'Phones: the screen no longer jumps down every time a move is played (the move list scrolls by itself now)',
     'The website loads half as much before you can play: the Stockfish engine now arrives as its own file in the background',
@@ -3456,7 +3567,7 @@ const CHANGELOG = [
 const DEFAULTS = { mode: 'bot', side: 'random', rating: 1000, char: 'mo', variant: 'campaign', base: '5', inc: '0', cMin: 10,
   pieces: 'cburnett', theme: 'parkstone', sound: 'on', volume: 70, anim: 'normal', input: 'both', boardSize: 0,
   evalBar: 'off', music: 'on', musicVol: 35, showDests: 'on', showLast: 'on', coords: 'rim', premove: 'on', autoQueen: 'off',
-  confirmResign: 'on', notation: 'figurine', voice: 'on', intro: 'on', chatBox: 'on', aiModel: 'gemini-3.1-flash-lite', aiTalk: 'normal', myPower: 'double', botPowers: 'on', devMode: 'off', scene: 'dusk', ambience: 'on', seen: '' };
+  confirmResign: 'on', notation: 'figurine', voice: 'on', intro: 'on', chatBox: 'on', aiModel: 'gemini-3.1-flash-lite', aiTalk: 'normal', myPower: 'double', botPowers: 'on', devMode: 'off', rarity: 'on', scene: 'dusk', ambience: 'on', seen: '' };
 let S = { ...DEFAULTS };
 try { Object.assign(S, JSON.parse(localStorage.getItem('chess2.settings') || '{}')); } catch (e) {}
 if (!['off', 'fast', 'normal'].includes(S.anim)) S.anim = 'normal';
@@ -3472,11 +3583,12 @@ const OGG_OK = (() => { try { return new Audio().canPlayType('audio/ogg; codecs=
 
 const THEMES = {
   parkstone: ['#d9d6ce', '#8b877e', 'stone'], plaza: ['#e6e5e1', '#5e6368', 'stone'], riverside: ['#e8d3a8', '#a06f42', 'wood'],
+  midnight: ['#c9d3e3', '#4a5b7c'], coral: ['#f4e4d4', '#c8735a'], marble: ['#efeeea', '#9aa39b', 'stone'],
   green: ['#ebecd0', '#739552'], brown: ['#f0d9b5', '#b58863', 'wood'], blue: ['#dee3e6', '#8ca2ad'], grey: ['#dcdcdc', '#a0a0a0'],
 };
-const THEME_NAMES = { parkstone: 'Park Stone', plaza: 'Plaza', riverside: 'Riverside', green: 'Green', brown: 'Brown', blue: 'Blue', grey: 'Grey' };
+const THEME_NAMES = { parkstone: 'Park Stone', plaza: 'Plaza', riverside: 'Riverside', midnight: 'Midnight', coral: 'Coral', marble: 'Marble', green: 'Green', brown: 'Brown', blue: 'Blue', grey: 'Grey' };
 if (!THEMES[S.theme] && S.theme !== 'random') S.theme = 'parkstone';
-const PIECE_SETS = { cburnett: 'Classic', merida: 'Merida', chessnut: 'Chessnut', fantasy: 'Fantasy' };
+const PIECE_SETS = { cburnett: 'Classic', gilded: 'Gilded', merida: 'Merida', chessnut: 'Chessnut', fantasy: 'Fantasy' };
 const BOTAI = AI(E);
 const RATINGS = [400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 'max'];
 const ratingCol = r => r === 'max' ? '#7d4bd8' : `hsl(${Math.round(115 - (r - 400) / 1600 * 115)} 55% 47%)`;
@@ -3485,10 +3597,10 @@ if (!CHARS[S.char]) S.char = 'mo';
 const charOf = () => CHARS[G && G.charId || S.char] || CHARS.mo;
 // Powers: type 'turn' (uses your turn), 'free' (you still move), 'relic' (always on). Cooldowns from simulated games.
 const POWERS = {
-  double: { name: 'Double Move', icon: 'i-double', color: '#e0a526', type: 'turn', cd: 22, desc: 'Move one piece twice in a row. The second step cannot capture, and neither can take the king.' },
+  double: { name: 'Double Move', icon: 'i-double', color: '#e0a526', type: 'turn', cd: 50, desc: 'Move one piece twice in a row. Both steps may capture, but neither can take the king. Legendary: long cooldown.' },
   haste:  { name: "King's Haste", icon: 'i-crown', color: '#e8784a', type: 'turn', cd: 10, desc: 'Your king moves twice in a row (no king captures).' },
   swap:   { name: 'Swap', icon: 'i-swap', color: '#9b59d0', type: 'turn', cd: 10, desc: "Two of your pieces trade places (king included). Pawns can't land on the first or last rank." },
-  leap:   { name: 'Knight Leap', icon: 'i-leap', color: '#2fa3a0', type: 'turn', cd: 10, desc: 'One of your pieces (not the king) jumps like a knight. It may land on an enemy pawn and take it, but not on bigger pieces.' },
+  leap:   { name: 'Knight Leap', icon: 'i-leap', color: '#2fa3a0', type: 'turn', cd: 30, desc: 'One of your pieces (not the king) jumps like a knight, and may land on any enemy piece but the king and take it. Legendary: long cooldown.' },
   boom:   { name: 'Detonate', icon: 'i-boom', color: '#e0533c', type: 'turn', cd: 24, desc: 'Blow up one of your pieces. Every enemy piece next to it goes too (kings are safe).' },
   reinf:  { name: 'Reinforce', icon: 'i-reinf', color: '#6e9b3c', type: 'turn', cd: 5, desc: 'A new pawn appears on an empty square of your second rank (max 8 pawns).' },
   sac:    { name: 'Sacrifice', icon: 'i-sac', color: '#d9534f', type: 'free', cd: 4, desc: 'Free action: remove one of your own pieces (not the king), then move as normal. Your other powers recharge by its value (pawn 1, knight/bishop 3, rook 5, queen 9 turns).' },
@@ -3504,11 +3616,36 @@ const POWERS = {
   smite:  { name: 'Lightning', icon: 'i-smite', color: '#ffd54f', type: 'turn', cd: 7, desc: 'Strike an enemy pawn off the board.' },
   demote: { name: 'Demote', icon: 'i-demote', color: '#90a4ae', type: 'turn', cd: 20, desc: 'An enemy rook, bishop or knight drops one rank: rook → bishop → knight → pawn. Queens are immune.' },
   gust:   { name: 'Gust', icon: 'i-gust', color: '#80deea', type: 'turn', cd: 4, desc: 'Blow an enemy piece (not the king) up to 2 squares back towards its own side.' },
+  magnet: { name: 'Magnet', icon: 'i-magnet', color: '#e0567f', type: 'turn', cd: 6, desc: 'Pull an enemy piece (not a pawn or the king) one square towards your side, onto an empty square. Drag a rook into a fork, a queen into range.' },
+  ascend: { name: 'Ascend', icon: 'i-ascend', color: '#f0c419', type: 'turn', cd: 40, desc: 'One of your pawns that has crossed the middle (your 5th, 6th or 7th rank) becomes a queen. Legendary: long cooldown.' },
   royal:  { name: 'Royal Leap', icon: 'i-royal', color: '#f4b942', type: 'turn', cd: 6, desc: 'Your king jumps like a knight to an empty square.' },
   phalanx:{ name: 'Phalanx', icon: 'i-phalanx', color: '#a1887f', type: 'relic', cd: 0, desc: 'Relic: pawns may slide one square sideways (no capture).' },
   cavalry:{ name: 'Cavalry', icon: 'i-cavalry', color: '#bc8f5f', type: 'relic', cd: 0, desc: 'Relic: knights may also step one square in any direction (no capture).' },
   rewind: { name: 'Rewind', icon: 'i-rewind', color: '#4aa3df', type: 'instant', cd: 18, desc: 'Take back your last move and your opponent\'s reply, then play on. Your other cooldowns stay as they are. Never given to bots.' }
 };
+// powers added after the Daily Challenge launched stay out of its pool, so past dailies never change
+const DAILY_FROZEN_OUT = ['magnet', 'ascend'];
+// v4.12: rarity. The rarer a power, the stronger it is and the less often a Campaign reward or the Adventure stall offers it.
+// Turning rarity off (Powers tab) makes every power equally likely and drops the gold trim.
+const RARITY = { common: { name: 'Common', col: '#a9b4ae', w: 10 }, rare: { name: 'Rare', col: '#4aa3df', w: 6 },
+  epic: { name: 'Epic', col: '#b47cf0', w: 3 }, legendary: { name: 'Legendary', col: '#f2c14e', w: 1 } };
+const RARITY_OF = { double: 'legendary', leap: 'legendary', boom: 'legendary', rewind: 'legendary', ascend: 'legendary',
+  freeze: 'epic', swap: 'epic', blink: 'epic', demote: 'epic', haste: 'epic',
+  shield: 'rare', transform: 'rare', smite: 'rare', magnet: 'rare', royal: 'rare', sac: 'rare' };   // everything else is common
+const rarityOf = k => RARITY_OF[k] || 'common';
+const rarityOn = () => S.rarity !== 'off';
+const rarCls = k => rarityOn() ? ' rar-' + rarityOf(k) : '';
+const rarTag = k => rarityOn() ? `<span class="rar-tag" style="--rc:${RARITY[rarityOf(k)].col}">${RARITY[rarityOf(k)].name}</span>` : '';
+// draw n distinct items, weighted by rarity when it is on (wOf gives an item's weight)
+function drawWeighted(pool, n, wOf) {
+  pool = pool.slice(); const out = [];
+  while (out.length < n && pool.length) {
+    const ws = pool.map(x => rarityOn() ? wOf(x) : 1), tot = ws.reduce((a, b) => a + b, 0);
+    let r = Math.random() * tot, i = 0; while (i < pool.length - 1 && (r -= ws[i]) >= 0) i++;
+    out.push(pool.splice(i, 1)[0]);
+  }
+  return out;
+}
 const isRelic = k => POWERS[k] && POWERS[k].type === 'relic';
 const BOT_POWERS = () => Object.keys(POWERS).filter(k => k !== 'rewind');   // Rewind is a player-only power
 // the campaign climbs every regular in the park, weakest to strongest
@@ -3633,6 +3770,8 @@ const Sound = (() => {
       case 'reinf': place(t, 1.2, 0.8); chime(t + 0.05, 784, 0.25, 0.12); chime(t + 0.12, 1175, 0.3, 0.1); break;
       case 'transform': [523, 784, 659, 1047].forEach((f, i) => chime(t + i * 0.05, f, 0.3, 0.12)); pop(t, 500, 1600, 0.2, 0.3); break;
       case 'blink': pop(t, 2400, 600, 0.12, 0.35); pop(t + 0.12, 600, 2400, 0.12, 0.3); tick(t, 7000, 0.15, 0.25, 'highpass', 0.6); break;
+      case 'ascend': [523, 659, 784, 1047, 1319].forEach((f, i) => chime(t + i * 0.06, f, 0.45, 0.12)); pop(t, 300, 1800, 0.25, 0.3); break;
+      case 'magnet': [392, 523, 698].forEach((f, i) => chime(t + i * 0.06, f, 0.35, 0.11)); pop(t + 0.05, 1600, 300, 0.2, 0.35); place(t + 0.3, 0.9, 0.7); break;
       case 'royal': pop(t, 400, 1400, 0.16, 0.4); [659, 880].forEach((f, i) => chime(t + 0.05 + i * 0.07, f, 0.35, 0.12)); place(t + 0.22, 1.05, 0.8); break;
       case 'escape': pop(t, 300, 1800, 0.25, 0.4); tick(t + 0.05, 5000, 0.2, 0.3, 'highpass', 0.7); place(t + 0.28, 1.1, 0.7); break;
       case 'rally': [0, 0.07, 0.14, 0.21].forEach((d, i) => place(t + d, 1 + i * 0.04, 0.7)); chime(t + 0.25, 880, 0.3, 0.1); break;
@@ -4395,7 +4534,7 @@ const myColor = () => G.mode === '2p' ? G.pos.turn : G.player;
 function clearSelection() { G.sel = null; G.dests = []; }
 // moves the player may make now (during a Double Move, neither move may capture the king)
 const takesKing = m => m.captured && (m.captured & 7) === K;
-const secondOk = (m, stage) => !takesKing(m) && (G.haste ? (m.piece & 7) === K : !(stage === 1 && (m.captured || m.from !== G.dblSq)));   // Double Move: the same piece moves again, without capturing
+const secondOk = (m, stage) => !takesKing(m) && (G.haste ? (m.piece & 7) === K : !(stage === 1 && m.from !== G.dblSq));   // Double Move: the same piece moves again (v4.12: it may capture again)
 const playerMoves = () => G.double ? G.legal.filter(m => secondOk(m, G.double)) : G.legal;
 
 function selectSq(s) {
@@ -4455,7 +4594,6 @@ function explainBlocked(from, to) {
   else if (p.frzSq === from && p.frzColor === me && p.frzLeft > 0) toast(`❄ That piece is frozen for ${p.frzLeft} more turn${p.frzLeft > 1 ? 's' : ''}`, 1600);
   else if (G.double && p.b[to] && (p.b[to] & 7) === K) toast('No king captures during a Double Move', 1600);
   else if (G.double === 1 && !G.haste && from !== G.dblSq) toast('Double Move: move the same piece again', 1700);
-  else if (G.double === 1 && !G.haste && p.b[to]) toast('The second move of a Double Move cannot capture', 1700);
   else if (G.haste && (p.b[from] & 7) !== K) toast("King's Haste: only your king moves", 1600);
 }
 function closePromo() {
@@ -4522,12 +4660,14 @@ function powerTargets() {
   return G.pos.powerOptions(k);
 }
 const BANNERS = { sac: 'Sacrifice: click one of your pieces to remove it (then move as normal)', shield: 'Shield: click a piece to protect it for 2 turns',
-  swap: 'Swap: click the first piece, then the second', double: '⚡ Double Move: move a piece, then the same piece again (the second step cannot capture)',
+  swap: 'Swap: click the first piece, then the second', double: '⚡ Double Move: move a piece, then the same piece again',
   haste: "👑 King's Haste: move your king twice", leap: 'Knight Leap: click a piece, then where it jumps',
   freeze: 'Freeze: click an enemy piece to freeze it for 2 turns', boom: 'Detonate: click your piece to blow it up',
   reinf: 'Reinforce: click an empty square on your second rank', transform: 'Transform: click a pawn, knight or bishop',
   blink: 'Blink: click a piece, then an empty square up to 2 away', escape: 'Escape: click where your king teleports', royal: 'Royal Leap: click where your king jumps',
-  smite: 'Lightning: click an enemy pawn', demote: 'Demote: click an enemy piece', gust: 'Gust: click an enemy piece to blow it back' };
+  smite: 'Lightning: click an enemy pawn', demote: 'Demote: click an enemy piece', gust: 'Gust: click an enemy piece to blow it back',
+  magnet: 'Magnet: click an enemy piece to pull it one square towards you',
+  ascend: 'Ascend: click one of your pawns past the middle to crown it a queen' };
 function banner(text, color) { const b = $('#banner'); b.textContent = text || ''; b.classList.toggle('on', !!text); b.style.setProperty('--bc', color || '#e0a526'); }
 const doubleBanner = () => G.double ? (G.haste ? BANNERS.haste : BANNERS.double) : '';
 function disarm() { if (!G.arm) return; G.arm = null; Sound.play('unflick'); banner(doubleBanner()); renderMarks(); renderPowerBar(); }
@@ -4574,6 +4714,8 @@ function powerFx(m) {
   else if (k === 'smite') { fx('bolt', m.a); fx('burst', m.a); boardEl.classList.remove('shake'); void boardEl.offsetWidth; boardEl.classList.add('shake'); }
   else if (k === 'demote') fx('ring', m.a, col);
   else if (k === 'gust') fx('ice', m.a, col);
+  else if (k === 'ascend') { fx('ring', m.a, col); fx('spawn', m.a, col); fx('burst', m.a); }
+  else if (k === 'magnet') { fx('ring', m.a, col); fx('spawn', m.a + (G.pos.turn === WHITE ? -8 : 8), col); }
   else if (k === 'rally') { const dir = G.pos.turn === WHITE ? 8 : -8; for (let q = 0; q < 64; q++) if (G.pos.b[q] === (G.pos.turn << 3) + P && !G.pos.b[q + dir]) fx('spawn', q + dir, col); }
   else if (k === 'boom') {
     fx('blast', m.a); fx('burst', m.a);
@@ -4612,7 +4754,7 @@ function renderPowerBar() {
     const pw = POWERS[k], relic = isRelic(k), cd = G.cd[k] || 0;
     const armed = (G.arm && G.arm.kind === k) || (G.double > 0 && G.usedThisTurn === k);
     const ok = canUsePower(k) || armed, ready = prevCd[k] > 0 && cd === 0;
-    const cls = ['pw', relic ? 'passive' : '', cd ? 'cool' : '', armed ? 'armed' : '', ready ? 'ready' : '', pw.type === 'free' ? 'free' : ''].join(' ');
+    const cls = ['pw' + rarCls(k), relic ? 'passive' : '', cd ? 'cool' : '', armed ? 'armed' : '', ready ? 'ready' : '', pw.type === 'free' ? 'free' : ''].join(' ');
     const tip = `${pw.name}: ${pw.desc}${pw.cd ? ` Cooldown: ${pw.cd} turns.` : ''}${cd ? ` Ready in ${cd} turn${cd > 1 ? 's' : ''}.` : ''}`;
     return `<button class="${cls}" data-pw="${k}" style="--pc:${pw.color};--cdp:${pw.cd ? cd / pw.cd * 100 : 0}%" data-cd="${cd || ''}"${!ok && !relic ? ' disabled' : ''} title="${tip}">` +
       `<span class="ic"><svg><use href="#${pw.icon}"/></svg></span><span class="pn">${pw.name}</span>${relic ? '<em>relic</em>' : pw.type === 'free' ? '<em>free</em>' : pw.type === 'instant' ? '<em>undo</em>' : ''}</button>`;
@@ -4626,6 +4768,11 @@ function renderPowerBar() {
   bar.innerHTML = `<div class="pw-mine">${mine || '<span class="none">No powers this game</span>'}</div>` +
     (theirs ? `<div class="pw-theirs"><span class="lab">${botChar().name}</span>${theirs}</div>` : '');
 }
+// Powers tab: tap a card to open its details (phones show slim rows)
+{ const pcs = $('#powerCards'), tog = c => { const o = !c.classList.contains('open'); pcs.querySelectorAll('.pcard.open').forEach(x => { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); });
+    if (o) { c.classList.add('open'); c.setAttribute('aria-expanded', 'true'); } };
+  pcs.addEventListener('click', e => { const c = e.target.closest('.pcard'); if (c) tog(c); });
+  pcs.addEventListener('keydown', e => { const c = e.target.closest('.pcard'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tog(c); } }); }
 $('#powerbar').addEventListener('click', e => { const b = e.target.closest('.pw'); if (b && !isRelic(b.dataset.pw)) armPower(b.dataset.pw); });
 
 // make a move or power for whoever's turn it is. o.bot: part of the bot's turn; o.noFollow: don't start the next turn
@@ -5450,11 +5597,17 @@ function buildMenu() {
   $('[data-key=theme]').innerHTML = Object.entries(THEMES).map(([k, [l, d, tex]]) =>
     `<button class="opt" data-v="${k}"><span class="swatch${tex ? ' tex-' + tex : ''}" style="--sl:${l};--sd:${d}">${'<i></i>'.repeat(8)}</span>${THEME_NAMES[k]}</button>`).join('') +
     `<button class="opt" data-v="random"><span class="swatch random"></span>Random</button>`;
-  $('#powerCards').innerHTML = Object.entries(POWERS).map(([k, pw]) => {
+  // v4.12: rarest first when rarity is on; on phones each card is a slim row that opens on tap
+  const RANK = { legendary: 0, epic: 1, rare: 2, common: 3 };
+  const pkeys = Object.keys(POWERS); if (rarityOn()) pkeys.sort((a, b) => RANK[rarityOf(a)] - RANK[rarityOf(b)]);
+  const shortType = k => ({ turn: 'Turn', free: 'Free', relic: 'Relic', instant: 'Undo' })[POWERS[k].type];
+  $('#powerCards').innerHTML = pkeys.map(k => { const pw = POWERS[k];
     const users = Object.values(CHARS).filter(c => c.power === k).map(c => c.name);
-    return `<div class="pcard t-${pw.type}" style="--pc:${pw.color}">
-      <div class="pic"><svg><use href="#${pw.icon}"/></svg></div><h5>${pw.name}</h5><p>${pw.desc}</p>
-      <div class="meta">${typeLabel(k)}${pw.cd ? ` · cooldown ${pw.cd}` : ''}${users.length ? ` · ${users.join(', ')}'s power` : ''}</div></div>`; }).join('');
+    return `<div class="pcard t-${pw.type}${rarCls(k)}" style="--pc:${pw.color}" data-k="${k}" role="button" tabindex="0" aria-expanded="false">
+      <div class="pic"><svg><use href="#${pw.icon}"/></svg></div><h5>${pw.name} ${rarTag(k)}</h5>
+      <span class="psum">${shortType(k)}${pw.cd ? ' · cd ' + pw.cd : ''}</span><span class="pchev" aria-hidden="true"></span>
+      <div class="pmore"><p>${pw.desc}</p>
+      <div class="meta">${typeLabel(k)}${pw.cd ? ` · cooldown ${pw.cd}` : ''}${users.length ? ` · ${users.join(', ')}'s power` : ''}</div></div></div>`; }).join('');
   $('#changelog').innerHTML = CHANGELOG.map((c, i) => `<div class="cl${i === 0 ? ' latest' : ''}"><div class="cl-head"><code>v${c.v}</code><b>${c.title}</b><span>${c.date}</span>${i === 0 ? '<em>current</em>' : ''}</div>
       <ul>${c.items.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
   $('#verTag').textContent = 'v' + VERSION; $('#creditsVer').textContent = 'v' + VERSION + ' · updates';
@@ -5467,6 +5620,7 @@ function buildMenu() {
     const key = seg.dataset.key; let v = b.dataset.v;
     S[key] = v;
     saveSettings(); syncMenu();
+    if (key === 'rarity') { buildMenu(); syncMenu(); if (G.pos) renderPowerBar(); }
     if (key === 'pieces') { refreshPieceImages(); renderCards(); renderMoves(); }
     if (key === 'theme') { G.theme = v === 'random' ? randomTheme() : THEMES[v]; applyTheme(); }
     if (key === 'scene' || key === 'ambience') applyScene();
@@ -5599,14 +5753,14 @@ function campaignResult(outcome) {
 }
 function offerReward(then) {
   const pool = Object.keys(POWERS).filter(k => !CAMP.kit.includes(k));
-  const pick = []; while (pick.length < 3 && pool.length) pick.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  const pick = drawWeighted(pool, 3, k => RARITY[rarityOf(k)].w);
   if (!pick.length) { CAMP.rewardDue = false; saveCamp(); then(); return; }
   const first = !CAMP.kit.length && CAMP.stage === 0;
   $('#rwTitle').textContent = first ? 'Choose your starting power' : `Stage ${CAMP.stage} cleared!`;
   $('#rwSub').textContent = first ? 'Every run starts with one power. Pick the one you want to build around; more come every 3 wins.'
     : 'Choose a power for your kit. You keep it for the rest of the campaign.';
   $('#rwCards').innerHTML = pick.map(k => { const pw = POWERS[k];
-    return `<button class="rw" data-rw="${k}" style="--pc:${pw.color}"><div class="pic"><svg><use href="#${pw.icon}"/></svg></div><h5>${pw.name}</h5><p>${pw.desc}</p><small>${typeLabel(k)}${pw.cd ? ' · cooldown ' + pw.cd : ''}</small></button>`; }).join('');
+    return `<button class="rw${rarCls(k)}" data-rw="${k}" style="--pc:${pw.color}">${rarTag(k)}<div class="pic"><svg><use href="#${pw.icon}"/></svg></div><h5>${pw.name}</h5><p>${pw.desc}</p><small>${typeLabel(k)}${pw.cd ? ' · cooldown ' + pw.cd : ''}</small></button>`; }).join('');
   $('#rwCards').onclick = e => { const b = e.target.closest('.rw'); if (!b) return;
     CAMP.kit.push(b.dataset.rw); CAMP.rewardDue = false; saveCamp(); Sound.play('flick'); setTimeout(() => Sound.play('fanfare'), 80);
     $('#rewardOv').classList.remove('on'); then(); };
@@ -5620,8 +5774,8 @@ const ADV_PRICE = { P: 10, N: 30, B: 30, R: 50, Q: 100 };
 const ADV_STEP = { P: 0, N: 10, B: 10, R: 15, Q: 50 };
 const advPrice = t => ADV_PRICE[t] + ADV_STEP[t] * ADV.roster.filter(r => r.t === t).length;
 const ADV_TYPE = { P, N, B, R, Q };
-const ADV_COST = { double: 120, haste: 50, swap: 60, leap: 55, boom: 80, reinf: 45, sac: 30, shield: 50, freeze: 55, rush: 35, bstep: 30, retreat: 35,
-  transform: 50, blink: 45, escape: 45, rally: 40, smite: 50, demote: 65, gust: 40, royal: 45, phalanx: 30, cavalry: 35, rewind: 70 };
+const ADV_COST = { double: 120, haste: 50, swap: 60, leap: 95, boom: 80, reinf: 45, sac: 30, shield: 50, freeze: 55, rush: 35, bstep: 30, retreat: 35,
+  transform: 50, blink: 45, escape: 45, rally: 40, smite: 50, demote: 65, gust: 40, magnet: 45, ascend: 110, royal: 45, phalanx: 30, cavalry: 35, rewind: 70 };
 // money-makers: each one pays for itself after a few battles
 const ECON = {
   piggy:    { name: 'Piggy Bank', color: '#e58fb1', cost: 45, desc: '+12 gold after every battle, win or lose. Pays for itself in 4 battles.' },
@@ -5720,8 +5874,7 @@ function advBattleFen() {
 function rollOffers() {
   const pool = Object.keys(ADV_COST).filter(k => !ADV.powers.includes(k)).map(k => 'p:' + k)
     .concat(Object.keys(ECON).filter(k => !ADV.econ.includes(k)).map(k => 'e:' + k));
-  const out = []; while (out.length < 4 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-  ADV.offers = out;
+  ADV.offers = drawWeighted(pool, 4, o => o.startsWith('p:') ? RARITY[rarityOf(o.slice(2))].w : 6);
 }
 const rerollCost = () => 10 + ADV.rerolls * 5;
 function gainAch(id) {
@@ -5753,8 +5906,8 @@ function renderCamp() {
   $('#advOffers').innerHTML = ADV.offers.length ? ADV.offers.map(o => {
     const [kind, k] = o.split(':'), it = kind === 'p' ? POWERS[k] : ECON[k], cost = kind === 'p' ? ADV_COST[k] : ECON[k].cost;
     const tag = kind === 'e' ? 'money-maker' : typeLabel(k) + (it.cd ? ` · cd ${it.cd}` : '');
-    return `<button class="offer${kind === 'e' ? ' econ' : ''}" title="${it.name}: ${it.desc}" data-offer="${o}" style="--pc:${it.color}" ${ADV.gold < cost ? 'disabled' : ''}>
-      <div class="pic"><svg><use href="#${kind === 'p' ? it.icon : 'i-coin'}"/></svg></div><div class="ot"><b>${it.name}</b><small>${tag}</small><p>${it.desc}</p></div><span class="price">${cost}</span></button>`; }).join('')
+    return `<button class="offer${kind === 'e' ? ' econ' : rarCls(k)}" title="${it.name}: ${it.desc}" data-offer="${o}" style="--pc:${it.color}" ${ADV.gold < cost ? 'disabled' : ''}>
+      <div class="pic"><svg><use href="#${kind === 'p' ? it.icon : 'i-coin'}"/></svg></div><div class="ot"><b>${it.name}</b><small>${kind === 'p' ? rarTag(k) : ''}${tag}</small><p>${it.desc}</p></div><span class="price">${cost}</span></button>`; }).join('')
     : '<div class="empty">Sold out. Reroll for new stock.</div>';
   $('#rerollCost').textContent = rerollCost();
   $('#advReroll').disabled = ADV.gold < rerollCost();
@@ -5890,9 +6043,32 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 let installEvt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installWrap').hidden = false; });
 window.addEventListener('appinstalled', () => { installEvt = null; $('#installWrap').hidden = true; toast('Chess II is installed. Find the knight icon on your home screen', 2600); });
+// v4.13: one clear "Get the app" place (Board tab, a banner on phones, the footer link)
+const APK_URL = 'https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk';
+const IN_APP = /Chess2Android/.test(navigator.userAgent), IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const AS_APP = (() => { try { return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || !!navigator.standalone; } catch (e) { return false; } })();
+function getApp() {
+  // its own sheet on top of everything (the menu included)
+  let ov = $('#appSheet');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'appSheet'; ov.className = 'app-sheet'; document.body.appendChild(ov);
+    ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) ov.classList.remove('on'); }); }
+  const chrome = installEvt ? '<button class="as-btn alt" id="asChrome">Install from Chrome instead (no download)</button>' : '';
+  ov.innerHTML = IS_IOS
+    ? `<div class="as-card"><h3>📱 Chess II on iPhone / iPad</h3><p>Open this page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>. You get an app icon, full screen, and it works offline.</p><button class="as-btn" data-close>Got it</button></div>`
+    : `<div class="as-card"><h3>📱 Chess II for Android</h3><ol><li>Tap <b>Download</b> below.</li><li>Open <b>Chess-II-Android.apk</b> from your downloads.</li><li>If Android asks, allow installs from your browser, then tap <b>Install</b>.</li></ol>
+       <a class="as-btn" href="${APK_URL}">⬇ Download the Android app</a>${chrome}<button class="as-btn ghost" data-close>Not now</button>
+       <small>The app always runs the newest version of the game, so it updates itself.</small></div>`;
+  const c = $('#asChrome'); if (c) c.onclick = async () => { installEvt.prompt(); try { await installEvt.userChoice; } catch (err) {} installEvt = null; ov.classList.remove('on'); };
+  requestAnimationFrame(() => ov.classList.add('on'));
+}
+{ const showBanner = !IN_APP && !AS_APP && /Android/.test(navigator.userAgent) && S.appBanner !== 'off';
+  $('#getAppBanner').hidden = !showBanner;
+  document.addEventListener('click', e => { const b = e.target.closest('[data-getapp]'); if (!b) return; e.preventDefault();
+    if (b.id === 'getAppBanner') { S.appBanner = 'off'; saveSettings(); b.hidden = true; } getApp(); });
+  if (IN_APP || AS_APP) $$('.app-row').forEach(r => r.hidden = true); }
 $('#creditsInstall').onclick = async e => {
   e.preventDefault();
-  if (!installEvt) { toast('Open this page in Chrome on Android, then menu ⋮ → Install app', 2600); return; }
+  if (!installEvt) { getApp(); return; }
   installEvt.prompt(); try { await installEvt.userChoice; } catch (err) {} installEvt = null; $('#installWrap').hidden = true;
 };
 
@@ -5915,7 +6091,7 @@ if (STANDALONE) {
 function powerRow(k) {
   const p = POWERS[k]; if (!p) return '';
   const tag = isRelic(k) ? 'always on' : p.type === 'instant' ? `instant · cooldown ${p.cd}` : `${E.Position.isFree(k) ? 'free action' : 'uses your turn'} · cooldown ${p.cd}`;
-  return `<div class="help-row"><svg style="color:${p.color}"><use href="#${p.icon}"/></svg><div><b>${p.name}</b><span class="tag">${tag}</span><small>${p.desc}</small></div></div>`;
+  return `<div class="help-row"><svg style="color:${p.color}"><use href="#${p.icon}"/></svg><div><b>${p.name}</b> ${rarTag(k)}<span class="tag">${tag}</span><small>${p.desc}</small></div></div>`;
 }
 function openHelp() {
   Sound.play('blip');
@@ -5956,7 +6132,7 @@ function dailySpec(n = dailyNo()) {
   const pick = arr => arr[Math.floor(rnd() * arr.length)];
   const foes = Object.values(CHARS).filter(c => c.id !== 'machine' && c.id !== 'keeper' && c.rating >= 900 && c.rating <= 1700).sort((x, y) => x.rating - y.rating);
   const foe = pick(foes);
-  const pool = Object.keys(POWERS).filter(k => !isRelic(k) && k !== foe.power && k !== 'rewind'), mine = [];   // the pool is frozen so past and present dailies never change
+  const pool = Object.keys(POWERS).filter(k => !isRelic(k) && k !== foe.power && k !== 'rewind' && !DAILY_FROZEN_OUT.includes(k)), mine = [];   // the pool is frozen so past and present dailies never change
   while (mine.length < 2) { const k = pick(pool); if (!mine.includes(k)) mine.push(k); }
   const relics = Object.keys(POWERS).filter(isRelic); if (rnd() < 0.5) mine.push(pick(relics));
   return { n, foe: foe.id, side: rnd() < 0.5 ? WHITE : BLACK, powers: mine };
@@ -6608,7 +6784,7 @@ if (/[?&]daily\b/.test(location.search)) {
   setTimeout(() => { Sound.init(); dailyRun = true; $('#menu').classList.remove('on'); startGame(false); }, 300);
 } else if (S.seen !== VERSION) setTimeout(showNews, 350);
 // console helper for testing: __chess.loadFen('<fen>')
-window.__chess = { renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
+window.__chess = { drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
   pieceEls: () => pieceEls, loadFen(fen) {
   G.searchId++; G.pos = new E.Position(fen, G.pos.rules); G.startFen = fen; G.hist = []; G.legal = G.pos.legal(); G.over = false;
   G.view = null; G.premoves = []; G.openingName = ''; G.eval = null; G.evalHist = []; clearSelection(); replaceAllPieces(); renderAll({ instant: true }); requestEval();

@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+// version code = the CI run number, so every build installs over the last one
+def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+android {
+  namespace 'io.github.lazycodey314.chess2'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'io.github.lazycodey314.chess2'
+    minSdk 24
+    targetSdk 34
+    versionCode runNo
+    versionName (System.getenv('CHESS2_VERSION') ?: '1.0')
+  }
+  signingConfigs {
+    release { storeFile file('chess2.jks'); storePassword 'chess2-android'; keyAlias 'chess2'; keyPassword 'chess2-android' }
+  }
+  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
