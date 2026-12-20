@@ -1255,6 +1255,49 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
 /* v4.16: the secret last rung of the Campaign ladder */
 .rung.mystery { display: grid; place-items: center; }
 .rung.mystery .q { font: 900 20px/1 inherit; color: #e5383b; text-shadow: 0 0 8px rgba(229,56,59,.6); }
+
+/* ---------- v4.17: power bar that stands out, with an obvious READY state ---------- */
+.powerbar { margin: 8px 10px 4px; padding: 8px 8px 9px; border: 1px solid #46604c; border-radius: 13px;
+  background: linear-gradient(180deg, #16211a, #0f1712); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 8px 22px rgba(0,0,0,.4); }
+.pw-head { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #f2c14e; margin: 0 2px 6px; }
+.pw-head svg { width: 13px; height: 13px; fill: currentColor; }
+.pw { background: #223027; box-shadow: inset 0 0 0 1.5px #3c5243; }
+.pw .pn { color: #f1f5ef; }
+.pw.go { background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 42%, #18231c), color-mix(in srgb, var(--pc) 16%, #18231c));
+  box-shadow: inset 0 0 0 2px var(--pc), 0 0 16px color-mix(in srgb, var(--pc) 60%, transparent); animation: pwbreathe 2.4s ease-in-out infinite; }
+.pw.go .ic { box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 0 12px var(--pc); }
+.pw.go::before { content: 'READY'; position: absolute; top: 4px; left: 5px; font-size: 8.5px; font-weight: 900; letter-spacing: .08em; line-height: 13px;
+  padding: 0 4px; border-radius: 4px; background: var(--pc); color: #0c120e; text-shadow: none; }
+.pw.go:hover { filter: brightness(1.12); }
+.pw.go.rar-legendary { box-shadow: inset 0 0 0 2px #f2c14e, 0 0 20px rgba(242,193,78,.6) !important; }
+.pw.cool { background: #141b16 !important; box-shadow: inset 0 0 0 1px #29342c !important; }
+.pw.cool .pn { opacity: .5; }
+.pw.cool .ic { filter: grayscale(1) brightness(.45) !important; }
+.pw:disabled:not(.cool):not(.passive) { opacity: .7; }
+.pw.armed { animation: none; background: color-mix(in srgb, var(--pc) 30%, #1b261f); box-shadow: inset 0 0 0 3px #fff, 0 0 22px var(--pc) !important; }
+@keyframes pwbreathe { 0%, 100% { box-shadow: inset 0 0 0 2px var(--pc), 0 0 8px color-mix(in srgb, var(--pc) 40%, transparent); }
+  50% { box-shadow: inset 0 0 0 2px var(--pc), 0 0 20px color-mix(in srgb, var(--pc) 75%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .pw.go { animation: none; } }
+@media (max-width: 700px) { .powerbar { margin: 6px 6px 2px; padding: 6px 6px 7px; } .pw-head { margin-bottom: 4px; font-size: 9.5px; } .pw.go::before { font-size: 7.5px; top: 2px; left: 3px; padding: 0 3px; line-height: 11px; } }
+
+/* ---------- v4.17: the first-time coach ---------- */
+#coachSpot { position: fixed; z-index: 9998; pointer-events: none; border-radius: 12px; border: 3px solid #f2c14e;
+  box-shadow: 0 0 0 4px rgba(242,193,78,.25), 0 0 26px rgba(242,193,78,.55); transition: all .25s ease; animation: coachpulse 1.4s ease-in-out infinite; }
+#coachSpot[hidden], #coach[hidden] { display: none; }
+@keyframes coachpulse { 50% { box-shadow: 0 0 0 9px rgba(242,193,78,.12), 0 0 34px rgba(242,193,78,.7); } }
+#coach { position: fixed; z-index: 9999; width: min(360px, calc(100vw - 20px)); background: #1b261f; color: #eef3ec; border: 1.5px solid #f2c14e;
+  border-radius: 14px; padding: 14px 15px 12px; box-shadow: 0 14px 40px rgba(0,0,0,.55); font-size: 14px; line-height: 1.45; transition: top .25s, left .25s; }
+#coach .co-step { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #f2c14e; margin-bottom: 4px; }
+#coach h4 { margin: 0 0 6px; font-size: 17px; }
+#coach p { margin: 0 0 6px; color: #d6dfd3; }
+#coach .co-wait { font-size: 12.5px; color: #f2c14e; font-weight: 700; margin-top: 4px; }
+#coach .co-btns { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+#coach .co-skip { background: none; border: none; color: #93a394; font-size: 12.5px; cursor: pointer; padding: 6px 2px; }
+#coach .co-next { background: #f2c14e; color: #15100a; border: none; border-radius: 9px; padding: 8px 16px; font-weight: 800; font-size: 14px; cursor: pointer; }
+#coach .co-next[hidden] { display: none; }
+#coach .pwchip { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px 1px 3px; border-radius: 7px; background: color-mix(in srgb, var(--pc) 30%, #1b261f); font-weight: 800; }
+#coach .pwchip svg { width: 14px; height: 14px; fill: #fff; background: var(--pc); border-radius: 4px; padding: 2px; }
+.rw .rw-easy { position: absolute; top: 8px; right: 8px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #0c120e; background: #8fd18f; padding: 1px 7px; border-radius: 999px; }
 </style>
 </head>
 <body>
@@ -2099,7 +2142,7 @@ function ENGINE() {
       else if (k === 'demote') { const t = b[m.a] & 7; b[m.a] = (them << 3) + (t === Q ? R : t === R ? B : t === B ? N : P); this.castle &= CASTLE_MASK[m.a]; }
       else if (k === 'gust') { const d = us === WHITE ? 8 : -8, pawnBack = them === WHITE ? 0 : 7; let to = m.a + d;
         const t2 = to + d; if (t2 >= 0 && t2 < 64 && !b[t2] && !((b[m.a] & 7) === P && (t2 >> 3) === pawnBack)) to = t2;   // blown up to 2 squares
-        b[to] = b[m.a]; b[m.a] = 0; if (this.frzSq === m.a) this.frzSq = to; this.castle &= CASTLE_MASK[m.a]; }
+        b[to] = b[m.a]; b[m.a] = 0; if (this.frzSq === m.a) this.frzSq = to; if (this.shSq === m.a) this.shSq = to; this.castle &= CASTLE_MASK[m.a]; }   // a shield blows along with its piece
       else if (k === 'ascend') { b[m.a] = (us << 3) + Q; }   // v4.13: an advanced pawn becomes a queen
       else if (k === 'magnet') { const to = m.a + (us === WHITE ? -8 : 8);   // v4.11: pull an enemy piece one square towards you
         b[to] = b[m.a]; b[m.a] = 0; if (this.frzSq === m.a) this.frzSq = to; this.castle &= CASTLE_MASK[m.a]; }
@@ -2161,7 +2204,8 @@ function ENGINE() {
       if (k === 'smite') return enemyOk(m.a) && (b[m.a] & 7) === P;
       if (k === 'demote') return enemyOk(m.a) && (b[m.a] & 7) !== P && (b[m.a] & 7) !== Q && !((b[m.a] & 7) === N && edge(m.a));   // v4.3: queens are immune
       if (k === 'gust') { const to = m.a + (us === WHITE ? 8 : -8);
-        return enemyOk(m.a) && onB(to) && !b[to] && !((b[m.a] & 7) === P && (to >> 3) === (them === WHITE ? 0 : 7)); }
+        const foe = onB(m.a) && b[m.a] && (b[m.a] >> 3) === them && ((b[m.a] & 7) !== K || lone(them));   // v4.17: the wind ignores shields
+        return foe && onB(to) && !b[to] && !((b[m.a] & 7) === P && (to >> 3) === (them === WHITE ? 0 : 7)); }
       if (k === 'ascend') { const rr = us === WHITE ? m.a >> 3 : 7 - (m.a >> 3);   // your 5th, 6th or 7th rank
         return own(m.a) && (b[m.a] & 7) === P && rr >= 4 && rr <= 6; }
       if (k === 'magnet') { const to = m.a + (us === WHITE ? -8 : 8), t = b[m.a] & 7;
@@ -3501,11 +3545,154 @@ const E = ENGINE();
 const { P, N, B, R, Q, K, WHITE, BLACK } = E;
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
+// ---------- v4.17: the first-time coach. Walks a new player through their first power on the real board, and through the Adventure camp.
+// Non-blocking: the board stays playable; each step waits for the player to actually do the thing. Skippable; remembered per device.
+const Coach = (() => {
+  const KEY = 'chess2.tut.';
+  const done = id => { try { return localStorage.getItem(KEY + id) === '1'; } catch (e) { return true; } };
+  const finish = id => { try { localStorage.setItem(KEY + id, '1'); } catch (e) {} };
+  let card = null, spot = null, run = null;   // run: { id, steps, i, timer, raf }
+  function els() {
+    if (card) return;
+    spot = document.createElement('div'); spot.id = 'coachSpot'; spot.hidden = true;
+    card = document.createElement('div'); card.id = 'coach'; card.hidden = true; card.setAttribute('role', 'dialog'); card.setAttribute('aria-live', 'polite');
+    document.body.append(spot, card);
+  }
+  const rectOf = t => { const e = typeof t === 'function' ? t() : t ? $(t) : null; if (!e || !e.getClientRects().length) return null; return e.getBoundingClientRect(); };
+  // keep the ring on its target and the card next to it, off whatever the player has to tap
+  function place() {
+    if (!run) return;
+    const st = run.steps[run.i], tEl = typeof st.target === 'string' ? $(st.target) : null;
+    const cover = [...document.querySelectorAll('.overlay.on')].some(o => !(tEl && o.contains(tEl)));   // a dialog (resign? promotion? results) opened on top: step aside until it closes
+    if (cover) { spot.hidden = true; card.hidden = true; return; }
+    card.hidden = false;
+    const r = rectOf(st.target), avoid = st.avoid ? rectOf(st.avoid) : null, vw = innerWidth, vh = innerHeight, pad = 6;
+    if (r) { spot.hidden = false; Object.assign(spot.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' }); }
+    else spot.hidden = true;
+    const cw = card.offsetWidth, ch = card.offsetHeight, m = 12, keep = [r, avoid].filter(Boolean);
+    const hits = (x, y) => keep.some(k => x < k.right && x + cw > k.left && y < k.bottom && y + ch > k.top);
+    const clampX = x => Math.max(10, Math.min(vw - cw - 10, x)), clampY = y => Math.max(10, Math.min(vh - ch - 10, y));
+    let pos = null;
+    if (r) {
+      const cx = clampX(r.left + r.width / 2 - cw / 2), cy = clampY(r.top + r.height / 2 - ch / 2);
+      const tries = [[cx, r.bottom + m], [cx, r.top - ch - m], [r.right + m, cy], [r.left - cw - m, cy]];
+      for (const [x, y] of tries) if (x >= 10 && y >= 10 && x + cw <= vw - 10 && y + ch <= vh - 10 && !hits(x, y)) { pos = [x, y]; break; }
+    }
+    if (!pos) { const topFree = !keep.some(k => k.top < ch + 30); pos = [clampX(vw / 2 - cw / 2), topFree ? 10 : vh - ch - 10]; }
+    card.style.left = pos[0] + 'px'; card.style.top = pos[1] + 'px';
+  }
+  function show() {
+    const st = run.steps[run.i], n = run.steps.length;
+    const text = typeof st.text === 'function' ? st.text() : st.text;
+    card.innerHTML = `<div class="co-step">${run.label} · ${run.i + 1} of ${n}</div><h4>${st.title}</h4>${text}` +
+      (st.wait ? `<div class="co-wait">👉 ${st.wait}</div>` : '') +
+      `<div class="co-btns"><button class="co-skip" type="button">Skip guide</button><button class="co-next" type="button"${st.wait && !st.allowNext ? ' hidden' : ''}>${run.i === n - 1 ? 'Got it' : 'Next'}</button></div>`;
+    card.hidden = false;
+    card.querySelector('.co-skip').onclick = () => stop(true);
+    card.querySelector('.co-next').onclick = () => next();
+    const t = typeof st.target === 'function' ? st.target() : st.target ? $(st.target) : null;
+    if (t && st.scroll !== false) t.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    requestAnimationFrame(place);
+  }
+  function next() { if (!run) return; if (run.i >= run.steps.length - 1) return stop(true); run.i++; show(); }
+  function stop(completed) {
+    if (!run) return; const r = run; run = null;
+    clearInterval(r.timer); cancelAnimationFrame(r.raf); card.hidden = true; spot.hidden = true;
+    if (completed) finish(r.id);
+    renderPowerBar();
+  }
+  function start(id, label, steps) {
+    els(); if (run) stop(false);
+    run = { id, label, steps, i: 0 };
+    show();
+    const loop = () => { if (!run) return; place(); run.raf = requestAnimationFrame(loop); }; run.raf = requestAnimationFrame(loop);
+    // steps advance on their own when the player does what they ask
+    run.timer = setInterval(() => {
+      if (!run) return;
+      if (run.abort && run.abort()) return stop(false);
+      const st = run.steps[run.i];
+      if (st.back && st.back()) { run.i--; show(); return; }
+      if (st.until && st.until()) next();
+    }, 200);
+  }
+
+  // ---- in a game: your first power ----
+  const EFFECT = {
+    freeze: 'See the ice? That piece is <b>frozen</b>: it can\'t move on its next 2 turns. Freeze a piece that is about to attack you, or one that is defending.',
+    shield: 'See the bubble? That piece is <b>shielded</b>: nothing can capture it on your opponent\'s next 2 turns. Great for a piece that is under attack.',
+    smite: '<b>Zap!</b> That pawn is gone, and you did not have to move anything.',
+  };
+  function game() {
+    if (done('power') || run || G.over || G.mode !== 'bot' || G.net || !isPowers()) return;
+    const k = (G.myPowers || []).find(p => !isRelic(p) && p !== 'rewind'); if (!k) return;
+    const pw = POWERS[k], free = pw.type === 'free', btn = () => $(`#powerbar .pw[data-pw="${k}"]`);
+    const chip = `<span class="pwchip" style="--pc:${pw.color}"><svg><use href="#${pw.icon}"/></svg>${pw.name}</span>`;
+    const usedIt = () => G.hist.some(h => h.mover === G.player && h.move && h.move.power === k) || G.usedThisTurn === k || (G.cd[k] || 0) > 0;
+    const myTurn = () => !G.over && G.pos.turn === G.player && !G.thinking && !G.view;
+    const steps = [
+      { title: 'It\'s chess, with superpowers', target: '#board', scroll: false,
+        text: `<p>Everything you know about chess works here: tap or drag a piece, then tap where it goes.</p><p>The difference: you also have a <b>power</b>. In power games you win by <b>capturing the king</b> (checkmate works too).</p>` },
+      { title: 'This is your power', target: btn,
+        text: `<p>${chip} ${pw.desc}</p><p>When it glows and says <b>READY</b>, you can use it. ${free ? 'It is a <b>free action</b>: you still make your normal move afterwards.' : 'Using it <b>takes your turn</b>, like a move.'}</p>`,
+        wait: 'Tap the glowing button to try it now', allowNext: true,
+        until: () => (G.arm && G.arm.kind === k) || usedIt() },
+      { title: 'Pick a target', target: '#board', scroll: false,
+        text: () => `<p>${(BANNERS[k] || pw.desc).replace(/^[^:]+:\s*/, '').replace(/^./, c => c.toUpperCase())}.</p><p>The <b>highlighted squares</b> are where it can go. Changed your mind? Tap the power button again to cancel.</p>`,
+        wait: 'Tap one of the highlighted squares',
+        until: usedIt, back: () => !usedIt() && !(G.arm && G.arm.kind === k) },
+      { title: 'Power used!', target: '#board', scroll: false,
+        text: () => `<p>${EFFECT[k] || pw.desc}</p>${free && !(G.cd[k] > 0) ? '<p>That was free, so now <b>make your normal move</b>.</p>' : '<p>That used your turn. Now your opponent replies.</p>'}`,
+        wait: free ? 'Make your move to continue' : null, allowNext: !free,
+        until: () => free && (G.cd[k] || 0) > 0 && myTurn() },
+      { title: 'Now it recharges', target: btn,
+        text: () => `<p>The number on the button counts down by one after each of your turns. At 0 it lights up and says <b>READY</b> again${pw.cd ? ` (this one takes ${pw.cd} turns)` : ''}.</p>` +
+          ((G.botPowers || []).length ? `<p>Your opponent has powers too: they're shown next to their name in the bar, grey while recharging.</p>` : '') +
+          `<p>Forgot what a power does? Press <b>?</b> beside the board any time.</p>` },
+    ];
+    run && stop(false);
+    start('power', 'Power guide', steps);
+    run.abort = () => G.over;
+  }
+  // wait until the board is clear of intros, then start
+  function gameSoon() {
+    if (done('power')) return;
+    let tries = 0; const t = setInterval(() => {
+      if (G.over || ++tries > 600) return clearInterval(t);   // keeps waiting while intros or other cards are open
+      if ($('.overlay.on')) return;
+      if (!G.over && G.pos.turn === G.player && !G.thinking) { clearInterval(t); game(); }
+    }, 300);
+  }
+
+  // ---- Adventure camp: three quick pointers ----
+  function camp() {
+    if (done('camp') || run || !$('#advOv').classList.contains('on')) return;
+    start('camp', 'Adventure guide', [
+      { title: 'Build an army from nothing', target: '#shopPieces',
+        text: '<p>You start with just a king and some gold. <b>Buy pieces</b> here; they cost more the more you own of one kind.</p>' },
+      { title: 'Powers and money-makers', target: '#advOffers',
+        text: '<p>The stall sells <b>powers</b> (they work just like in Campaign: a button under the board in battle) and <b>money-makers</b> that pay you after every fight.</p>' },
+      { title: 'Place your army', target: '#advBoard',
+        text: '<p>Tap a piece in your tray, then tap a square on your side of the board. Only <b>placed</b> pieces fight. Tap a placed piece to pick it up again.</p>' },
+      { title: 'Ready? Fight!', target: '#advFight',
+        text: '<p>Win to earn gold, lose and it costs a life. You have 3. Good luck!</p>' },
+    ]);
+    run.abort = () => !$('#advOv').classList.contains('on');
+  }
+  return { done, active: () => !!run, game: gameSoon, camp, stop, reset: () => { try { ['power', 'camp'].forEach(id => localStorage.removeItem(KEY + id)); } catch (e) {} } };
+})();
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '4.16';
+const VERSION = '4.17';
 const CHANGELOG = [
+  { v: '4.17', date: '20 Dec 2026', title: 'Learn your first power', items: [
+    'New players get a short guide in their first power game: it points at the board, your power button, the squares it can target, what it just did, and the cooldown. It waits for you to try each step, pauses the clock while it talks, and can be skipped',
+    'Your very first Campaign run offers three easy powers to start with (Freeze, Shield, Lightning), with Freeze recommended',
+    'First visit to the Adventure camp: four quick pointers (shop, stall, placing your army, Fight)',
+    'Gust can now blow back a shielded piece. The shield travels with it, so the piece still can\'t be taken until the shield runs out',
+    'Boss fights (the Groundskeeper and the secret final boss) now play one theme that only builds: it grows more intense as the game goes on and stays at full power, instead of switching between winning and losing music',
+    'The power bar now stands out: its own panel with a "Your powers" label. A power you can use right now glows and says READY; one that is recharging is greyed out with the turns left on it',
+  ] },
   { v: '4.16', date: '20 Dec 2026', title: 'Kings that bite', items: [
     'Royal Leap: your king can now capture where it lands: an enemy pawn, knight or bishop (not a rook, queen, king or shielded piece). Cooldown 6 → 8. Tested in bot matches: it now wins about 60% against no power, up from 50%, so it stays a Rare',
     'Cavalry: the one-square knight step can now capture too, even the enemy king. Bots see the new threat',
@@ -3691,7 +3878,7 @@ const POWERS = {
   rally:  { name: 'Rally', icon: 'i-rally', color: '#9ccc65', type: 'turn', cd: 6, desc: 'Every one of your pawns steps forward one square (if the square is empty; never onto the last rank).' },
   smite:  { name: 'Lightning', icon: 'i-smite', color: '#ffd54f', type: 'turn', cd: 7, desc: 'Strike an enemy pawn off the board.' },
   demote: { name: 'Demote', icon: 'i-demote', color: '#90a4ae', type: 'turn', cd: 20, desc: 'An enemy rook, bishop or knight drops one rank: rook → bishop → knight → pawn. Queens are immune.' },
-  gust:   { name: 'Gust', icon: 'i-gust', color: '#80deea', type: 'turn', cd: 4, desc: 'Blow an enemy piece (not the king) up to 2 squares back towards its own side.' },
+  gust:   { name: 'Gust', icon: 'i-gust', color: '#80deea', type: 'turn', cd: 4, desc: 'Blow an enemy piece (not the king) up to 2 squares back towards its own side. Works on shielded pieces too: the shield goes with them.' },
   magnet: { name: 'Magnet', icon: 'i-magnet', color: '#e0567f', type: 'turn', cd: 6, desc: 'Pull an enemy piece (not a pawn or the king) one square towards your side, onto an empty square. Drag a rook into a fork, a queen into range.' },
   ascend: { name: 'Ascend', icon: 'i-ascend', color: '#f0c419', type: 'turn', cd: 40, desc: 'One of your pawns that has crossed the middle (your 5th, 6th or 7th rank) becomes a queen. Legendary: long cooldown.' },
   royal:  { name: 'Royal Leap', icon: 'i-royal', color: '#f4b942', type: 'turn', cd: 8, desc: 'Your king jumps like a knight, and can capture an enemy pawn, knight or bishop where it lands.' },
@@ -4271,7 +4458,7 @@ const Music = (() => {
   }
   // normal play rotates three sections of the dragon theme; behind on the board → the driving minotaur theme (no sad music)
   // each opponent brings their own theme (calm while the game is level, tense when you are behind); the old battle loops are the fallback
-  let theme = null;
+  let theme = null, bossX = 0;   // bossX: how far the boss theme has built up (0 calm → 1 full); it only ever rises
   const keyFor = m => {
     if (theme && m === 'battle' && META[theme + '-calm']) return theme + '-calm';
     if (theme && m === 'losing' && META[theme + '-tense']) return theme + '-tense';
@@ -4289,6 +4476,7 @@ const Music = (() => {
     ensure(); if (!ctx) return; const my = ++swId;   // a newer request (say, Play pressed while the café loop renders) wins
     if (m !== 'menu') await loading;
     let key = keyFor(m), b = await load(key);
+    const layered = key === 'boss-calm' && await load('boss-tense');
     if (!b && m !== 'menu') { key = m === 'battle' ? BATTLE[battleIdx % 3] : m === 'losing' ? 'battle2' : m; b = await load(key); }
     if (!b || my !== swId) return;
     if (!wanted || S.music !== 'on') return;
@@ -4296,12 +4484,22 @@ const Music = (() => {
     const at = cur ? nextBar(cur) : ctx.currentTime + 0.06;
     const beat = cur ? META[cur.key].barSec / (META[cur.key].beatsPerBar || 4) : 0.5;
     const src = ctx.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = 0; src.loopEnd = Math.min(META[key].loopSec, b.duration);
-    const g = ctx.createGain(); src.connect(g); g.connect(master);
+    const g = ctx.createGain(), cg = ctx.createGain(); src.connect(cg); cg.connect(g); g.connect(master);
+    let layer = null;   // boss: the tense version plays in sync underneath and is faded in as the game goes on
+    if (layered && my === swId) { const s2 = ctx.createBufferSource(); s2.buffer = layered; s2.loop = true; s2.loopEnd = Math.min(META['boss-tense'].loopSec, layered.duration);
+      const lg = ctx.createGain(); lg.gain.value = bossX; cg.gain.value = 1 - 0.75 * bossX; s2.connect(lg); lg.connect(g); s2.start(at); layer = { src: s2, g: lg }; }
     const fade = cur ? Math.max(0.35, beat) : 1.6;
     g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + fade);
     src.start(at);
     if (cur) { const o = cur; o.g.gain.setValueAtTime(o.g.gain.value, at); o.g.gain.linearRampToValueAtTime(0, at + fade); o.src.stop(at + fade + 0.05); }
-    cur = { src, g, key, t0: at }; mood = m; lastSwitch = performance.now(); pendingMood = null;
+    cur = { src: layer ? { stop: t => { src.stop(t); layer.src.stop(t); } } : src, g, cg, layer, key, t0: at }; mood = m; lastSwitch = performance.now(); pendingMood = null;
+  }
+  function bossLevel() {   // builds with the length of the game, full intensity by about move 25, then stays there
+    if (!cur || !cur.layer || !ctx) return;
+    const ply = G.hist ? G.hist.length : 0, x = Math.min(1, Math.max(bossX, (ply - 6) / 44));
+    if (x - bossX < 0.02 && x < 1) return;
+    if (x === bossX) return; bossX = x;
+    const t = ctx.currentTime; cur.layer.g.gain.setTargetAtTime(x, t, 2); cur.cg.gain.setTargetAtTime(1 - 0.75 * x, t, 2);
   }
   function want(m) {
     if (m === mood && cur) { pendingMood = null; return; }
@@ -4310,7 +4508,8 @@ const Music = (() => {
   }
   setInterval(() => {
     if (!cur || !wanted) return;
-    if (pendingMood && performance.now() - lastSwitch >= 6000 && !G.over) switchTo(pendingMood);
+    if (theme === 'boss') { if (!G.over) bossLevel(); }
+    else if (pendingMood && performance.now() - lastSwitch >= 6000 && !G.over) switchTo(pendingMood);
     // keep the battle music fresh: alternate the two battle loops every few repeats
     else if (mood === 'battle' && !theme && ctx && ctx.currentTime - cur.t0 > META[cur.key].loopSec * 3 - 1) { battleIdx++; switchTo('battle'); }
   }, 1000);
@@ -4323,23 +4522,27 @@ const Music = (() => {
   }
   return {
     get key() { return cur && cur.key; },
+    get boss() { return cur && cur.layer ? Math.round(bossX * 100) / 100 : null; },
     // the café loop, only while the main menu is open
     menu() { if (S.menuMusic === 'off') return; theme = null; wanted = true; pendingMood = null; ensure(); if (!cur || mood !== 'menu') switchTo('menu'); },
     // leaving the menu: the café fades out (a game starting hands over to the battle music by itself)
     stopMenu() { if (lastReq !== 'menu') return; swId++; wanted = false; lastReq = null; pendingMood = null;
       if (!cur || !ctx || mood !== 'menu') { mood = null; return; } const o = cur; cur = null; mood = null;
       o.g.gain.cancelScheduledValues(ctx.currentTime); o.g.gain.setValueAtTime(o.g.gain.value, ctx.currentTime); o.g.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2); o.src.stop(ctx.currentTime + 1.3); },
-    start(t) { const changed = (t || null) !== theme; theme = t || null; wanted = true; pendingMood = null; ensure(); if (!cur || mood !== 'battle' || changed) switchTo('battle'); },
+    start(t) { const changed = (t || null) !== theme; theme = t || null; bossX = 0; wanted = true; pendingMood = null; ensure();
+      if (!changed && cur && cur.layer && ctx) { cur.layer.g.gain.setTargetAtTime(0, ctx.currentTime, 1.5); cur.cg.gain.setTargetAtTime(1, ctx.currentTime, 1.5); }   // rematch: same track, back to calm
+      if (!cur || mood !== 'battle' || changed) switchTo('battle'); },
     // +2 or better → winning, −2 or worse → losing, otherwise battle (with a little hysteresis)
     onEval(cp) {
       if (G.over || !wanted) return;
+      if (theme === 'boss') return bossLevel();   // the boss fight is one track: no switching between winning and losing music
       let m = mood === 'winning' ? (cp >= 150 ? 'winning' : 'battle') : mood === 'losing' ? (cp <= -150 ? 'losing' : 'battle') : 'battle';
       if (cp >= 200) m = 'winning'; else if (cp <= -200) m = 'losing';
       want(m);
     },
     stinger,
     gameOver(outcome) {
-      if (outcome === 'win') { stinger('win'); switchTo('winning'); return; }
+      if (outcome === 'win') { stinger('win'); if (theme !== 'boss') switchTo('winning'); return; }
       // a loss or draw: the music simply fades away, nothing sad
       pendingMood = null; wanted = false;
       if (cur && ctx) { const o = cur; cur = null; o.g.gain.cancelScheduledValues(ctx.currentTime); o.g.gain.setValueAtTime(o.g.gain.value, ctx.currentTime); o.g.gain.linearRampToValueAtTime(0, ctx.currentTime + 3); o.src.stop(ctx.currentTime + 3.1); }
@@ -4968,7 +5171,8 @@ function renderPowerBar() {
     const pw = POWERS[k], relic = isRelic(k), cd = G.cd[k] || 0;
     const armed = (G.arm && G.arm.kind === k) || (G.double > 0 && G.usedThisTurn === k);
     const ok = canUsePower(k) || armed, ready = prevCd[k] > 0 && cd === 0;
-    const cls = ['pw' + rarCls(k), relic ? 'passive' : '', cd ? 'cool' : '', armed ? 'armed' : '', ready ? 'ready' : '', pw.type === 'free' ? 'free' : ''].join(' ');
+    const go = !relic && !armed && canUsePower(k);   // usable right now: it glows and says READY
+    const cls = ['pw' + rarCls(k), relic ? 'passive' : '', cd ? 'cool' : '', armed ? 'armed' : '', ready ? 'ready' : '', go ? 'go' : '', pw.type === 'free' ? 'free' : ''].join(' ');
     const tip = `${pw.name}: ${pw.desc}${pw.cd ? ` Cooldown: ${pw.cd} turns.` : ''}${cd ? ` Ready in ${cd} turn${cd > 1 ? 's' : ''}.` : ''}`;
     return `<button class="${cls}" data-pw="${k}" style="--pc:${pw.color};--cdp:${pw.cd ? cd / pw.cd * 100 : 0}%" data-cd="${cd || ''}"${!ok && !relic ? ' disabled' : ''} title="${tip}">` +
       `<span class="ic"><svg><use href="#${pw.icon}"/></svg></span><span class="pn">${pw.name}</span>${relic ? '<em>relic</em>' : pw.type === 'free' ? '<em>free</em>' : pw.type === 'instant' ? '<em>undo</em>' : ''}</button>`;
@@ -4979,7 +5183,7 @@ function renderPowerBar() {
   }).join('');
   if (Object.keys(G.cd).some(k => prevCd[k] > 0 && !G.cd[k])) Sound.play('ready');
   prevCd = { ...G.cd };
-  bar.innerHTML = `<div class="pw-mine">${mine || '<span class="none">No powers this game</span>'}</div>` +
+  bar.innerHTML = `<div class="pw-head"><svg><use href="#i-double"/></svg>Your powers</div><div class="pw-mine">${mine || '<span class="none">No powers this game</span>'}</div>` +
     (theirs ? `<div class="pw-theirs"><span class="lab">${botChar().name}</span>${theirs}</div>` : '');
 }
 // Powers tab: tap a card to open its details (phones show slim rows)
@@ -5452,7 +5656,7 @@ function endGame(result, reason) {
 // ---------- clocks ----------
 function tickClock() {
   const now = performance.now();
-  if (!G.clockOn || G.over || G.hist.length < 2) { G.lastTick = now; return; }
+  if (!G.clockOn || G.over || G.hist.length < 2 || Coach.active()) { G.lastTick = now; return; }   // the tutorial pauses the clock
   const side = G.pos.turn;
   G.clocks[side] -= now - G.lastTick; G.lastTick = now;
   if (G.clocks[side] <= (G.net && side !== G.player ? -2000 : 0)) {   // online: give the opponent's last message time to arrive
@@ -5981,14 +6185,16 @@ function campaignResult(outcome) {
 }
 function offerReward(then) {
   const pool = Object.keys(POWERS).filter(k => !CAMP.kit.includes(k));
-  const pick = drawWeighted(pool, 3, k => RARITY[rarityOf(k)].w);
+  const first = !CAMP.kit.length && CAMP.stage === 0, beginner = first && !Coach.done('power');
+  // a brand-new player starts with an easy-to-read power: three simple ones, Freeze recommended
+  const pick = beginner ? ['freeze', 'shield', 'smite'] : drawWeighted(pool, 3, k => RARITY[rarityOf(k)].w);
   if (!pick.length) { CAMP.rewardDue = false; saveCamp(); then(); return; }
-  const first = !CAMP.kit.length && CAMP.stage === 0;
   $('#rwTitle').textContent = first ? 'Choose your starting power' : `Stage ${CAMP.stage} cleared!`;
-  $('#rwSub').textContent = first ? 'Every run starts with one power. Pick the one you want to build around; more come every 3 wins.'
+  $('#rwSub').textContent = beginner ? 'New here? These three are the easiest to learn. Freeze is a great first pick: tap it, tap an enemy piece, and that piece is stuck for 2 turns. A quick guide shows you how in your first game.'
+    : first ? 'Every run starts with one power. Pick the one you want to build around; more come every 3 wins.'
     : 'Choose a power for your kit. You keep it for the rest of the campaign.';
   $('#rwCards').innerHTML = pick.map(k => { const pw = POWERS[k];
-    return `<button class="rw${rarCls(k)}" data-rw="${k}" style="--pc:${pw.color}">${rarTag(k)}<div class="pic"><svg><use href="#${pw.icon}"/></svg></div><h5>${pw.name}</h5><p>${pw.desc}</p><small>${typeLabel(k)}${pw.cd ? ' · cooldown ' + pw.cd : ''}</small></button>`; }).join('');
+    return `<button class="rw${rarCls(k)}" data-rw="${k}" style="--pc:${pw.color}">${rarTag(k)}${beginner && k === 'freeze' ? '<span class="rw-easy">Recommended</span>' : ''}<div class="pic"><svg><use href="#${pw.icon}"/></svg></div><h5>${pw.name}</h5><p>${pw.desc}</p><small>${typeLabel(k)}${pw.cd ? ' · cooldown ' + pw.cd : ''}</small></button>`; }).join('');
   $('#rwCards').onclick = e => { const b = e.target.closest('.rw'); if (!b) return;
     CAMP.kit.push(b.dataset.rw); CAMP.rewardDue = false; saveCamp(); Sound.play('flick'); setTimeout(() => Sound.play('fanfare'), 80);
     $('#rewardOv').classList.remove('on'); then(); };
@@ -6121,7 +6327,7 @@ function openCamp() {
   if (ADV.over) { ADV = ADV_NEW(); }
   if (!ADV.foe || !CHARS[ADV.foe]) advPickFoe();
   if (!ADV.offers) rollOffers();
-  saveAdv(); advSel = -1;
+  saveAdv(); advSel = -1; setTimeout(() => Coach.camp(), 450);
   $('#menu').classList.remove('on'); $('#endOv').classList.remove('on');
   renderCamp(); $('#advOv').classList.add('on');
 }
@@ -6598,6 +6804,7 @@ function startGame(rematch) {
     setTimeout(() => { if (sid === G.searchId && !G.over) toast('Tip: tap a power, then the piece or square it targets. Press ? for what every power does', 6000); }, (intro || 0) + 4200);
   }
   document.body.classList.toggle('boss-fight', isBoss());
+  if (G.mode === 'bot' && !G.net) Coach.game();   // first power game on this device: the guide
   if (G.mode === 'bot' && !(intro && isBoss())) setTimeout(() => { if (sid === G.searchId && !G.hist.length) Chat.say('greet'); }, intro ? intro + 200 : 650);
   if (G.mode === 'bot' && G.pos.turn !== G.player) setTimeout(() => {
     if (sid === G.searchId && !G.over && G.mode === 'bot' && G.pos.turn !== G.player && !G.hist.length) botMove();
@@ -7034,7 +7241,7 @@ if (/[?&]daily\b/.test(location.search)) {
   setTimeout(() => { Sound.init(); dailyRun = true; $('#menu').classList.remove('on'); startGame(false); }, 300);
 } else if (S.seen !== VERSION) setTimeout(showNews, 350);
 // console helper for testing: __chess.loadFen('<fen>')
-window.__chess = { drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
+window.__chess = { drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
   pieceEls: () => pieceEls, loadFen(fen) {
   G.searchId++; G.pos = new E.Position(fen, G.pos.rules); G.startFen = fen; G.hist = []; G.legal = G.pos.legal(); G.over = false;
   G.view = null; G.premoves = []; G.openingName = ''; G.eval = null; G.evalHist = []; clearSelection(); replaceAllPieces(); renderAll({ instant: true }); requestEval();
