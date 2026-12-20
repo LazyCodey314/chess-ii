@@ -31,7 +31,7 @@
   header.top .wrap { display: flex; align-items: center; gap: 14px; height: 58px; }
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -.3px; }
   .logo img { width: 32px; height: 32px; border-radius: 8px; }
-  nav.links { margin-left: auto; display: flex; gap: 18px; font-size: 14.5px; }
+  nav.links { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 14.5px; line-height: 1; }
   nav.links a { color: var(--muted); text-decoration: none; } nav.links a:hover { color: var(--text); }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 800; font-size: 16.5px; text-decoration: none; border: 0; cursor: pointer; transition: transform .12s, box-shadow .12s; }
   .btn:hover { transform: translateY(-1px); }
@@ -84,6 +84,48 @@
   @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .lead { font-size: 17px; } }
   .btn.android { background: #3fae5a; color: #fff; border-color: #3fae5a; }
   .btn.android:hover { background: #4cc46a; }
+  /* hero showcase: a small live board that loops through real powers */
+  .sc { margin: 0; transform: perspective(1400px) rotateY(-7deg) rotateX(3deg); }
+  .sc-frame { background: linear-gradient(180deg, #1e2a22, #17201a); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+  .sc-top { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; font-size: 14px; color: var(--text); font-weight: 700; }
+  .sc-who { display: flex; align-items: center; gap: 8px; } .sc-who small { color: var(--faint); font-weight: 600; }
+  .sc-av { font-style: normal; width: 28px; height: 28px; border-radius: 7px; background: #3a2a1d; display: grid; place-items: center; font-size: 17px; }
+  .sc-mode { font-size: 12.5px; color: var(--accent); background: rgba(217,164,65,.12); border: 1px solid rgba(217,164,65,.35); padding: 3px 9px; border-radius: 20px; }
+  .sc-board { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 4px #5a3b22, 0 0 0 5px #2a1c10; }
+  .sc-sqs { position: absolute; inset: 0; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); }
+  .sc-sqs i { background: #e8d3a8; } .sc-sqs i.d { background: #a06f42; }
+  .sc-pcs, .sc-fx { position: absolute; inset: 0; pointer-events: none; }
+  .sc-pc { position: absolute; width: 12.5%; height: 12.5%; background-size: 100%; background-repeat: no-repeat; will-change: transform, opacity; filter: drop-shadow(0 2px 1px rgba(0,0,0,.25)); }
+  .sc-sq { position: absolute; width: 12.5%; height: 12.5%; }
+  .sc-sel { box-shadow: inset 0 0 0 3px var(--c, #f5d76e); background: color-mix(in srgb, var(--c, #f5d76e) 30%, transparent); }
+  .sc-ice { background: linear-gradient(135deg, rgba(200,240,255,.75), rgba(120,200,255,.35)); box-shadow: inset 0 0 0 2px rgba(190,235,255,.95), inset 0 0 14px rgba(255,255,255,.8); }
+  .sc-ice::after { content: ''; position: absolute; right: 4%; top: 4%; width: 26%; height: 26%; background: #33a3d6; border-radius: 50%; box-shadow: 0 0 0 2px #fff; -webkit-mask: none; }
+  .sc-zone { background: radial-gradient(circle, rgba(255,120,60,.55), rgba(255,70,40,.25) 70%); box-shadow: inset 0 0 0 2px rgba(255,110,60,.9); animation: scpulse .45s ease-in-out infinite alternate; }
+  .sc-zone.core { background: radial-gradient(circle, rgba(255,230,120,.7), rgba(255,120,40,.4) 70%); }
+  @keyframes scpulse { to { opacity: .55; } }
+  .sc-scorch { background: radial-gradient(circle, rgba(20,10,5,.55), rgba(40,20,10,.25) 55%, transparent 72%); }
+  .sc-dot { display: grid; place-items: center; } .sc-dot::before { content: ''; width: 30%; height: 30%; border-radius: 50%; background: rgba(20,30,25,.28); }
+  .sc-tgt { box-shadow: inset 0 0 0 4px rgba(227,75,58,.85); border-radius: 50%; }
+  .sc-ring { position: absolute; width: 12.5%; height: 12.5%; border-radius: 50%; border: 3px solid var(--c, #fff); }
+  .sc-blast { position: absolute; width: 37.5%; height: 37.5%; border-radius: 50%; background: radial-gradient(circle, rgba(255,248,200,1), rgba(255,170,60,.85) 32%, rgba(255,70,20,.5) 55%, rgba(255,60,20,0) 72%); }
+  .sc-spark { position: absolute; width: 1.6%; height: 1.6%; border-radius: 50%; background: var(--c, #fff); box-shadow: 0 0 6px var(--c, #fff); }
+  .sc-bubble { border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(110,170,255,.95), inset 0 0 18px rgba(120,180,255,.8), 0 0 16px rgba(61,139,253,.7); background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), rgba(140,190,255,.18) 40%, rgba(61,139,253,.12) 70%); }
+  .sc-arrow { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sc-banner { position: absolute; left: 50%; bottom: 3.5%; transform: translate(-50%, 140%); display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; border-radius: 12px; background: rgba(18,24,20,.92); border: 1.5px solid var(--pc, #5bc0eb); box-shadow: 0 8px 24px rgba(0,0,0,.45), 0 0 18px color-mix(in srgb, var(--pc, #5bc0eb) 45%, transparent); color: var(--text); white-space: nowrap; transition: transform .35s cubic-bezier(.2,1.4,.4,1), opacity .25s; opacity: 0; z-index: 3; }
+  .sc-banner.on { transform: translate(-50%, 0); opacity: 1; }
+  .sc-banner svg { width: 26px; height: 26px; color: var(--pc); flex: none; }
+  .sc-banner b { display: block; font-size: 15px; line-height: 1.15; } .sc-banner small { display: block; font-size: 12px; color: var(--muted); }
+  .sc-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+  .sc-bar button { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 4px 8px; border-radius: 10px; border: 1.5px solid #34443a; background: #223028; color: var(--text); font: 700 12px/1.1 inherit; cursor: default; transition: transform .15s, box-shadow .2s, border-color .2s, filter .3s; }
+  .sc-bar svg { width: 22px; height: 22px; color: var(--pc); }
+  .sc-bar button.arm { border-color: var(--pc); box-shadow: 0 0 0 2px var(--pc), 0 0 18px var(--pc); transform: translateY(-2px); }
+  .sc-bar button.cd { filter: grayscale(.85) brightness(.75); }
+  .sc-bar button i { position: absolute; inset: 0; display: grid; place-items: center; font: 900 17px/1 inherit; font-style: normal; color: #fff; text-shadow: 0 1px 3px #000; background: rgba(0,0,0,.35); opacity: 0; transition: opacity .3s; }
+  .sc-bar button.cd i { opacity: 1; }
+  .sc-frame.fade .sc-board, .sc-frame.fade .sc-bar { opacity: 0; transition: opacity .45s; }
+  .sc-board, .sc-bar { transition: opacity .45s; }
+  @media (max-width: 860px) { .sc { transform: none; } .sc-bar button { font-size: 11px; } }
+  @media (max-width: 420px) { .sc-frame { padding: 10px; } .sc-banner small { display: none; } .sc-bar { gap: 6px; } }
 </style>
 </head>
 <body>
@@ -96,7 +138,7 @@
   <div>
     <div class="kicker">A chess roguelike · free</div>
     <h1>Chess with <span>superpowers</span>.</h1>
-    <p class="lead">Freeze an enemy piece. Detonate a square. Move twice. Blink your king out of a mating net. Then climb a ladder of 20 park regulars and face the Groundskeeper.</p>
+    <p class="lead">Freeze an enemy piece. Blow up your own and take its neighbours with it. Move twice. Blink your king out of a mating net. Then climb a ladder of 20 park regulars and face the Groundskeeper.</p>
     <div class="ctas">
       <a class="btn primary" href="play/">▶ Play free in your browser</a>
       <a class="btn android" href="https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk">📱 Download for Android</a>
@@ -105,7 +147,27 @@
     </div>
     <div class="meta">No download, no account · PC, Android and iPhone · works offline once installed</div>
   </div>
-  <img class="shot" src="media/midgame.jpg" alt="Chess II game screen: a powers match against Chef Marco in the park" width="1280" height="720">
+  <figure class="sc" id="showcase" aria-label="Animated preview: powers being used on a Chess II board">
+    <div class="sc-frame">
+      <div class="sc-top"><span class="sc-who"><i class="sc-av">♚</i> Chef Marco <small>~1500</small></span><span class="sc-mode">⚡ Powers</span></div>
+      <div class="sc-board" id="scBoard">
+        <div class="sc-sqs"></div><div class="sc-fx"></div><div class="sc-pcs"></div>
+        <div class="sc-banner" id="scBanner"><svg><use href="#s-freeze"/></svg><span><b>Freeze</b><small>The queen can't move for 2 turns</small></span></div>
+      </div>
+      <div class="sc-bar" id="scBar">
+        <button tabindex="-1" data-p="freeze" style="--pc:#5bc0eb"><svg><use href="#s-freeze"/></svg>Freeze<i></i></button>
+        <button tabindex="-1" data-p="leap" style="--pc:#2fa3a0"><svg><use href="#s-leap"/></svg>Knight Leap<i></i></button>
+        <button tabindex="-1" data-p="boom" style="--pc:#e0533c"><svg><use href="#s-boom"/></svg>Detonate<i></i></button>
+        <button tabindex="-1" data-p="shield" style="--pc:#3d8bfd"><svg><use href="#s-shield"/></svg>Shield<i></i></button>
+      </div>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="s-freeze" viewBox="0 0 24 24"><path fill="currentColor" d="M11 1h2v4.2l2.6-2.6 1.4 1.4-4 4V11h2.9l4-4 1.4 1.4L18.8 11H23v2h-4.2l2.6 2.6-1.4 1.4-4-4H13v2.9l4 4-1.4 1.4-2.6-2.6V23h-2v-4.2l-2.6 2.6L7 20l4-4V13H8.1l-4 4-1.4-1.4L5.2 13H1v-2h4.2L2.6 8.4 4 7l4 4H11V8.1l-4-4L8.4 2.6 11 5.2z"/></symbol>
+      <symbol id="s-leap" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20c1-7 5-12 12-13V3l6 6-6 6v-4c-5 .3-9 3.5-12 9z"/></symbol>
+      <symbol id="s-boom" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l2.2 5.2L19.5 3l-1.8 5.8L23 10l-5 3 3 5.5-5.8-1.6L14 23l-2.6-5-4.6 3.4.6-5.7L1 14.5l5-2.8L2.5 6.6l5.7 1L9.5 2z"/></symbol>
+      <symbol id="s-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5z"/></symbol>
+    </svg>
+  </figure>
 </div></div>
 
 <section id="modes"><div class="wrap">
@@ -127,7 +189,7 @@
     <h2>23 powers. Each with a cooldown.</h2>
     <p class="sub">Click a power, then the board. Some use your turn, some are free actions, and relics are always on. Every power was balanced with simulated bot-versus-bot games.</p>
     <div class="powers">
-      <span class="pill"><b>Rewind</b> undo your last move</span><span class="pill"><b>Freeze</b> stop a piece for 2 turns</span><span class="pill"><b>Shield</b> make a piece uncapturable</span><span class="pill"><b>Detonate</b> blow up a square</span><span class="pill"><b>Double Move</b> one piece moves twice</span><span class="pill"><b>Swap</b> trade two pieces</span><span class="pill"><b>Knight Leap</b> any piece jumps</span><span class="pill"><b>Blink</b> teleport two squares</span><span class="pill"><b>Gust</b> push a piece away</span><span class="pill"><b>Demote</b> rook → bishop → knight</span><span class="pill"><b>Lightning</b> strike a pawn</span><span class="pill"><b>Royal Leap</b> king jumps like a knight</span><span class="pill"><b>Pawn Rush</b> relic</span><span class="pill"><b>Cavalry</b> relic</span><span class="pill">+ 9 more</span>
+      <span class="pill"><b>Rewind</b> undo your last move</span><span class="pill"><b>Freeze</b> stop a piece for 2 turns</span><span class="pill"><b>Shield</b> make a piece uncapturable</span><span class="pill"><b>Detonate</b> blow up a piece and its neighbours</span><span class="pill"><b>Double Move</b> one piece moves twice</span><span class="pill"><b>Swap</b> trade two pieces</span><span class="pill"><b>Knight Leap</b> any piece jumps</span><span class="pill"><b>Blink</b> teleport two squares</span><span class="pill"><b>Gust</b> push a piece away</span><span class="pill"><b>Demote</b> rook → bishop → knight</span><span class="pill"><b>Lightning</b> strike a pawn</span><span class="pill"><b>Royal Leap</b> king jumps like a knight</span><span class="pill"><b>Pawn Rush</b> relic</span><span class="pill"><b>Cavalry</b> relic</span><span class="pill">+ 9 more</span>
     </div>
   </div>
   <img class="shot" src="media/boss.jpg" alt="The Groundskeeper boss intro" width="1280" height="720" loading="lazy">
@@ -166,5 +228,139 @@
 
 <div class="sticky-play"><a class="btn primary" href="play/">▶ Play Chess II</a></div>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+<script>
+// Hero showcase: loops through four real powers on a small board. Pauses when off screen or in a background tab.
+(() => {
+  const root = document.getElementById('showcase'); if (!root) return;
+  const frame = root.querySelector('.sc-frame'), board = root.querySelector('.sc-board'), sqs = root.querySelector('.sc-sqs'),
+        fx = root.querySelector('.sc-fx'), pcs = root.querySelector('.sc-pcs'), banner = root.querySelector('#scBanner'),
+        btn = k => root.querySelector(`.sc-bar [data-p="${k}"]`);
+  const PIECES = 'play/pieces/cburnett/';
+  for (let i = 0; i < 64; i++) { const e = document.createElement('i'); if (((i >> 3) + (i & 7)) % 2) e.className = 'd'; sqs.appendChild(e); }
+  const START = { g1: 'wK', d1: 'wQ', f1: 'wR', c4: 'wB', e5: 'wN', a2: 'wP', b2: 'wP', c3: 'wP', d4: 'wP', f2: 'wP', g2: 'wP', h2: 'wP',
+                  g8: 'bK', d8: 'bQ', b6: 'bR', f8: 'bR', c8: 'bB', d7: 'bN', f6: 'bN', a7: 'bP', b7: 'bP', d6: 'bP', e6: 'bP', g7: 'bP', h7: 'bP' };
+  new Set(Object.values(START)).forEach(p => { const im = new Image(); im.src = PIECES + p + '.svg'; });
+  const pos = s => ({ x: (s.charCodeAt(0) - 97) * 12.5, y: (8 - +s[1]) * 12.5 });
+  const at = (el, s) => { const p = pos(s); el.style.left = p.x + '%'; el.style.top = p.y + '%'; return el; };
+  let P = {};
+  function setup() {
+    pcs.innerHTML = ''; fx.innerHTML = ''; P = {};
+    for (const [s, p] of Object.entries(START)) { const e = document.createElement('div'); e.className = 'sc-pc'; e.style.backgroundImage = `url(${PIECES}${p}.svg)`; pcs.appendChild(at(e, s)); P[s] = e; }
+    root.querySelectorAll('.sc-bar button').forEach(b => { b.className = ''; b.querySelector('i').textContent = ''; });
+    banner.classList.remove('on');
+  }
+  const mark = (cls, s, c) => { const e = document.createElement('div'); e.className = 'sc-sq ' + cls; if (c) e.style.setProperty('--c', c); fx.appendChild(at(e, s)); return e; };
+  const clear = sel => fx.querySelectorAll(sel).forEach(e => e.remove());
+  // ---- pause / resume
+  let visible = true, wake = null;
+  const gate = () => (visible && !document.hidden) ? null : new Promise(r => { wake = r; });
+  const resume = () => { if (visible && !document.hidden && wake) { const w = wake; wake = null; w(); } };
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; resume(); }, { threshold: 0.15 }).observe(root);
+  document.addEventListener('visibilitychange', resume);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const wait = async ms => { await sleep(ms); const g = gate(); if (g) await g; };
+  const anim = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'forwards', easing: 'ease-out' }, o)).finished.catch(() => {});
+  // ---- effects
+  function ring(s, c, big = 2.6, dur = 600) {
+    const e = document.createElement('div'); e.className = 'sc-ring'; e.style.setProperty('--c', c); fx.appendChild(at(e, s));
+    anim(e, [{ transform: 'scale(.3)', opacity: 1 }, { transform: `scale(${big})`, opacity: 0 }], { duration: dur }).then(() => e.remove());
+  }
+  function sparks(s, c, n = 12, reach = 18) {
+    const p = pos(s);
+    for (let i = 0; i < n; i++) {
+      const e = document.createElement('div'); e.className = 'sc-spark'; e.style.setProperty('--c', c);
+      e.style.left = (p.x + 5.45) + '%'; e.style.top = (p.y + 5.45) + '%'; fx.appendChild(e);
+      const a = (i / n) * Math.PI * 2 + Math.random() * .4, d = reach * (0.6 + Math.random() * 0.6);
+      anim(e, [{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d * 8}%, ${Math.sin(a) * d * 8}%) scale(.2)`, opacity: 0 }],
+           { duration: 500 + Math.random() * 300, easing: 'cubic-bezier(.1,.7,.3,1)' }).then(() => e.remove());
+    }
+  }
+  function tapBtn(k) { const b = btn(k); b.classList.add('arm'); anim(b, [{ transform: 'translateY(-2px) scale(.94)' }, { transform: 'translateY(-2px) scale(1)' }], { duration: 220, fill: 'none' }); }
+  function spend(k, cd) { const b = btn(k); b.classList.remove('arm'); b.classList.add('cd'); b.querySelector('i').textContent = cd; }
+  function say(k, title, sub) {
+    const b = btn(k); banner.style.setProperty('--pc', b.style.getPropertyValue('--pc'));
+    banner.querySelector('use').setAttribute('href', '#s-' + k); banner.querySelector('b').textContent = title; banner.querySelector('small').textContent = sub;
+    banner.classList.add('on');
+  }
+  const hush = () => banner.classList.remove('on');
+  function move(from, to) { const e = P[from]; delete P[from]; P[to] = e; at(e, to); }
+  function kill(s, kf, dur = 450) { const e = P[s]; if (!e) return; delete P[s]; anim(e, kf, { duration: dur }).then(() => e.remove()); }
+  // ---- scenes (every effect follows the game's real rules)
+  async function freeze() {
+    tapBtn('freeze'); await wait(500);
+    ring('d8', '#bfeaff'); say('freeze', 'Freeze', "The queen can't move for 2 turns");
+    const ice = mark('sc-ice', 'd8'); anim(ice, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 320, easing: 'cubic-bezier(.2,1.5,.4,1)' });
+    sparks('d8', '#d6f3ff', 12, 12);
+    anim(P.d8, [{ transform: 'rotate(0)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(5deg)' }, { transform: 'rotate(0)' }], { duration: 380, fill: 'none' });
+    spend('freeze', 16); await wait(1900); hush(); await wait(350);
+  }
+  async function leap() {
+    tapBtn('leap'); await wait(380);
+    mark('sc-sel', 'c4', '#2fa3a0');
+    ['a3', 'a5', 'd2', 'e3'].forEach(s => mark('sc-dot', s)); ['b6', 'd6'].forEach(s => mark('sc-tgt', s));
+    await wait(750); ring('b6', '#5fd6d2', 1.8, 400); clear('.sc-dot, .sc-tgt');
+    say('leap', 'Knight Leap', 'Your bishop jumps like a knight and takes the rook');
+    const b = P.c4; b.style.zIndex = 5;
+    const trail = setInterval(() => { const g = b.cloneNode(); g.style.transform = getComputedStyle(b).transform; g.style.zIndex = 4; pcs.appendChild(g);
+      anim(g, [{ opacity: .45 }, { opacity: 0 }], { duration: 380 }).then(() => g.remove()); }, 45);
+    const flight = anim(b, [{ transform: 'translate(0,0) scale(1)' }, { transform: 'translate(-50%,-165%) scale(1.4)', offset: .5 }, { transform: 'translate(-100%,-200%) scale(1)' }],
+                        { duration: 720, easing: 'cubic-bezier(.45,.05,.4,1)', fill: 'none' });
+    await sleep(600);
+    kill('b6', [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.5) rotate(25deg)', opacity: 0 }], 380);
+    await flight; clearInterval(trail);
+    move('c4', 'b6'); b.style.zIndex = '';
+    ring('b6', '#5fd6d2'); sparks('b6', '#7ff0ea', 14, 16);
+    clear('.sc-sel'); mark('sc-sel', 'c4', '#f5d76e').style.opacity = .55; mark('sc-sel', 'b6', '#f5d76e').style.opacity = .55;
+    spend('leap', 30); await wait(1700); hush(); await wait(350); clear('.sc-sel');
+  }
+  async function boom() {
+    tapBtn('boom'); await wait(380);
+    const around = ['d4', 'e4', 'f4', 'd5', 'f5', 'd6', 'e6', 'f6'];
+    mark('sc-zone core', 'e5'); around.forEach(s => mark('sc-zone', s));
+    await wait(850); ring('e5', '#ffb36b', 1.8, 380);
+    say('boom', 'Detonate', 'Your knight blows up, and every enemy next to it goes too');
+    await wait(260); clear('.sc-zone');
+    const p = pos('d4'); const bl = document.createElement('div'); bl.className = 'sc-blast'; bl.style.left = p.x + '%'; bl.style.top = (p.y - 25) + '%'; fx.appendChild(bl);
+    anim(bl, [{ transform: 'scale(.15)', opacity: 1 }, { transform: 'scale(1.15)', opacity: .95, offset: .35 }, { transform: 'scale(1.45)', opacity: 0 }], { duration: 750 }).then(() => bl.remove());
+    anim(board, [{ transform: 'translate(0,0)' }, { transform: 'translate(-1.2%,.8%)' }, { transform: 'translate(1%,-1%)' }, { transform: 'translate(-.6%,.4%)' }, { transform: 'translate(0,0)' }], { duration: 380, fill: 'none' });
+    const fly = (s, dx, dy, r) => kill(s, [{ transform: 'translate(0,0) rotate(0) scale(1)', opacity: 1 }, { transform: `translate(${dx}%,${dy}%) rotate(${r}deg) scale(.45)`, opacity: 0 }], 620);
+    fly('e5', 0, 0, 0); fly('d6', -90, -90, -160); fly('e6', 0, -120, 140); fly('f6', 90, -90, 200);
+    anim(P.d4, [{ transform: 'rotate(0)' }, { transform: 'rotate(8deg) translateY(-8%)' }, { transform: 'rotate(0)' }], { duration: 420, fill: 'none' });   // your own pawn is safe
+    sparks('e5', '#ffb347', 18, 26); ring('e5', '#ff8a3d', 3.4, 700);
+    ['e5', 'd6', 'e6', 'f6'].forEach(s => { const e = mark('sc-scorch', s); anim(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 }); });
+    spend('boom', 24); await wait(1800); hush(); await wait(350);
+  }
+  async function shield() {
+    tapBtn('shield'); await wait(450);
+    ring('b6', '#8fc0ff'); say('shield', 'Shield', "Your bishop can't be captured for 2 turns");
+    const bub = mark('sc-bubble', 'b6'); anim(bub, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 420 });
+    spend('shield', 11); await wait(800);
+    // black's pawn on a7 tries to take: the shield holds
+    const a = pos('a7'), t = pos('b6'), ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'sc-arrow'); svg.setAttribute('viewBox', '0 0 100 100');
+    svg.innerHTML = `<defs><marker id="scah" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 z" fill="#e34b3a"/></marker></defs>
+      <line x1="${a.x + 6.25}" y1="${a.y + 6.25}" x2="${t.x + 3.2}" y2="${t.y + 3.2}" stroke="#e34b3a" stroke-width="2.4" stroke-linecap="round" marker-end="url(#scah)" stroke-dasharray="20" stroke-dashoffset="20"/>`;
+    fx.appendChild(svg); const ln = svg.querySelector('line');
+    await anim(ln, [{ strokeDashoffset: 20 }, { strokeDashoffset: 0 }], { duration: 420 });
+    anim(P.a7, [{ transform: 'translate(0,0)' }, { transform: 'translate(30%,30%)', offset: .45 }, { transform: 'translate(0,0)' }], { duration: 520, easing: 'ease-in-out', fill: 'none' });
+    await sleep(240); ring('b6', '#8fc0ff', 1.9, 420);
+    anim(bub, [{ boxShadow: 'inset 0 0 0 3px #fff, 0 0 30px #8fc0ff' }, { boxShadow: 'inset 0 0 0 3px rgba(110,170,255,.95), inset 0 0 18px rgba(120,180,255,.8), 0 0 16px rgba(61,139,253,.7)' }], { duration: 500, fill: 'none' });
+    const x = document.createElement('div'); x.className = 'sc-sq'; x.textContent = '✕';
+    Object.assign(x.style, { display: 'grid', placeItems: 'center', color: '#fff', fontWeight: 900, fontSize: 'clamp(14px,3vw,26px)', textShadow: '0 0 6px #e34b3a, 0 1px 2px #000' });
+    fx.appendChild(at(x, 'b6')); anim(x, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.2)', opacity: 1, offset: .6 }, { transform: 'scale(1)', opacity: 1 }], { duration: 300 });
+    await wait(700); anim(svg, [{ opacity: 1 }, { opacity: 0 }], { duration: 400 }); anim(x, [{ opacity: 1 }, { opacity: 0 }], { duration: 400 });
+    await wait(1300); hush(); await wait(400);
+  }
+  setup();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { mark('sc-ice', 'd8'); btn('freeze').classList.add('cd'); btn('freeze').querySelector('i').textContent = 16; say('freeze', 'Freeze', "The queen can't move for 2 turns"); return; }
+  (async () => {
+    await wait(900);
+    for (;;) {
+      await freeze(); await leap(); await boom(); await shield();
+      frame.classList.add('fade'); await wait(520); setup(); frame.classList.remove('fade'); await wait(900);
+    }
+  })();
+})();
+</script>
 </body>
 </html>

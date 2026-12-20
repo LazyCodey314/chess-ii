@@ -1489,6 +1489,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
           <div class="row"><label>Music <em>follows the game: battle, winning (+2) or losing (−2)</em></label>
             <div class="sound-row"><button class="icon-btn" id="musToggle" title="Music on/off (M)"><svg><use href="#i-music"/></svg></button>
               <input type="range" class="slider" id="musVol" min="0" max="100"><span class="val" id="musVal"></span></div></div>
+          <div class="tg"><span>Café music in the menu<small>A calm jazz loop while the menu is open</small></span><div class="seg pills" data-key="menuMusic"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="row"><label>Sound effects</label>
             <div class="sound-row"><button class="icon-btn" id="sndToggle" title="Sound on/off"><svg><use href="#i-vol"/></svg></button>
               <input type="range" class="slider" id="vol" min="0" max="100"><span class="val" id="volVal"></span></div></div>
@@ -3467,8 +3468,13 @@ const $$ = s => document.querySelectorAll(s);
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '4.14';
+const VERSION = '4.15';
 const CHANGELOG = [
+  { v: '4.15', date: '20 Dec 2026', title: 'Café menu, softer clicks', items: [
+    'The menu now has its own music: a calm café-jazz loop (electric piano, upright bass, brushes) on the main menu only. Games keep their battle music: starting one hands over on the next bar line. Sound tab → Café music in the menu',
+    'Menu and settings clicks sound like a light knock on wood instead of a bubble pop',
+    'Rewind is now a Rare power (was Legendary), so Campaign rewards and the Adventure stall offer it more often. Its Adventure price drops from 70 to 50 gold',
+  ] },
   { v: '4.14', date: '20 Dec 2026', title: 'Adventure 1.0', items: [
     'Adventure is out of beta. Re-balanced to a medium difficulty with simulated runs: a strong player who times their powers well now clears the whole park about half the time, and every run still ends with the Groundskeeper-tier boss',
     'Each stage\'s challenger plays at a set strength (from ~400 up to ~1750 for the final boss); their army keeps pace with yours a little more gently, and a second enemy queen only shows up from stage 7',
@@ -3595,7 +3601,7 @@ const CHANGELOG = [
 const DEFAULTS = { mode: 'bot', side: 'random', rating: 1000, char: 'mo', variant: 'campaign', base: '5', inc: '0', cMin: 10,
   pieces: 'cburnett', theme: 'parkstone', sound: 'on', volume: 70, anim: 'normal', input: 'both', boardSize: 0,
   evalBar: 'off', music: 'on', musicVol: 35, showDests: 'on', showLast: 'on', coords: 'rim', premove: 'on', autoQueen: 'off',
-  confirmResign: 'on', notation: 'figurine', voice: 'on', intro: 'on', chatBox: 'on', aiModel: 'gemini-3.1-flash-lite', aiTalk: 'normal', myPower: 'double', botPowers: 'on', devMode: 'off', rarity: 'on', scene: 'dusk', ambience: 'on', seen: '' };
+  confirmResign: 'on', notation: 'figurine', voice: 'on', intro: 'on', chatBox: 'on', aiModel: 'gemini-3.1-flash-lite', aiTalk: 'normal', myPower: 'double', botPowers: 'on', devMode: 'off', rarity: 'on', scene: 'dusk', ambience: 'on', menuMusic: 'on', seen: '' };
 let S = { ...DEFAULTS };
 try { Object.assign(S, JSON.parse(localStorage.getItem('chess2.settings') || '{}')); } catch (e) {}
 if (!['off', 'fast', 'normal'].includes(S.anim)) S.anim = 'normal';
@@ -3657,9 +3663,9 @@ const DAILY_FROZEN_OUT = ['magnet', 'ascend'];
 // Turning rarity off (Powers tab) makes every power equally likely and drops the gold trim.
 const RARITY = { common: { name: 'Common', col: '#a9b4ae', w: 10 }, rare: { name: 'Rare', col: '#4aa3df', w: 6 },
   epic: { name: 'Epic', col: '#b47cf0', w: 3 }, legendary: { name: 'Legendary', col: '#f2c14e', w: 1 } };
-const RARITY_OF = { double: 'legendary', leap: 'legendary', boom: 'legendary', rewind: 'legendary', ascend: 'legendary',
+const RARITY_OF = { double: 'legendary', leap: 'legendary', boom: 'legendary', ascend: 'legendary',
   freeze: 'epic', swap: 'epic', blink: 'epic', demote: 'epic', haste: 'epic',
-  shield: 'rare', transform: 'rare', smite: 'rare', magnet: 'rare', royal: 'rare', sac: 'rare' };   // everything else is common
+  shield: 'rare', transform: 'rare', smite: 'rare', magnet: 'rare', royal: 'rare', sac: 'rare', rewind: 'rare' };   // everything else is common
 const rarityOf = k => RARITY_OF[k] || 'common';
 const rarityOn = () => S.rarity !== 'off';
 const rarCls = k => rarityOn() ? ' rar-' + rarityOf(k) : '';
@@ -3809,8 +3815,10 @@ const Sound = (() => {
         f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(1800, t + 0.35); f.frequency.exponentialRampToValueAtTime(500, t + 0.6);
         g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6, t + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
         s2.connect(f); f.connect(g); send(g); s2.start(t); s2.stop(t + 0.65); place(t + 0.3, 0.95, 0.6); break; }
-      case 'ui': tick(t, 2600, 0.012, 0.28, 'bandpass', 1.5); pop(t, 900, 1300, 0.03, 0.06); break;
-      case 'blip': pop(t, 900 * jit(0.08), 1300, 0.05, 0.12); pop(t + 0.06, 1200 * jit(0.08), 1500, 0.04, 0.08); break;
+      // a light knock on a small wooden block: two short body modes + a felt tap (no pitch sweep, so it doesn't 'bubble')
+      case 'ui': { const p = jit(0.03); mode(t, 610 * p, 0.045, 0.062); mode(t, 1390 * p, 0.022, 0.027); mode(t, 260 * p, 0.035, 0.027); tick(t, 3200 * p, 0.005, 0.08, 'bandpass', 1.3); break; }
+      // two soft marimba-like taps, rising
+      case 'blip': [[660, 0, 0.095], [880, 0.075, 0.075]].forEach(([f, dt, g]) => { const p = jit(0.02); mode(t + dt, f * p, 0.11, g); mode(t + dt, f * 3.93 * p, 0.03, g * 0.35); tick(t + dt, 2600 * p, 0.005, g * 0.9, 'bandpass', 1.4); }); break;
       case 'bossboom': mode(t, 38, 2.2, 1.3); mode(t, 55, 1.6, 0.9); tick(t, 400, 1.2, 1.1, 'lowpass', 0.4); tick(t + 0.02, 2600, 0.5, 0.5, 'bandpass', 0.6);
         [110, 104, 98].forEach((f, i) => chime(t + 0.4 + i * 0.5, f, 1.6, 0.16)); [55, 52, 49].forEach((f, i) => chime(t + 0.4 + i * 0.5, f, 2, 0.2)); break;
       case 'vs': mode(t, 55, 0.9, 0.9); tick(t, 1800, 0.35, 0.5, 'bandpass', 0.6); [196, 294, 392].forEach((f, i) => chime(t + 0.15 + i * 0.09, f, 0.7, 0.1)); break;
@@ -4070,7 +4078,129 @@ function stepEvalBar(now) {
 // Loops are decoded with Web Audio and repeat gaplessly; mood changes wait for the next bar line, then crossfade.
 const Music = (() => {
   const META = {"battle1": {"loopSec": 24.0, "barSec": 2.0, "beatsPerBar": 4}, "battle2": {"loopSec": 44.3084375, "barSec": 1.846185, "beatsPerBar": 4}, "winning": {"loopSec": 24.000541666666667, "barSec": 1.500034, "beatsPerBar": 3}, "battle1b": {"loopSec": 40.0, "barSec": 2.0, "beatsPerBar": 4}, "battle1c": {"loopSec": 28.0, "barSec": 2.0, "beatsPerBar": 4}, "stinger-good": {"durationSec": 2.6}, "stinger-win": {"durationSec": 3.4}, "garden-calm": {"loopSec": 27.69230769230769, "barSec": 2.3076923076923075, "beatsPerBar": 4}, "garden-tense": {"loopSec": 27.69230769230769, "barSec": 2.3076923076923075, "beatsPerBar": 4}, "market-calm": {"loopSec": 24.406779661016948, "barSec": 2.0338983050847457, "beatsPerBar": 4}, "market-tense": {"loopSec": 24.406779661016948, "barSec": 2.0338983050847457, "beatsPerBar": 4}, "noir-calm": {"loopSec": 30.0, "barSec": 2.5, "beatsPerBar": 4}, "noir-tense": {"loopSec": 30.0, "barSec": 2.5, "beatsPerBar": 4}, "dusk-calm": {"loopSec": 22.857142857142858, "barSec": 2.857142857142857, "beatsPerBar": 4}, "dusk-tense": {"loopSec": 22.857142857142858, "barSec": 2.857142857142857, "beatsPerBar": 4}, "night-calm": {"loopSec": 26.18181818181818, "barSec": 2.1818181818181817, "beatsPerBar": 4}, "night-tense": {"loopSec": 26.18181818181818, "barSec": 2.1818181818181817, "beatsPerBar": 4}, "machine-calm": {"loopSec": 29.09090909090909, "barSec": 1.8181818181818181, "beatsPerBar": 4}, "machine-tense": {"loopSec": 29.09090909090909, "barSec": 1.8181818181818181, "beatsPerBar": 4}, "boss-calm": {"loopSec": 26.666666666666668, "barSec": 3.3333333333333335, "beatsPerBar": 4}, "boss-tense": {"loopSec": 26.666666666666668, "barSec": 3.3333333333333335, "beatsPerBar": 4}, "boss-intro": {"durationSec": 4.0}, "garden-intro": {"durationSec": 2.2}};
-  let ctx = null, master = null, bufs = {}, loading = null, mood = null, cur = null, wanted = false;
+  let ctx = null, master = null, bufs = {}, loading = null, mood = null, cur = null, wanted = false, swId = 0, lastReq = null;
+  // ---- the menu's café loop: soft lounge jazz, synthesised once in the browser (nothing to download) ----
+  // Rhodes-style electric piano, upright bass, brushes, a vibraphone tune, a little vinyl crackle and the odd bird in the park.
+  // The synth runs in a worker (about a second), so the page never stutters.
+  const CAFE_BEAT = 60 / 88, CAFE_BARS = 16;
+  META.cafe = { loopSec: CAFE_BARS * 4 * CAFE_BEAT, barSec: 4 * CAFE_BEAT, beatsPerBar: 4 };
+  // Synthesises the café loop sample by sample (runs in a worker; must not touch anything outside itself).
+  // Every note is written modulo the loop length and the reverb runs over the loop twice, so the loop has no seam.
+  function cafeSynth(sr) {
+    const BPM = 88, BARS = 16, B = 60 / BPM, BAR = 4 * B, N = Math.round(BARS * BAR * sr), TAU = Math.PI * 2;
+    const TN = 4096, TAB = new Float32Array(TN + 1); for (let i = 0; i <= TN; i++) TAB[i] = Math.sin(i / TN * TAU);
+    const sn = ph => { ph -= Math.floor(ph); const x = ph * TN, i = x | 0; return TAB[i] + (TAB[i + 1] - TAB[i]) * (x - i); };   // ph in cycles
+    const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + rnd() * (b - a);
+    const ep = new Float32Array(N), vib = new Float32Array(N), bass = new Float32Array(N), dr = new Float32Array(N), amb = new Float32Array(N);
+    const at = t => Math.round(t * sr);
+    function epNote(t, m, dur, vel) {
+      const f = mtof(m), s0 = at(t), n = Math.min(at(dur + 1.2), at(4)), tau = 1.1 - (m - 52) * 0.012, dN = dur * sr;
+      for (let i = 0; i < n; i++) {
+        const tt = i / sr; let a = Math.min(1, i / (0.004 * sr)) * Math.exp(-tt / tau); if (i > dN) a *= Math.exp(-(i - dN) / (0.09 * sr));
+        if (a < 1e-4 && i > dN) break;
+        const I = 1.5 * vel * Math.exp(-tt / 0.17) + 0.15, ph = f * tt;
+        ep[(s0 + i) % N] += a * 0.1 * vel * (sn(ph + I * sn(ph) / TAU * 1.0) + 0.06 * Math.exp(-tt / 0.03) * sn(ph * 7));
+      }
+    }
+    function vibNote(t, m, dur, vel) {
+      const f = mtof(m), s0 = at(t), n = at(dur + 1.4), dN = (dur + 0.25) * sr;
+      for (let i = 0; i < n; i++) {
+        const tt = i / sr; let a = Math.min(1, i / (0.003 * sr)) * Math.exp(-tt / 0.9); if (i > dN) a *= Math.exp(-(i - dN) / (0.15 * sr));
+        if (a < 1e-4) break;
+        vib[(s0 + i) % N] += a * 0.13 * vel * (sn(f * tt) + 0.25 * Math.exp(-tt / 0.05) * sn(4 * f * tt));
+      }
+    }
+    function bassNote(t, m, dur, vel) {
+      const f = mtof(m), s0 = at(t), n = at(dur + 0.5), dN = dur * sr;
+      for (let i = 0; i < n; i++) {
+        const tt = i / sr; let a = Math.min(1, i / (0.007 * sr)) * Math.exp(-tt / 0.5); if (i > dN) a *= Math.exp(-(i - dN) / (0.05 * sr));
+        if (a < 1e-4) break; const ph = f * tt;
+        bass[(s0 + i) % N] += a * 0.42 * vel * (1.45 * sn(ph) - 0.08 * sn(3 * ph) + 0.25 * Math.exp(-tt / 0.04) * sn(2 * ph));
+      }
+    }
+    function kick(t, v) { const s0 = at(t), n = at(0.45); let ph = 0;
+      for (let i = 0; i < n; i++) { const tt = i / sr, f = 46 + 59 * Math.exp(-tt / 0.035); ph += f / sr; dr[(s0 + i) % N] += 0.3 * v * Math.min(1, i / (0.004 * sr)) * Math.exp(-tt / 0.09) * sn(ph); } }
+    // a noise burst through an RBJ biquad (band / high pass) with an envelope fn
+    function noiseHit(t, len, type, f0, q, envf, gain, buf) {
+      const s0 = at(t), n = at(len), w = TAU * f0 / sr, al = Math.sin(w) / (2 * q), cw = Math.cos(w);
+      let b0, b1, b2; const a0 = 1 + al, a1 = -2 * cw, a2 = 1 - al;
+      if (type === 'bp') { b0 = al; b1 = 0; b2 = -al; } else { b0 = (1 + cw) / 2; b1 = -(1 + cw); b2 = (1 + cw) / 2; }
+      let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+      for (let i = 0; i < n; i++) { const x = rnd() * 2 - 1, y = (b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0; x2 = x1; x1 = x; y2 = y1; y1 = y;
+        buf[(s0 + i) % N] += gain * envf(i / sr) * y; }
+    }
+    const tap = (t, v) => { noiseHit(t, 0.25, 'bp', 2300, 0.6, x => Math.min(1, x / 0.003) * Math.exp(-x / 0.04), 0.1 * v * 2.2, dr);
+      const s0 = at(t); for (let i = 0; i < at(0.15); i++) dr[(s0 + i) % N] += 0.05 * v * Math.exp(-i / sr / 0.03) * sn(185 * i / sr); };
+    const swish = (t, len, v) => noiseHit(t, len, 'bp', 4200, 0.5, x => x < len * 0.65 ? x / (len * 0.65) : Math.max(0, 1 - (x - len * 0.65) / (len * 0.35)), 0.028 * v * 2.4, dr);
+    const ride = (t, v) => noiseHit(t, 0.22, 'hp', 7200, 0.7, x => Math.min(1, x / 0.002) * Math.exp(-x / 0.05), 0.032 * v * 1.2, dr);
+    const CH = [[41, [57, 60, 64, 67]], [38, [53, 57, 60, 64]], [43, [58, 62, 65, 69]], [36, [52, 57, 58, 62]],
+                [45, [55, 60, 64, 69]], [38, [54, 60, 63, 69]], [43, [58, 62, 65, 69]], [36, [58, 62, 65, 67]]];
+    const COMP = [[[0, 1.6, 0.9], [1.67, 0.3, 0.6], [3, 0.8, 0.7]], [[0, 0.9, 0.85], [1.67, 1.2, 0.7], [3.67, 0.3, 0.55]]];
+    const MEL = [   // [bar, beat, length in beats, note]
+      [0, 1, .5, 69], [0, 1.67, .33, 72], [0, 2, 1.5, 76], [1, 0, .5, 74], [1, .67, .33, 72], [1, 1, 1, 69], [1, 2.5, 1, 65],
+      [2, 1, .5, 70], [2, 1.67, .33, 74], [2, 2, 1.5, 77], [3, 0, .5, 76], [3, .67, .33, 74], [3, 1, 1, 72], [3, 2, .5, 70], [3, 2.67, .33, 69], [3, 3, 1, 67],
+      [4, 0, 1.5, 72], [4, 2, .5, 71], [4, 2.67, .33, 72], [4, 3, 1, 76], [5, 0, 1, 78], [5, 1, .5, 75], [5, 1.67, .33, 74], [5, 2, 1.5, 72],
+      [6, 0, .5, 70], [6, .67, .33, 69], [6, 1, 1, 67], [6, 2, 1, 65], [6, 3, .5, 62], [7, 0, 2, 67],
+      [8, 0, .5, 72], [8, .67, .33, 76], [8, 1, 1, 79], [8, 2, 1.5, 76], [9, 0, .5, 77], [9, .67, .33, 76], [9, 1, 1, 74], [9, 2, .5, 72], [9, 2.67, .33, 69], [9, 3, 1, 72],
+      [10, 1, .5, 74], [10, 1.67, .33, 77], [10, 2, 1.5, 81], [11, 0, .5, 79], [11, .67, .33, 77], [11, 1, .5, 76], [11, 1.67, .33, 74], [11, 2, 1, 72], [11, 3, 1, 70],
+      [12, 0, 1, 69], [12, 1, .5, 72], [12, 1.67, .33, 76], [12, 2, 1.5, 79], [13, 0, .5, 78], [13, .67, .33, 75], [13, 1, 1, 72], [13, 2, 1, 69], [13, 3, .5, 66],
+      [14, 0, 1.5, 67], [14, 2, .5, 70], [14, 2.67, .33, 74], [14, 3, 1, 72], [15, 0, 1, 70], [15, 1, 2, 67]];
+    for (let b = 0; b < BARS; b++) {
+      const t0 = b * BAR, [root, voi] = CH[b % 8], next = CH[(b + 1) % 8][0];
+      for (const [bt, len, v] of COMP[b % 2]) voi.forEach((m, i) => epNote(t0 + bt * B + i * 0.012, m, len * B, v * rr(0.85, 1)));
+      bassNote(t0, root, 1.5 * B, 1); bassNote(t0 + 2 * B, root + 7 > 47 ? root - 5 : root + 7, 1.1 * B, 0.85);
+      if (b % 2) bassNote(t0 + 3.67 * B, next - 1, 0.3 * B, 0.7);
+      kick(t0, 0.8); if (b % 4 === 3) kick(t0 + 2.67 * B, 0.45);
+      tap(t0 + B, 0.9); tap(t0 + 3 * B, 1);
+      swish(t0, 1.8 * B, 1); swish(t0 + 2 * B, 1.8 * B, 0.9);
+      [0, 1, 1.67, 2, 3, 3.67].forEach(x => ride(t0 + x * B, x % 1 ? 0.6 : 1));
+    }
+    for (const [b, bt, len, m] of MEL) vibNote(b * BAR + bt * B, m, len * B, rr(0.8, 1));
+    // the park outside: soft vinyl crackle and a bird now and then
+    { let y = 0; const lp = 1 - Math.exp(-TAU * 4500 / sr); let imp = 0;
+      for (let i = 0; i < N; i++) { if (rnd() < 0.00035) imp = (rnd() * 2 - 1) * 0.5; imp *= 0.85; y += lp * (imp - y); amb[i] += 0.14 * y; } }
+    for (const [bar, f0] of [[2.6, 3100], [9.1, 3500], [13.4, 2900]]) for (let k = 0; k < 3; k++) {
+      const s0 = at(bar * BAR + k * 0.13), f = f0 * rr(0.95, 1.08); let ph = 0;
+      for (let i = 0; i < at(0.15); i++) { const tt = i / sr; ph += f * (1 + 0.35 * Math.min(1, tt / 0.06)) / sr; amb[(s0 + i) % N] += 0.016 * Math.min(1, tt / 0.01) * Math.exp(-tt / 0.03) * sn(ph); } }
+    // mix: buses with gain, pan and reverb sends
+    const L = new Float32Array(N), R = new Float32Array(N), send = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const tt = i / sr, p1 = 0.35 * sn(0.35 * tt), tr = 0.85 + 0.15 * sn(4.6 * tt);
+      const e = ep[i] * 0.72, v = vib[i] * 0.55 * tr, bs = bass[i] * 0.6, d = dr[i] * 0.5, a = amb[i] * 0.5;
+      L[i] = e * (1 - p1) * 0.75 + v * 0.82 * 0.9 + bs + d * 1.08 + a;
+      R[i] = e * (1 + p1) * 0.75 + v * 1.18 * 0.9 + bs + d * 0.92 + a;
+      send[i] = e * 0.7 + v * 1.1 + bs * 0.15 + d * 0.35 + a * 0.9;
+    }
+    // a small Freeverb-style room, run over the loop twice so its tail wraps round
+    const k = sr / 44100, comb = [1116, 1188, 1277, 1356].map(x => Math.round(x * k)), ap = [556, 441].map(x => Math.round(x * k));
+    for (const [out, spread] of [[L, 0], [R, Math.round(23 * k)]]) {
+      const cb = comb.map(d => ({ b: new Float32Array(d + spread), i: 0, f: 0 })), ab = ap.map(d => ({ b: new Float32Array(d + spread), i: 0 }));
+      for (let pass = 0; pass < 2; pass++) for (let i = 0; i < N; i++) {
+        const x = send[i] * 0.015; let y = 0;
+        for (const c of cb) { const o = c.b[c.i]; c.f = o * 0.7 + c.f * 0.3; c.b[c.i] = x + c.f * 0.8; c.i = (c.i + 1) % c.b.length; y += o; }
+        for (const a of ab) { const o = a.b[a.i]; a.b[a.i] = y + o * 0.5; a.i = (a.i + 1) % a.b.length; y = o - y; }
+        if (pass) out[i] += y * 2.4;
+      }
+    }
+    // gentle saturation, then level a little below the battle music
+    let pk = 0; for (let i = 0; i < N; i++) { L[i] = Math.tanh(L[i] * 1.6) / 1.6; R[i] = Math.tanh(R[i] * 1.6) / 1.6; pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i])); }
+    const g = pk > 0 ? 0.6 / pk : 1; for (let i = 0; i < N; i++) { L[i] *= g; R[i] *= g; }
+    return [L, R];
+  }
+  function renderCafe() {
+    const sr = ctx.sampleRate;
+    const toBuf = ([L, R]) => { const b = ctx.createBuffer(2, L.length, sr); b.copyToChannel ? (b.copyToChannel(L, 0), b.copyToChannel(R, 1)) : (b.getChannelData(0).set(L), b.getChannelData(1).set(R)); return b; };
+    return new Promise(res => {
+      let w = null;
+      try { w = new Worker(URL.createObjectURL(new Blob([`${cafeSynth.toString()}\nonmessage = e => { const r = cafeSynth(e.data); postMessage(r, [r[0].buffer, r[1].buffer]); };`], { type: 'text/javascript' }))); } catch (e) { w = null; }
+      if (!w) { setTimeout(() => { try { res(toBuf(cafeSynth(sr))); } catch (e) { res(null); } }, 50); return; }
+      w.onmessage = e => { w.terminate(); res(toBuf(e.data)); };
+      w.onerror = () => { w.terminate(); try { res(toBuf(cafeSynth(sr))); } catch (e) { res(null); } };
+      w.postMessage(sr);
+    });
+  }
+
   let battleIdx = Math.floor(Math.random() * 3), lastSwitch = 0, pendingMood = null;
   const BATTLE = ['battle1', 'battle1b', 'battle1c'];
   const vol = () => S.music === 'on' ? Math.pow(S.musicVol / 100, 1.6) * 0.9 : 0;
@@ -4086,6 +4216,7 @@ const Music = (() => {
     if (bufs[k] || !META[k]) return Promise.resolve(bufs[k]);
     if (pend[k]) return pend[k];
     if (!ctx) return Promise.resolve(null);
+    if (k === 'cafe') return pend[k] = renderCafe().then(b => b ? (bufs[k] = b) : (delete pend[k], null), () => { delete pend[k]; return null; });
     const el = document.getElementById('mus-' + k);   // the single-file build carries the music inline; the website build fetches it on demand
     return pend[k] = (async () => { try {
       let buf;
@@ -4101,6 +4232,7 @@ const Music = (() => {
     if (theme && m === 'battle' && META[theme + '-calm']) return theme + '-calm';
     if (theme && m === 'losing' && META[theme + '-tense']) return theme + '-tense';
     if (theme === 'boss' && m === 'winning' && META['boss-tense']) return 'boss-tense';   // no relief against the boss
+    if (m === 'menu') return 'cafe';
     return m === 'battle' ? BATTLE[battleIdx % 3] : m === 'losing' ? 'battle2' : m;
   };
   function nextBar(c) {
@@ -4108,10 +4240,13 @@ const Music = (() => {
     return c.t0 + Math.ceil((t + 0.1) / m.barSec) * m.barSec;
   }
   async function switchTo(m) {
+    lastReq = m;
     if (!wanted || S.music !== 'on') { mood = m; return; }
-    ensure(); if (!ctx) return; await loading;
+    ensure(); if (!ctx) return; const my = ++swId;   // a newer request (say, Play pressed while the café loop renders) wins
+    if (m !== 'menu') await loading;
     let key = keyFor(m), b = await load(key);
-    if (!b) { key = m === 'battle' ? BATTLE[battleIdx % 3] : m === 'losing' ? 'battle2' : m; b = await load(key); } if (!b) return;
+    if (!b && m !== 'menu') { key = m === 'battle' ? BATTLE[battleIdx % 3] : m === 'losing' ? 'battle2' : m; b = await load(key); }
+    if (!b || my !== swId) return;
     if (!wanted || S.music !== 'on') return;
     if (theme) { load(theme + '-tense'); load(theme + '-calm'); }   // warm up the other half of this opponent's theme
     const at = cur ? nextBar(cur) : ctx.currentTime + 0.06;
@@ -4144,6 +4279,12 @@ const Music = (() => {
   }
   return {
     get key() { return cur && cur.key; },
+    // the café loop, only while the main menu is open
+    menu() { if (S.menuMusic === 'off') return; theme = null; wanted = true; pendingMood = null; ensure(); if (!cur || mood !== 'menu') switchTo('menu'); },
+    // leaving the menu: the café fades out (a game starting hands over to the battle music by itself)
+    stopMenu() { if (lastReq !== 'menu') return; swId++; wanted = false; lastReq = null; pendingMood = null;
+      if (!cur || !ctx || mood !== 'menu') { mood = null; return; } const o = cur; cur = null; mood = null;
+      o.g.gain.cancelScheduledValues(ctx.currentTime); o.g.gain.setValueAtTime(o.g.gain.value, ctx.currentTime); o.g.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2); o.src.stop(ctx.currentTime + 1.3); },
     start(t) { const changed = (t || null) !== theme; theme = t || null; wanted = true; pendingMood = null; ensure(); if (!cur || mood !== 'battle' || changed) switchTo('battle'); },
     // +2 or better → winning, −2 or worse → losing, otherwise battle (with a little hysteresis)
     onEval(cp) {
@@ -5652,6 +5793,7 @@ function buildMenu() {
     if (key === 'pieces') { refreshPieceImages(); renderCards(); renderMoves(); }
     if (key === 'theme') { G.theme = v === 'random' ? randomTheme() : THEMES[v]; applyTheme(); }
     if (key === 'scene' || key === 'ambience') applyScene();
+    if (key === 'menuMusic') { if (v === 'on') menuMusic(); else Music.stopMenu(); }
     if (key === 'evalBar') renderEvalBar();
     if (key === 'coords') buildSquares();
     if (key === 'showDests' || key === 'showLast') renderMarks();
@@ -5748,7 +5890,13 @@ function openMenu(settingsOnly) {
   $('#menuTitle').textContent = settingsOnly ? 'Settings' : 'Chess II';
   showTab(settingsOnly ? 'board' : 'play');
   syncMenu(); $('#menu').classList.add('on');
+  if (!settingsOnly) menuMusic();
 }
+// café music in the menu, unless a game is under way behind it
+const gameLive = () => G && G.pos && !G.over && G.hist && G.hist.length > 0;
+function menuMusic() { if (S.menuMusic !== 'off' && !gameLive()) Music.menu(); }
+new MutationObserver(() => { if (!$('#menu').classList.contains('on')) setTimeout(() => { if (!$('#menu').classList.contains('on')) Music.stopMenu(); }, 0); })
+  .observe($('#menu'), { attributes: true, attributeFilter: ['class'] });
 
 // ---------- campaign ----------
 function resetCampaign() { CAMP = { v42: 1, stage: 0, lives: 5, kit: [], over: false, champion: false, wins: 0, losses: 0 }; saveCamp(); }
@@ -5803,7 +5951,7 @@ const ADV_STEP = { P: 0, N: 10, B: 10, R: 15, Q: 50 };
 const advPrice = t => ADV_PRICE[t] + ADV_STEP[t] * ADV.roster.filter(r => r.t === t).length;
 const ADV_TYPE = { P, N, B, R, Q };
 const ADV_COST = { double: 120, haste: 50, swap: 60, leap: 95, boom: 80, reinf: 45, sac: 30, shield: 50, freeze: 55, rush: 35, bstep: 30, retreat: 35,
-  transform: 50, blink: 45, escape: 45, rally: 40, smite: 50, demote: 65, gust: 40, magnet: 45, ascend: 110, royal: 45, phalanx: 30, cavalry: 35, rewind: 70 };
+  transform: 50, blink: 45, escape: 45, rally: 40, smite: 50, demote: 65, gust: 40, magnet: 45, ascend: 110, royal: 45, phalanx: 30, cavalry: 35, rewind: 50 };
 // money-makers: each one pays for itself after a few battles
 const ECON = {
   piggy:    { name: 'Piggy Bank', color: '#e58fb1', cost: 45, desc: '+12 gold after every battle, win or lose. Pays for itself in 4 battles.' },
@@ -6304,7 +6452,7 @@ $('#fbForm').onsubmit = async e => {
 // ---------- what's new ----------
 const WELCOME = [
   '<b>Campaign</b> is the main event: beat 20 park regulars, from Little Bao (300) to the Groundskeeper, with 5 lives. You start with a power and earn another every third win',
-  '<b>Powers</b> are cheats with cooldowns: Freeze a piece, Detonate a square, Swap two pieces, move twice... Click a power, then the board. With powers on you win by <b>capturing the king</b>',
+  '<b>Powers</b> are cheats with cooldowns: Freeze a piece, Detonate one of yours to blow up its neighbours, Swap two pieces, move twice... Click a power, then the board. With powers on you win by <b>capturing the king</b>',
   '<b>Adventure</b> is a roguelike: start with only a king, buy an army and survive 10 battles. <b>Classic</b> is plain FIDE chess against 21 characters',
   'Talk back to your opponent in the chat box. Found a bug or have an idea? Press the <b>feedback</b> button beside the board: every message is read',
 ];
@@ -6455,6 +6603,8 @@ function confetti() {
   document.body.appendChild(layer); setTimeout(() => layer.remove(), 4200);
 }
 document.addEventListener('pointerdown', e => { if (e.target.closest('button, .opt') && !e.target.closest('#board')) { Sound.init(); Sound.play('ui'); } }, true);
+// browsers only allow sound after a first tap: start the café loop then, if the main menu is up
+document.addEventListener('pointerdown', () => { if ($('#menu').classList.contains('on') && !$('.menu').classList.contains('settings-only')) menuMusic(); }, { capture: true, once: true });
 
 // Rematch / Next stage (campaign: a reward first after a win)
 $('#eRematch').onclick = () => {

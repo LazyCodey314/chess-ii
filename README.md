@@ -52,6 +52,8 @@ Chess II installs like an app: its own icon, full screen, no browser bar, and it
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **4.15**: café-jazz music on the main menu (games keep their battle music), softer wooden menu clicks, Rewind is now Rare.
+- **4.14**: Adventure 1.0: out of beta, rebalanced to medium (a strong player who times their powers well wins about half their runs), a stage map, and a life back at the halfway point.
 - **4.13**: Android app download (APK), a clear "Get the app" button in the game, the Legendary Ascend power, a slimmer speech bubble on phones.
 - **4.12**: power rarity (Common, Rare, Epic, gold Legendary), Double Move and Knight Leap can capture again on longer cooldowns, the Magnet power, the Gilded piece set, Midnight, Coral and Marble boards.
 - **4.11**: no more screen jumps on Android, a lighter website, a memory-leak fix.
