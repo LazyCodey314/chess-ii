@@ -27,7 +27,7 @@ Regular chess, but you bring **powers** into the match. Freeze an attacker, shie
 ## Modes
 | Mode | What it is |
 |---|---|
-| 🏆 **Campaign** | Beat 20 park regulars, from Little Bao (300) to the Groundskeeper (2000), with 5 lives. Start with a power of your choice and earn another every third win. From stage 2 the bots use their own powers. |
+| 🏆 **Campaign** | Beat 20 park regulars, from Little Bao (300) to the Groundskeeper (2000), then a secret final boss, with 2 lives. Start with a power of your choice and earn another every third win. From stage 2 the bots use their own powers. |
 | 📅 **Daily Challenge** | One seeded match a day, the same for every player: same opponent, same side, same powers. Only the first try counts. Keep a streak and share your result. |
 | 🪙 **Adventure** | A roguelike. Both sides start with only a king. Buy pieces, powers and relics, place your army and survive 10 battles against a hidden challenger. |
 | ⚡ **Powers** | Any mix of 25 powers and relics, from Common to gold Legendary against any of 21 characters. |
@@ -52,6 +52,7 @@ Chess II installs like an app: its own icon, full screen, no browser bar, and it
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **4.16**: a secret true final boss at the end of the Campaign, Royal Leap's king can take a pawn, knight or bishop where it lands, Cavalry's knight step can capture (even the king), and Campaign is now 2 lives.
 - **4.15**: café-jazz music on the main menu (games keep their battle music), softer wooden menu clicks, Rewind is now Rare.
 - **4.14**: Adventure 1.0: out of beta, rebalanced to medium (a strong player who times their powers well wins about half their runs), a stage map, and a life back at the halfway point.
 - **4.13**: Android app download (APK), a clear "Get the app" button in the game, the Legendary Ascend power, a slimmer speech bubble on phones.

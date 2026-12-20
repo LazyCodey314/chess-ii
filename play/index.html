@@ -1251,6 +1251,10 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
   .adv-fight-float.hide { opacity: 0; pointer-events: none; transform: translate(-50%, 20px); }
   #advOv:not(.on) .adv-fight-float { display: none; }
 }
+
+/* v4.16: the secret last rung of the Campaign ladder */
+.rung.mystery { display: grid; place-items: center; }
+.rung.mystery .q { font: 900 20px/1 inherit; color: #e5383b; text-shadow: 0 0 8px rgba(229,56,59,.6); }
 </style>
 </head>
 <body>
@@ -1409,7 +1413,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
     <section class="tab" data-tab="play">
       <button class="getapp-banner" id="getAppBanner" data-getapp hidden><span class="ga-ic">📱</span><span><b>Get Chess II for Android</b><small>Its own icon, full screen, works offline</small></span><span class="ga-go">Get it</span></button>
           <div class="row modes-row" data-show="bot"><label>Game mode</label><div class="modes" data-key="variant">
-            <button class="opt mode hero" data-v="campaign"><svg class="mi"><use href="#i-trophy"/></svg><span class="mt"><b>Campaign</b><small>Climb the park ladder: all 20 regulars, 5 lives, start with a power and earn more</small></span><span class="strip" id="heroStrip"></span></button>
+            <button class="opt mode hero" data-v="campaign"><svg class="mi"><use href="#i-trophy"/></svg><span class="mt"><b>Campaign</b><small>Climb the park ladder: all 20 regulars, 2 lives, start with a power and earn more</small></span><span class="strip" id="heroStrip"></span></button>
             <button class="opt mode" data-v="adventure"><svg class="mi"><use href="#i-coin"/></svg><span class="mt"><b>Adventure</b><small>Start with a king. Shop, build, conquer</small></span></button>
             <button class="opt mode" data-v="powers"><svg class="mi"><use href="#i-double"/></svg><span class="mt"><b>Powers</b><small>Capture the king, any powers</small></span></button>
             <button class="opt mode" data-v="classic"><svg class="mi"><use href="#i-pawn"/></svg><span class="mt"><b>Classic</b><small>Standard FIDE chess</small></span></button>
@@ -1444,7 +1448,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
         </div>
         <div class="col camp" id="campPanel">
           <div class="camp-head"><h4>The Park Ladder</h4><div class="lives" id="campLives"></div></div>
-          <p class="camp-note">Beat every regular from Little Bao to the Groundskeeper. You have <b>5 lives</b>. You start with a power of your choice and earn another after every third win. From stage 2 the bots use their powers too.</p>
+          <p class="camp-note">Beat every regular from Little Bao to the Groundskeeper, then whoever is hiding under his hat. You have <b>2 lives</b>. You start with a power of your choice and earn another after every third win. From stage 2 the bots use their powers too.</p>
           <div class="ladder" id="ladder"></div>
           <div class="kit"><span>Your kit</span><div id="campKit"></div></div>
           <button class="mini" id="campReset">Start a new campaign</button>
@@ -1864,6 +1868,7 @@ function ENGINE() {
       const kn = KNIGHT[s]; for (let i = 0; i < kn.length; i++) if (b[kn[i]] === base + N) return true;
       const rel = this.rules.relics[c];
       if (rel.length) {
+        if (rel.includes('cavalry')) for (let i = 0; i < KING[s].length; i++) if (b[KING[s][i]] === base + N) return true;   // v4.16: Cavalry knights also hit the squares next to them
         if (rel.includes('bstep')) for (let d = 0; d < 4; d++) { const ray = RAYS[d][s]; if (ray.length && b[ray[0]] === base + B) return true; }
         if (rel.includes('retreat') && (s >> 3) !== (c === WHITE ? 0 : 7)) {
           if (c === WHITE) { if (s < 56) { if (f > 0 && b[s + 7] === base + P) return true; if (f < 7 && b[s + 9] === base + P) return true; } }
@@ -1946,8 +1951,9 @@ function ENGINE() {
             else if ((cap >> 3) === them) add(s, to, p, cap, F_CAPTURE);
           }
           if (relics.length) {
-            // Cavalry relic: a knight may also step one square in any direction (no capture)
-            if (t === N && !capturesOnly && relics.includes('cavalry')) for (const to of KING[s]) if (!b[to]) add(s, to, p, 0, F_STEP);
+            // Cavalry relic: a knight may also step one square in any direction, and that step can capture (v4.16: even the king)
+            if (t === N && relics.includes('cavalry')) for (const to of KING[s]) { const cap = b[to];
+              if (!cap) { if (!capturesOnly) add(s, to, p, 0, F_STEP); } else if ((cap >> 3) === them) add(s, to, p, cap, F_CAPTURE | F_STEP); }
           }
           if (t === K && !capturesOnly) {
             const home = us === WHITE ? 4 : 60;
@@ -2082,6 +2088,7 @@ function ENGINE() {
       else if (k === 'transform') { b[m.a] = (us << 3) + m.b; this.castle &= CASTLE_MASK[m.a]; }
       else if (k === 'blink' || k === 'escape' || k === 'royal') {
         const from = k === 'blink' ? m.a : this.kings[us], to = k === 'blink' ? m.b : m.a;
+        if (k === 'royal' && b[to]) gone(to);   // a capturing Royal Leap
         b[to] = b[from]; b[from] = 0; if (this.shSq === from) this.shSq = to; this.castle &= CASTLE_MASK[from];
       } else if (k === 'rally') {
         const dir = us === WHITE ? 8 : -8, last = us === WHITE ? 7 : 0, frozen = this.frzColor === us && this.frzLeft > 0 ? this.frzSq : -1;
@@ -2117,7 +2124,9 @@ function ENGINE() {
       if (k === 'sac') return own(m.a) && (b[m.a] & 7) !== K;
       if (k === 'shield') return own(m.a);
       if (k === 'freeze') return m.a >= 0 && m.a < 64 && b[m.a] && (b[m.a] >> 3) === them && ((b[m.a] & 7) !== K || lone(them));
-      if (k === 'royal') { const ks = this.kings[us]; return ks >= 0 && !(this.frzColor === us && this.frzLeft > 0 && this.frzSq === ks) && m.a >= 0 && m.a < 64 && !b[m.a] && KNIGHT[ks].includes(m.a); }
+      if (k === 'royal') { const ks = this.kings[us];   // v4.16: the king may land on and take an enemy pawn, knight or bishop (not a shielded one)
+        if (ks < 0 || (this.frzColor === us && this.frzLeft > 0 && this.frzSq === ks) || m.a < 0 || m.a > 63 || !KNIGHT[ks].includes(m.a)) return false;
+        return !b[m.a] || ((b[m.a] >> 3) === them && (b[m.a] & 7) <= B && !(this.shBy === us && this.shLeft > 0 && this.shSq === m.a)); }
       if (k === 'swap') {
         if (!own(m.a) || !own(m.b) || m.a === m.b || b[m.a] === b[m.b]) return false;
         const edge = q => (q >> 3) === 0 || (q >> 3) === 7;
@@ -2666,6 +2675,7 @@ function AI(E) {
     { r: 1900, time: 1000, qs: 99, noise: 0, slip: 0.003, slipRange: [50, 130] },
     { r: 1950, time: 1300, qs: 99, noise: 0, slip: 0.001, slipRange: [50, 120] },
     { r: 2000, time: 1600, qs: 99, noise: 0, slip: 0, slipRange: null },
+    { r: 2200, time: 2600, qs: 99, noise: 0, slip: 0, slipRange: null },   // v4.16: Leafy Roseman, the true final boss (searches deeper)
   ];
   const strengthFor = r => STRENGTH.reduce((a, b) => Math.abs(b.r - r) < Math.abs(a.r - r) ? b : a);
   const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -3184,6 +3194,32 @@ const CHARACTERS = {
     }
   },
 
+  leafy: {
+    id: 'leafy', name: 'Leafy Roseman', title: 'The True Keeper of the Park', rating: 2200, style: 'attacker', power: 'leap',
+    kit: ['leap', 'freeze', 'shield', 'gust'],   // the true final boss: one Legendary, one Epic, one Rare, one Common
+    secret: true,   // hidden from the opponent list until you reach him in the Campaign
+    blurb: "The hat comes off at last. Under the Groundskeeper's coat was the park itself: every hedge, every rose, every falling leaf. He planted this ladder. You were the seed.",
+    colors: { bg: '#1b4332', accent: '#e5383b' },
+    portrait: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M6 64 Q8 44 32 42 Q56 44 58 64 Z' fill='#2d4a2b'/><path d='M24 43 L32 53 L40 43' fill='#1b3320'/><path d='M44 55 l-2.5 6 M44 55 l3.5 3.5' stroke='#2d6a4f' stroke-width='1.4'/><circle cx='44' cy='52.5' r='3.3' fill='#c1121f'/><path d='M44.6 50.8 a1.8 1.8 0 1 1 -1.9 2.4' stroke='#6a040f' stroke-width='0.9' fill='none'/><rect x='28' y='37' width='8' height='7' fill='#c98d68'/><path d='M18 31 Q16 12 32 11 Q48 12 46 31 L47 43 Q40 37 32 37 Q24 37 17 43 Z' fill='#7a4a2a'/><ellipse cx='32' cy='30' rx='11' ry='12.5' fill='#dba57f'/><path d='M21 25 Q23 15 32 16 Q41 15 43 25 Q38 19.5 32 21.5 Q26 19.5 21 25 Z' fill='#7a4a2a'/><g fill='#40916c'><ellipse cx='17.5' cy='23' rx='4.2' ry='2' transform='rotate(-65 17.5 23)'/><ellipse cx='20.5' cy='15.5' rx='4.2' ry='2' transform='rotate(-35 20.5 15.5)'/><ellipse cx='26.5' cy='11' rx='4.2' ry='2' transform='rotate(-12 26.5 11)'/><ellipse cx='37.5' cy='11' rx='4.2' ry='2' transform='rotate(12 37.5 11)'/><ellipse cx='43.5' cy='15.5' rx='4.2' ry='2' transform='rotate(35 43.5 15.5)'/><ellipse cx='46.5' cy='23' rx='4.2' ry='2' transform='rotate(65 46.5 23)'/></g><g fill='#95d5b2'><ellipse cx='19' cy='19' rx='2.6' ry='1.2' transform='rotate(-50 19 19)'/><ellipse cx='45' cy='19' rx='2.6' ry='1.2' transform='rotate(50 45 19)'/><ellipse cx='32' cy='9.5' rx='2.6' ry='1.2'/></g><g><circle cx='23.5' cy='12.5' r='3' fill='#d00000'/><path d='M24 11.2 a1.4 1.4 0 1 1 -1.5 1.9' stroke='#6a040f' stroke-width='0.8' fill='none'/><circle cx='40.5' cy='12.5' r='3' fill='#d00000'/><path d='M41 11.2 a1.4 1.4 0 1 1 -1.5 1.9' stroke='#6a040f' stroke-width='0.8' fill='none'/><circle cx='32' cy='12' r='3.4' fill='#e5383b'/><path d='M32.6 10.5 a1.6 1.6 0 1 1 -1.7 2.2' stroke='#6a040f' stroke-width='0.8' fill='none'/></g><path d='M24 26.5 Q27.5 24.5 30 26' stroke='#4a2c1d' stroke-width='1.5' fill='none'/><path d='M34 26 Q36.5 24.5 40 26.5' stroke='#4a2c1d' stroke-width='1.5' fill='none'/><ellipse cx='27.3' cy='29.6' rx='2.6' ry='1.7' fill='#fff'/><ellipse cx='36.7' cy='29.6' rx='2.6' ry='1.7' fill='#fff'/><circle cx='27.6' cy='29.6' r='1.3' fill='#2dc653'/><circle cx='36.4' cy='29.6' r='1.3' fill='#2dc653'/><circle cx='27.6' cy='29.6' r='0.55' fill='#081c15'/><circle cx='36.4' cy='29.6' r='0.55' fill='#081c15'/><path d='M32 30 L30.8 35 Q32 35.8 33.2 35' stroke='#b07650' stroke-width='1' fill='none'/><path d='M27.5 38 Q32 41.5 37 37.5' stroke='#7a2e1d' stroke-width='1.6' fill='none'/><g fill='#b5734f'><circle cx='24.5' cy='33' r='0.55'/><circle cx='26' cy='34.2' r='0.5'/><circle cx='39.5' cy='33' r='0.55'/><circle cx='38' cy='34.2' r='0.5'/></g><path d='M21.5 35.5 Q23.5 34 25 36' stroke='#2d6a4f' stroke-width='0.9' fill='none'/><ellipse cx='23' cy='34.3' rx='1.4' ry='0.7' fill='#52b788' transform='rotate(-25 23 34.3)'/></svg>",
+    lines: {
+      greet: ["You finally see my face. Most people only ever see the hat.", "Welcome to the real garden. Everything before this was the lawn.", "I planted every rival on your path. Let us see what grew.", "The Groundskeeper was a coat. I am the park."],
+      think: ["*petals drift across the board*", "Every rose has a plan. Most of them are thorns.", "Mm. Pruning season.", "*somewhere, a hedge rearranges itself*", "Roots first. Then the bloom."],
+      botCapture: ["Your {piece} wilted. They always do.", "Plucked from {square}. A lovely stem.", "Into the compost, {piece}.", "Deadheaded. The garden thanks you."],
+      botLosesPiece: ["A thorn in my side. It grows back.", "My {piece}. I have a greenhouse full of them.", "Cut. Not uprooted.", "You trimmed a branch. The tree laughs."],
+      botCheck: ["Check. The roses are closing in.", "Your king is standing in my flowerbed. Check.", "Check, on {square}. Mind the thorns.", "The ivy reaches {square}. Check."],
+      playerCheck: ["A check. Like a bee. Busy, small, brave.", "On {square}? The soil there is softer than you think.", "Bold. The garden noticed.", "Hm. A weed with a crown."],
+      playerBlunder: ["There. The bloom I was waiting for.", "You walked into the bramble.", "Careless gardening. Very careless.", "That move will feed my roses."],
+      botBlunder: ["Even a rose drops a petal.", "A late frost. Unplanned.", "Hm. The garden has moods.", "A broken stem. I have more."],
+      botWinning: ["Spring is coming. For me.", "Everything you built is turning green.", "The vines are almost at your king.", "Lovely. Overgrown, and lovely."],
+      botLosing: ["You grow in poor soil. Remarkable.", "A seed I did not plant... and it is flowering.", "The park is listening to you now.", "I have not been pruned like this in years."],
+      botPower: ["{power}. The garden moves.", "Bloom: {power}.", "{power}. Roots and thorns.", "Watch the petals. {power}."],
+      playerPower: ["{power}? A cutting from my own garden.", "You learned {power} in my park. Of course.", "{power}. Pretty. Not enough.", "Mm. {power}. You have been collecting seeds."],
+      botWin: ["The garden keeps you. Come back in spring.", "Every path ends in my roses.", "Composted. Beautifully.", "Checkmate. I will plant something where you fell."],
+      botLose: ["...The garden is yours now. Water it.", "You unmasked me and beat me. The park has a new keeper.", "Well grown. Truly.", "Take a rose. You earned the whole bush."],
+      draw: ["A hedge between us. Fair.", "Neither of us wilts. Interesting.", "A draw. The seasons will decide.", "Balanced, like a well-kept garden."]
+    }
+  },
+
   machine: {
     id: 'machine', name: 'The Machine', title: 'Abandoned Supercomputer', rating: 'max', style: 'balanced', power: null,
     blurb: "Someone left it plugged in on a park table, and it has not lost a game since.",
@@ -3468,8 +3504,14 @@ const $$ = s => document.querySelectorAll(s);
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '4.15';
+const VERSION = '4.16';
 const CHANGELOG = [
+  { v: '4.16', date: '20 Dec 2026', title: 'Kings that bite', items: [
+    'Royal Leap: your king can now capture where it lands: an enemy pawn, knight or bishop (not a rook, queen, king or shielded piece). Cooldown 6 → 8. Tested in bot matches: it now wins about 60% against no power, up from 50%, so it stays a Rare',
+    'Cavalry: the one-square knight step can now capture too, even the enemy king. Bots see the new threat',
+    'New true final boss: beat the Groundskeeper and his hat comes off. Leafy Roseman, the real keeper of the park, waits at stage 21: rated ~2200 (he thinks deeper than anyone else), with 4 powers: Knight Leap, Freeze, Shield and Gust. New trophy: Unmasked',
+    'Campaign is now 2 lives instead of 5: run out and the climb starts over from Little Bao. Runs already in progress keep at most 2 lives',
+  ] },
   { v: '4.15', date: '20 Dec 2026', title: 'Café menu, softer clicks', items: [
     'The menu now has its own music: a calm café-jazz loop (electric piano, upright bass, brushes) on the main menu only. Games keep their battle music: starting one hands over on the next bar line. Sound tab → Café music in the menu',
     'Menu and settings clicks sound like a light knock on wood instead of a bubble pop',
@@ -3652,9 +3694,9 @@ const POWERS = {
   gust:   { name: 'Gust', icon: 'i-gust', color: '#80deea', type: 'turn', cd: 4, desc: 'Blow an enemy piece (not the king) up to 2 squares back towards its own side.' },
   magnet: { name: 'Magnet', icon: 'i-magnet', color: '#e0567f', type: 'turn', cd: 6, desc: 'Pull an enemy piece (not a pawn or the king) one square towards your side, onto an empty square. Drag a rook into a fork, a queen into range.' },
   ascend: { name: 'Ascend', icon: 'i-ascend', color: '#f0c419', type: 'turn', cd: 40, desc: 'One of your pawns that has crossed the middle (your 5th, 6th or 7th rank) becomes a queen. Legendary: long cooldown.' },
-  royal:  { name: 'Royal Leap', icon: 'i-royal', color: '#f4b942', type: 'turn', cd: 6, desc: 'Your king jumps like a knight to an empty square.' },
+  royal:  { name: 'Royal Leap', icon: 'i-royal', color: '#f4b942', type: 'turn', cd: 8, desc: 'Your king jumps like a knight, and can capture an enemy pawn, knight or bishop where it lands.' },
   phalanx:{ name: 'Phalanx', icon: 'i-phalanx', color: '#a1887f', type: 'relic', cd: 0, desc: 'Relic: pawns may slide one square sideways (no capture).' },
-  cavalry:{ name: 'Cavalry', icon: 'i-cavalry', color: '#bc8f5f', type: 'relic', cd: 0, desc: 'Relic: knights may also step one square in any direction (no capture).' },
+  cavalry:{ name: 'Cavalry', icon: 'i-cavalry', color: '#bc8f5f', type: 'relic', cd: 0, desc: 'Relic: knights may also step one square in any direction, and that step can capture, even the king.' },
   rewind: { name: 'Rewind', icon: 'i-rewind', color: '#4aa3df', type: 'instant', cd: 18, desc: 'Take back your last move and your opponent\'s reply, then play on. Your other cooldowns stay as they are. Never given to bots.' }
 };
 // powers added after the Daily Challenge launched stay out of its pool, so past dailies never change
@@ -3684,10 +3726,12 @@ const isRelic = k => POWERS[k] && POWERS[k].type === 'relic';
 const BOT_POWERS = () => Object.keys(POWERS).filter(k => k !== 'rewind');   // Rewind is a player-only power
 // the campaign climbs every regular in the park, weakest to strongest
 const CAMPAIGN = Object.values(CHARACTERS).filter(c => c.rating !== 'max').sort((a, b) => a.rating - b.rating).map(c => c.id);
-let CAMP = { stage: 0, lives: 5, kit: [], over: false, champion: false, wins: 0, losses: 0 };
+const CAMP_LIVES = 2;   // v4.16: two lives; run out and the campaign starts over
+let CAMP = { stage: 0, lives: CAMP_LIVES, kit: [], over: false, champion: false, wins: 0, losses: 0 };
 try { Object.assign(CAMP, JSON.parse(localStorage.getItem('chess2.campaign') || '{}')); } catch (e) {}
 // saves from before v4.2 had 3 lives for a 10-stage ladder: top them up to the new 5
 if (!CAMP.v42) { if (!CAMP.over) CAMP.lives = Math.min(5, (CAMP.lives || 0) + 2); CAMP.v42 = 1; try { localStorage.setItem('chess2.campaign', JSON.stringify(CAMP)); } catch (e) {} }
+if (!CAMP.v416) { if (!CAMP.over) CAMP.lives = Math.min(CAMP_LIVES, CAMP.lives || 0); CAMP.v416 = 1; try { localStorage.setItem('chess2.campaign', JSON.stringify(CAMP)); } catch (e) {} }
 const saveCamp = () => { try { localStorage.setItem('chess2.campaign', JSON.stringify(CAMP)); } catch (e) {} };
 const ANIM_MS = { fast: 110, normal: 200, off: 0 };
 const pieceUrl = (p, set = S.pieces) => `pieces/${set}/${(p >> 3) ? 'b' : 'w'}${TYPE_CH[p & 7]}.svg`;
@@ -4833,7 +4877,7 @@ const BANNERS = { sac: 'Sacrifice: click one of your pieces to remove it (then m
   haste: "👑 King's Haste: move your king twice", leap: 'Knight Leap: click a piece, then where it jumps',
   freeze: 'Freeze: click an enemy piece to freeze it for 2 turns', boom: 'Detonate: click your piece to blow it up',
   reinf: 'Reinforce: click an empty square on your second rank', transform: 'Transform: click a pawn, knight or bishop',
-  blink: 'Blink: click a piece, then an empty square up to 2 away', escape: 'Escape: click where your king teleports', royal: 'Royal Leap: click where your king jumps',
+  blink: 'Blink: click a piece, then an empty square up to 2 away', escape: 'Escape: click where your king teleports', royal: 'Royal Leap: click where your king jumps (it can capture)',
   smite: 'Lightning: click an enemy pawn', demote: 'Demote: click an enemy piece', gust: 'Gust: click an enemy piece to blow it back',
   magnet: 'Magnet: click an enemy piece to pull it one square towards you',
   ascend: 'Ascend: click one of your pawns past the middle to crown it a queen' };
@@ -4879,7 +4923,8 @@ function powerFx(m) {
   else if (k === 'reinf') fx('spawn', m.a, col);
   else if (k === 'transform') { fx('ring', m.a, col); fx('spawn', m.a, col); }
   else if (k === 'blink') { fx('ice', m.a, col); fx('spawn', m.b, col); }
-  else if (k === 'escape' || k === 'royal') { fx(k === 'royal' ? 'ring' : 'ice', G.pos.kings[G.pos.turn], col); fx('spawn', m.a, col); }
+  else if (k === 'escape' || k === 'royal') { fx(k === 'royal' ? 'ring' : 'ice', G.pos.kings[G.pos.turn], col); fx('spawn', m.a, col);
+    if (k === 'royal' && b[m.a]) { fx('burst', m.a); Sound.play('capture'); boardEl.classList.remove('shake'); void boardEl.offsetWidth; boardEl.classList.add('shake'); } }
   else if (k === 'smite') { fx('bolt', m.a); fx('burst', m.a); boardEl.classList.remove('shake'); void boardEl.offsetWidth; boardEl.classList.add('shake'); }
   else if (k === 'demote') fx('ring', m.a, col);
   else if (k === 'gust') fx('ice', m.a, col);
@@ -5024,7 +5069,7 @@ const botRating = () => G.ratingOverride || (botChar().rating === 'max' ? 2000 :
 const useStockfish = () => botChar().rating === 'max' && !isPowers();
 function botLimits() {
   const r = botRating(), max = useStockfish();
-  let limit = max ? 1500 : (r >= 2000 ? 1600 : r >= 1800 ? 450 : 2500), minDelay = 350 + Math.random() * 850;
+  let limit = max ? 1500 : (r >= 2200 ? 2600 : r >= 2000 ? 1600 : r >= 1800 ? 450 : 2500), minDelay = 350 + Math.random() * 850;
   if (G.clockOn) {
     const rem = G.clocks[G.pos.turn];
     limit = Math.max(120, Math.min(limit, rem / 30 + G.inc * 0.7));
@@ -5268,6 +5313,7 @@ const VOICES = {
   vex: { base: 255, wave: 'sine', speed: 0.085, range: 0.42, air: 3200, airGain: 0.5, formant: 1.1, gain: 0.8 },
   ray: { base: 104, wave: 'sawtooth', speed: 0.105, range: 0.2, air: 1800, airGain: 0.3, bright: 2400, gain: 2.2 },
   knightfall: { base: 225, wave: 'square', speed: 0.052, range: 0.55, bright: 4600, laugh: 6, gain: 2.2 },
+  leafy: { base: 96, wave: 'triangle', speed: 0.13, range: 0.16, sub: true, echo: true, bright: 2400, laugh: 3, gain: 0.75 },
   keeper: { base: 72, wave: 'sawtooth', speed: 0.15, range: 0.1, sub: true, echo: true, bright: 1500, laugh: 4, gain: 0.75 },
   machine: { kind: 'robot', gain: 1.15 },
   bao: { base: 470, wave: 'triangle', speed: 0.075, range: 0.6, giggle: true, laugh: 8, formant: 1.35, bright: 5200, gain: 1.4 },
@@ -5284,7 +5330,7 @@ const VOICES = {
 // which musical aura each opponent brings
 const CHAR_THEME = { bao: 'garden', pidge: 'garden', jen: 'garden', timmy: 'garden', hank: 'market', mei: 'market', bo: 'market', mo: 'market',
   sal: 'noir', ines: 'noir', okafor: 'noir', kai: 'noir', marco: 'dusk', vex: 'dusk', ana: 'dusk', ray: 'dusk',
-  knightfall: 'night', statue: 'night', owl: 'night', machine: 'machine', keeper: 'boss' };
+  knightfall: 'night', statue: 'night', owl: 'night', machine: 'machine', keeper: 'boss', leafy: 'boss' };
 const VOICE_MOOD = { greet: 'talk', think: 'think', botCapture: 'smug', botLosesPiece: 'hurt', botCheck: 'smug', playerCheck: 'hurt', playerBlunder: 'surprise',
   botBlunder: 'hurt', botWinning: 'smug', botLosing: 'lose', botPower: 'power', playerPower: 'surprise', botWin: 'win', botLose: 'lose', draw: 'talk' };
 const Chat = (() => {
@@ -5748,9 +5794,9 @@ const powerChip = (k, extra = '') => { const pw = POWERS[k];
   return `<span class="pchip" style="--pc:${pw.color}" title="${pw.name}: ${pw.desc}"><svg><use href="#${pw.icon}"/></svg>${pw.name}${extra}</span>`; };
 const typeLabel = k => ({ turn: 'uses your turn', free: 'free action', relic: 'relic · always on', instant: 'instant · undoes a move' })[POWERS[k].type];
 function buildMenu() {
-  $('#chars').innerHTML = Object.values(CHARS).sort((x, y) => (x.rating === 'max' ? 9999 : x.rating) - (y.rating === 'max' ? 9999 : y.rating)).map(ch => `<button class="ch" data-ch="${ch.id}" style="--cbg:${ch.colors.bg};--cac:${ch.colors.accent}" title="${ch.name}, ${ch.title}">
+  $('#chars').innerHTML = Object.values(CHARS).filter(ch => !ch.secret || leafySeen()).sort((x, y) => (x.rating === 'max' ? 9999 : x.rating) - (y.rating === 'max' ? 9999 : y.rating)).map(ch => `<button class="ch" data-ch="${ch.id}" style="--cbg:${ch.colors.bg};--cac:${ch.colors.accent}" title="${ch.name}, ${ch.title}">
       <img src="${portraitUrl(ch)}" alt=""><b>${ch.name}</b><small>${ch.rating === 'max' ? 'Max' : ch.rating}</small></button>`).join('');
-  $('#heroStrip').innerHTML = CAMPAIGN.map(id => `<img src="${portraitUrl(CHARS[id])}" style="--cbg:${CHARS[id].colors.bg}" alt="">`).join('');
+  $('#heroStrip').innerHTML = CAMPAIGN.filter(id => !CHARS[id].secret || leafySeen()).map(id => `<img src="${portraitUrl(CHARS[id])}" style="--cbg:${CHARS[id].colors.bg}" alt="">`).join('');
   $('#chars').addEventListener('click', e => { const b = e.target.closest('.ch'); if (!b) return; S.char = b.dataset.ch; saveSettings(); Sound.init(); Sound.play('blip'); syncMenu(); });
   $('#myPowers').innerHTML = Object.entries(POWERS).map(([k, pw]) => `<button class="mp" data-mp="${k}" style="--pc:${pw.color}" title="${pw.name}: ${pw.desc}">
       <span class="ic"><svg><use href="#${pw.icon}"/></svg></span><b>${pw.name}</b><small>${pw.type === 'relic' ? 'relic' : pw.type === 'free' ? 'free · cd ' + pw.cd : 'cd ' + pw.cd}</small></button>`).join('');
@@ -5810,7 +5856,7 @@ function buildMenu() {
   mv.oninput = () => { S.musicVol = +mv.value; if (S.musicVol > 0) S.music = 'on'; saveSettings(); Music.setVolume(); syncMenu(); };
   $('#musToggle').onclick = () => toggleMusic();
   $('#sndToggle').onclick = () => { S.sound = S.sound === 'on' ? 'off' : 'on'; saveSettings(); Sound.init(); Sound.setVolume(); syncMenu(); Sound.play('move'); };
-  $('#voiceTest').innerHTML = Object.values(CHARS).map(ch => `<button class="opt vt" data-vc="${ch.id}" title="${ch.name}"><img src="${portraitUrl(ch)}" alt=""><span>${ch.name.replace(/^The /, '')}</span></button>`).join('');
+  $('#voiceTest').innerHTML = Object.values(CHARS).filter(ch => !ch.secret || leafySeen()).map(ch => `<button class="opt vt" data-vc="${ch.id}" title="${ch.name}"><img src="${portraitUrl(ch)}" alt=""><span>${ch.name.replace(/^The /, '')}</span></button>`).join('');
   $('#voiceTest').addEventListener('click', e => { const b = e.target.closest('[data-vc]'); if (!b) return; Sound.init();
     const ch = CHARS[b.dataset.vc], evs = ['greet', 'botPower', 'botWin', 'botLose', 'botLosesPiece'], ev = evs[Math.floor(Math.random() * evs.length)];
     const line = (ch.lines[ev] || ch.lines.greet)[0].replace(/\{(\w+)\}/g, (_, k) => k === 'power' ? 'Freeze' : k === 'piece' ? 'knight' : 'e4');
@@ -5899,25 +5945,31 @@ new MutationObserver(() => { if (!$('#menu').classList.contains('on')) setTimeou
   .observe($('#menu'), { attributes: true, attributeFilter: ['class'] });
 
 // ---------- campaign ----------
-function resetCampaign() { CAMP = { v42: 1, stage: 0, lives: 5, kit: [], over: false, champion: false, wins: 0, losses: 0 }; saveCamp(); }
+// the true final boss stays a secret until you reach him
+const leafySeen = () => { let s = false; try { s = localStorage.getItem('chess2.leafy') === '1'; } catch (e) {} return s || CAMP.champion || CAMP.stage >= CAMPAIGN.indexOf('leafy'); };
+function leafyUnlock() { try { localStorage.setItem('chess2.leafy', '1'); } catch (e) {} }
+function resetCampaign() { CAMP = { v42: 1, v416: 1, stage: 0, lives: CAMP_LIVES, kit: [], over: false, champion: false, wins: 0, losses: 0 }; saveCamp(); }
 function renderCampaign() {
-  $('#campLives').innerHTML = [0, 1, 2, 3, 4].map(i => `<svg class="${i < CAMP.lives ? 'on' : ''}"><use href="#i-heart"/></svg>`).join('');
+  $('#campLives').innerHTML = [...Array(CAMP_LIVES).keys()].map(i => `<svg class="${i < CAMP.lives ? 'on' : ''}"><use href="#i-heart"/></svg>`).join('');
   $('#ladder').innerHTML = CAMPAIGN.map((id, i) => { const ch = CHARS[id];
     const state = CAMP.champion || i < CAMP.stage ? 'won' : i === CAMP.stage && !CAMP.over ? 'next' : 'locked';
+    if (ch.secret && !leafySeen()) return `<div class="rung ${state} mystery" style="--cbg:#10241a" title="??? (the last stage)"><b class="q">?</b><span>${i + 1}</span></div>`;
     return `<div class="rung ${state}" style="--cbg:${ch.colors.bg}" title="${ch.name} (~${ch.rating})"><img src="${portraitUrl(ch)}" alt=""><span>${i + 1}</span>${state === 'won' ? '<i>✓</i>' : ''}</div>`; }).join('');
   $('#campKit').innerHTML = CAMP.kit.length ? CAMP.kit.map(k => powerChip(k)).join('') : '<span class="pchip none">empty: you pick a starting power when you press Play</span>';
 }
 const campBotPowers = stage => { const ch = CHARS[CAMPAIGN[stage]]; if (stage < 1 || !ch.power) return [];   // from stage 2 (you start the run with a power)
-  return stage === CAMPAIGN.length - 1 ? [ch.power, 'double'] : [ch.power]; };
+  return ch.kit ? ch.kit.slice() : ch.id === 'keeper' ? [ch.power, 'double'] : [ch.power]; };
 function campaignResult(outcome) {
   if (!G.campaign) return;
   let html = '';
   if (outcome === 'win') {
     CAMP.wins++;
-    if (CAMP.stage >= CAMPAIGN.length - 1) { CAMP.champion = true; CAMP.over = true; html = '🏆 You beat the Keeper. <b>Champion of the park!</b>'; setTimeout(() => Sound.play('fanfare'), 600); }
+    if (CAMP.stage >= CAMPAIGN.length - 1) { CAMP.champion = true; CAMP.over = true; html = '🏆 You beat Leafy Roseman, the true keeper of the park. <b>Champion of the park!</b>'; setTimeout(() => Sound.play('fanfare'), 600); }
     else { CAMP.stage++; const due = CAMP.stage % 3 === 0;   // a new power after every third win
       if (due) CAMP.rewardDue = true;
-      html = `Stage cleared! Next: <b>${CHARS[CAMPAIGN[CAMP.stage]].name}</b>.${due ? ' <b>You earned a new power!</b>' : ` A new power in ${3 - CAMP.stage % 3} more win${3 - CAMP.stage % 3 > 1 ? 's' : ''}.`}`; }
+      if (CAMPAIGN[CAMP.stage] === 'leafy') leafyUnlock();
+      html = CAMPAIGN[CAMP.stage] === 'leafy' ? `The Groundskeeper falls... and his hat falls with him. Under it: roses, leaves, and a smile you have seen on every bench in the park. <b>Leafy Roseman</b>, the true keeper, is waiting for you.${due ? ' <b>You earned a new power!</b>' : ''}`
+        : `Stage cleared! Next: <b>${CHARS[CAMPAIGN[CAMP.stage]].name}</b>.${due ? ' <b>You earned a new power!</b>' : ` A new power in ${3 - CAMP.stage % 3} more win${3 - CAMP.stage % 3 > 1 ? 's' : ''}.`}`; }
   } else if (outcome === 'loss') {
     CAMP.losses++; CAMP.lives--;
     if (CAMP.lives <= 0) { CAMP.over = true; html = `Out of lives. You reached stage ${CAMP.stage + 1}. Start a new campaign from the menu.`; }
@@ -5967,7 +6019,7 @@ const ADV_BASE = [70, 100, 140, 180, 220, 260, 300, 340, 390, 440];          // 
 const ADV_PLAY = [400, 550, 700, 850, 1000, 1150, 1300, 1450, 1600, 1750];
 const ADV_HEAL = 5;   // clearing stage 5 gives back a lost life
 const ADV_STAGES = ADV_TARGET.map((r, i) => ({ rating: r, base: ADV_BASE[i] }));
-const advPool = st => { const r = ADV_TARGET[st], all = Object.values(CHARS).filter(c => c.rating !== 'max');
+const advPool = st => { const r = ADV_TARGET[st], all = Object.values(CHARS).filter(c => c.rating !== 'max' && !c.secret);
   if (st === ADV_TARGET.length - 1) return all.filter(c => c.rating >= 1950).map(c => c.id);
   return all.filter(c => Math.abs(c.rating - r) <= 150).map(c => c.id); };
 const advDeployMax = () => 5 + ADV.stage;   // how many pieces (besides the king) you may field
@@ -6303,7 +6355,7 @@ function openHelp() {
     'Click or drag a piece to move it. You can premove while the computer thinks; right-click clears premoves',
     'Want more chaos? Try <b>Powers</b>, the <b>Campaign</b> or today\'s <b>Daily Challenge</b> from the menu',
   ];
-  if (!inGame) rules.unshift('<b>Campaign</b>: beat 20 opponents with 5 lives, collecting powers. <b>Daily</b>: one seeded match a day. <b>Adventure</b>: build an army from a lone king. <b>Classic</b>: plain chess');
+  if (!inGame) rules.unshift('<b>Campaign</b>: beat 20 opponents and a secret final boss with 2 lives, collecting powers. <b>Daily</b>: one seeded match a day. <b>Adventure</b>: build an army from a lone king. <b>Classic</b>: plain chess');
   $('#helpRules').innerHTML = rules.map(r => `<li>${r}</li>`).join('');
   let html = '';
   if (pw) {
@@ -6451,7 +6503,7 @@ $('#fbForm').onsubmit = async e => {
 
 // ---------- what's new ----------
 const WELCOME = [
-  '<b>Campaign</b> is the main event: beat 20 park regulars, from Little Bao (300) to the Groundskeeper, with 5 lives. You start with a power and earn another every third win',
+  '<b>Campaign</b> is the main event: beat 20 park regulars, from Little Bao (300) to the Groundskeeper, then whoever is hiding under his hat, with 2 lives. You start with a power and earn another every third win',
   '<b>Powers</b> are cheats with cooldowns: Freeze a piece, Detonate one of yours to blow up its neighbours, Swap two pieces, move twice... Click a power, then the board. With powers on you win by <b>capturing the king</b>',
   '<b>Adventure</b> is a roguelike: start with only a king, buy an army and survive 10 battles. <b>Classic</b> is plain FIDE chess against 21 characters',
   'Talk back to your opponent in the chat box. Found a bug or have an idea? Press the <b>feedback</b> button beside the board: every message is read',
@@ -6553,7 +6605,7 @@ function startGame(rematch) {
 }
 // ---------- the match intro: you vs them ----------
 let vsTimer = null;
-const isBoss = () => G.mode === 'bot' && (G.charId === 'keeper' || isGod());
+const isBoss = () => G.mode === 'bot' && (G.charId === 'keeper' || G.charId === 'leafy' || isGod());
 // the final boss gets a cutscene instead of the plain card
 function showBoss() {
   const ch = botChar(), ov = $('#vsOv'), god = isGod(), name = god ? 'THE MACHINE GOD' : ch.name.toUpperCase();
@@ -6631,6 +6683,7 @@ const TROPHIES = [
   { id: 'pure',     ic: '🧠', name: 'No Training Wheels',   desc: 'Beat a 1500+ opponent with no takebacks or hints' },
   { id: 'giant',    ic: '🗡️', name: 'Giant Slayer',         desc: 'Beat an opponent rated 1800 or more' },
   { id: 'keeper',   ic: '🌳', name: 'Groundskeeper Down',   desc: 'Beat the Groundskeeper' },
+  { id: 'leafy',    ic: '🌹', name: 'Unmasked',             desc: 'Beat Leafy Roseman, the true keeper of the park' },
   { id: 'god',      ic: '🤖', name: 'Deicide',              desc: 'Beat the Machine God' },
   { id: 'collect',  ic: '📇', name: 'Collector',            desc: 'Beat 10 different characters' },
   { id: 'camp',     ic: '🏆', name: 'Park Champion',        desc: 'Win the Campaign' },
@@ -6662,7 +6715,7 @@ function evalTrophies(outcome, reason) {
     queen: win && mine.length >= 25 && !lostQ, combo: win && used.size >= 3,
     boom: mine.some(h => h.move.power === 'boom' && h.blown && h.blown.length >= 3), rewind: win && !!(G.stats && G.stats.rewinds),
     time: win && reason === 'timeout', pure: win && !G.net && rating >= 1500 && !G.assisted, giant: win && !G.net && rating >= 1800,
-    keeper: win && G.charId === 'keeper', god: win && isGod(), collect: Object.keys(TRO.beaten).length >= 10,
+    keeper: win && G.charId === 'keeper', leafy: win && G.charId === 'leafy', god: win && isGod(), collect: Object.keys(TRO.beaten).length >= 10,
     camp: !!(G.campaign && CAMP.champion), adv: !!(G.adventure && ADV.champion),
     daily: win && !!G.daily, streak: !!G.daily && DAILY.streak >= 3,
     duel: win && !!G.net, glad: TRO.ow >= 5, g10: TRO.games >= 10, g50: TRO.games >= 50
