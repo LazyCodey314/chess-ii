@@ -4363,8 +4363,14 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.3';
+const VERSION = '5.3.1';
 const CHANGELOG = [
+  { v: '5.3.1', date: '25 Dec 2026', title: 'Turn it up', items: [
+    'Louder, fuller sound: music and effects now play at a proper game volume out of the box',
+    'Every music track is balanced to the same loudness, so no track is suddenly quiet',
+    'New mastering on the sound effects and music for punch without distortion',
+    'Your own volume settings are kept if you changed them',
+  ] },
   { v: '5.3', date: '25 Dec 2026', title: 'Game feel', items: [
     'New phone layout: big buttons at the bottom (Menu, Hint, Takeback, Back, Forward) and everything else under More',
     'Drag the gold highlight along the menu tabs, or swipe the page itself: it follows your finger',
@@ -4600,8 +4606,8 @@ const CHANGELOG = [
 
 // ---------- settings ----------
 const DEFAULTS = { mode: 'bot', side: 'random', rating: 1000, char: 'mo', variant: 'campaign', base: '5', inc: '0', cMin: 10,
-  pieces: 'cburnett', theme: 'parkstone', sound: 'on', volume: 70, anim: 'normal', input: 'both', boardSize: 0,
-  evalBar: 'off', music: 'on', musicVol: 35, showDests: 'on', showLast: 'on', coords: 'rim', premove: 'on', autoQueen: 'off',
+  pieces: 'cburnett', theme: 'parkstone', sound: 'on', volume: 85, anim: 'normal', input: 'both', boardSize: 0,
+  evalBar: 'off', music: 'on', musicVol: 65, showDests: 'on', showLast: 'on', coords: 'rim', premove: 'on', autoQueen: 'off',
   confirmResign: 'on', notation: 'figurine', voice: 'on', intro: 'on', chatBox: 'on', aiModel: 'gemini-3.1-flash-lite', aiTalk: 'normal', myPower: 'double', botPowers: 'on', devMode: 'off', rarity: 'on', scene: 'dusk', ambience: 'on', menuMusic: 'on', seen: '' };
 let S = { ...DEFAULTS };
 try { Object.assign(S, JSON.parse(localStorage.getItem('chess2.settings') || '{}')); } catch (e) {}
@@ -4610,6 +4616,7 @@ if (S.clock) {   // settings saved by v2: split the old "5+0" clock into base ti
   const c = S.clock; S.base = c === 'none' ? 'none' : c === 'custom' ? 'custom' : c.split('+')[0]; S.inc = c.includes('+') ? c.split('+')[1] : String(S.cInc || 0);
   delete S.clock; delete S.level;
 }
+if (!S.aud53) { if (S.volume === 70) S.volume = 85; if (S.musicVol === 35) S.musicVol = 65; S.aud53 = 1; }
 const saveSettings = () => { try { localStorage.setItem('chess2.settings', JSON.stringify(S)); } catch (e) {} };
 
 // board themes: [light, dark, texture]
@@ -4724,7 +4731,9 @@ const Sound = (() => {
       // soft limiter: rounds off loud peaks instead of clipping harshly
       const comp = ctx.createWaveShaper(), curve = new Float32Array(1024);
       for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; curve[i] = Math.tanh(1.3 * x) / Math.tanh(1.3); }
-      comp.curve = curve; out.connect(comp); comp.connect(ctx.destination);
+      comp.curve = curve;
+      let pre = comp; try { const pc = ctx.createDynamicsCompressor(); pc.threshold.value = -16; pc.knee.value = 6; pc.ratio.value = 3.5; pc.attack.value = 0.003; pc.release.value = 0.12; const mk = ctx.createGain(); mk.gain.value = 1.5; pc.connect(mk); mk.connect(comp); pre = pc; } catch (e) {}
+      out.connect(pre); comp.connect(ctx.destination);
       // a short "room" so knocks don't sound dry and digital
       const rev = ctx.createConvolver(), len = Math.floor(ctx.sampleRate * 0.22), ir = ctx.createBuffer(2, len, ctx.sampleRate);
       for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
@@ -5116,6 +5125,7 @@ const Music = (() => {
   // Rhodes-style electric piano, upright bass, brushes, a vibraphone tune, a little vinyl crackle and the odd bird in the park.
   // The synth runs in a worker (about a second), so the page never stutters.
   const CAFE_BEAT = 60 / 88, CAFE_BARS = 16;
+  const LEVEL = {"cafe": 1.6, "battle1": 1.712, "battle1b": 1.875, "battle1c": 1.673, "battle2": 1.756, "boss-calm": 1.212, "boss-intro": 1.206, "boss-tense": 1.056, "dusk-calm": 1.194, "dusk-tense": 1.046, "garden-calm": 1.199, "garden-intro": 1.29, "garden-tense": 1.039, "machine-calm": 1.197, "machine-tense": 1.034, "market-calm": 1.205, "market-tense": 1.05, "night-calm": 1.209, "night-tense": 1.047, "noir-calm": 1.198, "noir-tense": 1.048, "stinger-good": 1.881, "stinger-win": 1.62, "winning": 1.489};
   META.cafe = { loopSec: CAFE_BARS * 4 * CAFE_BEAT, barSec: 4 * CAFE_BEAT, beatsPerBar: 4 };
   // Synthesises the café loop sample by sample (runs in a worker; must not touch anything outside itself).
   // Every note is written modulo the loop length and the reverb runs over the loop twice, so the loop has no seam.
@@ -5236,11 +5246,14 @@ const Music = (() => {
 
   let battleIdx = Math.floor(Math.random() * 3), lastSwitch = 0, pendingMood = null;
   const BATTLE = ['battle1', 'battle1b', 'battle1c'];
-  const vol = () => S.music === 'on' ? Math.pow(S.musicVol / 100, 1.6) * 0.9 : 0;
+  const vol = () => S.music === 'on' ? Math.pow(S.musicVol / 100, 1.3) : 0;
   function ensure() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); AUDIO_CTXS.push(ctx); } catch (e) { return; }
-    master = ctx.createGain(); master.gain.value = vol(); master.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = vol();
+    try { const glue = ctx.createDynamicsCompressor(); glue.threshold.value = -14; glue.knee.value = 8; glue.ratio.value = 3; glue.attack.value = 0.01; glue.release.value = 0.25;
+      const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.08;
+      master.connect(glue); glue.connect(lim); lim.connect(ctx.destination); } catch (e) { master.connect(ctx.destination); }
     // decode on demand (each loop is ~10 MB once decoded): the fallback battle loop + stingers now, themes when an opponent needs them
     loading = Promise.all(['battle1', 'winning', 'stinger-win', 'stinger-good'].map(load));
   }
@@ -5286,10 +5299,10 @@ const Music = (() => {
     const at = cur ? nextBar(cur) : ctx.currentTime + 0.06;
     const beat = cur ? META[cur.key].barSec / (META[cur.key].beatsPerBar || 4) : 0.5;
     const src = ctx.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = 0; src.loopEnd = Math.min(META[key].loopSec, b.duration);
-    const g = ctx.createGain(), cg = ctx.createGain(); src.connect(cg); cg.connect(g); g.connect(master);
+    const g = ctx.createGain(), cg = ctx.createGain(), lv = ctx.createGain(); lv.gain.value = LEVEL[key] || 1; src.connect(lv); lv.connect(cg); cg.connect(g); g.connect(master);
     let layer = null;   // boss: the tense version plays in sync underneath and is faded in as the game goes on
     if (layered && my === swId) { const s2 = ctx.createBufferSource(); s2.buffer = layered; s2.loop = true; s2.loopEnd = Math.min(META['boss-tense'].loopSec, layered.duration);
-      const lg = ctx.createGain(); lg.gain.value = bossX; cg.gain.value = 1 - 0.75 * bossX; s2.connect(lg); lg.connect(g); s2.start(at); layer = { src: s2, g: lg }; }
+      const lg = ctx.createGain(), llv = ctx.createGain(); llv.gain.value = LEVEL['boss-tense'] || 1; lg.gain.value = bossX; s2.connect(llv); llv.connect(lg); cg.gain.value = 1 - 0.75 * bossX; lg.connect(g); s2.start(at); layer = { src: s2, g: lg }; }
     const fade = cur ? Math.max(0.35, beat) : 1.6;
     g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + fade);
     src.start(at);
@@ -5318,7 +5331,7 @@ const Music = (() => {
   function stinger(name) {
     if (!ctx || S.music !== 'on') return;
     const b = bufs['stinger-' + name] || bufs[name]; if (!b) { if (ctx) load(META['stinger-' + name] ? 'stinger-' + name : name).then(x => x && stinger(name)); return; }
-    const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = b; g.gain.value = 0.95;
+    const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = b; g.gain.value = 0.95 * (LEVEL['stinger-' + name] || LEVEL[name] || 1);
     src.connect(g); g.connect(master); const t = ctx.currentTime + 0.02; src.start(t);
     if (cur) { const cg = cur.g.gain; cg.cancelScheduledValues(t); cg.setValueAtTime(cg.value, t); cg.linearRampToValueAtTime(0.35, t + 0.15); cg.linearRampToValueAtTime(1, t + b.duration + 0.4); }
   }
