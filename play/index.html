@@ -1612,6 +1612,29 @@ html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; borde
 .adv-hud .hud-camp:hover { filter: brightness(1.07); }
 html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; margin-right: 8px; flex: none; }
 #statsOv { z-index: 140; }
+.adv-best { margin: 6px 0; font-size: 12px; color: #f2c14e; } .newbest { color: #f2c14e; }
+
+/* ---------- v5.1.2: Adventure cards on parchment, to match the map ---------- */
+.adv-ev { background: radial-gradient(circle at 30% 15%, rgba(255,250,230,.6), transparent 60%), #e3cfa2; color: #3a2a16;
+  box-shadow: 0 0 0 4px #6b4a2b, 0 0 0 7px #3a2614, 0 30px 80px rgba(0,0,0,.7); }
+.adv-ev h3 { color: #2a1d0e; font-family: Georgia, 'Times New Roman', serif; } .adv-ev p { color: #4a3820; }
+.adv-ev .ev-kicker { color: #8a1d12; }
+.adv-ev .ev-c { background: rgba(58,42,22,.1); color: #3a2a16; box-shadow: inset 0 0 0 1.5px rgba(58,42,22,.35); }
+.adv-ev .ev-c small { color: #6a5434; } .adv-ev .ev-c:hover:not(:disabled) { background: rgba(58,42,22,.18); }
+.adv-ev .ev-c.primary { background: #3a2a16; color: #f2e6c8; box-shadow: none; } .adv-ev .ev-c.primary small { color: rgba(242,230,200,.8); }
+.adv-ev .ev-gold { color: #8a5a00; } .adv-ev .ev-sub { color: #6a5434; }
+.adv-ev .ev-item, .adv-ev .ev-pc, .adv-ev .dpc { background: #f2e6c8; color: #3a2a16; box-shadow: inset 0 0 0 1.5px rgba(58,42,22,.35); }
+.adv-ev .ev-item .ot small, .adv-ev .dpc small { color: #6a5434; } .adv-ev .ev-item .ot em { color: #4a3820; }
+.adv-ev .ev-item .price, .adv-ev .ev-pc .price { color: #8a5a00; }
+.adv-ev .ev-item:hover:not(:disabled), .adv-ev .ev-pc:hover:not(:disabled) { box-shadow: inset 0 0 0 2px #8a5a00; }
+.adv-ev .dpc:hover { box-shadow: inset 0 0 0 2px #8a1d12, 0 8px 20px rgba(58,42,22,.35); }
+.adv-ev .dpc img, .adv-ev .ev-pc img { filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
+.adv-ev .rar-tag { background: rgba(58,42,22,.08); }
+.adv-ev .rar-tag { filter: brightness(.6) saturate(1.4); }
+/* tall cards (the merchant on phones) scroll instead of running off the screen */
+.adv-ev { max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; }
+#advEvOv { align-items: center; padding: 8px 0; }
+.adv-ev .ev-choices { position: sticky; bottom: -18px; padding: 8px 0 2px; background: linear-gradient(transparent, #e3cfa2 30%); }
 </style>
 </head>
 <body>
@@ -4164,8 +4187,15 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.1.1';
+const VERSION = '5.1.2';
 const CHANGELOG = [
+  { v: '5.1.2', date: '24 Dec 2026', title: 'Parchment and polish', items: [
+    'Adventure cards (events, rewards, the merchant) are now on parchment, to match the map',
+    'Every relic has its own icon',
+    'Your best Adventure run is remembered and shown on the menu',
+    'Fixed: on phones the merchant was taller than the screen and you could not reach "Leave the shop"',
+    'The 📊 Stats button (owner only) is also on the main menu',
+  ] },
   { v: '5.1.1', date: '24 Dec 2026', title: 'Small fixes', items: [
     'New game during an Adventure battle takes you to the main menu (before your first move nothing is lost)',
     'A Back to camp button in the battle bar lets you rearrange your army before the first move',
@@ -7108,15 +7138,15 @@ const ADV_COST = { double: 120, haste: 50, swap: 60, leap: 95, boom: 80, reinf: 
   recall: 35, rocket: 35, shove: 40, split: 50, snipe: 75, convert: 110, firewall: 100, confuse: 60, whirl: 65, quake: 50 };
 // money-makers: each one pays for itself after a few battles
 const ECON = {
-  piggy:    { name: 'Piggy Bank', color: '#e58fb1', cost: 40, desc: 'Grows fatter: +15 gold after your next battle, then 5 more after each one (15, 20, 25...).' },
-  interest: { name: 'Savings Jar', color: '#d9a441', cost: 50, desc: 'After every battle and every event, +1 gold for every 5 gold you hold (max +30). Saving pays big.' },
-  bounty:   { name: 'Bounty Board', color: '#c8553d', cost: 45, desc: '+6 gold for every enemy piece you capture, +25 for their queen.' },
-  clover:   { name: 'Lucky Clover', color: '#4caf50', cost: 45, desc: 'Victories pay double, and every reward offers you one extra choice.' },
+  piggy:    { ic: '🐷', name: 'Piggy Bank', color: '#e58fb1', cost: 40, desc: 'Grows fatter: +15 gold after your next battle, then 5 more after each one (15, 20, 25...).' },
+  interest: { ic: '🫙', name: 'Savings Jar', color: '#d9a441', cost: 50, desc: 'After every battle and every event, +1 gold for every 5 gold you hold (max +30). Saving pays big.' },
+  bounty:   { ic: '📜', name: 'Bounty Board', color: '#c8553d', cost: 45, desc: '+6 gold for every enemy piece you capture, +25 for their queen.' },
+  clover:   { ic: '🍀', name: 'Lucky Clover', color: '#4caf50', cost: 45, desc: 'Victories pay double, and every reward offers you one extra choice.' },
   // v5.0 relics
-  medal:    { name: "Veteran's Medal", color: '#c9a227', cost: 70, desc: '+1 piece on the board in every battle.' },
-  coupon:   { name: "Merchant's Card", color: '#7fb0c9', cost: 55, desc: 'Everything in shops costs 15% less.' },
-  phoenix:  { name: 'Phoenix Feather', color: '#ff7043', cost: 90, desc: 'Lose a battle once and your run goes on (one use).' },
-  lens:     { name: "Scout's Lens", color: '#9575cd', cost: 45, desc: 'Always see who your next opponent is and which powers they bring.' },
+  medal:    { ic: '🎖️', name: "Veteran's Medal", color: '#c9a227', cost: 70, desc: '+1 piece on the board in every battle.' },
+  coupon:   { ic: '🎟️', name: "Merchant's Card", color: '#7fb0c9', cost: 55, desc: 'Everything in shops costs 15% less.' },
+  phoenix:  { ic: '🪶', name: 'Phoenix Feather', color: '#ff7043', cost: 90, desc: 'Lose a battle once and your run goes on (one use).' },
+  lens:     { ic: '🔍', name: "Scout's Lens", color: '#9575cd', cost: 45, desc: 'Always see who your next opponent is and which powers they bring.' },
 };
 // ---------- v5.0 Adventure: three acts on a branching map ----------
 const ACTS = [
@@ -7292,7 +7322,7 @@ async function advShop() {
     if (t === 'k') return `<button class="ev-pc" data-o="${o}" ${off ? 'disabled' : ''} title="${PIECE_NAME[ADV_TYPE[k]]}"><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[k])}" alt=""><b class="cap">${PIECE_NAME[ADV_TYPE[k]]}</b><span class="price">${full(o) ? 'full' : c}</span></button>`;
     const it = t === 'p' ? POWERS[k] : t === 'e' ? ECON[k] : ITEMS[k];
     return `<button class="ev-item${sold.has(o) ? ' sold' : ''}${t === 'p' ? rarCls(k) : ''}" data-o="${o}" style="--pc:${it.color || '#d9a441'}" ${off ? 'disabled' : ''}>
-        <span class="pic">${t === 'p' ? `<svg><use href="#${it.icon}"/></svg>` : t === 'i' ? it.ic : '<svg><use href="#i-coin"/></svg>'}</span><span class="ot"><b>${it.name}</b><small>${t === 'p' ? rarTag(k) + typeLabel(k) : t === 'e' ? 'relic · always on' : 'item · one use'}</small><em>${it.desc}</em></span>
+        <span class="pic">${t === 'p' ? `<svg><use href="#${it.icon}"/></svg>` : (t === 'i' || t === 'e') ? it.ic : '<svg><use href="#i-coin"/></svg>'}</span><span class="ot"><b>${it.name}</b><small>${t === 'p' ? rarTag(k) + typeLabel(k) : t === 'e' ? 'relic · always on' : 'item · one use'}</small><em>${it.desc}</em></span>
         <span class="price">${sold.has(o) ? 'sold' : c}</span></button>`; };
   const body = () => `<div class="ev-shop"><div class="ev-gold"><svg><use href="#i-coin"/></svg><b>${ADV.gold}</b> gold</div>
     <div class="ev-sub">Pieces <small>(the price rises with each one you own)</small></div><div class="ev-pieces">${stock.filter(o => o[0] === 'k').map(card).join('')}</div>
@@ -7419,7 +7449,7 @@ async function advPickGear(title, text, relics) {
   const opts = pw.concat(rl); if (!opts.length) return;
   const i = await advModal({ icon: '✦', cls: 'wide', kicker: `${ACTS[ADV.act].name} · reward`, title, text,
     body: `<div class="ev-shop">${opts.map((o, j) => { const [t, k] = o.split(':'), it = t === 'p' ? POWERS[k] : ECON[k];
-      return `<button class="ev-item${t === 'p' ? rarCls(k) : ''}" data-d="${j}" style="--pc:${it.color || '#d9a441'}"><span class="pic">${t === 'p' ? `<svg><use href="#${it.icon}"/></svg>` : '<svg><use href="#i-coin"/></svg>'}</span><span class="ot"><b>${it.name}</b><small>${t === 'p' ? rarTag(k) + typeLabel(k) : 'relic · always on'}</small><em>${it.desc}</em></span><span class="price">free</span></button>`; }).join('')}</div>`,
+      return `<button class="ev-item${t === 'p' ? rarCls(k) : ''}" data-d="${j}" style="--pc:${it.color || '#d9a441'}"><span class="pic">${t === 'p' ? `<svg><use href="#${it.icon}"/></svg>` : it.ic}</span><span class="ot"><b>${it.name}</b><small>${t === 'p' ? rarTag(k) + typeLabel(k) : 'relic · always on'}</small><em>${it.desc}</em></span><span class="price">free</span></button>`; }).join('')}</div>`,
     onBody: ov => ov.querySelectorAll('.ev-item').forEach(b => b.onclick = () => ov.querySelector(`.ev-c[data-i="${b.dataset.d}"]`).click()),
     choices: opts.map(() => ({ label: 'take', cls: 'hide' })).concat([{ label: 'Skip', sub: '+20 gold instead' }]) });
   if (i < opts.length) { const [t, k] = opts[i].split(':'); (t === 'p' ? ADV.powers : ADV.econ).push(k); Sound.play('ready'); } else ADV.gold += 20;
@@ -7572,7 +7602,7 @@ function renderCamp() {
     : '<div class="empty">Sold out. Reroll for new stock.</div>';
   $('#rerollCost').textContent = rerollCost();
   $('#advReroll').disabled = ADV.gold < rerollCost();
-  const gear = ADV.powers.map(k => powerChip(k)).concat(ADV.econ.map(k => `<span class="pchip" style="--pc:${ECON[k].color}" title="${ECON[k].desc}"><svg><use href="#i-coin"/></svg>${ECON[k].name}</span>`));
+  const gear = ADV.powers.map(k => powerChip(k)).concat(ADV.econ.map(k => `<span class="pchip" style="--pc:${ECON[k].color}" title="${ECON[k].desc}">${ECON[k].ic || ''} ${ECON[k].name}</span>`));
   $('#advGear').innerHTML = (gear.length ? gear.join('') : '<span class="pchip none">nothing yet</span>') +
     `<div class="items"><span class="il">Items <small>${ADV.items.length}/${ADV_ITEM_MAX} · click to use</small></span>${ADV.items.map((k, i) => `<button class="item" data-item="${i}" title="${ITEMS[k].name}: ${ITEMS[k].desc}">${ITEMS[k].ic}<b>${ITEMS[k].name}</b></button>`).join('') || '<span class="pchip none">none: find them at the Merchant and in events</span>'}</div>`;
   $('#advAch').innerHTML = Object.entries(ADV_ACH).map(([k, [n, d]]) => `<span class="ach${ADV.ach[k] ? ' got' : ''}" title="${d}">🏅 ${n}</span>`).join('');
@@ -7700,6 +7730,10 @@ function advResult(outcome) {
   } else if (ADV.lives <= 0) { ADV.over = true; head = `☠ <b>Your run ends</b> in Act ${ADV.act + 1}, ${ACTS[ADV.act].name}, stop ${ADV.layer + 1}. ${ADV.wins} battle${ADV.wins === 1 ? '' : 's'} won. The next run starts from zero.`; }
   else head = outcome === 'loss' ? `Saved! ${ADV.saved === 'phoenix' ? 'The Phoenix Feather' : 'The Lucky Charm'} pulled you back. Regroup and try this battle again.` : 'A draw: nobody wins, nobody falls. Try the battle again.';
   saveAdv();
+  // best run on this device: the deepest stop reached
+  let best = null; try { best = JSON.parse(localStorage.getItem('chess2.advBest') || 'null'); } catch (e) {}
+  const depth = ADV.champion ? 99 : ADV.act * 10 + ADV.layer, newBest = ADV.over && (!best || depth > best.depth);
+  if (newBest) { try { localStorage.setItem('chess2.advBest', JSON.stringify({ depth, act: ADV.act, layer: ADV.layer, wins: ADV.wins, champion: !!ADV.champion })); } catch (e) {} head += ' <b class="newbest">🏅 New best run!</b>'; }
   if (ADV.over && !ADV.champion) { $('#endCamp').innerHTML = `${head}<div class="rw-lines"><div><span>Acts cleared</span><b>${ADV.act}</b></div><div><span>Battles won</span><b>${ADV.wins}</b></div><div><span>Army</span><b>${ADV.roster.length + 1} pieces</b></div><div><span>Gold earned</span><b>${ADV.earned}</b></div></div>`;
     $('#endCamp').classList.add('on'); $('#eRematch').textContent = 'Back to the menu'; return; }
   $('#endCamp').innerHTML = `${head}<div class="rw-lines">${lines.map(([n, v]) => `<div><span>${n}</span><b>+${v}</b></div>`).join('')}<div class="tot"><span>Gold</span><b><svg><use href="#i-coin"/></svg>${ADV.gold}</b></div></div>`;
@@ -7713,6 +7747,8 @@ function renderAdvPanel() {
     <div class="acts-row">${ACTS.map((a, i) => `<div class="act-card${i === ADV.act && !ADV.over ? ' now' : i < ADV.act || ADV.champion ? ' done' : ''}"><span>${a.icon}</span><b>Act ${i + 1}</b><small>${a.name}</small><img src="${portraitUrl(CHARS[a.boss])}" alt="" title="Boss: ${CHARS[a.boss].name}" style="--cbg:${CHARS[a.boss].colors.bg}"></div>`).join('')}</div>
     <div class="adv-sum"><span class="goldtag"><svg><use href="#i-coin"/></svg>${ADV.gold}</span><span>Act <b>${ADV.act + 1}</b>/3</span><span>Army <b>${ADV.roster.length}</b></span><span>Gear <b>${ADV.powers.length + ADV.econ.length + ADV.items.length}</b></span></div>
     <div class="foe small"><div class="mystery">${ADV.over ? (ADV.champion ? '🏆' : '✖') : act.icon}</div><div>${ADV.over ? (ADV.champion ? '<b>Run complete!</b>' : '<b>Run over</b>') : `<b>${act.name}</b>, stop ${ADV.layer + 1} of ${BOSS_ROW + 1}${n ? ` · next: ${NODE[n.t].name}` : ''}`}<small>${ADV.over ? 'Start a new run' : `You may field ${advDeployMax()} pieces`}</small></div></div>
+    ${(() => { let b = null; try { b = JSON.parse(localStorage.getItem('chess2.advBest') || 'null'); } catch (e) {}
+      return b ? `<div class="adv-best">🏅 Best run: ${b.champion ? '<b>escaped the Deep Dark Woods!</b>' : `<b>Act ${b.act + 1}, stop ${b.layer + 1}</b> (${ACTS[b.act].name})`} · ${b.wins} win${b.wins === 1 ? '' : 's'}</div>` : ''; })()}
     <button class="mini" id="advReset">Start a new run</button>`;
   $('#advReset').onclick = async () => { if (ADV.battles && !(await askYesNo('Abandon this run and start over?', 'Start over'))) return; ADV = ADV_NEW(); saveAdv(); Sound.play('blip'); syncMenu(); };
 }
