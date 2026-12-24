@@ -1608,6 +1608,10 @@ html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; borde
 .adv-hud span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px; background: rgba(0,0,0,.25); font-weight: 700; }
 .adv-hud .hud-life { background: rgba(179,38,30,.25); color: #ffb4a8; box-shadow: inset 0 0 0 1px rgba(239,138,128,.5); } .adv-hud .hud-life.safe { background: rgba(76,175,80,.2); color: #b8f0b0; box-shadow: inset 0 0 0 1px rgba(120,200,120,.5); }
 .adv-hud .hud-gold { color: #f2c14e; } .adv-hud .hud-gold svg { width: 13px; height: 13px; fill: currentColor; }
+.adv-hud .hud-camp { border: none; border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 12px; font-weight: 800; background: #e8d6ae; color: #3a2a16; cursor: pointer; }
+.adv-hud .hud-camp:hover { filter: brightness(1.07); }
+html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; margin-right: 8px; flex: none; }
+#statsOv { z-index: 140; }
 </style>
 </head>
 <body>
@@ -1680,6 +1684,7 @@ html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; borde
     <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 14a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm.2-10C9.9 6 8.5 7.3 8.4 9.3h2.1c.1-.9.7-1.5 1.6-1.5.9 0 1.5.6 1.5 1.3 0 .7-.4 1.1-1.3 1.7-1 .7-1.5 1.4-1.4 2.7v.6h2v-.4c0-.8.3-1.2 1.3-1.8 1-.7 1.6-1.4 1.6-2.7C15.8 7.3 14.3 6 12.2 6z"/></symbol>
     <symbol id="i-feedback" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 3v5h2V6zm0 7v2h2v-2z"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6v2h2V9zm4 0v2h2V9zm4 0v2h2V9z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 5.5 9 3l6 2.5L21 3v15.5L15 21l-6-2.5L3 21zm6-.3v11.1l6 2.5V7.7zM12 9.5a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2z"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1l2.4 7.6L22 11l-7.6 2.4L12 21l-2.4-7.6L2 11l7.6-2.4zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></symbol>
   </defs>
 </svg>
@@ -1768,7 +1773,7 @@ html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; borde
   <div class="menu">
     <div class="menu-head">
       <h2><img src="pieces/cburnett/wN.svg" alt=""><span id="menuTitle">Chess II</span></h2>
-      <div class="tabs" id="tabs">
+      <button type="button" class="st-pill st-head" id="mStats" title="Player numbers (only you see this button)">📊 Stats</button><div class="tabs" id="tabs">
         <button data-tab="play" class="on">Play</button><button data-tab="board">Board</button><button data-tab="sound">Sound</button><button data-tab="powers">Powers</button><button data-tab="ai" data-dev>AI chat</button><button data-tab="trophies">Trophies</button><button data-tab="updates">Updates<i class="dot" id="updDot"></i></button>
       </div>
       <button class="icon-btn close" id="menuClose" title="Close">✕</button>
@@ -1778,7 +1783,7 @@ html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; borde
       <button class="getapp-banner" id="getAppBanner" data-getapp hidden><span class="ga-ic">📱</span><span><b>Get Chess II for Android</b><small>Its own icon, full screen, works offline</small></span><span class="ga-go">Get it</span></button>
           <div class="row modes-row" data-show="bot"><label>Game mode</label><div class="modes" data-key="variant">
             <button class="opt mode hero big camp-tile" data-v="campaign"><span class="tile-glow"></span><svg class="mi"><use href="#i-trophy"/></svg><span class="mt"><em class="tile-kicker">Main mode</em><b>Campaign</b><small>Climb the park ladder and beat all 20 regulars, then the secret boss</small><span class="tile-tags"><i>20 rivals</i><i>2 lives</i><i>secret boss</i></span></span><span class="strip" id="heroStrip"></span></button>
-            <button class="opt mode hero big adv-tile" data-v="adventure"><span class="tile-glow"></span><svg class="mi"><use href="#i-coin"/></svg><span class="mt"><em class="tile-kicker">Roguelike</em><b>Adventure</b><small>Slay the Spire, but chess: pick your path, grow your army, beat 3 bosses. One loss ends the run</small><span class="tile-tags"><i>3 acts</i><i>branching map</i><i>one life</i></span></span><span class="strip acts" id="actStrip"></span></button>
+            <button class="opt mode hero big adv-tile" data-v="adventure"><span class="tile-glow"></span><svg class="mi"><use href="#i-map"/></svg><span class="mt"><em class="tile-kicker">Roguelike</em><b>Adventure</b><small>Slay the Spire, but chess: pick your path, grow your army, beat 3 bosses. One loss ends the run</small><span class="tile-tags"><i>3 acts</i><i>branching map</i><i>one life</i></span></span><span class="strip acts" id="actStrip"></span></button>
             <button class="opt mode" data-v="powers"><svg class="mi"><use href="#i-double"/></svg><span class="mt"><b>Powers</b><small>Capture the king, any powers</small></span></button>
             <button class="opt mode" data-v="classic"><svg class="mi"><use href="#i-pawn"/></svg><span class="mt"><b>Classic</b><small>Standard FIDE chess</small></span></button>
             <button class="mode daily" id="dailyBtn" title="Daily Challenge: the same match for everyone today"><svg class="mi"><use href="#i-calendar"/></svg><span class="mt"><b id="dailyTitle">Daily</b><small id="dailyText"></small></span></button></div>
@@ -4159,8 +4164,13 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.1';
+const VERSION = '5.1.1';
 const CHANGELOG = [
+  { v: '5.1.1', date: '24 Dec 2026', title: 'Small fixes', items: [
+    'New game during an Adventure battle takes you to the main menu (before your first move nothing is lost)',
+    'A Back to camp button in the battle bar lets you rearrange your army before the first move',
+    'Adventure has its own map icon on the menu',
+  ] },
   { v: '5.1', date: '24 Dec 2026', title: 'Into the park', items: [
     'Adventure is now a real roguelike: a parchment map with branching paths, like Slay the Spire and Inscryption. You can only follow the lines, so plan your route',
     'Three acts deeper into the park: the Duck Pond, the Old Gardens and the Deep Dark Woods, each with a boss waiting at the top',
@@ -5760,6 +5770,7 @@ function renderMoves() {
   $('#opening').textContent = G.view === null ? (G.openingName || (G.hist.length ? '' : 'Starting position')) : name;
 }
 // v5.1: in an Adventure battle, what's at stake is always in view: one life, what can save you, gold, items working this fight
+document.addEventListener('click', e => { if (e.target.closest('#hudCamp') && G.adventure && !G.hist.length) { G.searchId++; G.over = true; SFBot.stop(); Sound.play('ui'); openCamp(); } });
 function renderAdvHud() {
   let h = $('#advHud'); if (!G.adventure) { if (h) h.hidden = true; return; }
   if (!h) { h = document.createElement('div'); h.id = 'advHud'; h.className = 'adv-hud'; $('#gameinfo').after(h); }
@@ -5768,6 +5779,7 @@ function renderAdvHud() {
   h.hidden = false;
   h.innerHTML = `<span class="hud-life${savers ? ' safe' : ''}" title="${savers ? 'If you lose, something saves you once' : 'Lose this battle and the run is over'}">${savers ? `🛡 ${savers} save${savers > 1 ? 's' : ''}` : '☠ One life'}</span>
     <span class="hud-where">${act.icon} ${act.name} · ${n ? NODE[n.t].name : 'Battle'}</span><span class="hud-gold"><svg><use href="#i-coin"/></svg>${ADV.gold}</span>
+    ${!G.hist.length && !G.over ? '<button type="button" class="hud-camp" id="hudCamp" title="Go back to rearrange your army (nothing is lost before the first move)">⛺ Back to camp</button>' : ''}
     ${fx.map(k => `<span class="hud-fx" title="${k === 'curse' ? 'Cursed: your opponent has an extra power' : ITEMS[k].desc}">${k === 'curse' ? '🕯' : ITEMS[k].ic}</span>`).join('')}`;
 }
 function gameInfoText() {
@@ -6824,7 +6836,8 @@ $('#bPgn').onclick = () => {
 $('#bNew').onclick = async () => {
   // Adventure: leaving a battle that has started counts as a loss (it's a roguelike); before the first move it just goes back to camp
   if (G.adventure && !G.over && G.mode === 'bot') {
-    if (!G.hist.length) { G.searchId++; G.over = true; SFBot.stop(); openCamp(); return; }
+    // New game always means the main menu. Before the first move nothing is lost; after it, leaving is a forfeit
+    if (!G.hist.length) { G.searchId++; G.over = true; SFBot.stop(); openMenu(false); return; }
     if (!(await askYesNo('Leave this battle? In Adventure that counts as a loss, and a loss ends your run.', 'Forfeit'))) return;
     endGame(G.player === WHITE ? '0-1' : '1-0', 'resignation'); return;
   }
@@ -7878,6 +7891,7 @@ $('#fbOv').addEventListener('mousedown', e => { if (e.target.id === 'fbOv' && !$
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#fbOv').classList.contains('on') && !$('#askOv').classList.contains('on')) closeFeedback(); });
 $('#bFeedback').onclick = openFeedback;
 document.getElementById('bStats') && (document.getElementById('bStats').onclick = () => Stats.open());
+document.getElementById('mStats') && (document.getElementById('mStats').onclick = () => Stats.open());
 $('#bFeedback2').onclick = openFeedback;
 const SITE_URL = 'https://lazycodey314.github.io/chess-ii/';
 function shareText() {
