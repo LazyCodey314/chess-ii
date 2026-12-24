@@ -52,6 +52,7 @@ Chess II installs like an app: its own icon, full screen, no browser bar, and it
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **5.1**: Into the park: Adventure becomes a Slay the Spire style roguelike (parchment map, branching paths, three park acts, one life, free piece rewards, rare merchants), stronger money-makers, Transform made Epic.
 - **5.0**: The update of updates: Adventure 2.0 (3 acts, branching map, bosses, events, items, relics), 10 new powers, a new menu, talking characters, and a fix for a Powers-mode draw bug.
 - **4.21**: Feel the power: new light, blast, ice and lightning effects for every power, and the power's name on the board.
 - **4.20**: Full screen button when the game is embedded (itch.io).

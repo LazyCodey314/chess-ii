@@ -1507,8 +1507,9 @@ html:not(.dev) [data-dev] { display: none !important; }
 .act-card img { position: absolute; right: 7px; top: 7px; width: 26px; height: 26px; border-radius: 7px; background: var(--cbg); }
 .act-card.now { opacity: 1; box-shadow: inset 0 0 0 2px #4dd0e1; background: linear-gradient(160deg, rgba(77,208,225,.18), #233028); } .act-card.done { opacity: .9; }
 /* each act lights the city differently */
-body[data-act="1"] .scene-img { filter: hue-rotate(250deg) saturate(1.6) brightness(.95); }
-body[data-act="2"] .scene-img { filter: hue-rotate(165deg) saturate(.8) brightness(1.08) contrast(1.1); }
+body[data-act="1"] .scene-img { filter: sepia(.35) saturate(1.35) hue-rotate(-12deg) brightness(.92); }
+body[data-act="2"] .scene-img { filter: brightness(.5) saturate(.7) hue-rotate(35deg) contrast(1.15); }
+body[data-act="2"] .vignette { box-shadow: inset 0 0 240px 80px rgba(0,0,0,.75); }
 
 /* ---------- v5.0 play stats (owner only) ---------- */
 .st-pill { display: none; }
@@ -1550,6 +1551,63 @@ html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; borde
 .goldtag.bump { animation: goldbump .45s cubic-bezier(.2,1.4,.4,1); }
 @keyframes goldbump { 40% { transform: scale(1.18); filter: brightness(1.4); } }
 @media (max-width: 640px) { .adv-top { gap: 8px; padding: 10px 12px; } .adv-top h3 { font-size: 18px; } #advStage { font-size: 11px; } .adv-top .goldtag { font-size: 18px; padding: 4px 10px; } }
+
+/* ---------- v5.1 Adventure map: Slay the Spire paths on Inscryption parchment ---------- */
+.adv-map .act-head { margin: 0; } .map-btn { margin-left: 8px; border: none; border-radius: 10px; padding: 8px 14px; font: inherit; font-weight: 800; background: #e8d6ae; color: #3a2a16; cursor: pointer; box-shadow: 0 2px 0 #a58b5a; }
+.map-btn:hover { filter: brightness(1.06); }
+.map-ov { z-index: 110; background: rgba(8,10,9,.72); }
+.map-wrap { width: min(440px, calc(100vw - 16px)); max-height: calc(100vh - 16px); display: flex; flex-direction: column; border-radius: 14px; overflow: hidden;
+  background: radial-gradient(circle at 30% 20%, rgba(255,250,230,.55), transparent 60%), #e3cfa2; color: #3a2a16;
+  box-shadow: 0 0 0 4px #6b4a2b, 0 0 0 7px #3a2614, 0 30px 80px rgba(0,0,0,.7); animation: pop .3s cubic-bezier(.2,1.3,.4,1); }
+.map-wrap.newact { animation: mapin .7s cubic-bezier(.2,1.1,.3,1); } @keyframes mapin { from { transform: translateY(40px) scale(.92); opacity: 0; } }
+.map-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px 4px; } .map-head > div { flex: 1; min-width: 0; }
+.map-head b { display: block; font-size: 16px; } .map-head small { font-size: 11.5px; opacity: .75; }
+.map-head .goldtag { background: #3a2a16; color: #f2c14e; padding: 4px 10px; border-radius: 10px; font-weight: 900; display: inline-flex; align-items: center; gap: 4px; } .map-head .goldtag svg { width: 15px; height: 15px; fill: currentColor; }
+.map-head .lives svg { width: 16px; height: 16px; fill: rgba(58,42,22,.25); } .map-head .lives svg.on { fill: #b3261e; }
+.map-hint { margin: 2px 14px 6px; font-size: 12px; opacity: .85; }
+.map-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; justify-content: center; border-top: 1.5px dashed rgba(58,42,22,.35); border-bottom: 1.5px dashed rgba(58,42,22,.35); }
+.pmap { max-width: 100%; height: auto; display: block; }
+.pmap .pm-title { text-anchor: middle; font: 900 15px/1 Georgia, serif; letter-spacing: .25em; fill: #3a2a16; } .pmap .pm-sub { text-anchor: middle; font: italic 11px Georgia, serif; fill: #5a4426; }
+.pmap .tree { fill: #3a2a16; opacity: .78; } .pmap .mtn { fill: none; stroke: #3a2a16; stroke-width: 1.4; opacity: .6; }
+.pmap .path { stroke: #3a2a16; stroke-width: 3; stroke-dasharray: 7 6; opacity: .45; stroke-linecap: round; } .pmap .path.walked { opacity: 1; stroke-width: 4; stroke-dasharray: none; }
+.pmap .mnode .disc { fill: #f2e6c8; stroke: #3a2a16; stroke-width: 2.5; } .pmap .mnode .glyph { text-anchor: middle; font: 700 15px Georgia, 'Segoe UI Symbol', serif; fill: #3a2a16; }
+.pmap .mnode.t-elite .disc { fill: #3a2a16; } .pmap .mnode.t-elite .glyph { fill: #f2e6c8; }
+.pmap .mnode.t-shop .glyph { fill: #8a5a00; } .pmap .mnode.t-treasure .glyph { fill: #8a5a00; } .pmap .mnode.t-rest .glyph { fill: #a33c12; }
+.pmap .mnode.t-boss .disc { fill: #6b1d14; stroke: #3a2a16; stroke-width: 3; }
+.pmap .mnode.gone, .pmap .mnode:not(.can):not(.was):not(.chosen):not(.t-boss) { opacity: .55; }
+.pmap .mnode.gone { opacity: .25; }
+.pmap .mnode.was .disc { fill: #c9b07a; } .pmap .mnode .tick { fill: none; stroke: #2f6b2f; stroke-width: 3.2; stroke-linecap: round; }
+.pmap .mnode.was .glyph { opacity: .35; }
+.pmap .mnode.can { cursor: pointer; } .pmap .mnode.can .halo { fill: none; stroke: #b3261e; stroke-width: 2.5; stroke-dasharray: 4 4; animation: halo 1.2s linear infinite; }
+.pmap .mnode.can:hover .disc { fill: #fff6dc; } .pmap .mnode.can:hover { filter: drop-shadow(0 0 4px rgba(179,38,30,.6)); }
+@keyframes halo { to { stroke-dashoffset: -16; } }
+.pmap .mnode.chosen .disc { fill: #f2c14e; stroke-width: 3.5; }
+.pmap .you circle { fill: #3a2a16; } .pmap .you text { text-anchor: middle; fill: #f2e6c8; font: 700 12px Georgia, serif; } .pmap .you.start text { fill: #3a2a16; font-size: 11px; letter-spacing: .1em; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; padding: 8px 10px 2px; font-size: 11px; } .map-legend i { font-style: normal; font-weight: 900; margin-right: 3px; font-family: Georgia, serif; }
+.map-btns { display: flex; gap: 8px; padding: 8px 12px 12px; } .map-btns button { flex: 1; border: none; border-radius: 10px; padding: 10px; font: inherit; font-weight: 800; cursor: pointer; background: rgba(58,42,22,.12); color: #3a2a16; }
+.map-btns .primary { background: #3a2a16; color: #f2e6c8; }
+/* rewards: pick one of three pieces */
+.draft { display: flex; gap: 8px; justify-content: center; margin: 4px 0 12px; }
+.dpc { flex: 1; max-width: 120px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border: none; border-radius: 12px; background: #2a362d; color: var(--text); font: inherit; cursor: pointer; box-shadow: inset 0 0 0 1.5px #5a6d5d; transition: transform .12s, box-shadow .12s; }
+.dpc:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 2px #f2c14e, 0 8px 20px rgba(0,0,0,.35); } .dpc img { width: 56px; height: 56px; } .dpc b { font-size: 14px; } .dpc small { font-size: 10.5px; color: var(--muted); }
+.ev-c.hide { display: none; }
+.ev-sub { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-top: 4px; } .ev-sub small { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.ev-pieces { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.ev-pc { display: flex; flex-direction: column; align-items: center; padding: 6px 2px; border: none; border-radius: 10px; background: #26322a; color: var(--text); font: inherit; font-size: 11.5px; cursor: pointer; box-shadow: inset 0 0 0 1px #45574a; }
+.ev-pc img { width: 34px; height: 34px; } .ev-pc .price { color: #f2c14e; font-weight: 900; } .ev-pc:disabled { opacity: .45; cursor: default; } .ev-pc:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px #f2c14e; }
+.how-adv { background: rgba(255,255,255,.04); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 12.5px; } .how-adv ul { margin: 6px 0 0; padding-left: 18px; } .how-adv li { margin: 2px 0; }
+@media (max-width: 640px) { .map-wrap { max-height: calc(100vh - 8px); } .act-head .map-btn { padding: 7px 10px; } }
+
+#advEvOv { z-index: 120; }
+#askOv { z-index: 130; }
+.permadeath { font-size: 11px; font-weight: 900; letter-spacing: .04em; color: #ef8a80; white-space: nowrap; } .map-head .permadeath { color: #8a1d12; }
+.saver { margin-left: 4px; font-size: 15px; }
+.cap { text-transform: capitalize; }
+/* in-battle Adventure HUD */
+.adv-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; }
+.adv-hud span { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px; background: rgba(0,0,0,.25); font-weight: 700; }
+.adv-hud .hud-life { background: rgba(179,38,30,.25); color: #ffb4a8; box-shadow: inset 0 0 0 1px rgba(239,138,128,.5); } .adv-hud .hud-life.safe { background: rgba(76,175,80,.2); color: #b8f0b0; box-shadow: inset 0 0 0 1px rgba(120,200,120,.5); }
+.adv-hud .hud-gold { color: #f2c14e; } .adv-hud .hud-gold svg { width: 13px; height: 13px; fill: currentColor; }
 </style>
 </head>
 <body>
@@ -1720,7 +1778,7 @@ html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; borde
       <button class="getapp-banner" id="getAppBanner" data-getapp hidden><span class="ga-ic">📱</span><span><b>Get Chess II for Android</b><small>Its own icon, full screen, works offline</small></span><span class="ga-go">Get it</span></button>
           <div class="row modes-row" data-show="bot"><label>Game mode</label><div class="modes" data-key="variant">
             <button class="opt mode hero big camp-tile" data-v="campaign"><span class="tile-glow"></span><svg class="mi"><use href="#i-trophy"/></svg><span class="mt"><em class="tile-kicker">Main mode</em><b>Campaign</b><small>Climb the park ladder and beat all 20 regulars, then the secret boss</small><span class="tile-tags"><i>20 rivals</i><i>2 lives</i><i>secret boss</i></span></span><span class="strip" id="heroStrip"></span></button>
-            <button class="opt mode hero big adv-tile" data-v="adventure"><span class="tile-glow"></span><svg class="mi"><use href="#i-coin"/></svg><span class="mt"><em class="tile-kicker">Roguelike</em><b>Adventure</b><small>Start with only a king. Build an army, choose your path, beat 3 bosses</small><span class="tile-tags"><i>3 acts</i><i>branching map</i><i>events &amp; shops</i></span></span><span class="strip acts" id="actStrip"></span></button>
+            <button class="opt mode hero big adv-tile" data-v="adventure"><span class="tile-glow"></span><svg class="mi"><use href="#i-coin"/></svg><span class="mt"><em class="tile-kicker">Roguelike</em><b>Adventure</b><small>Slay the Spire, but chess: pick your path, grow your army, beat 3 bosses. One loss ends the run</small><span class="tile-tags"><i>3 acts</i><i>branching map</i><i>one life</i></span></span><span class="strip acts" id="actStrip"></span></button>
             <button class="opt mode" data-v="powers"><svg class="mi"><use href="#i-double"/></svg><span class="mt"><b>Powers</b><small>Capture the king, any powers</small></span></button>
             <button class="opt mode" data-v="classic"><svg class="mi"><use href="#i-pawn"/></svg><span class="mt"><b>Classic</b><small>Standard FIDE chess</small></span></button>
             <button class="mode daily" id="dailyBtn" title="Daily Challenge: the same match for everyone today"><svg class="mi"><use href="#i-calendar"/></svg><span class="mt"><b id="dailyTitle">Daily</b><small id="dailyText"></small></span></button></div>
@@ -1962,10 +2020,8 @@ html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; borde
     </div>
     <div class="adv-body">
       <div class="adv-shop">
-        <h4>Recruit <small>pieces join your army for the rest of the run</small></h4>
-        <div class="shop-pieces" id="shopPieces"></div>
-        <h4>Today's stall <small>powers, relics and money-makers</small><button class="mini" id="advReroll"><svg><use href="#i-dice"/></svg>Reroll <b id="rerollCost"></b></button></h4>
-        <div class="offers" id="advOffers"></div>
+        <div class="old-shop" hidden><div class="shop-pieces" id="shopPieces"></div><button class="mini" id="advReroll"><b id="rerollCost"></b></button><div class="offers" id="advOffers"></div></div>
+        <div class="how-adv"><b>How Adventure works</b><ul><li>⚔ Win a fight: gold and a <b>free piece</b> of your choice</li><li>☠ Elites: a piece <b>and a power</b></li><li>$ Merchants are the only place to spend gold</li><li>✦ Treasure, ? events and ♨ campfires along the way</li></ul></div>
         <h4>Your gear</h4>
         <div class="gear" id="advGear"></div>
         <div class="achs" id="advAch"></div>
@@ -4089,14 +4145,12 @@ const Coach = (() => {
   function camp() {
     if (done('camp') || run || !$('#advOv').classList.contains('on')) return;
     start('camp', 'Adventure guide', [
-      { title: 'Build an army from nothing', target: '#shopPieces',
-        text: '<p>You start with just a king and some gold. <b>Buy pieces</b> here; they cost more the more you own of one kind.</p>' },
-      { title: 'Powers and money-makers', target: '#advOffers',
-        text: '<p>The stall sells <b>powers</b> (they work just like in Campaign: a button under the board in battle) and <b>money-makers</b> that pay you after every fight.</p>' },
+      { title: 'Your route', target: '#advMapBtn',
+        text: '<p>The <b>map</b> shows your path through the act. Every win adds a piece to your army; gold is spent at <b>merchants</b>, and they are rare.</p>' },
       { title: 'Place your army', target: '#advBoard',
         text: '<p>Tap a piece in your tray, then tap a square on your side of the board. Only <b>placed</b> pieces fight. Tap a placed piece to pick it up again.</p>' },
       { title: 'Ready? Fight!', target: '#advFight',
-        text: '<p>Win to earn gold, lose and it costs a life. You have 3. Good luck!</p>' },
+        text: '<p>Win for gold and a new piece. <b>Lose once and the run is over</b>, so pick your fights. Good luck!</p>' },
     ]);
     run.abort = () => !$('#advOv').classList.contains('on');
   }
@@ -4105,11 +4159,25 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.0.1';
+const VERSION = '5.1';
 const CHANGELOG = [
+  { v: '5.1', date: '24 Dec 2026', title: 'Into the park', items: [
+    'Adventure is now a real roguelike: a parchment map with branching paths, like Slay the Spire and Inscryption. You can only follow the lines, so plan your route',
+    'Three acts deeper into the park: the Duck Pond, the Old Gardens and the Deep Dark Woods, each with a boss waiting at the top',
+    'One life: lose a battle and the run is over, unless a Phoenix Feather or a Lucky Charm saves you. The next run starts from zero',
+    'Win a fight and pick one of three pieces for free. Elites also drop a power; bosses a power or relic',
+    'Gold is tight: you can only spend it at merchants, and there are one or two per act',
+    'New stops: treasure chests and campfires. The camp now shows your army, gear and items, with the map one tap away',
+    'Your life, gold and active items are shown during Adventure battles',
+    'Money-making relics are much stronger: the Piggy Bank grows every battle, the Savings Jar pays big interest, the Lucky Clover doubles your pay and adds a reward choice',
+    'New item: the Lucky Charm (survive one lost battle)',
+    'Leaving an Adventure battle with New game now asks first, because it counts as a loss',
+    'Transform is now Epic with a longer cooldown (thanks for the feedback!)',
+    'Fixed: the power effects layer could flash the board dark on some phones',
+  ] },
   { v: '5.0.1', date: '24 Dec 2026', title: 'Menu fix', items: ['Fixed: the menu tabs (Board, Sound, Powers, Trophies, Updates) did nothing when clicked'] },
   { v: '5.0', date: '24 Dec 2026', title: 'The update of updates', items: [
-    'Adventure 2.0: three acts across the city (the Park, the Night Market, the Rooftops), each with its own boss',
+    'Adventure 2.0: three acts deeper into the park (the Duck Pond, the Old Gardens, the Deep Dark Woods), each with its own boss',
     'A branching map: pick your path through fights, elites, events, merchants and rest spots',
     '9 random events, 4 new relics and 4 one-use items (Spyglass, Bribe, Smoke Bomb, Supply Crate)',
     '10 new powers: Recall, Rocket, Shove, Split, Snipe, Convert, Firewall, Confuse, Whirlwind and Quake',
@@ -4329,7 +4397,7 @@ const POWERS = {
   rush:   { name: 'Pawn Rush', icon: 'i-rush', color: '#3fa86b', type: 'relic', cd: 0, desc: 'Relic: an unmoved pawn may advance up to 4 squares, and any pawn may step 2 squares, on a clear path.' },
   bstep:  { name: 'Bishop Step', icon: 'i-bstep', color: '#c9a227', type: 'relic', cd: 0, desc: 'Relic: bishops may also step (or capture) one square straight.' },
   retreat:{ name: 'Retreat', icon: 'i-retreat', color: '#8d7bb8', type: 'relic', cd: 0, desc: 'Relic: pawns may step one square back, and capture diagonally backwards too (never onto your first rank).' },
-  transform: { name: 'Transform', icon: 'i-transform', color: '#c86dd7', type: 'turn', cd: 10, desc: 'Turn a pawn, knight or bishop into a knight or bishop. Uses your turn.' },
+  transform: { name: 'Transform', icon: 'i-transform', color: '#c86dd7', type: 'turn', cd: 26, desc: 'Turn a pawn, knight or bishop into a knight or bishop. Uses your turn.' },
   blink:  { name: 'Blink', icon: 'i-blink', color: '#7b8cff', type: 'turn', cd: 16, desc: 'Teleport one of your pieces (not the king) to an empty square up to 2 squares away.' },
   escape: { name: 'Escape', icon: 'i-escape', color: '#ff9f43', type: 'turn', cd: 4, desc: 'Your king teleports to an empty square up to 2 squares away.' },
   rally:  { name: 'Rally', icon: 'i-rally', color: '#9ccc65', type: 'turn', cd: 6, desc: 'Every one of your pawns steps forward one square (if the square is empty; never onto the last rank).' },
@@ -4360,8 +4428,8 @@ const DAILY_FROZEN_OUT = ['magnet', 'ascend', 'recall', 'rocket', 'shove', 'spli
 const RARITY = { common: { name: 'Common', col: '#a9b4ae', w: 10 }, rare: { name: 'Rare', col: '#4aa3df', w: 6 },
   epic: { name: 'Epic', col: '#b47cf0', w: 3 }, legendary: { name: 'Legendary', col: '#f2c14e', w: 1 } };
 const RARITY_OF = { double: 'legendary', leap: 'legendary', boom: 'legendary', ascend: 'legendary',
-  freeze: 'epic', swap: 'epic', blink: 'epic', demote: 'epic', haste: 'epic',
-  shield: 'rare', transform: 'rare', smite: 'rare', magnet: 'rare', royal: 'rare', sac: 'rare', rewind: 'rare',
+  freeze: 'epic', transform: 'epic', swap: 'epic', blink: 'epic', demote: 'epic', haste: 'epic',
+  shield: 'rare', smite: 'rare', magnet: 'rare', royal: 'rare', sac: 'rare', rewind: 'rare',
   convert: 'legendary', firewall: 'legendary', snipe: 'epic', whirl: 'epic', confuse: 'epic', split: 'rare', quake: 'rare' };   // recall, rocket, shove: common   // everything else is common
 const rarityOf = k => RARITY_OF[k] || 'common';
 const rarityOn = () => S.rarity !== 'off';
@@ -5273,7 +5341,7 @@ const PFX = (() => {
     const wrap = boardEl.parentElement;
     if (!cv) {
       cv = document.createElement('canvas'); cv.className = 'pfx'; cv.setAttribute('aria-hidden', 'true');
-      wrap.appendChild(cv); ctx = cv.getContext('2d');
+      cv.style.visibility = 'hidden'; wrap.appendChild(cv); ctx = cv.getContext('2d', { alpha: true });
     }
     const r = boardEl.getBoundingClientRect(), wr = wrap.getBoundingClientRect(), pad = Math.round(r.width * 0.38);
     const dpr = Math.min(window.devicePixelRatio || 1, r.width > 640 ? 1 : 1.5);
@@ -5291,7 +5359,7 @@ const PFX = (() => {
     ctx.lineWidth = w; ctx.strokeStyle = rgba(c, a); ctx.beginPath(); build(); ctx.stroke(); }
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a))})`;
   const eo = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
-  const add = (dur, draw, delay = 0, under = false) => { fxs.push({ t0: null, delay, dur, draw, under }); if (!raf) raf = requestAnimationFrame(tick); };
+  const add = (dur, draw, delay = 0, under = false) => { fxs.push({ t0: null, delay, dur, draw, under }); if (cv) cv.style.visibility = 'visible'; if (!raf) raf = requestAnimationFrame(tick); };
   function tick(now) {
     raf = 0; if (!cv) return;
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
@@ -5299,7 +5367,7 @@ const PFX = (() => {
     for (const f of fxs) if (f.t0 === null) f.t0 = now + Math.min(f.delay, 120);   // an effect starts when first drawn, so a busy frame never eats its bright start
     fxs = fxs.filter(f => now < f.t0 + f.dur);
     for (const f of fxs.filter(f => f.under).concat(fxs.filter(f => !f.under))) { const u = (now - f.t0) / f.dur; if (u < 0) continue; ctx.save(); f.draw(u, now - f.t0, dt); ctx.restore(); }
-    if (fxs.length) raf = requestAnimationFrame(tick); else { ctx.clearRect(0, 0, geo.w, geo.h); last = 0; }
+    if (fxs.length) raf = requestAnimationFrame(tick); else { ctx.clearRect(0, 0, geo.w, geo.h); last = 0; cv.style.visibility = 'hidden'; }   // v5.1: an idle canvas is hidden (some phones painted it black for a moment)
   }
   // ---- primitives ----
   const glow = (p, r, c, a, dur = 500, delay = 0) => add(dur, u => {
@@ -5691,6 +5759,17 @@ function renderMoves() {
   if (G.view === null && name) G.openingName = name;
   $('#opening').textContent = G.view === null ? (G.openingName || (G.hist.length ? '' : 'Starting position')) : name;
 }
+// v5.1: in an Adventure battle, what's at stake is always in view: one life, what can save you, gold, items working this fight
+function renderAdvHud() {
+  let h = $('#advHud'); if (!G.adventure) { if (h) h.hidden = true; return; }
+  if (!h) { h = document.createElement('div'); h.id = 'advHud'; h.className = 'adv-hud'; $('#gameinfo').after(h); }
+  const n = advNode(), act = ACTS[ADV.act], fx = Object.keys(ADV.fx || {}).filter(k => ITEMS[k] || k === 'curse');
+  const savers = (ADV.econ.includes('phoenix') && !ADV.phoenixUsed ? 1 : 0) + ADV.items.filter(k => k === 'charm').length;
+  h.hidden = false;
+  h.innerHTML = `<span class="hud-life${savers ? ' safe' : ''}" title="${savers ? 'If you lose, something saves you once' : 'Lose this battle and the run is over'}">${savers ? `🛡 ${savers} save${savers > 1 ? 's' : ''}` : '☠ One life'}</span>
+    <span class="hud-where">${act.icon} ${act.name} · ${n ? NODE[n.t].name : 'Battle'}</span><span class="hud-gold"><svg><use href="#i-coin"/></svg>${ADV.gold}</span>
+    ${fx.map(k => `<span class="hud-fx" title="${k === 'curse' ? 'Cursed: your opponent has an extra power' : ITEMS[k].desc}">${k === 'curse' ? '🕯' : ITEMS[k].ic}</span>`).join('')}`;
+}
 function gameInfoText() {
   const tc = !G.clockOn ? 'No clock' : (G.inc ? `${G.baseMin} min + ${G.inc / 1000}s` : `${G.baseMin} min`);
   const v = G.net ? `⚔ Online · ${PVP_FMT[G.net.cfg.fmt].name}` : G.daily ? `📅 Daily #${G.daily.n}` : G.adventure ? `${ACTS[ADV.act].icon} Adventure · Act ${ADV.act + 1}` : G.campaign ? `🏆 Campaign ${CAMP.stage + 1}/${CAMPAIGN.length}` : isPowers() ? '⚡ Powers' : 'Classic';
@@ -5709,6 +5788,7 @@ function renderControls() {
   d.querySelector('span').textContent = G.claim ? 'Claim draw' : 'Offer draw';
   d.title = G.claim ? `You may claim a draw (${G.claim.reason}${G.claim.move ? ' after ' + G.pos.san(G.claim.move, G.legal) : ''})` : 'Offer a draw';
   $('#gameinfo').textContent = gameInfoText();
+  renderAdvHud();
 }
 function renderAll(opts = {}) { renderPieces(opts); renderMarks(); renderCards(); renderMoves(); renderControls(); renderPowerBar(); }
 
@@ -6741,7 +6821,15 @@ $('#bPgn').onclick = () => {
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
 };
 
-$('#bNew').onclick = () => openMenu(false);
+$('#bNew').onclick = async () => {
+  // Adventure: leaving a battle that has started counts as a loss (it's a roguelike); before the first move it just goes back to camp
+  if (G.adventure && !G.over && G.mode === 'bot') {
+    if (!G.hist.length) { G.searchId++; G.over = true; SFBot.stop(); openCamp(); return; }
+    if (!(await askYesNo('Leave this battle? In Adventure that counts as a loss, and a loss ends your run.', 'Forfeit'))) return;
+    endGame(G.player === WHITE ? '0-1' : '1-0', 'resignation'); return;
+  }
+  openMenu(false);
+};
 $('#bSettings').onclick = () => openMenu(true);
 $('#eNew').onclick = () => { $('#endOv').classList.remove('on'); openMenu(false); };
 $('#eClose').onclick = () => $('#endOv').classList.remove('on');
@@ -6776,7 +6864,7 @@ const typeLabel = k => ({ turn: 'uses your turn', free: 'free action', relic: 'r
 function buildMenu() {
   $('#chars').innerHTML = Object.values(CHARS).filter(ch => !ch.secret || leafySeen()).sort((x, y) => (x.rating === 'max' ? 9999 : x.rating) - (y.rating === 'max' ? 9999 : y.rating)).map(ch => `<button class="ch" data-ch="${ch.id}" style="--cbg:${ch.colors.bg};--cac:${ch.colors.accent}" title="${ch.name}, ${ch.title}">
       <img src="${portraitUrl(ch)}" alt=""><b>${ch.name}</b><small>${ch.rating === 'max' ? 'Max' : ch.rating}</small></button>`).join('');
-  $('#actStrip').innerHTML = '<span title="Act 1: the Park">🌳</span><span title="Act 2: the Night Market">🏮</span><span title="Act 3: the Rooftops">🌃</span>';
+  $('#actStrip').innerHTML = ACTS.map((a, i) => `<span title="Act ${i + 1}: ${a.name}">${a.icon}</span>`).join('');
   $('#heroStrip').innerHTML = CAMPAIGN.filter(id => !CHARS[id].secret || leafySeen()).map(id => `<img src="${portraitUrl(CHARS[id])}" style="--cbg:${CHARS[id].colors.bg}" alt="">`).join('');
   $('#chars').addEventListener('click', e => { const b = e.target.closest('.ch'); if (!b) return; S.char = b.dataset.ch; saveSettings(); Sound.init(); Sound.play('blip'); syncMenu(); });
   $('#myPowers').innerHTML = Object.entries(POWERS).map(([k, pw]) => `<button class="mp" data-mp="${k}" style="--pc:${pw.color}" title="${pw.name}: ${pw.desc}">
@@ -6921,7 +7009,7 @@ function syncMenu() {
   $('#mpCount').textContent = `${mine.length} of ${Object.keys(POWERS).length} picked`;
   $('#myPowerDesc').innerHTML = mine.length === 1 ? `<b style="color:${POWERS[mine[0]].color}">${POWERS[mine[0]].name}</b> · ${typeLabel(mine[0])} · ${POWERS[mine[0]].desc}`
     : mine.length ? `<b>${mine.length} powers</b>: ${mine.map(k => POWERS[k].name).join(', ')}` : 'No powers: plain king-capture chess';
-  $('#variantDesc').innerHTML = adv ? '3 acts, a branching map, 3 bosses and 3 lives. Build your army between fights.' : '';
+  $('#variantDesc').innerHTML = adv ? '3 acts, a branching map and 3 bosses. One loss ends the run. Build your army as you go.' : '';
   renderCampaign();
   $('#bPlay').textContent = camp ? (CAMP.over ? 'New campaign' : `Play stage ${CAMP.stage + 1}: ${CHARS[CAMPAIGN[CAMP.stage]].name}`)
     : adv ? (ADV.over ? 'Start a new run' : `Open camp: Act ${ADV.act + 1}, ${ACTS[ADV.act].name}`) : 'Play';
@@ -7003,44 +7091,72 @@ const ADV_STEP = { P: 0, N: 10, B: 10, R: 15, Q: 50 };
 const advPrice = t => ADV_PRICE[t] + ADV_STEP[t] * ADV.roster.filter(r => r.t === t).length;
 const ADV_TYPE = { P, N, B, R, Q };
 const ADV_COST = { double: 120, haste: 50, swap: 60, leap: 95, boom: 80, reinf: 45, sac: 30, shield: 50, freeze: 55, rush: 35, bstep: 30, retreat: 35,
-  transform: 50, blink: 45, escape: 45, rally: 40, smite: 50, demote: 65, gust: 40, magnet: 45, ascend: 110, royal: 45, phalanx: 30, cavalry: 35, rewind: 50,
+  transform: 70, blink: 45, escape: 45, rally: 40, smite: 50, demote: 65, gust: 40, magnet: 45, ascend: 110, royal: 45, phalanx: 30, cavalry: 35, rewind: 50,
   recall: 35, rocket: 35, shove: 40, split: 50, snipe: 75, convert: 110, firewall: 100, confuse: 60, whirl: 65, quake: 50 };
 // money-makers: each one pays for itself after a few battles
 const ECON = {
-  piggy:    { name: 'Piggy Bank', color: '#e58fb1', cost: 45, desc: '+12 gold after every battle, win or lose. Pays for itself in 4 battles.' },
-  interest: { name: 'Savings Jar', color: '#d9a441', cost: 60, desc: 'After every battle, +1 gold for every 10 gold you hold (max +15). Saving pays.' },
-  bounty:   { name: 'Bounty Board', color: '#c8553d', cost: 50, desc: '+3 gold for every enemy piece you capture.' },
-  clover:   { name: 'Lucky Clover', color: '#4caf50', cost: 40, desc: 'Victories pay 30% more.' },
+  piggy:    { name: 'Piggy Bank', color: '#e58fb1', cost: 40, desc: 'Grows fatter: +15 gold after your next battle, then 5 more after each one (15, 20, 25...).' },
+  interest: { name: 'Savings Jar', color: '#d9a441', cost: 50, desc: 'After every battle and every event, +1 gold for every 5 gold you hold (max +30). Saving pays big.' },
+  bounty:   { name: 'Bounty Board', color: '#c8553d', cost: 45, desc: '+6 gold for every enemy piece you capture, +25 for their queen.' },
+  clover:   { name: 'Lucky Clover', color: '#4caf50', cost: 45, desc: 'Victories pay double, and every reward offers you one extra choice.' },
   // v5.0 relics
   medal:    { name: "Veteran's Medal", color: '#c9a227', cost: 70, desc: '+1 piece on the board in every battle.' },
   coupon:   { name: "Merchant's Card", color: '#7fb0c9', cost: 55, desc: 'Everything in shops costs 15% less.' },
-  phoenix:  { name: 'Phoenix Feather', color: '#ff7043', cost: 60, desc: 'The first battle you lose costs no life.' },
+  phoenix:  { name: 'Phoenix Feather', color: '#ff7043', cost: 90, desc: 'Lose a battle once and your run goes on (one use).' },
   lens:     { name: "Scout's Lens", color: '#9575cd', cost: 45, desc: 'Always see who your next opponent is and which powers they bring.' },
 };
 // ---------- v5.0 Adventure: three acts on a branching map ----------
 const ACTS = [
-  { name: 'The Park', icon: '🌳', boss: 'mo', blurb: 'Stone tables, pigeons and park hustlers.' },
-  { name: 'The Night Market', icon: '🏮', boss: 'marco', blurb: 'Lanterns, noodle stalls and sharp players after dark.' },
-  { name: 'The Rooftops', icon: '🌃', boss: 'keeper', blurb: 'High above the city, where only legends play.' },
+  { name: 'The Duck Pond', icon: '🦆', boss: 'mo', blurb: 'Lily pads, breadcrumbs and lunch-break hustlers by the water.' },
+  { name: 'The Old Gardens', icon: '🌹', boss: 'ray', blurb: 'Rose hedges and mossy stone tables where the regulars play for keeps.' },
+  { name: 'The Deep Dark Woods', icon: '🌲', boss: 'keeper', blurb: 'Past the last lamp post, where the Groundskeeper waits.' },
 ];
 const ADV_TIERS = 15;   // depth on the map: act × 5 + layer (layer 4 is the act's boss)
 const ADV_TARGET = [400, 500, 600, 700, 850, 900, 1000, 1100, 1250, 1450, 1500, 1600, 1700, 1850, 2000];
 const ADV_PLAY = [400, 480, 560, 640, 760, 820, 900, 980, 1080, 1230, 1300, 1380, 1460, 1560, 1720];   // how strongly the foe plays (bosses +100, elites +100)
 const ADV_BASE = [70, 90, 110, 130, 170, 180, 200, 230, 260, 320, 330, 360, 390, 420, 480];          // minimum enemy army, in shop gold
 const ADV_STAGES = ADV_TARGET.map((r, i) => ({ rating: r, base: ADV_BASE[i] }));
-const NODE = { fight: { ic: '⚔', name: 'Fight', tip: 'A challenger from this part of town' }, elite: { ic: '💀', name: 'Elite', tip: 'A tougher foe with an extra power and a bigger army. Pays 50% more and drops an item' },
-  event: { ic: '❔', name: 'Event', tip: 'Something happens: a choice to make' }, shop: { ic: '🛒', name: 'Merchant', tip: 'A shop with powers, relics and items at a discount' },
-  rest: { ic: '🔥', name: 'Rest', tip: 'Heal a life, train or earn some gold' }, boss: { ic: '👑', name: 'Boss', tip: 'The boss of this act' } };
+const NODE = { fight: { ic: '⚔', name: 'Fight', tip: 'A challenger from this part of town. Win a new piece' },
+  elite: { ic: '☠', name: 'Elite', tip: 'A tough foe with a bigger army and extra powers. Win a piece and a power' },
+  event: { ic: '?', name: 'Event', tip: 'Something happens: a choice to make' }, shop: { ic: '$', name: 'Merchant', tip: 'Spend your gold on pieces, powers, relics and items' },
+  rest: { ic: '♨', name: 'Campfire', tip: 'Heal a life, drill your army or earn some gold' }, treasure: { ic: '✦', name: 'Treasure', tip: 'A chest: take a power, a relic or gold' },
+  boss: { ic: '♛', name: 'Boss', tip: 'The boss of this act' } };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick1 = a => a[Math.floor(Math.random() * a.length)];
+// ---- v5.1: a Slay the Spire style map. 7 rows of stops, then the boss. Paths only go up, one column left, straight or right,
+// and never cross; you can only follow the lines. Row 0 is always a fight, row 3 a treasure, row 6 a campfire.
+const MAP_ROWS = 7, MAP_COLS = 4, BOSS_ROW = MAP_ROWS;
 function advMakeMap(act) {
-  const L = [shuffle(['fight', 'fight', act ? 'event' : 'fight']), shuffle(['fight', pick1(['event', 'shop']), act ? 'elite' : 'event']),
-    shuffle(['shop', 'fight', pick1(['event', 'elite'])]), shuffle(['rest', pick1(['fight', 'elite']), 'event'])];
-  return L.map(r => r.map(t => ({ t }))).concat([[{ t: 'boss' }]]);
+  const rows = Array.from({ length: MAP_ROWS }, () => new Map());
+  const edges = [];   // [row, from, to]
+  const starts = shuffle([0, 1, 2, 3]).slice(0, 2); starts.push(Math.floor(Math.random() * 4), Math.floor(Math.random() * 4));
+  for (const s0 of starts) { let c = s0;
+    for (let r = 0; r < MAP_ROWS; r++) {
+      if (!rows[r].has(c)) rows[r].set(c, { c, next: [], jx: (Math.random() - 0.5) * 0.36, jy: (Math.random() - 0.5) * 0.3 });
+      if (r === MAP_ROWS - 1) break;
+      let n = Math.max(0, Math.min(MAP_COLS - 1, c + pick1([-1, 0, 1])));
+      if (edges.some(([er, a, b]) => er === r && ((a < c && b > n) || (a > c && b < n)))) n = c;   // straight lines never cross
+      const node = rows[r].get(c); if (!node.next.includes(n)) node.next.push(n);
+      edges.push([r, c, n]); c = n;
+    } }
+  const map = rows.map(m => [...m.values()].sort((a, b) => a.c - b.c));
+  const parents = (r, c) => r ? map[r - 1].filter(n => n.next.includes(c)) : [];
+  const W = act === 0 ? [{ fight: 5, event: 3, shop: 1 }, { fight: 4, event: 3, shop: 2, elite: 1 }, null, { fight: 4, event: 2, elite: 3, shop: 2, rest: 1 }, { fight: 4, event: 3, elite: 2, shop: 1 }]
+    : [{ fight: 5, event: 3, elite: 1 }, { fight: 4, event: 3, shop: 2, elite: 2 }, null, { fight: 3, event: 2, elite: 3, shop: 2, rest: 1 }, { fight: 4, event: 3, elite: 3, shop: 1 }];
+  const roll = w => { let x = Math.random() * Object.values(w).reduce((a, v) => a + v, 0); for (const [k, v] of Object.entries(w)) { x -= v; if (x <= 0) return k; } return 'fight'; };
+  map.forEach((row, r) => row.forEach(n => {
+    if (r === 0) n.t = 'fight'; else if (r === 3) n.t = 'treasure'; else if (r === MAP_ROWS - 1) n.t = 'rest';
+    else { for (let k = 0; k < 12; k++) { n.t = roll(W[r - 1]); if (!['elite', 'shop', 'rest'].includes(n.t) || !parents(r, n.c).some(p => p.t === n.t)) break; } if (parents(r, n.c).some(p => p.t === n.t) && n.t !== 'fight' && n.t !== 'event') n.t = 'fight'; }
+  }));
+  const all = map.flat(), shops = all.filter(n => n.t === 'shop');
+  if (!shops.length) { const c = [...map[2], ...map[4]].filter(n => n.t === 'fight' || n.t === 'event'); if (c.length) pick1(c).t = 'shop'; }
+  shuffle(shops).slice(2).forEach(n => n.t = 'event');   // at most two merchants an act
+  map.push([{ t: 'boss', c: 1.5, next: [], jx: 0, jy: 0 }]);
+  return map;
 }
-const advTier = () => Math.min(ADV_TIERS - 1, ADV.act * 5 + ADV.layer);
-const advNode = () => ADV.map && ADV.next !== null && ADV.next !== undefined ? ADV.map[ADV.layer][ADV.next] : null;
-const advCanPick = j => ADV.layer === 4 || ADV.pos < 0 || Math.abs(j - ADV.pos) <= 1;
+const advTier = () => Math.min(ADV_TIERS - 1, ADV.act * 5 + Math.floor(ADV.layer * 5 / (BOSS_ROW + 1)));
+const advNode = () => ADV.map && ADV.next !== null && ADV.next !== undefined && ADV.map[ADV.layer] ? ADV.map[ADV.layer][ADV.next] : null;
+const advCanPick = j => { if (ADV.layer === 0 || ADV.layer === BOSS_ROW) return true; const prev = ADV.map[ADV.layer - 1].find(n => n.c === ADV.pos), n = ADV.map[ADV.layer][j]; return !!(prev && n && prev.next.includes(n.c)); };
 const isBattle = t => t === 'fight' || t === 'elite' || t === 'boss';
 const advPool = t => { const r = ADV_TARGET[t], all = Object.values(CHARS).filter(c => c.rating !== 'max' && !c.secret && !ACTS.some(a => a.boss === c.id));
   const near = all.filter(c => Math.abs(c.rating - r) <= 150); return (near.length ? near : all.sort((x, y) => Math.abs(x.rating - r) - Math.abs(y.rating - r)).slice(0, 3)).map(c => c.id); };
@@ -7085,12 +7201,14 @@ const ITEMS = {
   bribe: { name: 'Bribe', ic: '💰', cost: 35, desc: 'Your next opponent plays about 150 points weaker.' },
   smoke: { name: 'Smoke Bomb', ic: '💨', cost: 40, desc: 'Your next opponent loses their strongest piece before the fight.' },
   crate: { name: 'Supply Crate', ic: '📦', cost: 30, desc: 'Two free pawns join your army right away.' },
+  charm: { name: 'Lucky Charm', ic: '🍀', cost: 70, desc: 'Kept in your bag: if you lose a battle, it breaks and your run goes on. Works by itself.' },
 };
 const ADV_ITEM_MAX = 3;
 function advUseItem(i) {
   const k = ADV.items[i]; if (!k) return;
   if (k === 'crate') { let n = 0; for (let j = 0; j < 2 && ADV.roster.length < 15 && ADV.roster.filter(r => r.t === 'P').length < 8; j++) { const q = ADV.roster.filter(r => r.sq >= 0).length < advDeployMax() ? freeSquareFor('P', advTaken()) : -1; ADV.roster.push({ t: 'P', sq: q, paid: 0 }); n++; }
     toast(n ? `${n} pawn${n > 1 ? 's' : ''} joined your army` : 'No room for more pawns', 1800); }
+  else if (k === 'charm') { toast('The Lucky Charm works by itself: keep it in your bag', 2200); return; }
   else { ADV.fx[k] = 1; toast(`${ITEMS[k].name}: ${ITEMS[k].desc}`, 2400); }
   ADV.items.splice(i, 1); Sound.play('ready'); saveAdv(); renderCamp();
 }
@@ -7100,7 +7218,7 @@ function advModal(o) {
   let ov = $('#advEvOv'); if (!ov) { ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'advEvOv'; document.body.appendChild(ov); }
   return new Promise(res => {
     ov.innerHTML = `<div class="adv-ev ${o.cls || ''}"><div class="ev-ic">${o.icon || '❔'}</div><div class="ev-kicker">${o.kicker || ''}</div><h3>${o.title}</h3><p>${o.text}</p>${o.body || ''}
-      <div class="ev-choices">${o.choices.map((c, i) => `<button class="ev-c${c.primary ? ' primary' : ''}" data-i="${i}" ${c.disabled ? 'disabled' : ''}><b>${c.label}</b>${c.sub ? `<small>${c.sub}</small>` : ''}</button>`).join('')}</div></div>`;
+      <div class="ev-choices">${o.choices.map((c, i) => `<button class="ev-c${c.primary ? ' primary' : ''}${c.cls ? ' ' + c.cls : ''}" data-i="${i}" ${c.disabled ? 'disabled' : ''}><b>${c.label}</b>${c.sub ? `<small>${c.sub}</small>` : ''}</button>`).join('')}</div></div>`;
     ov.classList.add('on'); Sound.play('notify');
     if (o.onBody) o.onBody(ov);
     ov.querySelectorAll('.ev-c').forEach(b => b.onclick = () => { ov.classList.remove('on'); res(+b.dataset.i); });
@@ -7132,64 +7250,193 @@ const EVENTS = [
   { id: 'carver', icon: '🪚', title: 'The wood carver', text: 'A carver whittles chess pieces on a bench. "Give me a pawn and 25 gold, I\'ll make you a knight."',
     choices: () => { const pi = ADV.roster.findIndex(r => r.t === 'P'); return [{ label: 'Pawn → Knight (25 gold)', sub: pi < 0 ? 'You have no pawn' : 'one of your pawns becomes a knight', disabled: pi < 0 || ADV.gold < 25, primary: true, go: () => { ADV.gold -= 25; ADV.roster[pi].t = 'N'; if (ADV.roster[pi].sq >= 0 && ADV.roster[pi].sq >= 8) { ADV.roster[pi].sq = -1; } return ['♞', 'Fine work', 'Your new knight is waiting on the bench or in its square.']; } }, { label: 'Not today', go: () => null }]; } },
   { id: 'busk', icon: '🎻', title: 'A street musician', text: 'A busker plays a song so good the whole street stops to listen.',
-    choices: () => [{ label: 'Tip 10 gold', sub: 'feel good, and maybe more', disabled: ADV.gold < 10, go: () => { ADV.gold -= 10; if (Math.random() < .4) { ADV.lives = Math.min(3, ADV.lives + (ADV.lives < 3 ? 1 : 0)); ADV.gold += ADV.lives >= 3 ? 25 : 0; return ['🎻', 'Inspired', ADV.lives >= 3 ? 'The song fills you with courage. The crowd tips you 25 gold too.' : 'The song lifts your spirit: you win back a life.']; } return ['🎻', 'Lovely', 'A beautiful tune. Worth every coin.']; } },
+    choices: () => [{ label: 'Tip 10 gold', sub: '40%: the crowd tips you back', disabled: ADV.gold < 10, go: () => { ADV.gold -= 10; if (Math.random() < .4) { ADV.gold += 40; return ['🎻', 'Inspired', 'You join in for a verse and the crowd tips you 40 gold.']; } return ['🎻', 'Lovely', 'A beautiful tune. Worth every coin.']; } },
       { label: 'Keep walking', go: () => null }] },
 ];
 async function advEvent() {
   const ev = pick1(EVENTS.filter(e => e.id !== ADV.lastEv)); ADV.lastEv = ev.id; if (ev.pre) ev.pre();
   const ch = ev.choices(), i = await advModal({ icon: ev.icon, kicker: `${ACTS[ADV.act].name} · event`, title: ev.title, text: ev.text, choices: ch });
-  const r = ch[i].go(); saveAdv();
+  const r = ch[i].go();
+  if (ADV.econ.includes('interest')) { const g = Math.min(30, Math.floor(ADV.gold / 5)); if (g) { ADV.gold += g; toast(`Savings Jar: +${g} gold interest`, 1600); } }
+  saveAdv();
   if (r) await advSay(r[0], r[1], r[2]);
 }
 async function advRest() {
-  const i = await advModal({ icon: '🔥', kicker: `${ACTS[ADV.act].name} · rest`, title: 'A quiet bench', text: 'You find a calm spot by a campfire. Choose how to spend the evening.',
-    choices: [{ label: 'Rest', sub: ADV.lives < 3 ? 'win back a life' : 'you already have all 3 lives', disabled: ADV.lives >= 3, primary: ADV.lives < 3 },
+  const i = await advModal({ icon: '🔥', kicker: `${ACTS[ADV.act].name} · campfire`, title: 'A quiet bench', text: 'You find a calm spot by a campfire. Choose how to spend the evening.',
+    choices: [{ label: 'Sharpen a pawn', sub: ADV.roster.some(r => r.t === 'P') ? 'one of your pawns becomes a bishop' : 'you have no pawn', disabled: !ADV.roster.some(r => r.t === 'P'), primary: true },
       { label: 'Drill your army', sub: '+1 piece on the board for the rest of the run' }, { label: 'Odd jobs', sub: '+45 gold' }] });
-  if (i === 0) ADV.lives++; else if (i === 1) ADV.train = (ADV.train || 0) + 1; else ADV.gold += 45;
+  if (i === 0) { const r = ADV.roster.find(x => x.t === 'P'); r.t = 'B'; if (r.sq >= 8 && r.sq < 16) { const q = freeSquareFor('B', advTaken()); r.sq = q; } }
+  else if (i === 1) ADV.train = (ADV.train || 0) + 1; else ADV.gold += 45;
   Sound.play(i === 2 ? 'ready' : 'promote'); saveAdv();
 }
 async function advShop() {
-  const stock = drawWeighted(Object.keys(ADV_COST).filter(k => !ADV.powers.includes(k)), 3, k => RARITY[rarityOf(k)].w).map(k => 'p:' + k)
+  const stock = ['P', 'N', 'B', 'R', 'Q'].map(k => 'k:' + k).concat(drawWeighted(Object.keys(ADV_COST).filter(k => !ADV.powers.includes(k)), 3, k => RARITY[rarityOf(k)].w).map(k => 'p:' + k))
     .concat(drawWeighted(Object.keys(ECON).filter(k => !ADV.econ.includes(k)), 1, () => 1).map(k => 'e:' + k), shuffle(Object.keys(ITEMS)).slice(0, 2).map(k => 'i:' + k));
-  const price = o => { const [t, k] = o.split(':'); return Math.round(disc(t === 'p' ? ADV_COST[k] : t === 'e' ? ECON[k].cost : ITEMS[k].cost) * (t === 'i' ? 1 : 0.7)); };
+  const price = o => { const [t, k] = o.split(':'); return disc(t === 'k' ? advPrice(k) : t === 'p' ? ADV_COST[k] : t === 'e' ? ECON[k].cost : ITEMS[k].cost); };
+  const full = o => { const [t, k] = o.split(':'); return t === 'k' && (ADV.roster.length >= 15 || (k === 'P' && ADV.roster.filter(r => r.t === 'P').length >= 8)); };
   const sold = new Set();
-  const body = () => `<div class="ev-shop"><div class="ev-gold"><svg><use href="#i-coin"/></svg><b id="evGold">${ADV.gold}</b></div>${stock.map(o => { const [t, k] = o.split(':'), it = t === 'p' ? POWERS[k] : t === 'e' ? ECON[k] : ITEMS[k], c = price(o);
-      return `<button class="ev-item${sold.has(o) ? ' sold' : ''}${t === 'p' ? rarCls(k) : ''}" data-o="${o}" style="--pc:${it.color || '#d9a441'}" ${sold.has(o) || ADV.gold < c ? 'disabled' : ''}>
-        <span class="pic">${t === 'p' ? `<svg><use href="#${it.icon}"/></svg>` : t === 'i' ? it.ic : '<svg><use href="#i-coin"/></svg>'}</span><span class="ot"><b>${it.name}</b><small>${t === 'p' ? rarTag(k) + typeLabel(k) : t === 'e' ? 'relic' : 'item · one use'}</small><em>${it.desc}</em></span>
-        <span class="price">${sold.has(o) ? 'sold' : c}</span></button>`; }).join('')}</div>`;
-  const wire = ov => ov.querySelectorAll('.ev-item').forEach(b => b.onclick = () => { const o = b.dataset.o, c = price(o); if (ADV.gold < c || sold.has(o)) return;
+  const card = o => { const [t, k] = o.split(':'), c = price(o), off = sold.has(o) || full(o) || ADV.gold < c;
+    if (t === 'k') return `<button class="ev-pc" data-o="${o}" ${off ? 'disabled' : ''} title="${PIECE_NAME[ADV_TYPE[k]]}"><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[k])}" alt=""><b class="cap">${PIECE_NAME[ADV_TYPE[k]]}</b><span class="price">${full(o) ? 'full' : c}</span></button>`;
+    const it = t === 'p' ? POWERS[k] : t === 'e' ? ECON[k] : ITEMS[k];
+    return `<button class="ev-item${sold.has(o) ? ' sold' : ''}${t === 'p' ? rarCls(k) : ''}" data-o="${o}" style="--pc:${it.color || '#d9a441'}" ${off ? 'disabled' : ''}>
+        <span class="pic">${t === 'p' ? `<svg><use href="#${it.icon}"/></svg>` : t === 'i' ? it.ic : '<svg><use href="#i-coin"/></svg>'}</span><span class="ot"><b>${it.name}</b><small>${t === 'p' ? rarTag(k) + typeLabel(k) : t === 'e' ? 'relic · always on' : 'item · one use'}</small><em>${it.desc}</em></span>
+        <span class="price">${sold.has(o) ? 'sold' : c}</span></button>`; };
+  const body = () => `<div class="ev-shop"><div class="ev-gold"><svg><use href="#i-coin"/></svg><b>${ADV.gold}</b> gold</div>
+    <div class="ev-sub">Pieces <small>(the price rises with each one you own)</small></div><div class="ev-pieces">${stock.filter(o => o[0] === 'k').map(card).join('')}</div>
+    <div class="ev-sub">Powers, relic and items</div>${stock.filter(o => o[0] !== 'k').map(card).join('')}</div>`;
+  const wire = ov => ov.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const o = b.dataset.o, c = price(o); if (ADV.gold < c || sold.has(o) || full(o)) return;
     const [t, k] = o.split(':'); if (t === 'i' && ADV.items.length >= ADV_ITEM_MAX) { toast('Your bag holds 3 items', 1500); return; }
-    ADV.gold -= c; sold.add(o); if (t === 'p') ADV.powers.push(k); else if (t === 'e') ADV.econ.push(k); else ADV.items.push(k);
-    Sound.play('flick'); setTimeout(() => Sound.play('ready'), 90); saveAdv(); ov.querySelector('.ev-shop').outerHTML = body(); wire(ov); });
-  await advModal({ icon: '🛒', cls: 'wide', kicker: `${ACTS[ADV.act].name} · merchant`, title: 'The travelling merchant', text: 'Powers and relics at 30% off, and handy items for the road.',
+    ADV.gold -= c;
+    if (t === 'k') { const room = advAddPiece(k, c); Sound.play('reinf'); if (!room) toast(`Deploy limit reached: the ${PIECE_NAME[ADV_TYPE[k]]} waits on your bench`, 2000); }
+    else { sold.add(o); if (t === 'p') ADV.powers.push(k); else if (t === 'e') ADV.econ.push(k); else ADV.items.push(k); Sound.play('flick'); setTimeout(() => Sound.play('ready'), 90); }
+    saveAdv(); ov.querySelector('.ev-shop').outerHTML = body(); wire(ov); });
+  await advModal({ icon: '⚖', cls: 'wide', kicker: `${ACTS[ADV.act].name} · merchant`, title: 'The travelling merchant', text: 'The only place to spend your gold. Spend it wisely: the next merchant may be a long way off.',
     body: body(), onBody: wire, choices: [{ label: 'Leave the shop', primary: true }] });
 }
 // a map step is done: move on, or finish the act
-async function advAdvance() {
-  ADV.pos = ADV.next; ADV.next = null; ADV.foe = null; ADV.fx = {};
-  if (ADV.layer < 4) { ADV.layer++; saveAdv(); return; }
+function advAdvance() {
+  const n = advNode(); if (!n) return;
+  ADV.pos = n.c; (ADV.trail = ADV.trail || []).push([ADV.layer, n.c]); ADV.next = null; ADV.foe = null;
+  if (isBattle(n.t)) ADV.fx = {};   // items and curses wear off after a battle, not after an event
+  if (ADV.layer < BOSS_ROW) { ADV.layer++; saveAdv(); return; }
   if (ADV.act >= 2) { ADV.champion = true; ADV.over = true; saveAdv(); return; }
-  ADV.act++; ADV.layer = 0; ADV.pos = -1; ADV.map = advMakeMap(ADV.act); ADV.offers = null; saveAdv();
+  ADV.act++; ADV.layer = 0; ADV.pos = -1; ADV.trail = []; ADV.map = advMakeMap(ADV.act); ADV.newAct = true; saveAdv();
 }
 async function advEnterNode() {
-  const n = advNode(); if (!n) { toast('Pick where to go next on the map', 1600); return; }
+  const n = advNode(); if (!n) { advShowMap(); return; }
   if (isBattle(n.t)) { if (!ADV.roster.some(r => r.sq >= 0) && !(await askYesNo('Fight with only your king?', 'Fight'))) return; advGo(); return; }
-  if (n.t === 'event') await advEvent(); else if (n.t === 'rest') await advRest(); else if (n.t === 'shop') await advShop();
-  await advAdvance(); renderCamp();
+  await advRunNode(n);
 }
+async function advRunNode(n) {
+  if (n.t === 'event') await advEvent(); else if (n.t === 'rest') await advRest(); else if (n.t === 'shop') await advShop(); else if (n.t === 'treasure') await advTreasure();
+  advAdvance(); renderCamp(); advShowMap();
+}
+// the compact bar in the camp: where you are, what's next, and the button that opens the map
 function renderMap() {
   let el = $('#advMap'); if (!el) { el = document.createElement('div'); el.id = 'advMap'; el.className = 'adv-map'; $('.adv-top').after(el);
-    el.addEventListener('click', e => { const b = e.target.closest('.node.can'); if (!b) return; ADV.next = +b.dataset.j; advPickFoe(); Sound.init(); Sound.play('premove'); saveAdv(); renderCamp(); }); }
-  const act = ACTS[ADV.act];
-  el.innerHTML = `<div class="act-head"><span class="act-ic">${act.icon}</span><div><b>Act ${ADV.act + 1}: ${act.name}</b><small>${act.blurb}</small></div>
-    <div class="act-dots">${ACTS.map((a, i) => `<i class="${i < ADV.act ? 'done' : i === ADV.act ? 'now' : ''}" title="Act ${i + 1}: ${a.name}">${a.icon}</i>`).join('')}</div></div>
-    <div class="map-row">${ADV.map.map((layer, l) => `<div class="mlayer${l === ADV.layer ? ' cur' : l < ADV.layer ? ' past' : ''}">${layer.map((n, j) => {
-      const can = l === ADV.layer && advCanPick(j), chosen = l === ADV.layer && ADV.next === j, been = l < ADV.layer && false;
-      const bossCh = n.t === 'boss' ? CHARS[act.boss] : null;
-      return `<button class="node t-${n.t}${can ? ' can' : ''}${chosen ? ' chosen' : ''}${l < ADV.layer ? ' gone' : ''}" data-j="${j}" ${can ? '' : 'tabindex="-1"'} title="${NODE[n.t].name}: ${NODE[n.t].tip}">
-        ${bossCh ? `<img src="${portraitUrl(bossCh)}" alt="" style="--cbg:${bossCh.colors.bg}">` : `<span>${NODE[n.t].ic}</span>`}<em>${n.t === 'boss' ? bossCh.name : NODE[n.t].name}</em></button>`; }).join('')}</div>`).join('<i class="link"></i>')}</div>`;
-  const cur = el.querySelector('.mlayer.cur'), row = el.querySelector('.map-row');
-  if (cur && row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, cur.offsetLeft - row.clientWidth / 2 + cur.offsetWidth / 2);
+    el.addEventListener('click', e => { if (e.target.closest('#advMapBtn')) { Sound.init(); Sound.play('ui'); advShowMap(); } }); }
+  const act = ACTS[ADV.act], n = advNode();
+  el.innerHTML = `<div class="act-head"><span class="act-ic">${act.icon}</span><div><b>Act ${ADV.act + 1}: ${act.name}</b><small>Stop ${Math.min(ADV.layer + 1, BOSS_ROW + 1)} of ${BOSS_ROW + 1}${n ? ` · heading to: <b>${NODE[n.t].name}</b>` : ''}</small></div>
+    <div class="act-dots">${ACTS.map((a, i) => `<i class="${i < ADV.act ? 'done' : i === ADV.act ? 'now' : ''}" title="Act ${i + 1}: ${a.name}">${a.icon}</i>`).join('')}</div>
+    <button class="map-btn" id="advMapBtn" type="button">🗺 Map</button></div>`;
+}
+// ---- the map screen: parchment, ink paths, pine trees
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+function advMapSvg() {
+  const map = ADV.map, Wd = 360, rowH = 74, top = 96, H = top + BOSS_ROW * rowH + 60, act = ACTS[ADV.act];
+  const P = (r, n) => [Wd * ((n.c + 0.5 + (n.jx || 0)) / MAP_COLS), H - 50 - r * rowH + (r === BOSS_ROW ? -8 : (n.jy || 0) * rowH)];
+  const R = rng((ADV.seed || 7) * 31 + ADV.act * 977), pts = map.flatMap((row, r) => row.map(n => P(r, n)));
+  let deco = '';
+  for (let i = 0; i < (ADV.act === 2 ? 130 : 80); i++) { const x = R() * Wd, y = 30 + R() * (H - 40); if (pts.some(([px, py]) => Math.hypot(px - x, py - y) < 34)) continue;
+    const s = 7 + R() * 7, th = ADV.act;
+    if (th === 0 && R() < 0.45) { deco += R() < 0.5 ? `<path class="mtn" d="M${x - s * 1.6} ${y} Q${x} ${y - s * 0.7} ${x + s * 1.6} ${y} M${x - s} ${y + s * 0.5} Q${x} ${y} ${x + s} ${y + s * 0.5}"/>`
+      : `<path class="mtn" d="M${x} ${y + s} V${y - s} M${x - s * 0.5} ${y + s} Q${x - s * 0.6} ${y} ${x - s * 0.9} ${y - s * 0.6} M${x + s * 0.5} ${y + s} Q${x + s * 0.6} ${y} ${x + s * 0.9} ${y - s * 0.6}"/><ellipse class="tree" cx="${x}" cy="${y - s}" rx="${s * 0.18}" ry="${s * 0.45}"/>`; continue; }
+    if (th === 1 && R() < 0.55) { deco += `<path class="tree" d="M${x - s} ${y + s * 0.6} a${s * 0.55} ${s * 0.55} 0 0 1 ${s * 0.4} -${s * 0.9} a${s * 0.6} ${s * 0.6} 0 0 1 ${s * 1.1} -${s * 0.2} a${s * 0.55} ${s * 0.55} 0 0 1 ${s * 0.5} ${s * 1.1} Z"/>${R() < 0.4 ? `<circle cx="${x + s * 0.2}" cy="${y - s * 0.1}" r="${s * 0.16}" fill="#a33c3c"/>` : ''}`; continue; }
+    deco += th === 0 && R() < 0.5 ? '' : R() < (th === 2 ? 0.03 : 0.12) ? `<path class="mtn" d="M${x - s * 2} ${y + s} L${x} ${y - s * 1.6} L${x + s * 2} ${y + s} Z M${x - s * 0.5} ${y - s * 0.6} L${x} ${y - s * 1.6} L${x + s * 0.4} ${y - s * 0.8}"/>`
+      : `<path class="tree" d="M${x} ${y - s * 1.5} L${x - s * 0.7} ${y} L${x - s * 0.3} ${y} L${x - s * 0.8} ${y + s * 0.7} L${x + s * 0.8} ${y + s * 0.7} L${x + s * 0.3} ${y} L${x + s * 0.7} ${y} Z M${x} ${y + s * 0.7} V${y + s * 1.1}"/>`; }
+  const trail = new Set((ADV.trail || []).map(([r, c]) => r + ':' + c)), done = (r, c) => trail.has(r + ':' + c);
+  let lines = '';
+  map.forEach((row, r) => row.forEach(n => { const [x1, y1] = P(r, n);
+    const tgt = r === BOSS_ROW - 1 ? map[BOSS_ROW] : n.next.map(c => map[r + 1].find(m => m.c === c));
+    tgt.forEach(m => { const [x2, y2] = P(r + 1, m), walked = done(r, n.c) && (done(r + 1, m.c) || (r + 1 === ADV.layer && ADV.next !== null && map[r + 1][ADV.next] === m));
+      lines += `<line class="path${walked ? ' walked' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }); }));
+  let nodes = '';
+  map.forEach((row, r) => row.forEach((n, j) => { const [x, y] = P(r, n), can = !ADV.over && r === ADV.layer && advCanPick(j), chosen = r === ADV.layer && ADV.next === j, was = done(r, n.c);
+    const boss = n.t === 'boss', ch = boss ? CHARS[act.boss] : null, rad = boss ? 30 : 15;
+    nodes += `<g class="mnode t-${n.t}${can ? ' can' : ''}${chosen ? ' chosen' : ''}${was ? ' was' : ''}${r < ADV.layer && !was ? ' gone' : ''}" data-j="${j}" data-r="${r}" transform="translate(${x} ${y})">
+      <title>${boss ? `Boss: ${ch.name}` : NODE[n.t].name + ': ' + NODE[n.t].tip}</title>${can ? `<circle class="halo" r="${rad + 7}"/>` : ''}<circle class="disc" r="${rad}"/>
+      ${boss ? `<clipPath id="bclip"><circle r="${rad - 4}"/></clipPath><image href="${portraitUrl(ch)}" x="${-rad + 4}" y="${-rad + 4}" width="${(rad - 4) * 2}" height="${(rad - 4) * 2}" clip-path="url(#bclip)"/>`
+        : `<text class="glyph" y="5.5">${NODE[n.t].ic}</text>`}${was && !boss ? '<path class="tick" d="M-7 1 L-2 6 L8 -6"/>' : ''}</g>`; }));
+  let you = '';
+  if (ADV.layer > 0 && ADV.pos >= 0 && !ADV.over) { const prev = map[ADV.layer - 1].find(n => n.c === ADV.pos); if (prev) { const [x, y] = P(ADV.layer - 1, prev); you = `<g class="you" transform="translate(${x + 17} ${y - 14})"><circle r="9"/><text y="4">♚</text></g>`; } }
+  else if (!ADV.over) you = `<g class="you start" transform="translate(${Wd / 2} ${H - 12})"><text y="4">▲ start here</text></g>`;
+  return `<svg class="pmap" viewBox="0 0 ${Wd} ${H}" width="${Wd}" height="${H}" role="img" aria-label="Map of ${act.name}">
+    <text class="pm-title" x="${Wd / 2}" y="26">${act.name.toUpperCase()}</text><text class="pm-sub" x="${Wd / 2}" y="44">${CHARS[act.boss].name} waits at the top</text>
+    <g class="deco">${deco}</g><g>${lines}</g><g>${nodes}</g>${you}</svg>`;
+}
+function advShowMap() {
+  let ov = $('#advMapOv');
+  if (!ov) { ov = document.createElement('div'); ov.className = 'overlay map-ov'; ov.id = 'advMapOv'; document.body.appendChild(ov);
+    ov.addEventListener('click', async e => {
+      if (e.target.closest('#mapArmy')) { ov.classList.remove('on'); Sound.play('ui'); return; }
+      if (e.target.closest('#mapMenu')) { ov.classList.remove('on'); $('#advOv').classList.remove('on'); delete document.body.dataset.act; openMenu(false); return; }
+      const g = e.target.closest('.mnode.can'); if (!g || ov.dataset.busy) return;
+      Sound.init(); const j = +g.dataset.j, n = ADV.map[ADV.layer][j];
+      ADV.next = j; if (isBattle(n.t)) advPickFoe(); saveAdv(); Sound.play(isBattle(n.t) ? 'premove' : 'ui');
+      if (isBattle(n.t)) { ov.classList.remove('on'); renderCamp(); toast(n.t === 'boss' ? `👑 ${CHARS[ACTS[ADV.act].boss].name} awaits. Set up your army!` : n.t === 'elite' ? '☠ An elite! Set up your army, then fight' : '⚔ A fight! Set up your army, then fight', 2200); return; }
+      ov.dataset.busy = '1'; paint(); try { await advRunNode(n); } finally { delete ov.dataset.busy; }
+    }); }
+  const paint = () => {
+    const act = ACTS[ADV.act], intro = ADV.newAct;
+    ov.innerHTML = `<div class="map-wrap"><div class="map-head"><div><b>${act.icon} Act ${ADV.act + 1} of 3: ${act.name}</b><small>${act.blurb}</small></div>
+      <span class="goldtag"><svg><use href="#i-coin"/></svg>${ADV.gold}</span><span class="lives permadeath" title="Lose a battle and the run is over">☠ one life ${(ADV.econ.includes('phoenix') && !ADV.phoenixUsed ? '<span class="saver" title="Phoenix Feather: survives one lost battle">🔥</span>' : '') + (ADV.items.includes('charm') ? '<span class="saver" title="Lucky Charm: survives one lost battle">🍀</span>' : '')}</span></div>
+      <p class="map-hint">${ADV.over ? 'This run is over.' : ADV.next !== null && advNode() && isBattle(advNode().t) ? 'Your next stop is chosen. Set up your army and fight.' : 'Pick a glowing stop. You can only follow the paths, so plan your route: merchants are rare and gold is tight.'}</p>
+      <div class="map-scroll">${advMapSvg()}</div>
+      <div class="map-legend">${['fight', 'elite', 'event', 'shop', 'treasure', 'rest'].map(t => `<span><i>${NODE[t].ic}</i>${NODE[t].name}</span>`).join('')}</div>
+      <div class="map-btns"><button type="button" id="mapMenu">Menu</button><button type="button" class="primary" id="mapArmy">${ADV.next !== null && advNode() ? 'To your army ›' : 'View your army'}</button></div></div>`;
+    if (intro) { ADV.newAct = false; saveAdv(); ov.querySelector('.map-wrap').classList.add('newact'); }
+    const sc = ov.querySelector('.map-scroll'), cur = ov.querySelector('.mnode.can, .mnode.chosen');
+    if (sc && cur) requestAnimationFrame(() => { const r = cur.getBoundingClientRect(), sr = sc.getBoundingClientRect(); sc.scrollTop += r.top - sr.top - sr.height / 2; });
+  };
+  paint(); ov.classList.add('on');
+}
+// ---- after a win: choose one of three pieces (and, after elites and bosses, a power or relic)
+function advDraftPieces(n) {
+  const t = advTier(), w = { P: 3, N: 2.2, B: 2.2, R: t >= 3 ? 1.4 : 0.5, Q: t >= 8 ? 0.6 : t >= 4 ? 0.25 : 0.06 };
+  const can = k => ADV.roster.length < 15 && (k !== 'P' || ADV.roster.filter(r => r.t === 'P').length < 8);
+  const out = []; for (let i = 0; i < 20 && out.length < n; i++) { const ks = Object.keys(w).filter(k => can(k) && !out.includes(k)); if (!ks.length) break;
+    let x = Math.random() * ks.reduce((a, k) => a + w[k], 0), k = ks[0]; for (const z of ks) { x -= w[z]; if (x <= 0) { k = z; break; } } out.push(k); }
+  return out;
+}
+function advAddPiece(t, paid) { const room = ADV.roster.filter(r => r.sq >= 0).length < advDeployMax(), q = room ? freeSquareFor(t, advTaken()) : -1;
+  ADV.roster.push({ t, sq: q, paid }); return room; }
+async function advPickPiece(title, text) {
+  const opts = advDraftPieces(ADV.econ.includes('clover') ? 4 : 3); if (!opts.length) return;
+  const i = await advModal({ icon: '♞', kicker: `${ACTS[ADV.act].name} · spoils`, title, text,
+    body: `<div class="draft">${opts.map((k, j) => `<button class="dpc" data-d="${j}"><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[k])}" alt=""><b class="cap">${PIECE_NAME[ADV_TYPE[k]]}</b><small>worth ${ADV_PRICE[k]} gold</small></button>`).join('')}</div>`,
+    onBody: ov => ov.querySelectorAll('.dpc').forEach(b => b.onclick = () => ov.querySelector(`.ev-c[data-i="${b.dataset.d}"]`).click()),
+    choices: opts.map(k => ({ label: `Take the ${PIECE_NAME[ADV_TYPE[k]]}`, cls: 'hide' })).concat([{ label: 'Skip', sub: '+10 gold instead' }]) });
+  if (i < opts.length) { const room = advAddPiece(opts[i], Math.floor(ADV_PRICE[opts[i]] / 2)); Sound.play('reinf'); if (!room) toast(`Deploy limit reached: the ${PIECE_NAME[ADV_TYPE[opts[i]]]} waits on your bench`, 2000); }
+  else ADV.gold += 10;
+  saveAdv();
+}
+async function advPickGear(title, text, relics) {
+  const pw = drawWeighted(Object.keys(ADV_COST).filter(k => !ADV.powers.includes(k)), (relics ? 2 : 3) + (ADV.econ.includes('clover') ? 1 : 0), k => RARITY[rarityOf(k)].w + (relics ? 3 : 0)).map(k => 'p:' + k);
+  const rl = relics ? drawWeighted(Object.keys(ECON).filter(k => !ADV.econ.includes(k)), 1, () => 1).map(k => 'e:' + k) : [];
+  const opts = pw.concat(rl); if (!opts.length) return;
+  const i = await advModal({ icon: '✦', cls: 'wide', kicker: `${ACTS[ADV.act].name} · reward`, title, text,
+    body: `<div class="ev-shop">${opts.map((o, j) => { const [t, k] = o.split(':'), it = t === 'p' ? POWERS[k] : ECON[k];
+      return `<button class="ev-item${t === 'p' ? rarCls(k) : ''}" data-d="${j}" style="--pc:${it.color || '#d9a441'}"><span class="pic">${t === 'p' ? `<svg><use href="#${it.icon}"/></svg>` : '<svg><use href="#i-coin"/></svg>'}</span><span class="ot"><b>${it.name}</b><small>${t === 'p' ? rarTag(k) + typeLabel(k) : 'relic · always on'}</small><em>${it.desc}</em></span><span class="price">free</span></button>`; }).join('')}</div>`,
+    onBody: ov => ov.querySelectorAll('.ev-item').forEach(b => b.onclick = () => ov.querySelector(`.ev-c[data-i="${b.dataset.d}"]`).click()),
+    choices: opts.map(() => ({ label: 'take', cls: 'hide' })).concat([{ label: 'Skip', sub: '+20 gold instead' }]) });
+  if (i < opts.length) { const [t, k] = opts[i].split(':'); (t === 'p' ? ADV.powers : ADV.econ).push(k); Sound.play('ready'); } else ADV.gold += 20;
+  saveAdv();
+}
+async function advTreasure() {
+  const i = await advModal({ icon: '✦', kicker: `${ACTS[ADV.act].name} · treasure`, title: 'A chest under the bench', text: 'Someone left a chest behind. Open it for a power or relic, or take the coins inside.',
+    choices: [{ label: 'Open it', sub: 'choose a power or relic', primary: true }, { label: 'Take the coins', sub: `+${40 + ADV.act * 15} gold` }] });
+  if (i === 0) await advPickGear('What\'s inside?', 'Take one. Relics work all the time; powers are buttons under the board in battle.', true);
+  else { ADV.gold += 40 + ADV.act * 15; Sound.play('ready'); saveAdv(); }
+}
+// rewards waiting after a battle; shown when you come back to the camp
+async function advSpoils() {
+  const sp = ADV.spoils; if (!sp) return false; ADV.spoils = null; saveAdv();
+  await advPickPiece(sp === 'boss' ? 'The boss\'s army joins you' : sp === 'elite' ? 'Elite spoils' : 'Spoils of victory', 'Choose one piece to join your army, free.');
+  if (sp === 'elite') await advPickGear('The elite dropped a power', 'Choose one, free.', false);
+  if (sp === 'boss') await advPickGear('The boss\'s treasure', 'Choose one power or relic, free.', true);
+  return true;
+}
+async function advStart() {
+  if (ADV.started) return; ADV.started = true;
+  ADV.roster = [{ t: 'P', sq: 11, paid: 5 }, { t: 'P', sq: 12, paid: 5 }]; saveAdv(); renderCamp();
+  await advModal({ icon: '♔', kicker: 'A new run', title: 'You, a king and two pawns', text: 'Every great army starts small. Choose your first recruit, then pick your path into the park. Gold is tight: spend it at merchants.',
+    choices: [{ label: 'Choose a recruit', primary: true }] });
+  const opts = ['N', 'B', pick1(['R', 'N', 'B'])].filter((k, i, a) => a.indexOf(k) === i);
+  const i = await advModal({ icon: '♞', kicker: 'A new run', title: 'Your first recruit', text: 'Choose one.',
+    body: `<div class="draft">${opts.map((k, j) => `<button class="dpc" data-d="${j}"><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[k])}" alt=""><b class="cap">${PIECE_NAME[ADV_TYPE[k]]}</b></button>`).join('')}</div>`,
+    onBody: ov => ov.querySelectorAll('.dpc').forEach(b => b.onclick = () => ov.querySelector(`.ev-c[data-i="${b.dataset.d}"]`).click()),
+    choices: opts.map(() => ({ label: 'take', cls: 'hide' })) });
+  advAddPiece(opts[i] || 'N', Math.floor(ADV_PRICE[opts[i] || 'N'] / 2)); saveAdv();
 }
 
 // run badges (their own names, so they never clash with the Trophies of the same idea)
@@ -7197,12 +7444,12 @@ const ADV_ACH = {
   firstblood: ['Opening Win', 'Win your first battle of a run'], blitz: ['Lightning Raid', 'Win a battle in 15 moves or fewer'],
   flawless: ['Clean Sweep', 'Win a battle without losing a single piece'], giant: ['Underdog', 'Beat a bigger army than your own'],
   minimal: ['Minimalist', 'Win with 4 pieces or fewer besides your king'], tycoon: ['Tycoon', 'Hold 300 gold at once'],
-  champion: ['King of the City', 'Beat the boss of the Rooftops'], act1: ['Park Cleared', 'Beat the boss of the Park'], act2: ['Market Cleared', 'Beat the boss of the Night Market'],
+  champion: ['Out of the Woods', 'Beat the Groundskeeper in the Deep Dark Woods'], act1: ['Pond Cleared', 'Beat the boss of the Duck Pond'], act2: ['Gardens Cleared', 'Beat the boss of the Old Gardens'],
 };
-const ADV_NEW = () => ({ v5: 1, act: 0, layer: 0, map: advMakeMap(0), pos: -1, next: null, gold: 100, lives: 3, roster: [], powers: [], econ: [], items: [], fx: {}, train: 0,
+const ADV_NEW = () => ({ v51: 1, seed: Math.floor(Math.random() * 1e9), act: 0, layer: 0, map: advMakeMap(0), pos: -1, next: null, trail: [], started: false, spoils: null, gold: 60, lives: 1, roster: [], powers: [], econ: [], items: [], fx: {}, train: 0,
   offers: null, rerolls: 0, over: false, champion: false, ach: {}, wins: 0, battles: 0, earned: 0 });
 let ADV = ADV_NEW();
-try { const old = JSON.parse(localStorage.getItem('chess2.adventure') || '{}'); if (old.v5) Object.assign(ADV, old); } catch (e) {}   // runs from before v5.0 start over (the map is new)
+try { const old = JSON.parse(localStorage.getItem('chess2.adventure') || '{}'); if (old.v51) Object.assign(ADV, old); } catch (e) {}   // runs from before v5.1 start over (the map is new)
 ADV.fx = ADV.fx || {}; ADV.items = ADV.items || [];
 const saveAdv = () => { try { localStorage.setItem('chess2.adventure', JSON.stringify(ADV)); } catch (e) {} };
 const advStage = () => { const i = advTier(), c = CHARS[ADV.foe], n = advNode(), up = n && (n.t === 'boss' || n.t === 'elite') ? 100 : 0;
@@ -7260,14 +7507,20 @@ function gainAch(id) {
   return id;
 }
 let advSel = -1;
-function openCamp() {
+async function openCamp() {
   if (ADV.over) { ADV = ADV_NEW(); }
   if (!ADV.map) ADV.map = advMakeMap(ADV.act);
-  if (advNode() && (!ADV.foe || !CHARS[ADV.foe])) advPickFoe();
-  if (!ADV.offers) rollOffers();
-  saveAdv(); advSel = -1; setTimeout(() => Coach.camp(), 450);
+  if (advNode() && isBattle(advNode().t) && (!ADV.foe || !CHARS[ADV.foe])) advPickFoe();
+  saveAdv(); advSel = -1;
   $('#menu').classList.remove('on'); $('#endOv').classList.remove('on');
   renderCamp(); $('#advOv').classList.add('on');
+  // a new run picks its first recruit; a win hands out its spoils; then the map, unless a battle is already chosen
+  if (!ADV.started) await advStart();
+  await advSpoils();
+  renderCamp();
+  if (!$('#advOv').classList.contains('on')) return;
+  const n = advNode();
+  if (!n) advShowMap(); else if (!isBattle(n.t)) await advRunNode(n); else setTimeout(() => Coach.camp(), 450);
 }
 // phones: a floating Fight! button while the real one is scrolled out of sight
 function advFloat() {
@@ -7291,14 +7544,14 @@ function renderCamp() {
   let g2 = $('#advGold2'); if (!g2) { g2 = document.createElement('span'); g2.id = 'advGold2'; g2.className = 'goldtag gold2'; g2.title = 'Your gold'; $('#advFight').before(g2); }
   if (+g2.dataset.v !== ADV.gold) { g2.classList.remove('bump'); void g2.offsetWidth; if (g2.dataset.v) g2.classList.add('bump'); $('#advGold').classList.remove('bump'); void g2.offsetWidth; if (g2.dataset.v) $('#advGold').classList.add('bump'); }
   g2.dataset.v = ADV.gold; g2.innerHTML = `<svg><use href="#i-coin"/></svg><b>${ADV.gold}</b><small>gold</small>`;
-  $('#advLives').innerHTML = [0, 1, 2].map(i => `<svg class="${i < ADV.lives ? 'on' : ''}"><use href="#i-heart"/></svg>`).join('');
+  $('#advLives').innerHTML = `<span class="permadeath" title="Lose a battle and the run is over">☠ one life</span>${(ADV.econ.includes('phoenix') && !ADV.phoenixUsed ? '<span class="saver" title="Phoenix Feather: survives one lost battle">🔥</span>' : '') + (ADV.items.includes('charm') ? '<span class="saver" title="Lucky Charm: survives one lost battle">🍀</span>' : '')}`;
   $('#advCheat').hidden = S.devMode !== 'on';
   const placedCount = ADV.roster.filter(r => r.sq >= 0).length;
-  $('#shopPieces').innerHTML = Object.entries(ADV_PRICE).map(([t, c]) => {
+  if (false) $('#shopPieces').innerHTML = Object.entries(ADV_PRICE).map(([t, c]) => {
     const full = ADV.roster.length >= 15 || (t === 'P' && ADV.roster.filter(r => r.t === 'P').length >= 8);
     c = advPrice(t);
     return `<button class="buy" data-buy="${t}" ${ADV.gold < c || full ? 'disabled' : ''}><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[t])}" alt=""><b>${PIECE_NAME[ADV_TYPE[t]]}</b><span class="price">${c}</span></button>`; }).join('');
-  $('#advOffers').innerHTML = ADV.offers.length ? ADV.offers.map(o => {
+  if (ADV.offers) $('#advOffers').innerHTML = ADV.offers.length ? ADV.offers.map(o => {
     const [kind, k] = o.split(':'), it = kind === 'p' ? POWERS[k] : ECON[k], cost = kind === 'p' ? ADV_COST[k] : ECON[k].cost;
     const tag = kind === 'e' ? 'money-maker' : typeLabel(k) + (it.cd ? ` · cd ${it.cd}` : '');
     return `<button class="offer${kind === 'e' ? ' econ' : rarCls(k)}" title="${it.name}: ${it.desc}" data-offer="${o}" style="--pc:${it.color}" ${ADV.gold < cost ? 'disabled' : ''}>
@@ -7313,7 +7566,7 @@ function renderCamp() {
   // the enemy
   const node = advNode(), target = advStage().rating, fp = advFoePowers(), np = fp.length, know = ADV.fx.spy || ADV.econ.includes('lens') || (node && node.t === 'boss');
   const fx = [ADV.fx.bribe ? '💰 bribed (−150)' : '', ADV.fx.smoke ? '💨 smoke bomb ready' : '', ADV.fx.curse ? '🕯 cursed: +1 power' : ''].filter(Boolean).map(t => `<span class="fxb">${t}</span>`).join('');
-  $('#advFoe').innerHTML = !node ? `<div class="mystery">🗺</div><div><b>Choose your path</b><small>Pick one of the glowing spots on the map above. Fights, elites and the boss are battles; events, the merchant and rest spots are not.</small></div>`
+  $('#advFoe').innerHTML = !node ? `<div class="mystery">🗺</div><div><b>Choose your path</b><small>Open the 🗺 Map and pick your next stop. Fights, elites and the boss are battles; set up your army here before them.</small></div>`
     : !isBattle(node.t) ? `<div class="mystery">${NODE[node.t].ic}</div><div><b>${NODE[node.t].name}</b><small>${NODE[node.t].tip}.</small></div>`
     : `${know ? `<img class="foe-pt" src="${portraitUrl(ch)}" alt="" style="--cbg:${ch.colors.bg}">` : '<div class="mystery">?</div>'}<div><b>${node.t === 'boss' ? `👑 ${ch.name}, boss of ${ACTS[ADV.act].name}` : know ? ch.name : node.t === 'elite' ? 'An elite challenger' : 'A mystery challenger'}</b> <span style="color:${ratingCol(target)}">~${target}</span>
     <small>${know && np ? `Powers: ${fp.map(k => POWERS[k].name).join(', ')}. ` : `Rumour: this one ${RUMOURS[ch.style] || 'is hard to read'}. ${np ? `They bring <b>${np} power${np > 1 ? 's' : ''}</b>.` : 'No powers yet.'} `}${node.t === 'elite' ? 'Elites bring a bigger army and pay 50% more. ' : node.t === 'boss' ? 'Beat them to clear the act. ' : ''}Their army grows with yours.</small>${fx ? `<div class="fxs">${fx}</div>` : ''}</div>`;
@@ -7331,13 +7584,13 @@ function renderCamp() {
   $('#advBoard').innerHTML = html;
   const bench = ADV.roster.map((r, i) => [r, i]).filter(([r]) => r.sq < 0);
   $('#advTray').innerHTML = `<span class="tl">Bench</span><span class="deploy${placedCount >= advDeployMax() ? ' full' : ''}">Deployed ${placedCount}/${advDeployMax()}</span>` + (bench.length ? bench.map(([r, i]) => `<button class="tp${i === advSel ? ' sel' : ''}" data-ti="${i}"><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[r.t])}" alt=""></button>`).join('')
-    : `<span class="tnote">${ADV.roster.length ? 'everyone is on the board' : 'buy pieces in the shop'}</span>`);
+    : `<span class="tnote">${ADV.roster.length ? 'everyone is on the board' : 'win fights to recruit pieces'}</span>`);
   $('#advSell').disabled = advSel < 0;
   $('#advSell').textContent = advSel >= 0 ? `Sell ${PIECE_NAME[ADV_TYPE[ADV.roster[advSel].t]]} (+${Math.floor((ADV.roster[advSel].paid || ADV_PRICE[ADV.roster[advSel].t]) / 2)})` : 'Sell';
   $('#advNote').innerHTML = sel ? `Click a highlighted square to place your ${PIECE_NAME[ADV_TYPE[sel.t]]}, or click the bench to take it off the board.`
-    : placedCount ? 'Click one of your pieces to move or sell it. Pawns stand on your 2nd rank.' : 'Recruit pieces from the shop, then place them on your two back ranks.';
-  $('#advFight').textContent = !node ? 'Choose a path ↑' : isBattle(node.t) ? (node.t === 'boss' ? '👑 Fight the boss!' : node.t === 'elite' ? '💀 Fight the elite!' : '⚔ Fight!') : `${NODE[node.t].ic} Enter`;
-  $('#advFight').disabled = !node;
+    : placedCount ? 'Click one of your pieces to move or sell it. Pawns stand on your 2nd rank.' : 'Win fights to recruit pieces, then place them on your two back ranks.';
+  $('#advFight').textContent = !node ? '🗺 Choose your path' : isBattle(node.t) ? (node.t === 'boss' ? '👑 Fight the boss!' : node.t === 'elite' ? '💀 Fight the elite!' : '⚔ Fight!') : `${NODE[node.t].ic} Enter`;
+  $('#advFight').disabled = false;
 }
 function advBuyPiece(t) {
   const c = advPrice(t); if (ADV.gold < c || ADV.roster.length >= 15) return;
@@ -7392,12 +7645,13 @@ function advResult(outcome) {
   const got = [];
   ADV.battles++;
   if (outcome === 'win') {
-    const base = Math.round((25 + 4 * t) * (node.t === 'elite' ? 1.5 : 1)); lines.push([node.t === 'boss' ? 'Boss defeated' : node.t === 'elite' ? 'Elite victory' : 'Victory', base]);
-    if (node.t === 'boss') lines.push(['Act cleared', 60]);
-    const margin = mat[G.player] - mat[G.player ^ 1]; if (margin > 0) lines.push(['Dominance (+' + margin + ' material)', Math.min(30, margin * 2)]);
-    if (mov <= 15) lines.push(['Blitz (won in ' + mov + ' moves)', 15]);
-    if (!lost) lines.push(['Untouchable (no pieces lost)', 20]);
-    if (ADV.econ.includes('clover')) lines.push(['Lucky Clover', Math.round(base * 0.3)]);
+    const base = Math.round((15 + 2 * t) * (node.t === 'elite' ? 1.6 : 1)); lines.push([node.t === 'boss' ? 'Boss defeated' : node.t === 'elite' ? 'Elite victory' : 'Victory', base]);
+    if (node.t === 'boss') lines.push(['Act cleared', 40]);
+    const margin = mat[G.player] - mat[G.player ^ 1]; if (margin > 0) lines.push(['Dominance (+' + margin + ' material)', Math.min(15, margin)]);
+    if (mov <= 15) lines.push(['Blitz (won in ' + mov + ' moves)', 8]);
+    if (!lost) lines.push(['Untouchable (no pieces lost)', 10]);
+    ADV.spoils = node.t === 'boss' ? 'boss' : node.t === 'elite' ? 'elite' : 'win';
+    if (ADV.econ.includes('clover')) lines.push(['Lucky Clover (double pay)', base]);
     ADV.wins++;
     got.push(gainAch('firstblood'));
     if (mov <= 15) got.push(gainAch('blitz'));
@@ -7406,42 +7660,46 @@ function advResult(outcome) {
     if (army.length <= 4) got.push(gainAch('minimal'));
     if (node.t === 'boss') got.push(gainAch(ADV.act === 0 ? 'act1' : ADV.act === 1 ? 'act2' : 'champion'));
   } else if (outcome === 'loss') {
-    if (ADV.econ.includes('phoenix') && !ADV.phoenixUsed) { ADV.phoenixUsed = true; lines.push(['🔥 Phoenix Feather: no life lost', 0]); }
-    else ADV.lives--;
+    // roguelike: a lost battle ends the run, unless a Phoenix Feather or a Lucky Charm saves you (then you retry the same battle)
+    if (ADV.econ.includes('phoenix') && !ADV.phoenixUsed) { ADV.phoenixUsed = true; ADV.saved = 'phoenix'; lines.push(['🔥 Phoenix Feather burns up: you live on', 0]); }
+    else if (ADV.items.includes('charm')) { ADV.items.splice(ADV.items.indexOf('charm'), 1); ADV.saved = 'charm'; lines.push(['🍀 Lucky Charm breaks: you live on', 0]); }
+    else { ADV.lives = 0; ADV.saved = null; }
     lines.push(['Consolation', 15]);
   } else lines.push(['Draw', 20]);
-  if (ADV.econ.includes('bounty') && caps) lines.push([`Bounty Board (${caps} captures)`, caps * 3]);
-  if (ADV.econ.includes('piggy')) lines.push(['Piggy Bank', 12]);
+  const qcap = G.hist.some(h => h.mover === G.player && h.move.captured && (h.move.captured & 7) === 5);
+  if (ADV.econ.includes('bounty') && caps) lines.push([`Bounty Board (${caps} captures${qcap ? ', queen' : ''})`, caps * 6 + (qcap ? 25 : 0)]);
+  if (ADV.econ.includes('piggy')) { ADV.piggy = (ADV.piggy || 0) + 1; lines.push([`Piggy Bank (#${ADV.piggy})`, 10 + 5 * ADV.piggy]); }
   let gain = lines.reduce((a, l) => a + l[1], 0);
-  if (ADV.econ.includes('interest')) { const i = Math.min(15, Math.floor((ADV.gold + gain) / 10)); if (i) { lines.push(['Savings Jar interest', i]); gain += i; } }
+  if (ADV.econ.includes('interest')) { const i = Math.min(30, Math.floor((ADV.gold + gain) / 5)); if (i) { lines.push(['Savings Jar interest', i]); gain += i; } }
   if (ADV.gold + gain >= 300) got.push(gainAch('tycoon'));
-  for (const id of got) if (id) { lines.push([`🏅 Achievement: ${ADV_ACH[id][0]}`, 15]); gain += 15; }
+  for (const id of got) if (id) { lines.push([`🏅 Achievement: ${ADV_ACH[id][0]}`, 10]); gain += 10; }
   let drop = '';
-  if (outcome === 'win' && node.t === 'elite') drop = advGiveItem(pick1(Object.keys(ITEMS)));
+  if (outcome === 'win' && node.t === 'elite' && Math.random() < 0.5) drop = advGiveItem(pick1(Object.keys(ITEMS)));
   ADV.gold += gain; ADV.earned += gain;
   let head;
   if (outcome === 'win') {
     const wasAct = ADV.act;
-    if (node.t === 'boss' && ADV.act < 2 && ADV.lives < 3) ADV.lives++;
     advAdvance();   // move along the map (a boss win opens the next act)
-    if (ADV.over) head = '🏆 <b>You conquered the city!</b> All three acts cleared. Adventure complete.';
-    else if (node.t === 'boss') head = `👑 <b>${ACTS[wasAct].name} is yours!</b> You heal a life. Next: <b>Act ${ADV.act + 1}, ${ACTS[ADV.act].name}</b>. ${ACTS[ADV.act].blurb}`;
-    else head = `Victory! ${drop ? `The elite dropped an item: <b>${drop}</b>. ` : ''}Choose your next step on the map.`;
+    if (ADV.over) head = '🏆 <b>You came out of the Deep Dark Woods!</b> All three acts cleared. Adventure complete.';
+    else if (node.t === 'boss') head = `👑 <b>${ACTS[wasAct].name} is yours!</b> Next: <b>Act ${ADV.act + 1}, ${ACTS[ADV.act].name}</b>. ${ACTS[ADV.act].blurb}`;
+    else head = `Victory! ${drop ? `The elite dropped an item: <b>${drop}</b>. ` : ''}Your spoils are waiting at camp.`;
     ADV.offers = null; ADV.rerolls = 0;
-  } else if (ADV.lives <= 0) { ADV.over = true; head = `Out of lives in Act ${ADV.act + 1}, ${ACTS[ADV.act].name}. ${ADV.wins} wins, ${ADV.earned} gold earned.`; }
-  else head = outcome === 'loss' ? `${ADV.lives} ${ADV.lives === 1 ? 'life' : 'lives'} left. Regroup and try again.` : 'A draw: no life lost. Try again.';
+  } else if (ADV.lives <= 0) { ADV.over = true; head = `☠ <b>Your run ends</b> in Act ${ADV.act + 1}, ${ACTS[ADV.act].name}, stop ${ADV.layer + 1}. ${ADV.wins} battle${ADV.wins === 1 ? '' : 's'} won. The next run starts from zero.`; }
+  else head = outcome === 'loss' ? `Saved! ${ADV.saved === 'phoenix' ? 'The Phoenix Feather' : 'The Lucky Charm'} pulled you back. Regroup and try this battle again.` : 'A draw: nobody wins, nobody falls. Try the battle again.';
   saveAdv();
+  if (ADV.over && !ADV.champion) { $('#endCamp').innerHTML = `${head}<div class="rw-lines"><div><span>Acts cleared</span><b>${ADV.act}</b></div><div><span>Battles won</span><b>${ADV.wins}</b></div><div><span>Army</span><b>${ADV.roster.length + 1} pieces</b></div><div><span>Gold earned</span><b>${ADV.earned}</b></div></div>`;
+    $('#endCamp').classList.add('on'); $('#eRematch').textContent = 'Back to the menu'; return; }
   $('#endCamp').innerHTML = `${head}<div class="rw-lines">${lines.map(([n, v]) => `<div><span>${n}</span><b>+${v}</b></div>`).join('')}<div class="tot"><span>Gold</span><b><svg><use href="#i-coin"/></svg>${ADV.gold}</b></div></div>`;
   $('#endCamp').classList.add('on');
-  $('#eRematch').textContent = ADV.over ? 'Menu' : 'Back to camp';
+  $('#eRematch').textContent = ADV.over ? (ADV.champion ? 'Menu' : 'Back to the menu') : outcome === 'win' ? 'Claim your spoils ›' : 'Back to camp';
 }
 function renderAdvPanel() {
   const n = advNode(), act = ACTS[ADV.act];
-  $('#advPanel').innerHTML = `<div class="camp-head"><h4>Adventure</h4><div class="lives">${[0, 1, 2].map(i => `<svg class="${i < ADV.lives ? 'on' : ''}"><use href="#i-heart"/></svg>`).join('')}</div></div>
-    <p class="camp-note">You start with <b>only a king</b> and 100 gold. Cross <b>3 acts</b> of the city on a <b>branching map</b>: pick fights, elites, events, merchants and rest spots, buy pieces, powers, relics and items, and beat each act's <b>boss</b>. 3 lives for the whole run.</p>
+  $('#advPanel').innerHTML = `<div class="camp-head"><h4>Adventure</h4><div class="lives"><span class="permadeath">☠ one life</span></div></div>
+    <p class="camp-note">Start with a king, two pawns and a recruit. Go <b>3 acts</b> deep into the park on a <b>branching map</b> like Slay the Spire: every win adds a piece to your army, gold is spent only at the rare <b>merchants</b>, and each act ends with a <b>boss</b>. <b>Lose one battle and the run is over</b>, unless a relic or charm saves you.</p>
     <div class="acts-row">${ACTS.map((a, i) => `<div class="act-card${i === ADV.act && !ADV.over ? ' now' : i < ADV.act || ADV.champion ? ' done' : ''}"><span>${a.icon}</span><b>Act ${i + 1}</b><small>${a.name}</small><img src="${portraitUrl(CHARS[a.boss])}" alt="" title="Boss: ${CHARS[a.boss].name}" style="--cbg:${CHARS[a.boss].colors.bg}"></div>`).join('')}</div>
     <div class="adv-sum"><span class="goldtag"><svg><use href="#i-coin"/></svg>${ADV.gold}</span><span>Act <b>${ADV.act + 1}</b>/3</span><span>Army <b>${ADV.roster.length}</b></span><span>Gear <b>${ADV.powers.length + ADV.econ.length + ADV.items.length}</b></span></div>
-    <div class="foe small"><div class="mystery">${ADV.over ? (ADV.champion ? '🏆' : '✖') : act.icon}</div><div>${ADV.over ? (ADV.champion ? '<b>Run complete!</b>' : '<b>Run over</b>') : `<b>${act.name}</b>, step ${ADV.layer + 1} of 5${n ? ` · next: ${NODE[n.t].name}` : ''}`}<small>${ADV.over ? 'Start a new run' : `You may field ${advDeployMax()} pieces`}</small></div></div>
+    <div class="foe small"><div class="mystery">${ADV.over ? (ADV.champion ? '🏆' : '✖') : act.icon}</div><div>${ADV.over ? (ADV.champion ? '<b>Run complete!</b>' : '<b>Run over</b>') : `<b>${act.name}</b>, stop ${ADV.layer + 1} of ${BOSS_ROW + 1}${n ? ` · next: ${NODE[n.t].name}` : ''}`}<small>${ADV.over ? 'Start a new run' : `You may field ${advDeployMax()} pieces`}</small></div></div>
     <button class="mini" id="advReset">Start a new run</button>`;
   $('#advReset').onclick = async () => { if (ADV.battles && !(await askYesNo('Abandon this run and start over?', 'Start over'))) return; ADV = ADV_NEW(); saveAdv(); Sound.play('blip'); syncMenu(); };
 }
@@ -7669,7 +7927,7 @@ $('#fbForm').onsubmit = async e => {
 const WELCOME = [
   '<b>Campaign</b> is the main event: beat 20 park regulars, from Little Bao (300) to the Groundskeeper, then whoever is hiding under his hat, with 2 lives. You start with a power and earn another every third win',
   '<b>Powers</b> are cheats with cooldowns: Freeze a piece, Detonate one of yours to blow up its neighbours, Swap two pieces, move twice... Click a power, then the board. With powers on you win by <b>capturing the king</b>',
-  '<b>Adventure</b> is a roguelike: start with only a king, buy an army and survive 10 battles. <b>Classic</b> is plain FIDE chess against 21 characters',
+  '<b>Adventure</b> is a roguelike: three acts on a branching map, a new piece after every win, and one loss ends the run. <b>Classic</b> is plain FIDE chess against 21 characters',
   'Talk back to your opponent in the chat box. Found a bug or have an idea? Press the <b>feedback</b> button beside the board: every message is read',
 ];
 function showNews() {
@@ -8201,7 +8459,7 @@ if (/[?&]daily\b/.test(location.search)) {
   setTimeout(() => { Sound.init(); dailyRun = true; $('#menu').classList.remove('on'); startGame(false); }, 300);
 } else if (S.seen !== VERSION) setTimeout(showNews, 350);
 // console helper for testing: __chess.loadFen('<fen>')
-window.__chess = { Stats, Dev, drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
+window.__chess = { Stats, Dev, advShowMap: () => advShowMap(), advMakeMap: a => advMakeMap(a), setAdv: o => Object.assign(ADV, o), drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
   pieceEls: () => pieceEls, loadFen(fen) {
   G.searchId++; G.pos = new E.Position(fen, G.pos.rules); G.startFen = fen; G.hist = []; G.legal = G.pos.legal(); G.over = false;
   G.view = null; G.premoves = []; G.openingName = ''; G.eval = null; G.evalHist = []; clearSelection(); replaceAllPieces(); renderAll({ instant: true }); requestEval();
