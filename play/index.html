@@ -1845,6 +1845,8 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
 .qm-radar::after{animation-delay:.9s}.qm-radar i{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;font-style:normal}
 @keyframes qmRing{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.25);opacity:0}}
 .qm-time{font-variant-numeric:tabular-nums;opacity:.7;font-size:13px}
+.qm-help{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:6px;padding:10px 12px;border-radius:12px;background:rgba(255,193,7,.08);font-size:13px;text-align:center;animation:cardin .35s both}
+.qm-help button{border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(#ffd54f,#ffb300);color:#1d1405}
 </style>
 </head>
 <body>
@@ -4413,8 +4415,12 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.4';
+const VERSION = '5.4.1';
 const CHANGELOG = [
+  { v: '5.4.1', date: '25 Dec 2026', title: 'Next opponent', items: [
+    'After a Quick Match game, tap "Next opponent" to jump straight back into the queue',
+    'While Quick Match is quiet, share a one-tap link: anyone who opens it gets matched with you',
+  ] },
   { v: '5.4', date: '25 Dec 2026', title: 'Play with people', items: [
     'Quick Match: tap once and get paired with a random online opponent. Random powers, 5+3 clock, no code needed',
     'Pass & Play with powers: two friends on one phone. Each side gets its own powers and cooldowns, and the board turns to whoever is to move',
@@ -6820,6 +6826,7 @@ function endGame(result, reason) {
   try { QuickRate.show(outcome); } catch (e) {}
   $('#eShare').hidden = !(outcome === 'win' && G.mode === 'bot' && !G.net && !G.hot);
   if (G.net) { $('#eRematch').textContent = Net.rematchLabel(); }
+  $('#eNew').textContent = G.net && G.net.quick ? '⚡ Next opponent' : 'New game';
   if (G.campaign) campaignResult(outcome);
   if (G.daily) dailyResult(outcome);
   if (G.adventure) advResult(outcome);
@@ -7172,7 +7179,7 @@ $('#bNew').onclick = async () => {
   openMenu(false);
 };
 $('#bSettings').onclick = () => openMenu(true);
-$('#eNew').onclick = () => { $('#endOv').classList.remove('on'); openMenu(false); };
+$('#eNew').onclick = () => { $('#endOv').classList.remove('on'); if (G.net && G.net.quick) { Net.leave(); G.net = null; Net.open(); setTimeout(() => Net.quick(), 250); return; } openMenu(false); };
 $('#eClose').onclick = () => $('#endOv').classList.remove('on');
 $('#endOv').addEventListener('pointerdown', e => { if (e.target.id === 'endOv') $('#endOv').classList.remove('on'); });
 
@@ -8441,7 +8448,7 @@ function startGame(rematch) {
     hot = Hot.spec();
   }
   if (!net && G.net) Net.leave();
-  G.net = net ? { mark: 0, remoteEnd: false, drawSent: -1, cfg: net.cfg } : null;
+  G.net = net ? { mark: 0, remoteEnd: false, drawSent: -1, cfg: net.cfg, quick: !!net.quick } : null;
   if (net) dailyRun = false;
   const daily = dailyRun;   // the daily challenge overrides the menu's mode, opponent, side, powers and clock
   if (!net && !daily && S.mode === 'bot' && S.variant === 'campaign' && !CAMP.over && !CAMP.kit.length) CAMP.rewardDue = true;   // a roguelike run never starts empty-handed
@@ -8717,7 +8724,10 @@ const PVP_POOL = () => BOT_POWERS();          // every power except Rewind
 let netStart = null;
 const Net = (() => {
   const PREFIX = 'chess2-pvp-', CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }] };
+  // TURN relay servers help players on strict networks (some mobile carriers, school or office Wi-Fi) connect.
+  // Fill in with a relay provider's ICE entries, e.g. { urls: 'turn:…', username: '…', credential: '…' }.
+  const TURN = [];
+  const ICE = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }, ...TURN, ...(window.CHESS2_TURN || [])] };
   let peer = null, conn = null, role = null, code = '', cfg = { fmt: 'draft', n: 2, clock: 1 }, oppName = 'Opponent', picks = { me: null, them: null };
   let rem = { me: false, them: false }, lastHostWhite = null, joinTimer = null, lobby = 'home', oppVer = '';
   try { const c = JSON.parse(localStorage.getItem('chess2.pvpCfg') || 'null'); if (c && PVP_FMT[c.fmt]) cfg = { ...cfg, ...c }; } catch (e) {}
@@ -8822,7 +8832,14 @@ const Net = (() => {
     qm = { tok, seat: -1, matched: false, probe: null, t0: performance.now(), tick: null, prevCfg };
     cfg = { ...cfg, ...QM_CFG };
     qmScreen('Finding an opponent…');
-    qm.tick = setInterval(() => { const el = $('#qmTime'); if (!qm) return; if (el) el.textContent = Math.floor((performance.now() - qm.t0) / 1000) + 's';
+    qm.tick = setInterval(() => { const el = $('#qmTime'); if (!qm) return; const sec = Math.floor((performance.now() - qm.t0) / 1000); if (el) el.textContent = sec + 's';
+      if (sec >= 25 && !qm.matched && !$('#qmHelp') && el) { const h = document.createElement('div'); h.id = 'qmHelp'; h.className = 'qm-help';
+        h.innerHTML = '<span>Quiet right now. Send this link to a friend: anyone who opens it joins the queue and gets matched with you.</span><button type="button" class="primary">📣 Share Quick Match</button>';
+        h.querySelector('button').onclick = () => { const t = SITE_URL + 'play/?quick', msg = 'Quick Match me in Chess II (chess with superpowers): ' + t;
+          if (window.__chessApp && __chessApp.share(msg)) return;
+          if (navigator.share) navigator.share({ title: 'Chess II', text: 'Quick Match me in Chess II!', url: t }).catch(() => {});
+          else (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(() => toast('Link copied', 1500), () => toast(t, 6000)); };
+        el.closest('.qm-search').appendChild(h); }
       if (!qm.matched && performance.now() - qm.t0 > 180000) { fail('No one turned up in 3 minutes. Try again soon, or invite a friend with a room code.'); } }, 1000);
     try { await loadPeer(); } catch (e) { fail("Couldn't load the online module. Check your connection and try again."); return; }
     if (!qmLive(tok)) return;
@@ -8949,7 +8966,7 @@ const Net = (() => {
       portrait: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#4aa3df'/><circle cx='32' cy='25' r='12' fill='#e8f4fb'/><path d='M8 64 Q10 42 32 42 Q54 42 56 64 Z' fill='#e8f4fb'/><path d='M44 8 l6 6 m0 -6 l-6 6' stroke='#0e2a3d' stroke-width='3'/></svg>",
       lines: {} };
     close(); $('#menu').classList.remove('on'); $('#endOv').classList.remove('on');
-    netStart = { ...spec, powersOn: spec.cfg.fmt !== 'none' };
+    netStart = { ...spec, powersOn: spec.cfg.fmt !== 'none', quick: !!(qm && qm.matched) };
     startGame(false);
   }
   let lastSeen = 0, beat = null;
