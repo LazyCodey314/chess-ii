@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Chess II: chess with superpowers</title>
-<meta name="description" content="A free browser chess game with 25 powers: freeze, detonate, swap, double move. Climb a campaign of 20 rivals and beat the final boss. No download.">
+<meta name="description" content="A free browser chess game with 30 powers: freeze, detonate, swap, double move. Climb a campaign of 20 rivals and beat the final boss. No download.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chess II: chess with superpowers">
-<meta property="og:description" content="Freeze, Detonate, Double Move. 25 powers, 20 rivals, a final boss and a roguelike mode. Free in your browser.">
+<meta property="og:description" content="Freeze, Detonate, Double Move. 30 powers, 20 rivals, a final boss and a roguelike mode. Free in your browser.">
 <meta property="og:url" content="https://lazycodey314.github.io/chess-ii/">
 <meta property="og:image" content="https://lazycodey314.github.io/chess-ii/media/cover.jpg">
 <meta property="og:image:width" content="630"><meta property="og:image:height" content="500">
@@ -1360,6 +1360,196 @@ html:not(.dev) [data-dev] { display: none !important; }
   #cardTop .bubble.on { opacity: .97; transform: translateY(-50%) !important; }
   #cardTop .bubble::before { top: 50%; left: -6px; margin-top: -6px; border: 6px solid transparent; border-left: 0; border-right-color: #fffdf5; border-bottom-color: transparent; }
 }
+
+/* ---------- v5.0: lots of powers ---------- */
+.mp-tools { display: flex; align-items: center; gap: 6px; margin: 0 0 7px; flex-wrap: wrap; }
+.mp-tools .mini { height: 28px; padding: 0 10px; font-size: 12px; }
+.mp-tools #mpCount { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+.mypowers { max-height: 248px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a5e4f transparent; padding-right: 2px; }
+.pw-head .pw-count { margin-left: auto; background: #f2c14e; color: #1a1206; border-radius: 9px; padding: 1px 7px; font-size: 10px; letter-spacing: 0; }
+.pw-relics { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 7px; padding-top: 6px; border-top: 1px dashed #3a4c3e; }
+.pw-relics .lab { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
+.pw-relics .rl { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 7px 0 4px; border-radius: 11px; font-size: 10.5px; font-weight: 700;
+  background: color-mix(in srgb, var(--pc) 22%, #18231c); color: #e9efe7; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 55%, transparent); }
+.pw-relics .rl svg { width: 13px; height: 13px; fill: var(--pc); }
+/* many powers: smaller tiles in a box that scrolls on its own, so the rest of the panel stays reachable */
+.powerbar.many .pw-mine { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 5px; max-height: 214px; overflow-y: auto;
+  overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #4a5e4f transparent; padding: 1px 2px 1px 1px; }
+.powerbar.many .pw { height: 52px !important; min-width: 0; font-size: 10px; gap: 2px; }
+.powerbar.many .pw .ic { width: 24px !important; height: 24px !important; border-radius: 7px; }
+.powerbar.many .pw .ic svg { width: 15px !important; height: 15px !important; }
+.powerbar.many .pw .pn { max-width: 100%; padding: 0 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.powerbar.many .pw.go::before { font-size: 7px; top: 2px; left: 3px; padding: 0 3px; line-height: 10px; }
+.powerbar.many .pw em { font-size: 7.5px; top: 2px; right: 3px; }
+.powerbar.lots .pw-mine { max-height: 172px; }
+.powerbar.many .pw.cool::after { font-size: 16px; }
+
+/* ---------- v5.0: two big main modes, smaller modes below ---------- */
+.modes { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
+.modes .mode { grid-column: span 2 !important; min-height: 52px !important; transition: transform .18s cubic-bezier(.2,1.4,.4,1), box-shadow .2s, background .2s, border-color .2s !important; }
+.modes .mode.big { grid-column: span 3 !important; grid-row: auto !important; min-height: 132px !important; padding: 14px 16px 14px 16px !important; flex-direction: row !important;
+  align-items: flex-start !important; position: relative; overflow: hidden; border-width: 2px !important; isolation: isolate; }
+.modes .mode.big .mt { gap: 3px; z-index: 1; }
+.modes .mode.big .mi { width: 42px !important; height: 42px !important; z-index: 1; }
+.modes .mode.big b { font-size: 24px !important; letter-spacing: -.01em; }
+.modes .mode.big small { display: block !important; font-size: 12.5px !important; max-width: 300px !important; line-height: 1.35; color: #d8dccf !important; white-space: normal; }
+.tile-kicker { font-style: normal; font-size: 9.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #f2c14e; opacity: .9; }
+.tile-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.tile-tags i { font-style: normal; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 10px; background: rgba(0,0,0,.32); color: #f3ecd8; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+.camp-tile { background: radial-gradient(120% 140% at 100% 0%, rgba(242,193,78,.34), transparent 55%), linear-gradient(150deg, #3a3018, #1e2418 70%) !important; border-color: rgba(242,193,78,.45) !important; }
+.adv-tile { background: radial-gradient(120% 140% at 100% 0%, rgba(77,208,225,.30), transparent 55%), linear-gradient(150deg, #173238, #182320 70%) !important; border-color: rgba(77,208,225,.45) !important; }
+.adv-tile .mi { color: #4dd0e1 !important; filter: drop-shadow(0 2px 8px rgba(77,208,225,.6)) !important; }
+.adv-tile .tile-kicker { color: #6fe3f0; }
+.modes .mode.big .strip { position: absolute !important; right: 12px; bottom: 10px; display: flex !important; z-index: 1; }
+.modes .mode.big .strip img { width: 24px !important; height: 24px !important; margin-left: -8px !important; }
+.strip.acts { gap: 5px; }
+.strip.acts span { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: 15px; background: rgba(0,0,0,.35); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.tile-glow { position: absolute; inset: -40%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: conic-gradient(from 0deg, transparent 0 70%, rgba(255,255,255,.16) 80%, transparent 90%); animation: tilespin 6s linear infinite; }
+.modes .mode.big.on .tile-glow { opacity: 1; }
+@keyframes tilespin { to { transform: rotate(360deg); } }
+.modes .mode.big:hover { transform: translateY(-2px); }
+.modes .mode.big.on { transform: translateY(-2px) scale(1.012); box-shadow: 0 10px 28px rgba(0,0,0,.45), 0 0 0 2px var(--accent, #f2c14e) !important; }
+.adv-tile.on { box-shadow: 0 10px 28px rgba(0,0,0,.45), 0 0 0 2px #4dd0e1 !important; }
+.modes .mode:not(.big).on { transform: translateY(-1px); }
+@media (max-width: 700px) {
+  .modes .mode.big { grid-column: 1 / -1 !important; min-height: 104px !important; }
+  .modes .mode.big b { font-size: 20px !important; }
+  .modes .mode.big .strip { display: none !important; }
+  .modes .mode:not(.big) small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tile-glow { animation: none; } }
+/* mode change: the panels below slide in */
+.menu-cols > .col { animation: modein .32s cubic-bezier(.2,.9,.3,1); }
+@keyframes modein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* tabs: a bar that slides, with a highlight that glides to the chosen tab */
+.tabs { position: relative; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { position: relative; z-index: 1; white-space: nowrap; flex: none; transition: color .2s; }
+.tabs button.on { background: transparent !important; box-shadow: none !important; }
+#tabInk { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 7px; background: rgba(255,255,255,.14);
+  box-shadow: 0 1px 3px rgba(0,0,0,.4), inset 0 -2px 0 #f2c14e; transition: transform .32s cubic-bezier(.3,1.3,.4,1), width .32s cubic-bezier(.3,1.3,.4,1); pointer-events: none; }
+.menu .tab.slide-l { animation: tabl .3s cubic-bezier(.2,.9,.3,1); }
+.menu .tab.slide-r { animation: tabr .3s cubic-bezier(.2,.9,.3,1); }
+@keyframes tabl { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes tabr { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .menu .tab.slide-l, .menu .tab.slide-r, .menu-cols > .col { animation: none; } #tabInk { transition: none; } }
+/* feedback: easy to find */
+.social-row { display: flex; gap: 6px; margin: -2px 10px 10px; }
+.social-row > * { flex: 1; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; }
+.fb-pill { background: linear-gradient(180deg, #4b8fe0, #2f6dbb); color: #fff; box-shadow: 0 3px 0 #1f4f8a; flex: 1.4 !important; animation: fbnudge 6s ease-in-out infinite; }
+.fb-pill svg { width: 16px; height: 16px; fill: currentColor; }
+@keyframes fbnudge { 0%, 88%, 100% { transform: none; } 91% { transform: rotate(-3deg) scale(1.04); } 94% { transform: rotate(3deg) scale(1.04); } 97% { transform: none; } }
+.soc { background: #26322a; color: #e8ece4; box-shadow: inset 0 0 0 1px #3c5243; }
+.soc.yt:hover { background: #c4302b; } .soc.tt:hover { background: #111; box-shadow: inset 0 0 0 1px #25f4ee; }
+.fb-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #344238; font-size: 12.5px; }
+.fb-contact span { width: 100%; color: var(--muted); font-size: 11.5px; }
+.fb-contact a { display: inline-flex; align-items: center; gap: 5px; color: #f2c14e; font-weight: 700; text-decoration: none; padding: 4px 9px; border-radius: 8px; background: rgba(255,255,255,.05); }
+.fb-contact a svg { width: 14px; height: 14px; fill: currentColor; }
+.fb-contact a:hover { background: rgba(255,255,255,.12); }
+@media (prefers-reduced-motion: reduce) { .fb-pill { animation: none; } }
+@media (min-width: 701px) { .modes .mode.big { padding-bottom: 46px !important; } .modes .mode.big .strip { bottom: 12px; left: 74px; right: auto; } }
+
+/* ---------- v5.0 Adventure: the map, events and the acts ---------- */
+.adv-map { margin: 0 14px 10px; padding: 10px 12px 12px; border-radius: 14px; background: linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,.12)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+.act-head { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+.act-head .act-ic { font-size: 26px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+.act-head b { display: block; font-size: 15px; } .act-head small { color: var(--muted); font-size: 12px; }
+.act-dots { margin-left: auto; display: flex; gap: 4px; }
+.act-dots i { font-style: normal; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; background: rgba(255,255,255,.05); opacity: .45; }
+.act-dots i.now { opacity: 1; box-shadow: 0 0 0 2px #f2c14e; background: rgba(242,193,78,.15); } .act-dots i.done { opacity: .85; }
+.map-row { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: thin; padding: 4px 2px; }
+.map-row .mlayer { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 74px; padding: 6px 4px; border-radius: 12px; transition: background .25s; }
+.map-row .mlayer.cur { background: rgba(242,193,78,.08); box-shadow: inset 0 0 0 1px rgba(242,193,78,.25); }
+.map-row .link { flex: none; width: 10px; height: 2px; background: repeating-linear-gradient(90deg, #6d7f70 0 3px, transparent 3px 6px); }
+.node { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 8px; border-radius: 10px; border: none; background: #233028; color: #dfe6dc; font: inherit; font-size: 11.5px; font-weight: 700; cursor: default; opacity: .5; transition: transform .15s, box-shadow .15s, opacity .2s; }
+.node span { font-size: 17px; width: 20px; text-align: center; } .node em { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.node img { width: 28px; height: 28px; border-radius: 8px; background: var(--cbg); }
+.node.t-boss { height: 64px; flex-direction: column; justify-content: center; gap: 2px; background: linear-gradient(180deg, #4a2320, #2a1715); box-shadow: inset 0 0 0 1.5px #c0473a; }
+.node.t-boss img { width: 34px; height: 34px; }
+.node.t-elite { box-shadow: inset 0 0 0 1.5px #9a4b4b; } .node.t-shop { box-shadow: inset 0 0 0 1.5px #b4913c; } .node.t-rest { box-shadow: inset 0 0 0 1.5px #c87a3c; } .node.t-event { box-shadow: inset 0 0 0 1.5px #6b7fb4; }
+.mlayer.cur .node { opacity: .55; }
+.node.can { opacity: 1 !important; cursor: pointer; animation: nodepulse 1.6s ease-in-out infinite; }
+.node.can:hover { transform: translateY(-2px); }
+.node.chosen { opacity: 1 !important; animation: none; background: #f2c14e; color: #1a1206; box-shadow: 0 0 0 2px #fff, 0 0 18px rgba(242,193,78,.7) !important; }
+.node.gone { opacity: .22; }
+.mlayer.past .node { filter: grayscale(.8); }
+@keyframes nodepulse { 50% { box-shadow: inset 0 0 0 1.5px #f2c14e, 0 0 12px rgba(242,193,78,.45); } }
+.foe .foe-pt { width: 46px; height: 46px; border-radius: 12px; background: var(--cbg); flex: none; }
+.foe .fxs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; } .foe .fxb { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 8px; background: rgba(255,255,255,.08); }
+.gear .items { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; }
+.gear .il { width: 100%; font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; } .gear .il small { text-transform: none; letter-spacing: 0; font-weight: 600; }
+.gear .item { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px 0 7px; border-radius: 15px; border: none; background: linear-gradient(180deg, #3b4a3e, #2a362d); color: #eef2ea; font: inherit; font-size: 12px; cursor: pointer; box-shadow: inset 0 0 0 1px #5a6d5d; }
+.gear .item:hover { background: #4a5c4d; }
+/* the event card */
+.adv-ev { width: min(440px, calc(100vw - 24px)); background: var(--panel); border-radius: 16px; padding: 22px 22px 18px; text-align: center; box-shadow: 0 24px 70px rgba(0,0,0,.65); animation: pop .26s cubic-bezier(.2,1.3,.4,1); }
+.adv-ev.wide { width: min(560px, calc(100vw - 24px)); }
+.adv-ev .ev-ic { font-size: 44px; line-height: 1; margin-bottom: 6px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+.adv-ev .ev-ic svg.evp { width: 48px; height: 48px; fill: var(--pc); }
+.adv-ev .ev-kicker { font-size: 10.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #f2c14e; }
+.adv-ev h3 { margin: 4px 0 6px; font-size: 22px; } .adv-ev p { margin: 0 0 14px; color: #cfd6cc; line-height: 1.45; font-size: 14px; }
+.ev-choices { display: flex; flex-direction: column; gap: 7px; }
+.ev-c { border: none; border-radius: 10px; padding: 10px 14px; background: #2f3a31; color: var(--text); font: inherit; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 2px; transition: background .12s, transform .1s; }
+.ev-c b { font-size: 14.5px; } .ev-c small { color: var(--muted); font-size: 12px; }
+.ev-c:hover:not(:disabled) { background: #3c4a3e; transform: translateY(-1px); }
+.ev-c.primary { background: var(--green); color: #fff; } .ev-c.primary small { color: rgba(255,255,255,.8); }
+.ev-c:disabled { opacity: .45; cursor: default; }
+.ev-shop { display: grid; gap: 6px; text-align: left; margin-bottom: 12px; }
+.ev-gold { display: flex; align-items: center; gap: 5px; justify-content: flex-end; font-weight: 800; color: #f2c14e; } .ev-gold svg { width: 16px; height: 16px; fill: currentColor; }
+.ev-item { display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; border: none; border-radius: 10px; padding: 8px 10px; background: #26322a; color: var(--text); font: inherit; cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 45%, transparent); }
+.ev-item .pic { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--pc); font-size: 20px; flex: none; } .ev-item .pic svg { width: 22px; height: 22px; fill: #fff; }
+.ev-item .ot { flex: 1; min-width: 0; display: flex; flex-direction: column; } .ev-item .ot b { font-size: 13.5px; } .ev-item .ot small { font-size: 10.5px; color: var(--muted); } .ev-item .ot em { font-style: normal; font-size: 11.5px; color: #c9d1c5; }
+.ev-item .price { font-weight: 900; color: #f2c14e; } .ev-item:disabled { opacity: .45; cursor: default; } .ev-item.sold .price { color: var(--muted); }
+/* the menu's Adventure panel: the three acts */
+.acts-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.act-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 8px 9px; border-radius: 10px; background: #233028; opacity: .7; }
+.act-card span { font-size: 20px; } .act-card b { font-size: 12.5px; } .act-card small { font-size: 11px; color: var(--muted); }
+.act-card img { position: absolute; right: 7px; top: 7px; width: 26px; height: 26px; border-radius: 7px; background: var(--cbg); }
+.act-card.now { opacity: 1; box-shadow: inset 0 0 0 2px #4dd0e1; background: linear-gradient(160deg, rgba(77,208,225,.18), #233028); } .act-card.done { opacity: .9; }
+/* each act lights the city differently */
+body[data-act="1"] .scene-img { filter: hue-rotate(250deg) saturate(1.6) brightness(.95); }
+body[data-act="2"] .scene-img { filter: hue-rotate(165deg) saturate(.8) brightness(1.08) contrast(1.1); }
+
+/* ---------- v5.0 play stats (owner only) ---------- */
+.st-pill { display: none; }
+html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; border: none; border-radius: 10px; padding: 0 12px; height: 38px; font: inherit; font-weight: 800; font-size: 13px; color: #1a1206; background: #f2c14e; cursor: pointer; }
+.stats-card { position: relative; width: min(460px, calc(100vw - 24px)); max-height: calc(100vh - 40px); overflow: auto; background: var(--panel); border-radius: 16px; padding: 20px 20px 16px; box-shadow: 0 24px 70px rgba(0,0,0,.65); animation: pop .26s cubic-bezier(.2,1.3,.4,1); }
+.stats-card .close { position: absolute; right: 10px; top: 10px; }
+.stats-card h3 { margin: 0 0 4px; font-size: 20px; }
+.st-note { margin: 0 0 12px; color: var(--muted); font-size: 12.5px; } .st-note.warn { color: #ef8a80; margin-top: 10px; }
+.st-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.st-big div { background: #233028; border-radius: 12px; padding: 10px; text-align: center; }
+.st-big b { display: block; font-size: 26px; color: #f2c14e; font-variant-numeric: tabular-nums; } .st-big small { font-size: 11px; color: var(--muted); line-height: 1.2; display: block; }
+.st-rows { display: grid; gap: 4px; }
+.st-row { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-radius: 8px; background: #1f2a23; font-size: 13px; overflow: hidden; }
+.st-row i { position: absolute; inset: 0 auto 0 0; width: var(--w); background: rgba(77,208,225,.16); transition: width .5s; }
+.st-row span, .st-row b { position: relative; } .st-row b { font-variant-numeric: tabular-nums; }
+.st-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.st-foot a.mini { text-decoration: none; }
+@media (max-width: 640px) {
+  .adv-map { margin: 0 8px 8px; padding: 8px; }
+  .map-row .mlayer { min-width: 46px; flex: 1; padding: 4px 2px; }
+  .node { justify-content: center; padding: 0; height: 40px; } .node em { display: none; }
+  .node.t-boss { height: 76px; } .node.t-boss em { display: block; font-size: 9.5px; max-width: 60px; }
+  .act-head small { display: none; } .act-dots i { width: 24px; height: 24px; }
+}
+
+/* ---------- v5.0: characters visibly talk ---------- */
+.card.talking .avatar { animation: talkbob .32s ease-in-out infinite alternate; box-shadow: 0 0 0 2px #f2c14e, 0 0 16px rgba(242,193,78,.55); }
+.card.talking .avatar::after { content: ''; position: absolute; right: -4px; bottom: -4px; width: 14px; height: 14px; border-radius: 50%; background: #f2c14e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231a1206' d='M3 9v6h4l5 5V4L7 9z'/%3E%3C/svg%3E") center/10px no-repeat; animation: talkdot .5s ease-in-out infinite alternate; }
+.card .avatar { position: relative; transition: box-shadow .2s; }
+@keyframes talkbob { from { transform: translateY(0) rotate(-1.5deg) scale(1); } to { transform: translateY(-2px) rotate(1.5deg) scale(1.04); } }
+@keyframes talkdot { from { transform: scale(.85); } to { transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .card.talking .avatar, .card.talking .avatar::after { animation: none; } }
+
+/* ---------- v5.0: gold always visible in the Adventure camp ---------- */
+.adv-top { position: sticky; top: 0; z-index: 6; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.adv-top .goldtag { font-size: 22px; padding: 6px 14px; box-shadow: 0 0 0 2px rgba(242,193,78,.45); }
+.goldtag.gold2 { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-width: 74px; padding: 4px 10px; border-radius: 12px; background: rgba(242,193,78,.12); box-shadow: inset 0 0 0 1.5px rgba(242,193,78,.5); color: #f2c14e; font-weight: 900; line-height: 1.05; }
+.goldtag.gold2 svg { display: none; } .goldtag.gold2 b { font-size: 20px; } .goldtag.gold2 small { font-size: 10px; font-weight: 700; opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
+.goldtag.bump { animation: goldbump .45s cubic-bezier(.2,1.4,.4,1); }
+@keyframes goldbump { 40% { transform: scale(1.18); filter: brightness(1.4); } }
+@media (max-width: 640px) { .adv-top { gap: 8px; padding: 10px 12px; } .adv-top h3 { font-size: 18px; } #advStage { font-size: 11px; } .adv-top .goldtag { font-size: 18px; padding: 4px 10px; } }
 </style>
 </head>
 <body>
@@ -1418,6 +1608,16 @@ html:not(.dev) [data-dev] { display: none !important; }
     <symbol id="i-phalanx" viewBox="0 0 24 24"><path d="M12 6a2.5 2.5 0 0 1 1.6 4.4C15 11 15.5 12.3 15.5 13.5H13.7L14 17h-4l.3-3.5H8.5c0-1.2.5-2.5 1.9-3.1A2.5 2.5 0 0 1 12 6zM8 18h8v3H8zM1 13l4-3v2h2v2H5v2zm22 0l-4 3v-2h-2v-2h2v-2z"/></symbol>
     <symbol id="i-cavalry" viewBox="0 0 24 24"><path d="M7 21v-2c0-2.5 1.6-4 3.4-5.3L8 12.6 6 14l-2-2 4.6-6.2C10 4 12 3 14 3h1l1 2 1.5 1C19 8 20 11 20 14v7zm9-12.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></symbol>
     <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M11 6v12L2.5 12zm9.5 0v12L12 12z"/></symbol>
+    <symbol id="i-recall" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3 2.5 11h3v10h5v-6h3v6h5V11h3z"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2c3 2.2 5 6 5 10l-2 3H9l-2-3c0-4 2-7.8 5-10zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 17h6l-1.2 5L12 20.3 10.2 22z"/></symbol>
+    <symbol id="i-shove" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 10.5h9.5V6.5L21 12l-8.5 5.5v-4H3zM1 5h2.2v14H1z"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11 2h2v6.6l5.2 5.2-1.4 1.4L12 10.4l-4.8 4.8-1.4-1.4L11 8.6zM4 18a3 3 0 1 0 6 0 3 3 0 0 0-6 0zm10 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"/></symbol>
+    <symbol id="i-snipe" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11 1h2v5h-2zM11 18h2v5h-2zM1 11h5v2H1zM18 11h5v2h-5zM12 5.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></symbol>
+    <symbol id="i-convert" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4a8 8 0 0 1 7.6 5.5H22l-3.6 4.5-3.6-4.5h2.6A6 6 0 0 0 6.4 8.3L4.7 7.2A8 8 0 0 1 12 4zM5.6 10l3.6 4.5H6.6a6 6 0 0 0 11 1.2l1.7 1.1A8 8 0 0 1 4.4 14.5H2z"/></symbol>
+    <symbol id="i-firewall" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.5c1.2 3.2 5.5 5.2 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.4 1.1-3.9 2.3-5 0 2.2 1 3.4 2.2 3.4-1.1-3.3.1-6.3 1-8.9zM3 20h18v2.5H3z"/></symbol>
+    <symbol id="i-confuse" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5a5.5 5.5 0 0 1 5.5 5.5c0 2.6-2 3.6-3.1 4.4-.7.5-1.1 1-1.1 1.9v1.2h-2.6v-1.4c0-1.8 1-2.7 2-3.4.9-.7 2.1-1.3 2.1-2.7a2.8 2.8 0 0 0-5.6 0H6.5A5.5 5.5 0 0 1 12 2.5zm-1.3 15.5h2.6v2.6h-2.6z"/></symbol>
+    <symbol id="i-whirl" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1-10 10h2.2A7.8 7.8 0 1 0 12 4.2 5.6 5.6 0 1 0 17.6 9.8h-2.2A3.4 3.4 0 1 1 12 6.4z"/></symbol>
+    <symbol id="i-quake" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1.5 17l4.2-6.5 3.1 4.2 3.4-8.7 3.2 6.6 3-4.2 4.1 8.6zM1.5 19.5h21V22h-21z"/></symbol>
     <symbol id="i-swords" viewBox="0 0 24 24"><path d="M3 3l7.2 7.2-1.4 1.4L3 5.8zM21 3v2.8L10.6 16.2l1.4 1.4-1.4 1.4-2.1-2.1-3.2 3.2-1.4-1.4 3.2-3.2-2.1-2.1 1.4-1.4 1.4 1.4L18.2 3zM14.8 13.4l1.4 1.4 1.4-1.4 1.4 1.4-2.1 2.1 3.2 3.2-1.4 1.4-3.2-3.2-2.1 2.1-1.4-1.4 1.4-1.4-1.4-1.4z"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 14a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm.2-10C9.9 6 8.5 7.3 8.4 9.3h2.1c.1-.9.7-1.5 1.6-1.5.9 0 1.5.6 1.5 1.3 0 .7-.4 1.1-1.3 1.7-1 .7-1.5 1.4-1.4 2.7v.6h2v-.4c0-.8.3-1.2 1.3-1.8 1-.7 1.6-1.4 1.6-2.7C15.8 7.3 14.3 6 12.2 6z"/></symbol>
     <symbol id="i-feedback" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 3v5h2V6zm0 7v2h2v-2z"/></symbol>
@@ -1501,6 +1701,7 @@ html:not(.dev) [data-dev] { display: none !important; }
       <button class="btn" id="bHint"><svg><use href="#i-bulb"/></svg><span>Hint</span></button>
     </div>
     <button class="newgame" id="bNew">New game</button>
+    <div class="social-row"><button type="button" class="st-pill" id="bStats" title="Play stats (owner only)">📊 Stats</button><button type="button" class="fb-pill" id="bFeedback2"><svg><use href="#i-feedback"/></svg>Feedback</button><a href="https://www.youtube.com/shorts/kC_AJ8lZkZI" target="_blank" rel="noopener" class="soc yt" title="Chess II on YouTube">▶ YouTube</a><a href="https://www.tiktok.com/@kalj77" target="_blank" rel="noopener" class="soc tt" title="Chess II on TikTok">♪ TikTok</a></div>
   </div>
 </div>
 
@@ -1518,8 +1719,8 @@ html:not(.dev) [data-dev] { display: none !important; }
     <section class="tab" data-tab="play">
       <button class="getapp-banner" id="getAppBanner" data-getapp hidden><span class="ga-ic">📱</span><span><b>Get Chess II for Android</b><small>Its own icon, full screen, works offline</small></span><span class="ga-go">Get it</span></button>
           <div class="row modes-row" data-show="bot"><label>Game mode</label><div class="modes" data-key="variant">
-            <button class="opt mode hero" data-v="campaign"><svg class="mi"><use href="#i-trophy"/></svg><span class="mt"><b>Campaign</b><small>Climb the park ladder: all 20 regulars, 2 lives, start with a power and earn more</small></span><span class="strip" id="heroStrip"></span></button>
-            <button class="opt mode" data-v="adventure"><svg class="mi"><use href="#i-coin"/></svg><span class="mt"><b>Adventure</b><small>Start with a king. Shop, build, conquer</small></span></button>
+            <button class="opt mode hero big camp-tile" data-v="campaign"><span class="tile-glow"></span><svg class="mi"><use href="#i-trophy"/></svg><span class="mt"><em class="tile-kicker">Main mode</em><b>Campaign</b><small>Climb the park ladder and beat all 20 regulars, then the secret boss</small><span class="tile-tags"><i>20 rivals</i><i>2 lives</i><i>secret boss</i></span></span><span class="strip" id="heroStrip"></span></button>
+            <button class="opt mode hero big adv-tile" data-v="adventure"><span class="tile-glow"></span><svg class="mi"><use href="#i-coin"/></svg><span class="mt"><em class="tile-kicker">Roguelike</em><b>Adventure</b><small>Start with only a king. Build an army, choose your path, beat 3 bosses</small><span class="tile-tags"><i>3 acts</i><i>branching map</i><i>events &amp; shops</i></span></span><span class="strip acts" id="actStrip"></span></button>
             <button class="opt mode" data-v="powers"><svg class="mi"><use href="#i-double"/></svg><span class="mt"><b>Powers</b><small>Capture the king, any powers</small></span></button>
             <button class="opt mode" data-v="classic"><svg class="mi"><use href="#i-pawn"/></svg><span class="mt"><b>Classic</b><small>Standard FIDE chess</small></span></button>
             <button class="mode daily" id="dailyBtn" title="Daily Challenge: the same match for everyone today"><svg class="mi"><use href="#i-calendar"/></svg><span class="mt"><b id="dailyTitle">Daily</b><small id="dailyText"></small></span></button></div>
@@ -1544,7 +1745,7 @@ html:not(.dev) [data-dev] { display: none !important; }
             <button class="opt" data-v="0">+0</button><button class="opt" data-v="1">+1</button><button class="opt" data-v="2">+2</button>
             <button class="opt" data-v="3">+3</button><button class="opt" data-v="5">+5</button><button class="opt" data-v="10">+10</button></div></div>
 
-          <div class="row powers-row" data-show-powers><label>Your power <em id="myPowerNote">pick one for this game</em></label><div class="mypowers" id="myPowers"></div>
+          <div class="row powers-row" data-show-powers><label>Your power <em id="myPowerNote">pick one for this game</em></label><div class="mp-tools" id="mpTools"><button type="button" class="mini" data-mpt="all">Select all</button><button type="button" class="mini" data-mpt="none">Clear</button><button type="button" class="mini" data-mpt="rand">Random 3</button><span id="mpCount"></span></div><div class="mypowers" id="myPowers"></div>
             <div class="hintline" id="myPowerDesc"></div></div>
         </div>
         <div class="col" data-show="bot" data-hide-camp>
@@ -1671,6 +1872,7 @@ html:not(.dev) [data-dev] { display: none !important; }
     <p class="fb-note">Sent with: <span id="fbInfo"></span></p>
     <p class="fb-msg" id="fbMsg" hidden></p>
     <div class="news-btns"><button type="button" id="fbCancel">Close</button><button type="submit" class="primary" id="fbSend">Send feedback</button></div>
+    <div class="fb-contact"><span>Or reach the developer directly</span><a href="mailto:haekal20xx@gmail.com?subject=Chess%20II" target="_blank" rel="noopener"><svg><use href="#i-feedback"/></svg>haekal20xx@gmail.com</a><a href="https://www.youtube.com/shorts/kC_AJ8lZkZI" target="_blank" rel="noopener" class="yt">▶ YouTube</a><a href="https://www.tiktok.com/@kalj77" target="_blank" rel="noopener" class="tt">♪ TikTok</a></div>
   </form>
 </div>
 
@@ -1822,6 +2024,12 @@ function ENGINE() {
   const sqName = s => 'abcdefgh'[s & 7] + (1 + (s >> 3));
   const sqFromName = n => (n.charCodeAt(0) - 97) + 8 * (n.charCodeAt(1) - 49);
 
+  // v5.0 helpers: the 8 neighbours of a square; where Shove pushes b (away from a); the ring Whirlwind turns (clockwise as White sees it)
+  const NEAR8 = s => { const out = []; for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) { const f = (s & 7) + df, r = (s >> 3) + dr;
+    if ((df || dr) && f >= 0 && f < 8 && r >= 0 && r < 8) out.push(r * 8 + f); } return out; };
+  const shoveTo = (a, b) => { const f = 2 * (b & 7) - (a & 7), r = 2 * (b >> 3) - (a >> 3); return f >= 0 && f < 8 && r >= 0 && r < 8 ? r * 8 + f : -1; };
+  const whirlRing = c => { const f = c & 7, r = c >> 3; if (f < 1 || f > 6 || r < 1 || r > 6) return null;
+    return [[-1, 1], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0]].map(([df, dr]) => (r + dr) * 8 + f + df); };
   // Precomputed jump targets
   const KNIGHT = [], KING = [];
   for (let s = 0; s < 64; s++) {
@@ -2208,6 +2416,28 @@ function ENGINE() {
       else if (k === 'ascend') { b[m.a] = (us << 3) + Q; }   // v4.13: an advanced pawn becomes a queen
       else if (k === 'magnet') { const to = m.a + (us === WHITE ? -8 : 8);   // v4.11: pull an enemy piece one square towards you
         b[to] = b[m.a]; b[m.a] = 0; if (this.frzSq === m.a) this.frzSq = to; this.castle &= CASTLE_MASK[m.a]; }
+      // ---- v5.0: ten new powers ----
+      else if (k === 'recall' || k === 'rocket' || k === 'shove') {   // move one piece from → to (a shield or a freeze moves with it)
+        let from = m.a, to = m.b;
+        if (k === 'rocket') to = m.a + (us === WHITE ? 16 : -16);
+        if (k === 'shove') { from = m.b; to = shoveTo(m.a, m.b); }
+        b[to] = b[from]; b[from] = 0;
+        if (this.shSq === from) this.shSq = to; if (this.frzSq === from) this.frzSq = to; this.castle &= CASTLE_MASK[from];
+      }
+      else if (k === 'split') b[m.b] = (us << 3) + P;
+      else if (k === 'snipe') { b[m.a] = 0; gone(m.a); }
+      else if (k === 'convert') { gone(m.a); b[m.a] = (us << 3) + P; }
+      else if (k === 'firewall') { const f = m.a & 7;
+        for (let r = 0; r < 8; r++) { const q = r * 8 + f; if (b[q] === (them << 3) + P && !(q === this.shSq && this.shBy === us && this.shLeft > 0)) { b[q] = 0; gone(q); } } }
+      else if (k === 'confuse') { const t = b[m.a]; b[m.a] = b[m.b]; b[m.b] = t;
+        const fix = (x, y) => { if (this.shSq === x) this.shSq = y; else if (this.shSq === y) this.shSq = x; };
+        fix(m.a, m.b); if (this.frzSq === m.a) this.frzSq = m.b; else if (this.frzSq === m.b) this.frzSq = m.a; this.castle &= CASTLE_MASK[m.a] & CASTLE_MASK[m.b]; }
+      else if (k === 'whirl') { const ring = whirlRing(m.a), old = ring.map(q => b[q]), sh = this.shSq, fz = this.frzSq;
+        ring.forEach((q, i) => { const to = ring[(i + 1) % 8]; b[to] = old[i]; if (sh === q) this.shSq = to; if (fz === q) this.frzSq = to; this.castle &= CASTLE_MASK[q]; }); }
+      else if (k === 'quake') { const d = us === WHITE ? 8 : -8, foe = (them << 3) + P;   // enemy pawns on your half are shaken back one square
+        const order = [...Array(64).keys()]; if (us === WHITE) order.reverse();
+        for (const q of order) { const mine = us === WHITE ? (q >> 3) <= 3 : (q >> 3) >= 4;
+          if (mine && b[q] === foe && !b[q + d] && ((q + d) >> 3) !== (them === WHITE ? 0 : 7)) { b[q + d] = foe; b[q] = 0; if (this.shSq === q) this.shSq = q + d; if (this.frzSq === q) this.frzSq = q + d; } } }
       for (let q = 0; q < 64; q++) if ((b[q] & 7) === K) this.kings[b[q] >> 3] = q;
       if (k !== 'pass') this.half = 0; else this.half++;
       if (!Position.isFree(k)) {
@@ -2272,12 +2502,43 @@ function ENGINE() {
         return own(m.a) && (b[m.a] & 7) === P && rr >= 4 && rr <= 6; }
       if (k === 'magnet') { const to = m.a + (us === WHITE ? -8 : 8), t = b[m.a] & 7;
         return enemyOk(m.a) && t !== P && t !== K && onB(to) && !b[to]; }
+      // ---- v5.0 ----
+      const pawnRankOk = (pc, q) => (pc & 7) !== P || ((q >> 3) !== 0 && (q >> 3) !== 7);
+      if (k === 'recall') { const t = b[m.a] & 7;   // one of your pieces runs home to an empty square on your back rank
+        return own(m.a) && t !== P && t !== K && m.a !== frozenMine && onB(m.b) && !b[m.b] && (m.b >> 3) === (us === WHITE ? 0 : 7); }
+      if (k === 'rocket') { const d = us === WHITE ? 8 : -8, to = m.a + 2 * d;   // a pawn shoots two squares straight ahead
+        return own(m.a) && (b[m.a] & 7) === P && m.a !== frozenMine && onB(to) && !b[m.a + d] && !b[to] && (to >> 3) !== (us === WHITE ? 7 : 0); }
+      if (k === 'shove') { if (!own(m.a) || m.a === frozenMine || !enemyOk(m.b) || near(m.a, m.b) !== 1) return false;   // push an enemy next to your piece one square away
+        const to = shoveTo(m.a, m.b); return to >= 0 && !b[to] && pawnRankOk(b[m.b], to); }
+      if (k === 'split') { if (!own(m.a) || (b[m.a] & 7) !== P || m.a === frozenMine || !onB(m.b) || b[m.b] || (m.a >> 3) !== (m.b >> 3) || Math.abs((m.a & 7) - (m.b & 7)) !== 1) return false;
+        let pawns = 0; for (let q = 0; q < 64; q++) if (b[q] === (us << 3) + P) pawns++; return pawns < 8; }
+      if (k === 'snipe') return enemyOk(m.a) && ((b[m.a] & 7) === N || (b[m.a] & 7) === B) && this.attacked(m.a, us);
+      if (k === 'convert') { const r = m.a >> 3; return enemyOk(m.a) && (b[m.a] & 7) === P && r !== (us === WHITE ? 6 : 1) && r !== (us === WHITE ? 0 : 7); }
+      if (k === 'firewall') return enemyOk(m.a) && (b[m.a] & 7) === P;
+      if (k === 'confuse') { if (!(m.a < m.b) || !enemyOk(m.a) || !enemyOk(m.b) || b[m.a] === b[m.b]) return false;
+        return pawnRankOk(b[m.a], m.b) && pawnRankOk(b[m.b], m.a); }
+      if (k === 'whirl') { const ring = whirlRing(m.a); if (!ring) return false; let n = 0;
+        for (let i = 0; i < 8; i++) { const pc = b[ring[i]]; if (!pc) continue; n++; if ((pc & 7) === K || !pawnRankOk(pc, ring[(i + 1) % 8])) return false; }
+        return n >= 2; }
+      if (k === 'quake') { const d = us === WHITE ? 8 : -8, foe = (them << 3) + P;
+        for (let q = 0; q < 64; q++) { const mine = us === WHITE ? (q >> 3) <= 3 : (q >> 3) >= 4;
+          if (mine && b[q] === foe && !b[q + d] && ((q + d) >> 3) !== (them === WHITE ? 0 : 7)) return true; }
+        return false; }
       return false;
     }
     // all valid targets for a power (single-square powers: list of squares; two-square powers: list of [a, b])
     powerOptions(kind) {
       const out = [];
-      if (kind === 'rally') return this.powerValid({ power: 'rally', a: -1, b: -1 }) ? [-1] : [];
+      if (kind === 'rally' || kind === 'quake') return this.powerValid({ power: kind, a: -1, b: -1 }) ? [-1] : [];
+      if (kind === 'recall' || kind === 'shove' || kind === 'split' || kind === 'confuse') {   // v5.0: two-square powers
+        for (let a = 0; a < 64; a++) {
+          if (!this.b[a]) continue;
+          const bs = kind === 'recall' ? [0, 1, 2, 3, 4, 5, 6, 7].map(f => (this.turn === 0 ? 0 : 56) + f)
+            : kind === 'confuse' ? [...Array(64).keys()].filter(q => q > a) : NEAR8(a);
+          for (const b of bs) if (this.powerValid({ power: kind, a, b })) out.push([a, b]);
+        }
+        return out;
+      }
       if (kind === 'transform') {
         for (let a = 0; a < 64; a++) for (const t of [N, B]) if (this.powerValid({ power: kind, a, b: t })) out.push([a, t]);
         return out;
@@ -2385,7 +2646,10 @@ function ENGINE() {
         if (this.inCheck()) return { over: true, result: this.turn === WHITE ? '0-1' : '1-0', reason: 'checkmate' };
         return { over: true, result: '1/2-1/2', reason: 'stalemate' };
       }
-      if (this.dead()) return { over: true, result: '1/2-1/2', reason: 'dead position' };
+      // Powers mode: a king left where it can be taken is not a draw yet, even with only kings on the board (v5.0 fix: Kxr next to the
+      // other king used to end the game as a dead position before the king could be captured)
+      const kingEnPrise = this.rules.kingCapture && lm.some(m => m.captured && (m.captured & 7) === K);
+      if (!kingEnPrise && this.dead()) return { over: true, result: '1/2-1/2', reason: 'dead position' };
       if (this.repetitions() >= 5) return { over: true, result: '1/2-1/2', reason: 'fivefold repetition' };
       if (this.half >= 150) return { over: true, result: '1/2-1/2', reason: '75-move rule' };
       return { over: false };
@@ -2427,6 +2691,16 @@ function ENGINE() {
         if (m.power === 'gust') return `Gust ${pc(m.a)}${sqName(m.a)}`;
         if (m.power === 'magnet') return `Magnet ${pc(m.a)}${sqName(m.a)}`;
         if (m.power === 'ascend') return `Ascend ${sqName(m.a)}=Q`;
+        if (m.power === 'recall') return `Recall ${pc(m.a)}${sqName(m.a)}→${sqName(m.b)}`;
+        if (m.power === 'rocket') return `Rocket ${sqName(m.a)}`;
+        if (m.power === 'shove') return `Shove ${pc(m.b)}${sqName(m.b)}`;
+        if (m.power === 'split') return `Split ${sqName(m.a)}+${sqName(m.b)}`;
+        if (m.power === 'snipe') return `Snipe ${pc(m.a)}${sqName(m.a)}`;
+        if (m.power === 'convert') return `Convert ${sqName(m.a)}`;
+        if (m.power === 'firewall') return `Firewall ${'abcdefgh'[m.a & 7]}-file`;
+        if (m.power === 'confuse') return `Confuse ${pc(m.a)}${sqName(m.a)}↔${pc(m.b)}${sqName(m.b)}`;
+        if (m.power === 'whirl') return `Whirlwind ${sqName(m.a)}`;
+        if (m.power === 'quake') return 'Quake';
         return '—';
       }
       const lm = legalMoves || this.legal();
@@ -2460,12 +2734,12 @@ function ENGINE() {
     }
 
     uci(m) {
-      if (m.power) return m.power === 'pass' || m.power === 'rally' ? m.power : m.power + ':' + sqName(m.a) + (m.b >= 0 ? sqName(m.b) : '');
+      if (m.power) return m.power === 'pass' || m.power === 'rally' || m.power === 'quake' ? m.power : m.power + ':' + sqName(m.a) + (m.b >= 0 ? sqName(m.b) : '');
       return sqName(m.from) + sqName(m.to) + (m.promo ? 'pnbrqk'[(m.promo & 7) - 1] : '');
     }
     // move tokens: normal UCI, or 'sac:e4', 'swap:e1h1', 'shield:f3', 'pass'
     findUci(u, lm) {
-      if (u === 'pass' || u === 'rally') return { power: u, a: -1, b: -1 };
+      if (u === 'pass' || u === 'rally' || u === 'quake') return { power: u, a: -1, b: -1 };
       if (u.includes(':')) { const [k, sq] = u.split(':'); return { power: k, a: sqFromName(sq.slice(0, 2)), b: sq.length >= 4 ? sqFromName(sq.slice(2, 4)) : -1 }; }
       lm = lm || this.legal();
       return lm.find(m => this.uci(m) === u) || null;
@@ -2697,7 +2971,7 @@ function AI(E) {
   function negamax(pos, depth, alpha, beta, ply, allowNull) {
     if ((++nodes & 2047) === 0 && Date.now() > deadline) throw STOP;
     const kc = pos.rules.kingCapture;
-    if (ply > 0 && (pos.half >= 100 || pos.repetitions() >= 2 || pos.dead())) return 0;
+    if (ply > 0 && (pos.half >= 100 || pos.repetitions() >= 2 || (pos.dead() && !(pos.rules.kingCapture && pos.legal().some(m => m.captured && (m.captured & 7) === 6))))) return 0;   // bare kings are a draw unless one can be taken
     const us = pos.turn, inCheck = pos.inCheck();
     if (kc) { for (const m of pos.pseudo(true)) if (takesKing(m)) return MATE - ply; }
     if (inCheck) depth++;
@@ -2811,7 +3085,8 @@ function AI(E) {
   // ---- powers: try each ready power at the root and use it only if it clearly pays off ----
   // margins (centipawns gained over the best normal move) a power must beat before the bot spends it
   const MARGIN = { sac: 60, shield: 60, freeze: 80, swap: 40, leap: 60, boom: 140, reinf: 0, double: 120, haste: 40,
-    transform: 40, royal: 30, blink: 40, escape: 20, rally: 0, smite: 40, demote: 60, gust: 40, magnet: 40, ascend: 150 };
+    transform: 40, royal: 30, blink: 40, escape: 20, rally: 0, smite: 40, demote: 60, gust: 40, magnet: 40, ascend: 150,
+    recall: 20, rocket: 20, shove: 30, split: 20, snipe: 60, convert: 90, firewall: 90, confuse: 50, whirl: 50, quake: 20 };
   function bestReply(pos, depth, noKingCapture) {    // best line for the side to move: { score, move }
     const kc = pos.rules.kingCapture, us = pos.turn;
     let moves = pos.legal(); if (noKingCapture) moves = moves.filter(m => !takesKing(m));
@@ -2849,7 +3124,8 @@ function AI(E) {
             pos.make(m); const r = bestReply(pos, d); pos.unmake();
             if (r.move) consider(r.score - baseScore - MARGIN[kind], { kind, first: m });
           }
-        } else if (['swap', 'leap', 'boom', 'reinf', 'blink', 'escape', 'rally', 'smite', 'demote', 'gust', 'magnet', 'ascend', 'transform', 'royal'].includes(kind)) {
+        } else if (['swap', 'leap', 'boom', 'reinf', 'blink', 'escape', 'rally', 'smite', 'demote', 'gust', 'magnet', 'ascend', 'transform', 'royal',
+          'recall', 'rocket', 'shove', 'split', 'snipe', 'convert', 'firewall', 'confuse', 'whirl', 'quake'].includes(kind)) {
           let opt = pos.powerOptions(kind);
           if (opt.length > 60) opt = opt.sort(() => Math.random() - 0.5).slice(0, 60);
           for (const o of opt) {
@@ -3616,6 +3892,55 @@ const Dev = (() => {
   apply();
   return { get on() { return on; }, set(v) { on = !!v; try { localStorage.setItem('chess2.dev', on ? '1' : '0'); } catch (e) {} apply(); } };
 })();
+// ---------- v5.0: play counter. Anonymous totals only (no names, no cookies, no personal data).
+// Simple totals go to a free counter (abacus); a fuller dashboard goes to GoatCounter once GC_CODE is set.
+// The owner opens /play/?owner=1 once on each of their devices: that shows the 📊 Stats button and stops counting their own games.
+const Stats = (() => {
+  const NS = 'chess-ii-lazycodey314', API = 'https://abacus.jasoncameron.dev';
+  const GC_CODE = '';   // the GoatCounter name, e.g. 'chess-ii' → https://chess-ii.goatcounter.com
+  const KEYS = [['players', 'Players (first visit on a device)'], ['visits', 'Daily visits (one per device per day)'], ['games', 'Games started'],
+    ['g-campaign', 'Campaign games'], ['g-adventure', 'Adventure games'], ['g-daily', 'Daily Challenge games'], ['g-powers', 'Powers games'],
+    ['g-classic', 'Classic games'], ['g-friend', 'Same-screen friend games'], ['g-pvp', 'Online PvP games'], ['src-itch', 'Visits from itch.io'], ['src-site', 'Visits from the website']];
+  let owner = false;
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  try { const q = new URLSearchParams(location.search).get('owner'); if (q === '1' || q === '0') ls('chess2.owner', q); } catch (e) {}
+  owner = ls('chess2.owner') === '1';
+  const h = location.hostname || '';
+  const live = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|0\.0\.0\.0|\[::1\]|192\.168\.|10\.)/.test(h) && h !== '';
+  const itch = /itch\.(io|zone)$|hwcdn\.net$/.test(h);
+  const on = () => live && !owner;
+  const hit = key => { if (!on()) return; try { fetch(`${API}/hit/${NS}/${key}`, { mode: 'cors', keepalive: true }).catch(() => {}); } catch (e) {} };
+  const gc = path => { if (!on() || !GC_CODE) return; try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path, title: path, event: true }); } catch (e) {} };
+  // on load: a new player, today's visit, where they came from
+  if (on()) {
+    if (!ls('chess2.seenPlayer')) { ls('chess2.seenPlayer', '1'); hit('players'); }
+    const d = new Date().toISOString().slice(0, 10); if (ls('chess2.visitDay') !== d) { ls('chess2.visitDay', d); hit('visits'); hit(itch ? 'src-itch' : 'src-site'); }
+    if (GC_CODE) { const sc = document.createElement('script'); sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; sc.dataset.goatcounter = `https://${GC_CODE}.goatcounter.com/count`; (document.head || document.documentElement).appendChild(sc); }
+  }
+  const game = mode => { hit('games'); hit('g-' + mode); gc('game/' + mode); };
+  const get = key => fetch(`${API}/get/${NS}/${key}`, { mode: 'cors' }).then(r => r.ok ? r.json() : { value: 0 }).then(j => +j.value || 0).catch(() => null);
+  async function open() {
+    let ov = document.getElementById('statsOv');
+    if (!ov) { ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'statsOv'; document.body.appendChild(ov);
+      ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) ov.classList.remove('on'); }); }
+    const paint = vals => {
+      ov.innerHTML = `<div class="stats-card"><button class="icon-btn close" data-close title="Close">✕</button><h3>📊 Who's playing Chess II</h3>
+        <p class="st-note">All-time totals from every player${owner ? ' except you (owner mode is on, so your games are not counted)' : ''}. Updated live.</p>
+        <div class="st-big">${KEYS.slice(0, 3).map(([k, n], i) => `<div><b>${vals ? (vals[i] == null ? '–' : vals[i].toLocaleString()) : '…'}</b><small>${n}</small></div>`).join('')}</div>
+        <div class="st-rows">${KEYS.slice(3).map(([k, n], i) => { const v = vals ? vals[i + 3] : null, g = vals && vals[2] ? Math.round(100 * (v || 0) / vals[2]) : 0;
+          return `<div class="st-row"><span>${n}</span><i style="--w:${k.startsWith('g-') ? g : 0}%"></i><b>${vals ? (v == null ? '–' : v.toLocaleString()) : '…'}</b></div>`; }).join('')}</div>
+        <div class="st-foot">${GC_CODE ? `<a href="https://${GC_CODE}.goatcounter.com" target="_blank" rel="noopener" class="mini">Open the full dashboard ↗</a>` : '<span>Full dashboard: not connected yet</span>'}
+        <button class="mini" id="stRefresh">Refresh</button></div>
+        ${vals && vals.every(v => v == null) ? '<p class="st-note warn">Could not reach the counter just now. Check your connection and press Refresh.</p>' : ''}</div>`;
+      ov.querySelector('#stRefresh').onclick = load;
+    };
+    async function load() { paint(null); paint(await Promise.all(KEYS.map(([k]) => get(k)))); }
+    ov.classList.add('on'); load();
+  }
+  if (owner) document.documentElement.classList.add('owner');
+  try { if (new URLSearchParams(location.search).has('stats')) addEventListener('load', () => setTimeout(open, 400)); } catch (e) {}
+  return { game, open, get owner() { return owner; }, get counting() { return on(); } };
+})();
 // Full-screen button, shown only when the game runs inside another page (itch.io and other embeds)
 const FullBtn = (() => {
   let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
@@ -3713,7 +4038,7 @@ const Coach = (() => {
   };
   function game() {
     if (done('power') || run || G.over || G.mode !== 'bot' || G.net || !isPowers()) return true;
-    const NOTARGET = ['double', 'haste', 'rally'];
+    const NOTARGET = ['double', 'haste', 'rally', 'quake'];
     // only teach a power that can be used right now (Reinforce needs an empty square on your 2nd rank, Lightning an enemy pawn, ...)
     const ready = p => !isRelic(p) && p !== 'rewind' && canUsePower(p) && (p === 'double' || p === 'haste' || powerTargetsFor(p).length > 0);
     const k = (G.myPowers || []).find(ready); if (!k) return false;
@@ -3780,8 +4105,20 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '4.21';
+const VERSION = '5.0';
 const CHANGELOG = [
+  { v: '5.0', date: '24 Dec 2026', title: 'The update of updates', items: [
+    'Adventure 2.0: three acts across the city (the Park, the Night Market, the Rooftops), each with its own boss',
+    'A branching map: pick your path through fights, elites, events, merchants and rest spots',
+    '9 random events, 4 new relics and 4 one-use items (Spyglass, Bribe, Smoke Bomb, Supply Crate)',
+    '10 new powers: Recall, Rocket, Shove, Split, Snipe, Convert, Firewall, Confuse, Whirlwind and Quake',
+    'Select all / Clear / Random 3 for powers, and a compact power bar that scrolls when you pick lots',
+    'New menu: big Campaign and Adventure tiles, sliding tabs, smoother transitions',
+    'Opponents visibly talk: their line types out while their portrait moves',
+    'Your Adventure gold stays on screen while you scroll the camp',
+    'Fixed: in Powers mode, a king taking a defended piece next to your king no longer ends in a draw. You can take the king',
+    'Feedback is easier to find, with links to YouTube and TikTok',
+  ] },
   { v: '4.21', date: '24 Dec 2026', title: 'Feel the power', items: [
     'Every power now lands with a punch: light, shockwaves, sparks and a shake of the board. Detonate goes off like a real blast with a fireball, smoke and a scorch mark; Lightning darkens the board and strikes from the sky; Freeze bursts into ice shards and snow',
     'The power\'s name slams onto the board when anyone uses it, and the bot\'s name shows above it when it is their power',
@@ -4003,17 +4340,28 @@ const POWERS = {
   royal:  { name: 'Royal Leap', icon: 'i-royal', color: '#f4b942', type: 'turn', cd: 8, desc: 'Your king jumps like a knight, and can capture an enemy pawn, knight or bishop where it lands.' },
   phalanx:{ name: 'Phalanx', icon: 'i-phalanx', color: '#a1887f', type: 'relic', cd: 0, desc: 'Relic: pawns may slide one square sideways (no capture).' },
   cavalry:{ name: 'Cavalry', icon: 'i-cavalry', color: '#bc8f5f', type: 'relic', cd: 0, desc: 'Relic: knights may also step one square in any direction, and that step can capture, even the king.' },
+  recall: { name: 'Recall', icon: 'i-recall', color: '#7fb0c9', type: 'turn', cd: 6, desc: 'One of your pieces (not a pawn or the king) runs home to an empty square on your back rank.' },
+  rocket: { name: 'Rocket', icon: 'i-rocket', color: '#ff8a3d', type: 'turn', cd: 5, desc: 'One of your pawns shoots two squares straight ahead (both squares must be empty, not onto the last rank).' },
+  shove:  { name: 'Shove', icon: 'i-shove', color: '#d08a4e', type: 'turn', cd: 5, desc: 'Push an enemy piece (not the king) standing next to one of yours one square further away, onto an empty square.' },
+  split:  { name: 'Split', icon: 'i-split', color: '#8bc34a', type: 'turn', cd: 12, desc: 'One of your pawns splits in two: a new pawn appears on the empty square beside it.' },
+  snipe:  { name: 'Snipe', icon: 'i-snipe', color: '#ef5350', type: 'turn', cd: 40, desc: 'Take an enemy knight or bishop that one of your pieces attacks, without moving anything.' },
+  convert:{ name: 'Convert', icon: 'i-convert', color: '#ab47bc', type: 'turn', cd: 30, desc: 'An enemy pawn switches sides and becomes yours (not one on your 7th rank).' },
+  firewall:{ name: 'Firewall', icon: 'i-firewall', color: '#ff5722', type: 'turn', cd: 36, desc: 'Burn a whole file: every enemy pawn on the file you pick is destroyed (shielded ones survive).' },
+  confuse:{ name: 'Confuse', icon: 'i-confuse', color: '#e040fb', type: 'turn', cd: 16, desc: 'Two enemy pieces (not the king) swap places.' },
+  whirl:  { name: 'Whirlwind', icon: 'i-whirl', color: '#4dd0e1', type: 'turn', cd: 26, desc: 'Pick a square: every piece on the 8 squares around it turns one step clockwise (no kings in the ring).' },
+  quake:  { name: 'Quake', icon: 'i-quake', color: '#a1887f', type: 'turn', cd: 7, desc: 'The ground shakes: every enemy pawn on your half of the board is knocked back one square.' },
   rewind: { name: 'Rewind', icon: 'i-rewind', color: '#4aa3df', type: 'instant', cd: 18, desc: 'Take back your last move and your opponent\'s reply, then play on. Your other cooldowns stay as they are. Never given to bots.' }
 };
 // powers added after the Daily Challenge launched stay out of its pool, so past dailies never change
-const DAILY_FROZEN_OUT = ['magnet', 'ascend'];
+const DAILY_FROZEN_OUT = ['magnet', 'ascend', 'recall', 'rocket', 'shove', 'split', 'snipe', 'convert', 'firewall', 'confuse', 'whirl', 'quake'];
 // v4.12: rarity. The rarer a power, the stronger it is and the less often a Campaign reward or the Adventure stall offers it.
 // Turning rarity off (Powers tab) makes every power equally likely and drops the gold trim.
 const RARITY = { common: { name: 'Common', col: '#a9b4ae', w: 10 }, rare: { name: 'Rare', col: '#4aa3df', w: 6 },
   epic: { name: 'Epic', col: '#b47cf0', w: 3 }, legendary: { name: 'Legendary', col: '#f2c14e', w: 1 } };
 const RARITY_OF = { double: 'legendary', leap: 'legendary', boom: 'legendary', ascend: 'legendary',
   freeze: 'epic', swap: 'epic', blink: 'epic', demote: 'epic', haste: 'epic',
-  shield: 'rare', transform: 'rare', smite: 'rare', magnet: 'rare', royal: 'rare', sac: 'rare', rewind: 'rare' };   // everything else is common
+  shield: 'rare', transform: 'rare', smite: 'rare', magnet: 'rare', royal: 'rare', sac: 'rare', rewind: 'rare',
+  convert: 'legendary', firewall: 'legendary', snipe: 'epic', whirl: 'epic', confuse: 'epic', split: 'rare', quake: 'rare' };   // recall, rocket, shove: common   // everything else is common
 const rarityOf = k => RARITY_OF[k] || 'common';
 const rarityOn = () => S.rarity !== 'off';
 const rarCls = k => rarityOn() ? ' rar-' + rarityOf(k) : '';
@@ -4162,6 +4510,21 @@ const Sound = (() => {
       case 'rally': [0, 0.07, 0.14, 0.21].forEach((d, i) => place(t + d, 1 + i * 0.04, 0.7)); chime(t + 0.25, 880, 0.3, 0.1); break;
       case 'smite': tick(t, 6500, 0.03, 0.9, 'highpass', 0.6); tick(t + 0.14, 140, 1.5, 0.75, 'lowpass', 0.6); tick(t, 3000, 0.25, 1.1, 'highpass', 0.5); mode(t + 0.02, 60, 0.6, 0.9); tick(t + 0.02, 900, 0.4, 0.8, 'lowpass', 0.4); pop(t, 1800, 80, 0.35, 0.5); break;
       case 'demote': [784, 622, 523, 392].forEach((f, i) => chime(t + i * 0.07, f, 0.3, 0.12)); break;
+      // v5.0
+      case 'recall': pop(t, 1600, 500, 0.18, 0.35); [988, 784, 523].forEach((f, i) => chime(t + i * 0.05, f, 0.3, 0.1)); place(t + 0.22, 1, 0.8); break;
+      case 'rocket': { const s3 = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s3.buffer = noise; s3.loop = true; f.type = 'bandpass'; f.Q.value = 1.2;
+        f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(4000, t + 0.3); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.7, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+        s3.connect(f); f.connect(g); send(g); s3.start(t); s3.stop(t + 0.4); place(t + 0.3, 1.1, 0.9); break; }
+      case 'shove': mode(t, 90, 0.25, 0.7); tick(t, 1200, 0.12, 0.6, 'lowpass', 0.6); place(t + 0.12, 0.9, 0.9); break;
+      case 'split': pop(t, 600, 1300, 0.12, 0.4); pop(t + 0.07, 900, 1800, 0.12, 0.35); place(t + 0.12, 1.15, 0.7); break;
+      case 'snipe': tick(t, 7000, 0.02, 1, 'highpass', 0.7); pop(t, 2400, 120, 0.25, 0.7); tick(t + 0.03, 400, 0.3, 0.5, 'lowpass', 0.5); break;
+      case 'convert': [392, 494, 587, 784].forEach((f, i) => chime(t + i * 0.07, f, 0.45, 0.13)); pop(t, 300, 1200, 0.3, 0.3); break;
+      case 'firewall': tick(t, 900, 1.0, 0.9, 'lowpass', 0.5); tick(t, 3000, 0.6, 0.5, 'bandpass', 0.6); mode(t, 70, 0.7, 0.8); pop(t, 500, 60, 0.6, 0.6); break;
+      case 'confuse': [880, 660, 990, 740].forEach((f, i) => chime(t + i * 0.06, f, 0.25, 0.1)); pop(t, 2000, 400, 0.2, 0.3); pop(t + 0.15, 400, 2000, 0.2, 0.3); break;
+      case 'whirl': { const s4 = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s4.buffer = noise; s4.loop = true; f.type = 'bandpass'; f.Q.value = 3;
+        f.frequency.setValueAtTime(400, t); f.frequency.linearRampToValueAtTime(2400, t + 0.25); f.frequency.linearRampToValueAtTime(600, t + 0.55);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6, t + 0.1); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); s4.connect(f); f.connect(g); send(g); s4.start(t); s4.stop(t + 0.62); break; }
+      case 'quake': mode(t, 40, 1.0, 1.1); tick(t, 200, 1.2, 0.9, 'lowpass', 0.4); [0, 0.12, 0.24].forEach(d => place(t + d, 0.8, 0.6)); break;
       case 'gust': { const s2 = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s2.buffer = noise; s2.loop = true; f.type = 'bandpass'; f.Q.value = 0.8;
         f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(1800, t + 0.35); f.frequency.exponentialRampToValueAtTime(500, t + 0.6);
         g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6, t + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
@@ -5117,6 +5480,37 @@ const PFX = (() => {
         swirl(A, [170, 185, 195], 700, true); glow(A, sq * 1.4, [150, 170, 185], .7, 500); sparks(A, 18, [190, 200, 210], { dir: Math.PI / 2 * -ownUp, spread: 1.4, speed: sq * 3, life: 600 }); break;
       case 'sac':
         glow(A, sq * 1.8, [255, 70, 50], 1, 600); ring(A, sq * .3, sq * 1.8, [255, 90, 60], sq * .12, 480); sparks(A, 26, [255, 120, 80], { speed: sq * 4, grav: -sq * 6, life: 800 }); smoke(A, 6, 1200); break;
+      // ---- v5.0 ----
+      case 'recall': arc(A, B, col, 520, -1.0); glow(B, sq * 1.4, col, .9, 500, 250); ring(B, sq * .3, sq * 1.6, col, sq * .1, 450, 250); glow(A, sq, col, .6, 350); break;
+      case 'rocket': { const T = C(m.a + (me === WHITE ? 16 : -16));
+        arc(A, T, [255, 160, 70], 420, .15); sparks(A, 26, [255, 170, 80], { dir: ownUp > 0 ? Math.PI / 2 : -Math.PI / 2, spread: .9, speed: sq * 5, grav: 0, life: 520 });
+        smoke(A, 5, 900); glow(T, sq * 1.4, [255, 190, 110], .9, 450, 200); setTimeout(punch, 200); break; }
+      case 'shove': { const fb = m.b & 7, rb = m.b >> 3, f2 = 2 * fb - (m.a & 7), r2 = 2 * rb - (m.a >> 3), T = C(r2 * 8 + f2), dir = [(T[0] - B[0]) / sq, (T[1] - B[1]) / sq];
+        glow(A, sq * 1.2, col, .8, 350); streaks(B, dir, [255, 210, 160], 520); glow(T, sq * 1.4, col, .9, 450, 150); ring(T, sq * .3, sq * 1.5, col, sq * .1, 420, 150); setTimeout(() => quake(1), 120); break; }
+      case 'split': glow(A, sq * 1.3, col, .8, 400); pillar(B, col, 700, 80); glow(B, sq * 1.4, col, .9, 450, 120); sparks(B, 16, [200, 255, 160], { speed: sq * 3, grav: -sq * 4, life: 600, delay: 120 }); break;
+      case 'snipe':
+        add(260, u => { ctx.globalCompositeOperation = 'lighter'; const r = sq * (1.6 - 1.2 * eo(u)), a2 = 1 - u * .3;
+          gstroke(() => { ctx.arc(A[0], A[1], r, 0, 7); }, [255, 80, 70], a2, sq * .05);
+          gstroke(() => { ctx.moveTo(A[0] - r * 1.3, A[1]); ctx.lineTo(A[0] - r * .4, A[1]); ctx.moveTo(A[0] + r * .4, A[1]); ctx.lineTo(A[0] + r * 1.3, A[1]);
+            ctx.moveTo(A[0], A[1] - r * 1.3); ctx.lineTo(A[0], A[1] - r * .4); ctx.moveTo(A[0], A[1] + r * .4); ctx.lineTo(A[0], A[1] + r * 1.3); }, [255, 80, 70], a2, sq * .04); });
+        glow(A, sq * 1.8, [255, 90, 70], 1, 500, 240); ring(A, sq * .2, sq * 2, [255, 120, 100], sq * .12, 450, 240); sparks(A, 26, [255, 140, 110], { speed: sq * 7, life: 600, delay: 240 });
+        setTimeout(() => { quake(1); screenFlash('#ff6050', .3); }, 240); break;
+      case 'convert': swirl(A, col, 800); pillar(A, col, 900, 100); glow(A, sq * 1.9, col, 1, 600, 300); ring(A, sq * .3, sq * 2, col, sq * .12, 480, 300);
+        sparks(A, 24, [230, 160, 255], { speed: sq * 4, grav: -sq * 3, life: 700, delay: 300 }); setTimeout(punch, 300); break;
+      case 'firewall': { const f = m.a & 7; screenFlash('#ff7a30', .4); quake(1);
+        for (let r = 0; r < 8; r++) { const Q = C(r * 8 + f), d = (ownUp < 0 ? 7 - r : r) * 45; fire(Q, 3, 700); glow(Q, sq * 1.3, [255, 120, 40], .9, 500, d);
+          if (b[r * 8 + f] === ((me ^ 1) << 3) + P) { sparks(Q, 14, [255, 170, 80], { speed: sq * 5, life: 600, delay: d }); smoke(Q, 3, 1000); } }
+        break; }
+      case 'confuse': arc(A, B, col, 560, 1.1); arc(B, A, [120, 220, 255], 560, -1.1); swirl(A, col, 600); swirl(B, [120, 220, 255], 600);
+        glow(A, sq * 1.3, col, .8, 450, 280); glow(B, sq * 1.3, [120, 220, 255], .8, 450, 280); break;
+      case 'whirl':
+        add(800, u => { ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+          for (let i = 0; i < 3; i++) { const r = sq * (.9 + i * .35), a0 = u * 9 + i * 2.1;
+            gstroke(() => ctx.arc(A[0], A[1], r, a0, a0 + 2.2), col, (1 - u) * (1 - i * .25), sq * .07); } });
+        glow(A, sq * 2.2, col, .7, 700); sparks(A, 30, [180, 240, 255], { speed: sq * 4, grav: 0, life: 700 }); punch(); break;
+      case 'quake': quake(2); screenFlash('#c8a080', .25); boardFlash([200, 160, 120], .18, 400);
+        for (let q = 0; q < 64; q++) if (b[q] === ((me ^ 1) << 3) + P) { const Q = C(q); sparks(Q, 8, [210, 180, 140], { speed: sq * 2.5, life: 600, delay: Math.random() * 120 }); smoke(Q, 2, 900); }
+        break;
       case 'double': case 'haste': aura(col); break;
       default: if (A) { glow(A, sq * 1.5, col, .9, 500); ring(A, sq * .3, sq * 1.8, col, sq * .1, 480); sparks(A, 16, col, { speed: sq * 4, life: 600 }); }
     }
@@ -5204,7 +5598,7 @@ const botLabel = () => { const c = botChar(); if (G.net) return [c.name, Net.con
   return [isGod() ? 'The Machine God' : c.name, c.rating === 'max' ? (isPowers() ? 'every power · max' : 'Stockfish') : '~' + c.rating]; };
 function sideName(c) {
   if (G.mode === '2p') return [c === WHITE ? 'White' : 'Black', ''];
-  if (c === G.player) return ['You', G.campaign ? `Campaign · stage ${CAMP.stage + 1}` : G.adventure ? `Adventure · stage ${ADV.stage + 1}` : isPowers() ? '⚡ Powers' : ''];
+  if (c === G.player) return ['You', G.campaign ? `Campaign · stage ${CAMP.stage + 1}` : G.adventure ? `Adventure · Act ${ADV.act + 1}` : isPowers() ? '⚡ Powers' : ''];
   return botLabel();
 }
 function renderCards() {
@@ -5298,7 +5692,7 @@ function renderMoves() {
 }
 function gameInfoText() {
   const tc = !G.clockOn ? 'No clock' : (G.inc ? `${G.baseMin} min + ${G.inc / 1000}s` : `${G.baseMin} min`);
-  const v = G.net ? `⚔ Online · ${PVP_FMT[G.net.cfg.fmt].name}` : G.daily ? `📅 Daily #${G.daily.n}` : G.adventure ? `Adventure ${ADV.stage + 1}/10` : G.campaign ? `🏆 Campaign ${CAMP.stage + 1}/${CAMPAIGN.length}` : isPowers() ? '⚡ Powers' : 'Classic';
+  const v = G.net ? `⚔ Online · ${PVP_FMT[G.net.cfg.fmt].name}` : G.daily ? `📅 Daily #${G.daily.n}` : G.adventure ? `${ACTS[ADV.act].icon} Adventure · Act ${ADV.act + 1}` : G.campaign ? `🏆 Campaign ${CAMP.stage + 1}/${CAMPAIGN.length}` : isPowers() ? '⚡ Powers' : 'Classic';
   if (G.net) return `vs ${botLabel()[0]} · ${v} · ${tc}`;
   return G.mode === 'bot' ? `vs ${botLabel()[0]} (${botLabel()[1]}) · ${v} · ${tc}` : `Two players · ${tc}`;
 }
@@ -5434,16 +5828,17 @@ function canUsePower(k) {
   return powerOn(k) && !isRelic(k) && isPlayersTurn() && G.view === null && !G.promoPending && !G.cd[k] && !G.double && !(G.usedNow || []).includes(k);   // free powers stack: several different ones in one turn
 }
 // squares you may click while a power is armed
+const TWO_SQ = ['swap', 'leap', 'blink', 'recall', 'shove', 'split', 'confuse'];   // powers that need a piece, then a second square
 function powerTargets() {
   if (!G.arm) return [];
   const k = G.arm.kind;
   if (k === 'transform') return [...new Set(G.pos.powerOptions(k).map(o => o[0]))];
-  if (k === 'swap' || k === 'leap' || k === 'blink') {
-    const pairs = G.pos.powerOptions(k), out = new Set();
+  if (TWO_SQ.includes(k)) {
+    const pairs = G.pos.powerOptions(k), out = new Set(), sym = k === 'swap' || k === 'confuse';
     for (const [a, b] of pairs) {
-      if (G.arm.first < 0) { out.add(a); if (k === 'swap') out.add(b); }
+      if (G.arm.first < 0) { out.add(a); if (sym) out.add(b); }
       else if (a === G.arm.first) out.add(b);
-      else if (k === 'swap' && b === G.arm.first) out.add(a);
+      else if (sym && b === G.arm.first) out.add(a);
     }
     return [...out];
   }
@@ -5457,7 +5852,12 @@ const BANNERS = { sac: 'Sacrifice: click one of your pieces to remove it (then m
   blink: 'Blink: click a piece, then an empty square up to 2 away', escape: 'Escape: click where your king teleports', royal: 'Royal Leap: click where your king jumps (it can capture)',
   smite: 'Lightning: click an enemy pawn', demote: 'Demote: click an enemy piece', gust: 'Gust: click an enemy piece to blow it back',
   magnet: 'Magnet: click an enemy piece to pull it one square towards you',
-  ascend: 'Ascend: click one of your pawns past the middle to crown it a queen' };
+  ascend: 'Ascend: click one of your pawns past the middle to crown it a queen',
+  recall: 'Recall: click your piece, then an empty square on your back rank', rocket: 'Rocket: click a pawn to fire it two squares forward',
+  shove: 'Shove: click your piece, then the enemy next to it to push away', split: 'Split: click a pawn, then the empty square beside it',
+  snipe: 'Snipe: click an enemy knight or bishop that you attack', convert: 'Convert: click an enemy pawn to win it over',
+  firewall: 'Firewall: click an enemy pawn to burn its whole file', confuse: 'Confuse: click two enemy pieces to swap them',
+  whirl: 'Whirlwind: click the centre square of the ring to turn', quake: 'Quake: knock the enemy pawns on your half back' };
 function banner(text, color) { const b = $('#banner'); b.textContent = text || ''; b.classList.toggle('on', !!text); b.style.setProperty('--bc', color || '#e0a526'); }
 const doubleBanner = () => G.double ? (G.haste ? BANNERS.haste : BANNERS.double) : '';
 function disarm() { if (!G.arm) return; G.arm = null; Sound.play('unflick'); banner(doubleBanner()); renderMarks(); renderPowerBar(); }
@@ -5474,7 +5874,7 @@ function armPower(k) {
   }
   if (k === 'rewind') { doRewind(); return; }
   if (!powerTargetsFor(k).length) { toast(`${POWERS[k].name}: no target right now`, 1600); return; }
-  if (k === 'rally') { usePower('rally', -1); return; }      // no target: fires at once
+  if (k === 'rally' || k === 'quake') { usePower(k, -1); return; }      // no target: fires at once
   G.arm = { kind: k, first: -1 }; clearSelection();
   banner(BANNERS[k], POWERS[k].color); renderMarks(); renderPowerBar();
 }
@@ -5519,7 +5919,7 @@ let prevCd = {};
 function renderPowerBar() {
   const bar = $('#powerbar'), show = isPowers() && ((G.myPowers || []).length || (G.botPowers || []).length);
   bar.hidden = !show; if (!show) return;
-  const mine = (G.myPowers || []).map(k => {
+  const mine = (G.myPowers || []).filter(k => !isRelic(k)).map(k => {
     const pw = POWERS[k], relic = isRelic(k), cd = G.cd[k] || 0;
     const armed = (G.arm && G.arm.kind === k) || (G.double > 0 && G.usedThisTurn === k);
     const ok = canUsePower(k) || armed, ready = prevCd[k] > 0 && cd === 0;
@@ -5535,7 +5935,12 @@ function renderPowerBar() {
   }).join('');
   if (Object.keys(G.cd).some(k => prevCd[k] > 0 && !G.cd[k])) Sound.play('ready');
   prevCd = { ...G.cd };
-  bar.innerHTML = `<div class="pw-head"><svg><use href="#i-double"/></svg>Your powers</div><div class="pw-mine">${mine || '<span class="none">No powers this game</span>'}</div>` +
+  const relics = (G.myPowers || []).filter(isRelic).map(k => { const pw = POWERS[k];
+    return `<span class="rl" style="--pc:${pw.color}" title="${pw.name} (relic, always on): ${pw.desc}"><svg><use href="#${pw.icon}"/></svg>${pw.name}</span>`; }).join('');
+  const nAct = (G.myPowers || []).filter(k => !isRelic(k)).length;
+  bar.classList.toggle('many', nAct > 6); bar.classList.toggle('lots', nAct > 12);
+  bar.innerHTML = `<div class="pw-head"><svg><use href="#i-double"/></svg>Your powers${nAct > 6 ? `<span class="pw-count">${nAct}</span>` : ''}</div><div class="pw-mine">${mine || (relics ? '' : '<span class="none">No powers this game</span>')}</div>` +
+    (relics ? `<div class="pw-relics"><span class="lab">Relics</span>${relics}</div>` : '') +
     (theirs ? `<div class="pw-theirs"><span class="lab">${botChar().name}</span>${theirs}</div>` : '');
 }
 // Powers tab: tap a card to open its details (phones show slim rows)
@@ -5744,7 +6149,7 @@ Rules: stay completely in character as ${c.name}. Answer with ONE short line of 
     const bot = G.player ^ 1, cp = -Math.max(-2000, Math.min(2000, povCp()));
     const feel = Math.abs(cp) < 80 ? 'roughly equal' : cp > 0 ? (cp > 400 ? 'you are winning clearly' : 'you are a bit better') : (cp < -400 ? 'you are losing badly' : 'the user is a bit better');
     const last = G.hist.slice(-6).map(h => `${h.mover === bot ? 'you' : 'user'}: ${h.san}`).join(', ');
-    const mode = G.adventure ? `Adventure mode stage ${ADV.stage + 1} (both sides started with only a king)` : G.campaign ? `Campaign stage ${CAMP.stage + 1} of ${CAMPAIGN.length}` : isPowers() ? 'Powers mode (win by capturing the king)' : 'Classic chess';
+    const mode = G.adventure ? `Adventure mode, act ${ADV.act + 1} (${ACTS[ADV.act].name}), both sides started with only a king` : G.campaign ? `Campaign stage ${CAMP.stage + 1} of ${CAMPAIGN.length}` : isPowers() ? 'Powers mode (win by capturing the king)' : 'Classic chess';
     return `Game: ${mode}. Move ${Math.floor(G.hist.length / 2) + 1}. You play ${bot === WHITE ? 'White' : 'Black'}. Material: you ${mat[bot]}, user ${mat[G.player]}. Position: ${feel}.${last ? ' Recent moves: ' + last + '.' : ''}${G.over ? ' The game is over.' : ''}`;
   }
   async function call(sys, user, model) {
@@ -5896,12 +6301,19 @@ const Chat = (() => {
   const lastLine = {}, BIG = new Set(['greet', 'botWin', 'botLose', 'draw', 'botPower']);
   const AI_EVENTS = new Set(['greet', 'botCapture', 'botLosesPiece', 'playerBlunder', 'botBlunder', 'botWinning', 'botLosing', 'botPower', 'playerPower', 'botWin', 'botLose', 'draw']);
   const bubbles = () => $$('.card .bubble');
-  function hide() { clearTimeout(timer); bubbles().forEach(b => b.classList.remove('on')); }
+  let typer = null;
+  function hide() { clearTimeout(timer); clearInterval(typer); bubbles().forEach(b => b.classList.remove('on')); $$('.card.talking').forEach(c => c.classList.remove('talking')); }
   // show a line: speech bubble + voice + the chat box
   function speak(text, mood = 'talk') {
     if (G.mode !== 'bot' || !text) return;
     const card = (G.orient ^ 1) === (G.player ^ 1) ? cards.top : cards.bottom, b = card.querySelector('.bubble');
-    if (S.chat !== 'off') { hide(); b.textContent = text; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); timer = setTimeout(hide, Math.min(7000, 2400 + text.length * 50)); }
+    if (S.chat !== 'off') { hide(); b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); card.classList.add('talking');
+      // v5.0: the line types out while their portrait talks
+      const words = text.split(/(\s+)/); let i = 0; b.textContent = '';
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) b.textContent = text; else typer = setInterval(() => { i += 2; b.textContent = words.slice(0, i).join(''); if (i >= words.length) { clearInterval(typer); card.classList.remove('talking'); } }, 85);
+      if (reduce) setTimeout(() => card.classList.remove('talking'), 1500);
+      timer = setTimeout(hide, Math.min(7500, 2600 + text.length * 55)); }
     if (S.voice === 'off' || G.net) Sound.play('blip'); else Sound.voice(VOICES[botChar().id], text, mood);
     chatAdd('them', text);
   }
@@ -6051,12 +6463,12 @@ boardEl.addEventListener('pointerdown', e => {
   if (G.arm) {                           // choosing the target of a power
     const targets = powerTargets();
     if (G.arm.kind === 'transform') { if (targets.includes(s)) chooseTransform(s); else disarm(); }
-    else if (G.arm.kind === 'swap' || G.arm.kind === 'leap' || G.arm.kind === 'blink') {
-      const k = G.arm.kind;
+    else if (TWO_SQ.includes(G.arm.kind)) {
+      const k = G.arm.kind, sym = k === 'swap' || k === 'confuse';
       if (G.arm.first < 0) { if (targets.includes(s)) { G.arm.first = s; Sound.play('premove'); renderMarks(); } else disarm(); }
       else if (s === G.arm.first) { G.arm.first = -1; renderMarks(); }
-      else if (targets.includes(s)) { const a = G.arm.first; usePower(k, k === 'swap' ? Math.min(a, s) : a, k === 'swap' ? Math.max(a, s) : s); }
-      else if (G.pos.b[s] && (G.pos.b[s] >> 3) === G.player) { const f = G.arm.first; G.arm.first = -1;
+      else if (targets.includes(s)) { const a = G.arm.first; usePower(k, sym ? Math.min(a, s) : a, sym ? Math.max(a, s) : s); }
+      else if (G.pos.b[s] && ((G.pos.b[s] >> 3) === G.player) === (k !== 'confuse')) { const f = G.arm.first; G.arm.first = -1;
         if (powerTargets().includes(s)) { G.arm.first = s; Sound.play('premove'); } else G.arm.first = f; renderMarks(); }
       else disarm();
     } else if (targets.includes(s)) usePower(G.arm.kind, s); else disarm();
@@ -6340,8 +6752,16 @@ function randomTheme() {
   return [`hsl(${h} ${s + 12}% 88%)`, `hsl(${(h + (Math.random() < .3 ? 25 : 0)) % 360} ${s}% ${44 + Math.random() * 10}%)`];
 }
 function paintSlider(el) { const p = (el.value - el.min) / (el.max - el.min) * 100; el.style.setProperty('--p', p + '%'); }
+let curTab = 'play';
+function moveInk() { const tabs = $('#tabs'), on = $('#tabs button.on'); if (!tabs || !on) return;
+  let ink = $('#tabInk'); if (!ink) { ink = document.createElement('i'); ink.id = 'tabInk'; tabs.prepend(ink); }
+  ink.style.width = on.offsetWidth + 'px'; ink.style.transform = `translateX(${on.offsetLeft}px)`; ink.style.height = on.offsetHeight + 'px'; ink.style.top = on.offsetTop + 'px'; }
 function showTab(t) {
+  const order = $$('#tabs button').filter(b => b.offsetParent !== null).map(b => b.dataset.tab), dir = order.indexOf(t) < order.indexOf(curTab) ? 'slide-l' : 'slide-r';
+  const changed = t !== curTab; curTab = t;
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  moveInk();
+  if (changed) { const sec = $(`.menu .tab[data-tab="${t}"]`); if (sec) { sec.classList.remove('slide-l', 'slide-r'); void sec.offsetWidth; sec.classList.add(dir); } }
   { const tabs = $('#tabs'), on = $('#tabs button.on'); if (on) { const tr = tabs.getBoundingClientRect(), br = on.getBoundingClientRect();
     if (br.left < tr.left) tabs.scrollLeft -= tr.left - br.left + 8; else if (br.right > tr.right - 28) tabs.scrollLeft += br.right - tr.right + 36; } }
   $$('.menu .tab').forEach(sec => sec.hidden = sec.dataset.tab !== t);
@@ -6355,10 +6775,15 @@ const typeLabel = k => ({ turn: 'uses your turn', free: 'free action', relic: 'r
 function buildMenu() {
   $('#chars').innerHTML = Object.values(CHARS).filter(ch => !ch.secret || leafySeen()).sort((x, y) => (x.rating === 'max' ? 9999 : x.rating) - (y.rating === 'max' ? 9999 : y.rating)).map(ch => `<button class="ch" data-ch="${ch.id}" style="--cbg:${ch.colors.bg};--cac:${ch.colors.accent}" title="${ch.name}, ${ch.title}">
       <img src="${portraitUrl(ch)}" alt=""><b>${ch.name}</b><small>${ch.rating === 'max' ? 'Max' : ch.rating}</small></button>`).join('');
+  $('#actStrip').innerHTML = '<span title="Act 1: the Park">🌳</span><span title="Act 2: the Night Market">🏮</span><span title="Act 3: the Rooftops">🌃</span>';
   $('#heroStrip').innerHTML = CAMPAIGN.filter(id => !CHARS[id].secret || leafySeen()).map(id => `<img src="${portraitUrl(CHARS[id])}" style="--cbg:${CHARS[id].colors.bg}" alt="">`).join('');
   $('#chars').addEventListener('click', e => { const b = e.target.closest('.ch'); if (!b) return; S.char = b.dataset.ch; saveSettings(); Sound.init(); Sound.play('blip'); syncMenu(); });
   $('#myPowers').innerHTML = Object.entries(POWERS).map(([k, pw]) => `<button class="mp" data-mp="${k}" style="--pc:${pw.color}" title="${pw.name}: ${pw.desc}">
       <span class="ic"><svg><use href="#${pw.icon}"/></svg></span><b>${pw.name}</b><small>${pw.type === 'relic' ? 'relic' : pw.type === 'free' ? 'free · cd ' + pw.cd : 'cd ' + pw.cd}</small></button>`).join('');
+  $('#mpTools').addEventListener('click', e => { const b = e.target.closest('[data-mpt]'); if (!b) return; Sound.init(); Sound.play('flick');
+    const all = Object.keys(POWERS).filter(k => k !== 'rewind' || true);
+    S.myPower = b.dataset.mpt === 'all' ? all.join(',') : b.dataset.mpt === 'none' ? '' : all.filter(k => !isRelic(k)).sort(() => Math.random() - .5).slice(0, 3).join(',');
+    saveSettings(); syncMenu(); });
   $('#myPowers').addEventListener('click', e => {
     const b = e.target.closest('.mp'); if (!b) return; const k = b.dataset.mp;
     Sound.init(); Sound.play('flick');
@@ -6393,6 +6818,13 @@ function buildMenu() {
   $('#updDot').hidden = S.seen === VERSION;
   $$('#menu img[data-pc]').forEach(img => img.src = `pieces/cburnett/${img.dataset.pc}.svg`);
   $$('#tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  window.addEventListener('resize', () => moveInk());
+  { let sx = 0, sy = 0, st = 0, ok = false; const body = $('#menu .menu');   // swipe left/right on the menu to change tab
+    body.addEventListener('touchstart', e => { const t0 = e.touches[0]; ok = !e.target.closest('.tabs,.chars,input,textarea,.mypowers,.slider,.ladder,.pw-mine'); sx = t0.clientX; sy = t0.clientY; st = Date.now(); }, { passive: true });
+    body.addEventListener('touchend', e => { if (!ok) return; const t1 = e.changedTouches[0], dx = t1.clientX - sx, dy = t1.clientY - sy;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - st < 600) {
+        const order = $$('#tabs button').filter(b => b.offsetParent !== null).map(b => b.dataset.tab), i = order.indexOf(curTab) + (dx < 0 ? 1 : -1);
+        if (i >= 0 && i < order.length) { Sound.init(); Sound.play('ui'); showTab(order[i]); } } }, { passive: true }); }
   $$('#menu [data-key]').forEach(seg => seg.addEventListener('click', e => {
     const b = e.target.closest('.opt'); if (!b || b.disabled) return;
     const key = seg.dataset.key; let v = b.dataset.v;
@@ -6485,15 +6917,17 @@ function syncMenu() {
   const mine = myPowerSet();
   $$('#myPowers .mp').forEach(b => b.classList.toggle('on', mine.includes(b.dataset.mp)));
   $('#myPowerNote').textContent = 'tap to toggle · take as many as you like';
+  $('#mpCount').textContent = `${mine.length} of ${Object.keys(POWERS).length} picked`;
   $('#myPowerDesc').innerHTML = mine.length === 1 ? `<b style="color:${POWERS[mine[0]].color}">${POWERS[mine[0]].name}</b> · ${typeLabel(mine[0])} · ${POWERS[mine[0]].desc}`
     : mine.length ? `<b>${mine.length} powers</b>: ${mine.map(k => POWERS[k].name).join(', ')}` : 'No powers: plain king-capture chess';
-  $('#variantDesc').innerHTML = adv ? '10 battles, 3 lives. Build your army between fights; a sharp player who times their powers well can win the whole run.' : '';
+  $('#variantDesc').innerHTML = adv ? '3 acts, a branching map, 3 bosses and 3 lives. Build your army between fights.' : '';
   renderCampaign();
   $('#bPlay').textContent = camp ? (CAMP.over ? 'New campaign' : `Play stage ${CAMP.stage + 1}: ${CHARS[CAMPAIGN[CAMP.stage]].name}`)
-    : adv ? (ADV.over ? 'Start a new run' : `Open camp: stage ${ADV.stage + 1}`) : 'Play';
+    : adv ? (ADV.over ? 'Start a new run' : `Open camp: Act ${ADV.act + 1}, ${ACTS[ADV.act].name}`) : 'Play';
   applyBoardSize();
 }
 function openMenu(settingsOnly) {
+  setTimeout(moveInk, 40);
   $('#endOv').classList.remove('on');
   $('.menu').classList.toggle('settings-only', settingsOnly);
   $('#menuTitle').textContent = settingsOnly ? 'Settings' : 'Chess II';
@@ -6568,53 +7002,193 @@ const ADV_STEP = { P: 0, N: 10, B: 10, R: 15, Q: 50 };
 const advPrice = t => ADV_PRICE[t] + ADV_STEP[t] * ADV.roster.filter(r => r.t === t).length;
 const ADV_TYPE = { P, N, B, R, Q };
 const ADV_COST = { double: 120, haste: 50, swap: 60, leap: 95, boom: 80, reinf: 45, sac: 30, shield: 50, freeze: 55, rush: 35, bstep: 30, retreat: 35,
-  transform: 50, blink: 45, escape: 45, rally: 40, smite: 50, demote: 65, gust: 40, magnet: 45, ascend: 110, royal: 45, phalanx: 30, cavalry: 35, rewind: 50 };
+  transform: 50, blink: 45, escape: 45, rally: 40, smite: 50, demote: 65, gust: 40, magnet: 45, ascend: 110, royal: 45, phalanx: 30, cavalry: 35, rewind: 50,
+  recall: 35, rocket: 35, shove: 40, split: 50, snipe: 75, convert: 110, firewall: 100, confuse: 60, whirl: 65, quake: 50 };
 // money-makers: each one pays for itself after a few battles
 const ECON = {
   piggy:    { name: 'Piggy Bank', color: '#e58fb1', cost: 45, desc: '+12 gold after every battle, win or lose. Pays for itself in 4 battles.' },
   interest: { name: 'Savings Jar', color: '#d9a441', cost: 60, desc: 'After every battle, +1 gold for every 10 gold you hold (max +15). Saving pays.' },
   bounty:   { name: 'Bounty Board', color: '#c8553d', cost: 50, desc: '+3 gold for every enemy piece you capture.' },
   clover:   { name: 'Lucky Clover', color: '#4caf50', cost: 40, desc: 'Victories pay 30% more.' },
+  // v5.0 relics
+  medal:    { name: "Veteran's Medal", color: '#c9a227', cost: 70, desc: '+1 piece on the board in every battle.' },
+  coupon:   { name: "Merchant's Card", color: '#7fb0c9', cost: 55, desc: 'Everything in shops costs 15% less.' },
+  phoenix:  { name: 'Phoenix Feather', color: '#ff7043', cost: 60, desc: 'The first battle you lose costs no life.' },
+  lens:     { name: "Scout's Lens", color: '#9575cd', cost: 45, desc: 'Always see who your next opponent is and which powers they bring.' },
 };
-// each stage draws a hidden opponent from the regulars near its target rating
-const ADV_TARGET = [400, 550, 700, 850, 1000, 1200, 1400, 1600, 1800, 2000];
-const ADV_BASE = [70, 100, 140, 180, 220, 260, 300, 340, 390, 440];          // minimum enemy army, in shop gold
-// how strongly each stage's challenger actually plays (their character keeps its name, style and power).
-// Tuned with simulated runs: a strong player who uses powers well clears the run about half the time.
-const ADV_PLAY = [400, 550, 700, 850, 1000, 1150, 1300, 1450, 1600, 1750];
-const ADV_HEAL = 5;   // clearing stage 5 gives back a lost life
+// ---------- v5.0 Adventure: three acts on a branching map ----------
+const ACTS = [
+  { name: 'The Park', icon: '🌳', boss: 'mo', blurb: 'Stone tables, pigeons and park hustlers.' },
+  { name: 'The Night Market', icon: '🏮', boss: 'marco', blurb: 'Lanterns, noodle stalls and sharp players after dark.' },
+  { name: 'The Rooftops', icon: '🌃', boss: 'keeper', blurb: 'High above the city, where only legends play.' },
+];
+const ADV_TIERS = 15;   // depth on the map: act × 5 + layer (layer 4 is the act's boss)
+const ADV_TARGET = [400, 500, 600, 700, 850, 900, 1000, 1100, 1250, 1450, 1500, 1600, 1700, 1850, 2000];
+const ADV_PLAY = [400, 480, 560, 640, 760, 820, 900, 980, 1080, 1230, 1300, 1380, 1460, 1560, 1720];   // how strongly the foe plays (bosses +100, elites +100)
+const ADV_BASE = [70, 90, 110, 130, 170, 180, 200, 230, 260, 320, 330, 360, 390, 420, 480];          // minimum enemy army, in shop gold
 const ADV_STAGES = ADV_TARGET.map((r, i) => ({ rating: r, base: ADV_BASE[i] }));
-const advPool = st => { const r = ADV_TARGET[st], all = Object.values(CHARS).filter(c => c.rating !== 'max' && !c.secret);
-  if (st === ADV_TARGET.length - 1) return all.filter(c => c.rating >= 1950).map(c => c.id);
-  return all.filter(c => Math.abs(c.rating - r) <= 150).map(c => c.id); };
-const advDeployMax = () => 5 + ADV.stage;   // how many pieces (besides the king) you may field
+const NODE = { fight: { ic: '⚔', name: 'Fight', tip: 'A challenger from this part of town' }, elite: { ic: '💀', name: 'Elite', tip: 'A tougher foe with an extra power and a bigger army. Pays 50% more and drops an item' },
+  event: { ic: '❔', name: 'Event', tip: 'Something happens: a choice to make' }, shop: { ic: '🛒', name: 'Merchant', tip: 'A shop with powers, relics and items at a discount' },
+  rest: { ic: '🔥', name: 'Rest', tip: 'Heal a life, train or earn some gold' }, boss: { ic: '👑', name: 'Boss', tip: 'The boss of this act' } };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick1 = a => a[Math.floor(Math.random() * a.length)];
+function advMakeMap(act) {
+  const L = [shuffle(['fight', 'fight', act ? 'event' : 'fight']), shuffle(['fight', pick1(['event', 'shop']), act ? 'elite' : 'event']),
+    shuffle(['shop', 'fight', pick1(['event', 'elite'])]), shuffle(['rest', pick1(['fight', 'elite']), 'event'])];
+  return L.map(r => r.map(t => ({ t }))).concat([[{ t: 'boss' }]]);
+}
+const advTier = () => Math.min(ADV_TIERS - 1, ADV.act * 5 + ADV.layer);
+const advNode = () => ADV.map && ADV.next !== null && ADV.next !== undefined ? ADV.map[ADV.layer][ADV.next] : null;
+const advCanPick = j => ADV.layer === 4 || ADV.pos < 0 || Math.abs(j - ADV.pos) <= 1;
+const isBattle = t => t === 'fight' || t === 'elite' || t === 'boss';
+const advPool = t => { const r = ADV_TARGET[t], all = Object.values(CHARS).filter(c => c.rating !== 'max' && !c.secret && !ACTS.some(a => a.boss === c.id));
+  const near = all.filter(c => Math.abs(c.rating - r) <= 150); return (near.length ? near : all.sort((x, y) => Math.abs(x.rating - r) - Math.abs(y.rating - r)).slice(0, 3)).map(c => c.id); };
+const advDeployMax = () => 5 + Math.round(advTier() * 0.62) + (ADV.econ.includes('medal') ? 1 : 0) + (ADV.train || 0);
+const disc = c => Math.round(c * (ADV.econ.includes('coupon') ? 0.85 : 1));
 const RUMOURS = { balanced: 'plays solid, sensible chess', attacker: 'goes straight for your king', fortress: 'hides behind a wall of pawns',
   positional: 'squeezes you slowly', pawnstorm: 'loves throwing pawns forward', simplifier: 'trades everything off', gambiteer: 'gives material for a fast attack',
   queenlover: 'never leaves home without a queen', knight: 'rides knights everywhere', trickster: 'is completely unpredictable' };
 const STYLE_ARMY = { queenlover: { Q: 3 }, knight: { N: 3 }, positional: { B: 2 }, fortress: { P: 2, R: 1.5 }, pawnstorm: { P: 3 }, simplifier: { R: 2 }, attacker: { N: 1.5, Q: 1.5 }, gambiteer: { N: 1.5, B: 1.5 } };
 // build the enemy's army for this attempt: a budget that keeps up with your army, flavoured by their style
 function advMakeFoeArmy() {
-  const st = ADV.stage, ch = CHARS[ADV.foe], mine = ADV.roster.filter(r => r.sq >= 0).reduce((a, r) => a + ADV_PRICE[r.t], 0);
-  let budget = Math.max(ADV_BASE[st], Math.round(mine * (0.8 + 0.03 * st)));   // their army keeps pace with yours, a little ahead late on
+  const t = advTier(), node = advNode(), ch = CHARS[ADV.foe], mine = ADV.roster.filter(r => r.sq >= 0).reduce((a, r) => a + ADV_PRICE[r.t], 0);
+  const mult = node && node.t === 'boss' ? 1.32 : node && node.t === 'elite' ? 1.18 : 1;
+  let budget = Math.round(Math.max(ADV_BASE[t], mine * (0.8 + 0.02 * t)) * mult);
   const w = Object.assign({ P: 3, N: 1, B: 1, R: 0.8, Q: 0.35 }, STYLE_ARMY[ch.style] || {});
-  const army = [], cap = { P: 8, N: 3, B: 3, R: 3, Q: st >= 6 ? 2 : 1 }, cnt = { P: 0, N: 0, B: 0, R: 0, Q: 0 };
+  const army = [], cap = { P: 8, N: 3, B: 3, R: 3, Q: t >= 9 ? 2 : 1 }, cnt = { P: 0, N: 0, B: 0, R: 0, Q: 0 };
   while (army.length < 15) {
-    const ok = Object.keys(w).filter(t => ADV_PRICE[t] <= budget && cnt[t] < cap[t]); if (!ok.length) break;
-    let x = Math.random() * ok.reduce((a, t) => a + w[t], 0), t = ok[0];
-    for (const k of ok) { x -= w[k]; if (x <= 0) { t = k; break; } }
-    army.push(t); cnt[t]++; budget -= ADV_PRICE[t];
+    const ok = Object.keys(w).filter(k => ADV_PRICE[k] <= budget && cnt[k] < cap[k]); if (!ok.length) break;
+    let x = Math.random() * ok.reduce((a, k) => a + w[k], 0), k = ok[0];
+    for (const z of ok) { x -= w[z]; if (x <= 0) { k = z; break; } }
+    army.push(k); cnt[k]++; budget -= ADV_PRICE[k];
   }
+  if (ADV.fx.smoke) { const order = 'QRBNP'; army.sort((x, y) => order.indexOf(x) - order.indexOf(y)); army.shift(); }   // Smoke Bomb: their best piece never shows up
   return army.join('');
 }
-const advFoePowers = () => { const st = ADV.stage, ch = CHARS[ADV.foe]; if (st < 2) return [];
-  const out = ch.power ? [ch.power] : [];
-  if (st >= 5) out.push(ADV.foeExtra || 'shield');
-  if (st === ADV_STAGES.length - 1 && !out.includes('double')) out.push('double');
-  return out; };
+const advFoePowers = () => { const t = advTier(), node = advNode(), ch = CHARS[ADV.foe] || CHARS.mo, boss = node && node.t === 'boss', elite = node && node.t === 'elite';
+  if (t < 2 && !boss) return [];
+  const out = ch.power ? [ch.power] : [], ex = ADV.foeExtras || [];
+  if (t >= 5 || boss || elite) out.push(ex[0] || 'shield');
+  if ((elite && t >= 5) || (boss && ADV.act >= 1)) out.push(ex[1] || 'freeze');
+  if (boss && ADV.act === 2 && !out.includes('double')) out.push('double');
+  if (ADV.fx.curse) out.push(ex[2] || 'gust');
+  return [...new Set(out)]; };
 function advPickFoe() {
-  const pool = advPool(ADV.stage); ADV.foe = pool[Math.floor(Math.random() * pool.length)] || 'mo';
-  const extras = BOT_POWERS().filter(k => !isRelic(k) && k !== 'double' && k !== CHARS[ADV.foe].power);
-  ADV.foeExtra = extras[Math.floor(Math.random() * extras.length)];
+  const node = advNode(); if (!node) return;
+  ADV.foe = node.t === 'boss' ? ACTS[ADV.act].boss : pick1(advPool(Math.min(ADV_TIERS - 1, advTier() + (node.t === 'elite' ? 1 : 0)))) || 'mo';
+  ADV.foeExtras = shuffle(BOT_POWERS().filter(k => !isRelic(k) && k !== 'double' && k !== CHARS[ADV.foe].power)).slice(0, 3);
+}
+// one-use items: bought at the Merchant or found; used from the camp before a fight
+const ITEMS = {
+  spy:   { name: 'Spyglass', ic: '🔭', cost: 25, desc: 'Reveal your next opponent: who they are and which powers they bring.' },
+  bribe: { name: 'Bribe', ic: '💰', cost: 35, desc: 'Your next opponent plays about 150 points weaker.' },
+  smoke: { name: 'Smoke Bomb', ic: '💨', cost: 40, desc: 'Your next opponent loses their strongest piece before the fight.' },
+  crate: { name: 'Supply Crate', ic: '📦', cost: 30, desc: 'Two free pawns join your army right away.' },
+};
+const ADV_ITEM_MAX = 3;
+function advUseItem(i) {
+  const k = ADV.items[i]; if (!k) return;
+  if (k === 'crate') { let n = 0; for (let j = 0; j < 2 && ADV.roster.length < 15 && ADV.roster.filter(r => r.t === 'P').length < 8; j++) { const q = ADV.roster.filter(r => r.sq >= 0).length < advDeployMax() ? freeSquareFor('P', advTaken()) : -1; ADV.roster.push({ t: 'P', sq: q, paid: 0 }); n++; }
+    toast(n ? `${n} pawn${n > 1 ? 's' : ''} joined your army` : 'No room for more pawns', 1800); }
+  else { ADV.fx[k] = 1; toast(`${ITEMS[k].name}: ${ITEMS[k].desc}`, 2400); }
+  ADV.items.splice(i, 1); Sound.play('ready'); saveAdv(); renderCamp();
+}
+function advGiveItem(k) { if (ADV.items.length >= ADV_ITEM_MAX) { ADV.gold += Math.floor(ITEMS[k].cost / 2); return `${ITEMS[k].name} (your bag is full: sold for ${Math.floor(ITEMS[k].cost / 2)} gold)`; } ADV.items.push(k); return ITEMS[k].name; }
+// a card in the middle of the screen with a story and choices (events, rest, the merchant)
+function advModal(o) {
+  let ov = $('#advEvOv'); if (!ov) { ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'advEvOv'; document.body.appendChild(ov); }
+  return new Promise(res => {
+    ov.innerHTML = `<div class="adv-ev ${o.cls || ''}"><div class="ev-ic">${o.icon || '❔'}</div><div class="ev-kicker">${o.kicker || ''}</div><h3>${o.title}</h3><p>${o.text}</p>${o.body || ''}
+      <div class="ev-choices">${o.choices.map((c, i) => `<button class="ev-c${c.primary ? ' primary' : ''}" data-i="${i}" ${c.disabled ? 'disabled' : ''}><b>${c.label}</b>${c.sub ? `<small>${c.sub}</small>` : ''}</button>`).join('')}</div></div>`;
+    ov.classList.add('on'); Sound.play('notify');
+    if (o.onBody) o.onBody(ov);
+    ov.querySelectorAll('.ev-c').forEach(b => b.onclick = () => { ov.classList.remove('on'); res(+b.dataset.i); });
+  });
+}
+const advSay = (icon, title, text) => advModal({ icon, title, text, choices: [{ label: 'Continue', primary: true }] });
+const EVENTS = [
+  { id: 'hustler', icon: '🪙', title: 'The coin-flip hustler', text: 'A man in a long coat spins a coin on the stone table. "Double or nothing, champ. Thirty gold."',
+    choices: () => [{ label: 'Bet 30 gold', sub: '50%: win 30 · 50%: lose 30', disabled: ADV.gold < 30, go: () => Math.random() < .5 ? (ADV.gold += 30, ['🪙', 'Heads!', 'You pocket 30 gold. He mutters something about beginner\'s luck.']) : (ADV.gold -= 30, ['🪙', 'Tails.', 'He grins and the 30 gold vanishes into his coat.']) },
+      { label: 'Walk away', go: () => null }] },
+  { id: 'pawn', icon: '♟', title: 'A lost pawn', text: 'A small pawn wanders the paths, looking for an army to march with.',
+    choices: () => [{ label: 'Take it in', sub: '+1 pawn', disabled: ADV.roster.length >= 15 || ADV.roster.filter(r => r.t === 'P').length >= 8, go: () => { const q = ADV.roster.filter(r => r.sq >= 0).length < advDeployMax() ? freeSquareFor('P', advTaken()) : -1; ADV.roster.push({ t: 'P', sq: q, paid: 0 }); return ['♟', 'Welcome aboard', 'The pawn takes its place in your ranks.']; } },
+      { label: 'Point the way home', sub: '+15 gold, a grateful tip', go: () => { ADV.gold += 15; return ['🙂', 'A good deed', 'Its family gives you 15 gold as thanks.']; } }] },
+  { id: 'vendor', icon: '🧥', title: 'A shady vendor', text: 'Someone opens a coat lined with glowing cards. "One power. Half price. Don\'t ask where it\'s from."',
+    pre: () => { ADV.evOffer = pick1(Object.keys(ADV_COST).filter(k => !ADV.powers.includes(k))); },
+    choices: () => { const k = ADV.evOffer, c = Math.round(disc(ADV_COST[k]) / 2); return [{ label: `Buy ${POWERS[k].name} for ${c}`, sub: POWERS[k].desc, disabled: ADV.gold < c, primary: true, go: () => { ADV.gold -= c; ADV.powers.push(k); return [`<svg class="evp" style="--pc:${POWERS[k].color}"><use href="#${POWERS[k].icon}"/></svg>`, 'A bargain', `${POWERS[k].name} is yours.`]; } }, { label: 'No thanks', go: () => null }]; } },
+  { id: 'cursed', icon: '🕯', title: 'The cursed board', text: 'An old chessboard hums under a lamp, with a pile of coins on it. Taking them feels like a bad idea.',
+    choices: () => [{ label: 'Take the 70 gold', sub: 'Curse: your next opponent brings an extra power', go: () => { ADV.gold += 70; ADV.fx.curse = 1; return ['🕯', 'The lamp flickers', '70 gold richer. Somewhere, your next opponent smiles.']; } },
+      { label: 'Leave it alone', go: () => null }] },
+  { id: 'fountain', icon: '⛲', title: 'The wishing fountain', text: 'Coins glitter at the bottom of the fountain. They say a wish here sometimes comes true.',
+    choices: () => [{ label: 'Toss in 20 gold', sub: '50%: a free item', disabled: ADV.gold < 20, go: () => { ADV.gold -= 20; if (Math.random() < .5) { const n = advGiveItem(pick1(Object.keys(ITEMS))); return ['✨', 'Your wish comes true', `Something bobs up from the water: ${n}.`]; } return ['💧', 'Ripples', 'Nothing happens. Maybe next time.']; } },
+      { label: 'Walk on', go: () => null }] },
+  { id: 'coach', icon: '📋', title: 'The old coach', text: 'A retired coach watches your army drill. "I can sharpen them. For a price."',
+    choices: () => [{ label: 'Pay 40 for drills', sub: '+1 piece on the board for the rest of the run', disabled: ADV.gold < 40, primary: true, go: () => { ADV.gold -= 40; ADV.train = (ADV.train || 0) + 1; return ['📋', 'Drilled', 'You can now field one more piece in every battle.']; } },
+      { label: 'Decline', go: () => null }] },
+  { id: 'thief', icon: '🦝', title: 'Pickpocket!', text: 'A raccoon in a tiny hat snatches your coin purse and bolts across the grass.',
+    choices: () => [{ label: 'Chase it', sub: '60%: catch it and its stash (+25) · 40%: lose 20', go: () => Math.random() < .6 ? (ADV.gold += 25, ['🦝', 'Caught!', 'You get your purse back, plus 25 gold it had stolen earlier.']) : (ADV.gold = Math.max(0, ADV.gold - 20), ['🦝', 'Gone', 'It vanishes up a tree with 20 of your gold.']) },
+      { label: 'Let it go', sub: 'lose 10 gold', go: () => { ADV.gold = Math.max(0, ADV.gold - 10); return ['🦝', 'Easy come, easy go', 'You lose 10 gold.']; } }] },
+  { id: 'carver', icon: '🪚', title: 'The wood carver', text: 'A carver whittles chess pieces on a bench. "Give me a pawn and 25 gold, I\'ll make you a knight."',
+    choices: () => { const pi = ADV.roster.findIndex(r => r.t === 'P'); return [{ label: 'Pawn → Knight (25 gold)', sub: pi < 0 ? 'You have no pawn' : 'one of your pawns becomes a knight', disabled: pi < 0 || ADV.gold < 25, primary: true, go: () => { ADV.gold -= 25; ADV.roster[pi].t = 'N'; if (ADV.roster[pi].sq >= 0 && ADV.roster[pi].sq >= 8) { ADV.roster[pi].sq = -1; } return ['♞', 'Fine work', 'Your new knight is waiting on the bench or in its square.']; } }, { label: 'Not today', go: () => null }]; } },
+  { id: 'busk', icon: '🎻', title: 'A street musician', text: 'A busker plays a song so good the whole street stops to listen.',
+    choices: () => [{ label: 'Tip 10 gold', sub: 'feel good, and maybe more', disabled: ADV.gold < 10, go: () => { ADV.gold -= 10; if (Math.random() < .4) { ADV.lives = Math.min(3, ADV.lives + (ADV.lives < 3 ? 1 : 0)); ADV.gold += ADV.lives >= 3 ? 25 : 0; return ['🎻', 'Inspired', ADV.lives >= 3 ? 'The song fills you with courage. The crowd tips you 25 gold too.' : 'The song lifts your spirit: you win back a life.']; } return ['🎻', 'Lovely', 'A beautiful tune. Worth every coin.']; } },
+      { label: 'Keep walking', go: () => null }] },
+];
+async function advEvent() {
+  const ev = pick1(EVENTS.filter(e => e.id !== ADV.lastEv)); ADV.lastEv = ev.id; if (ev.pre) ev.pre();
+  const ch = ev.choices(), i = await advModal({ icon: ev.icon, kicker: `${ACTS[ADV.act].name} · event`, title: ev.title, text: ev.text, choices: ch });
+  const r = ch[i].go(); saveAdv();
+  if (r) await advSay(r[0], r[1], r[2]);
+}
+async function advRest() {
+  const i = await advModal({ icon: '🔥', kicker: `${ACTS[ADV.act].name} · rest`, title: 'A quiet bench', text: 'You find a calm spot by a campfire. Choose how to spend the evening.',
+    choices: [{ label: 'Rest', sub: ADV.lives < 3 ? 'win back a life' : 'you already have all 3 lives', disabled: ADV.lives >= 3, primary: ADV.lives < 3 },
+      { label: 'Drill your army', sub: '+1 piece on the board for the rest of the run' }, { label: 'Odd jobs', sub: '+45 gold' }] });
+  if (i === 0) ADV.lives++; else if (i === 1) ADV.train = (ADV.train || 0) + 1; else ADV.gold += 45;
+  Sound.play(i === 2 ? 'ready' : 'promote'); saveAdv();
+}
+async function advShop() {
+  const stock = drawWeighted(Object.keys(ADV_COST).filter(k => !ADV.powers.includes(k)), 3, k => RARITY[rarityOf(k)].w).map(k => 'p:' + k)
+    .concat(drawWeighted(Object.keys(ECON).filter(k => !ADV.econ.includes(k)), 1, () => 1).map(k => 'e:' + k), shuffle(Object.keys(ITEMS)).slice(0, 2).map(k => 'i:' + k));
+  const price = o => { const [t, k] = o.split(':'); return Math.round(disc(t === 'p' ? ADV_COST[k] : t === 'e' ? ECON[k].cost : ITEMS[k].cost) * (t === 'i' ? 1 : 0.7)); };
+  const sold = new Set();
+  const body = () => `<div class="ev-shop"><div class="ev-gold"><svg><use href="#i-coin"/></svg><b id="evGold">${ADV.gold}</b></div>${stock.map(o => { const [t, k] = o.split(':'), it = t === 'p' ? POWERS[k] : t === 'e' ? ECON[k] : ITEMS[k], c = price(o);
+      return `<button class="ev-item${sold.has(o) ? ' sold' : ''}${t === 'p' ? rarCls(k) : ''}" data-o="${o}" style="--pc:${it.color || '#d9a441'}" ${sold.has(o) || ADV.gold < c ? 'disabled' : ''}>
+        <span class="pic">${t === 'p' ? `<svg><use href="#${it.icon}"/></svg>` : t === 'i' ? it.ic : '<svg><use href="#i-coin"/></svg>'}</span><span class="ot"><b>${it.name}</b><small>${t === 'p' ? rarTag(k) + typeLabel(k) : t === 'e' ? 'relic' : 'item · one use'}</small><em>${it.desc}</em></span>
+        <span class="price">${sold.has(o) ? 'sold' : c}</span></button>`; }).join('')}</div>`;
+  const wire = ov => ov.querySelectorAll('.ev-item').forEach(b => b.onclick = () => { const o = b.dataset.o, c = price(o); if (ADV.gold < c || sold.has(o)) return;
+    const [t, k] = o.split(':'); if (t === 'i' && ADV.items.length >= ADV_ITEM_MAX) { toast('Your bag holds 3 items', 1500); return; }
+    ADV.gold -= c; sold.add(o); if (t === 'p') ADV.powers.push(k); else if (t === 'e') ADV.econ.push(k); else ADV.items.push(k);
+    Sound.play('flick'); setTimeout(() => Sound.play('ready'), 90); saveAdv(); ov.querySelector('.ev-shop').outerHTML = body(); wire(ov); });
+  await advModal({ icon: '🛒', cls: 'wide', kicker: `${ACTS[ADV.act].name} · merchant`, title: 'The travelling merchant', text: 'Powers and relics at 30% off, and handy items for the road.',
+    body: body(), onBody: wire, choices: [{ label: 'Leave the shop', primary: true }] });
+}
+// a map step is done: move on, or finish the act
+async function advAdvance() {
+  ADV.pos = ADV.next; ADV.next = null; ADV.foe = null; ADV.fx = {};
+  if (ADV.layer < 4) { ADV.layer++; saveAdv(); return; }
+  if (ADV.act >= 2) { ADV.champion = true; ADV.over = true; saveAdv(); return; }
+  ADV.act++; ADV.layer = 0; ADV.pos = -1; ADV.map = advMakeMap(ADV.act); ADV.offers = null; saveAdv();
+}
+async function advEnterNode() {
+  const n = advNode(); if (!n) { toast('Pick where to go next on the map', 1600); return; }
+  if (isBattle(n.t)) { if (!ADV.roster.some(r => r.sq >= 0) && !(await askYesNo('Fight with only your king?', 'Fight'))) return; advGo(); return; }
+  if (n.t === 'event') await advEvent(); else if (n.t === 'rest') await advRest(); else if (n.t === 'shop') await advShop();
+  await advAdvance(); renderCamp();
+}
+function renderMap() {
+  let el = $('#advMap'); if (!el) { el = document.createElement('div'); el.id = 'advMap'; el.className = 'adv-map'; $('.adv-top').after(el);
+    el.addEventListener('click', e => { const b = e.target.closest('.node.can'); if (!b) return; ADV.next = +b.dataset.j; advPickFoe(); Sound.init(); Sound.play('premove'); saveAdv(); renderCamp(); }); }
+  const act = ACTS[ADV.act];
+  el.innerHTML = `<div class="act-head"><span class="act-ic">${act.icon}</span><div><b>Act ${ADV.act + 1}: ${act.name}</b><small>${act.blurb}</small></div>
+    <div class="act-dots">${ACTS.map((a, i) => `<i class="${i < ADV.act ? 'done' : i === ADV.act ? 'now' : ''}" title="Act ${i + 1}: ${a.name}">${a.icon}</i>`).join('')}</div></div>
+    <div class="map-row">${ADV.map.map((layer, l) => `<div class="mlayer${l === ADV.layer ? ' cur' : l < ADV.layer ? ' past' : ''}">${layer.map((n, j) => {
+      const can = l === ADV.layer && advCanPick(j), chosen = l === ADV.layer && ADV.next === j, been = l < ADV.layer && false;
+      const bossCh = n.t === 'boss' ? CHARS[act.boss] : null;
+      return `<button class="node t-${n.t}${can ? ' can' : ''}${chosen ? ' chosen' : ''}${l < ADV.layer ? ' gone' : ''}" data-j="${j}" ${can ? '' : 'tabindex="-1"'} title="${NODE[n.t].name}: ${NODE[n.t].tip}">
+        ${bossCh ? `<img src="${portraitUrl(bossCh)}" alt="" style="--cbg:${bossCh.colors.bg}">` : `<span>${NODE[n.t].ic}</span>`}<em>${n.t === 'boss' ? bossCh.name : NODE[n.t].name}</em></button>`; }).join('')}</div>`).join('<i class="link"></i>')}</div>`;
+  const cur = el.querySelector('.mlayer.cur'), row = el.querySelector('.map-row');
+  if (cur && row && row.scrollWidth > row.clientWidth) row.scrollLeft = Math.max(0, cur.offsetLeft - row.clientWidth / 2 + cur.offsetWidth / 2);
 }
 
 // run badges (their own names, so they never clash with the Trophies of the same idea)
@@ -6622,13 +7196,16 @@ const ADV_ACH = {
   firstblood: ['Opening Win', 'Win your first battle of a run'], blitz: ['Lightning Raid', 'Win a battle in 15 moves or fewer'],
   flawless: ['Clean Sweep', 'Win a battle without losing a single piece'], giant: ['Underdog', 'Beat a bigger army than your own'],
   minimal: ['Minimalist', 'Win with 4 pieces or fewer besides your king'], tycoon: ['Tycoon', 'Hold 300 gold at once'],
-  champion: ['King of the Park', 'Win the final battle'],
+  champion: ['King of the City', 'Beat the boss of the Rooftops'], act1: ['Park Cleared', 'Beat the boss of the Park'], act2: ['Market Cleared', 'Beat the boss of the Night Market'],
 };
-const ADV_NEW = () => ({ stage: 0, gold: 100, lives: 3, roster: [], powers: [], econ: [], offers: null, rerolls: 0, over: false, champion: false, ach: {}, wins: 0, battles: 0, earned: 0 });
+const ADV_NEW = () => ({ v5: 1, act: 0, layer: 0, map: advMakeMap(0), pos: -1, next: null, gold: 100, lives: 3, roster: [], powers: [], econ: [], items: [], fx: {}, train: 0,
+  offers: null, rerolls: 0, over: false, champion: false, ach: {}, wins: 0, battles: 0, earned: 0 });
 let ADV = ADV_NEW();
-try { Object.assign(ADV, JSON.parse(localStorage.getItem('chess2.adventure') || '{}')); } catch (e) {}
+try { const old = JSON.parse(localStorage.getItem('chess2.adventure') || '{}'); if (old.v5) Object.assign(ADV, old); } catch (e) {}   // runs from before v5.0 start over (the map is new)
+ADV.fx = ADV.fx || {}; ADV.items = ADV.items || [];
 const saveAdv = () => { try { localStorage.setItem('chess2.adventure', JSON.stringify(ADV)); } catch (e) {} };
-const advStage = () => { const i = Math.min(ADV.stage, ADV_STAGES.length - 1), c = CHARS[ADV.foe]; return { ...ADV_STAGES[i], id: ADV.foe || 'mo', army: ADV.foeArmy || '', rating: Math.min(c && c.rating !== 'max' ? c.rating : 2000, ADV_PLAY[i]) }; };
+const advStage = () => { const i = advTier(), c = CHARS[ADV.foe], n = advNode(), up = n && (n.t === 'boss' || n.t === 'elite') ? 100 : 0;
+  return { ...ADV_STAGES[i], id: ADV.foe || 'mo', army: ADV.foeArmy || '', rating: Math.max(300, Math.min(c && c.rating !== 'max' ? c.rating : 2000, ADV_PLAY[i] + up) - (ADV.fx.bribe ? 150 : 0)) }; };
 const advBotPowers = () => advFoePowers();
 const pieceVal = t => ({ P: 1, N: 3, B: 3, R: 5, Q: 9 })[t];
 const armyVal = list => list.reduce((a, t) => a + pieceVal(t), 0);
@@ -6684,7 +7261,8 @@ function gainAch(id) {
 let advSel = -1;
 function openCamp() {
   if (ADV.over) { ADV = ADV_NEW(); }
-  if (!ADV.foe || !CHARS[ADV.foe]) advPickFoe();
+  if (!ADV.map) ADV.map = advMakeMap(ADV.act);
+  if (advNode() && (!ADV.foe || !CHARS[ADV.foe])) advPickFoe();
   if (!ADV.offers) rollOffers();
   saveAdv(); advSel = -1; setTimeout(() => Coach.camp(), 450);
   $('#menu').classList.remove('on'); $('#endOv').classList.remove('on');
@@ -6703,10 +7281,15 @@ function advFloat() {
 function renderCamp() {
   advFloat();
   const st = advStage(), ch = CHARS[st.id];
-  $('#advStage').textContent = `Stage ${ADV.stage + 1} of ${ADV_STAGES.length} · ${ADV.wins} won · ${ADV.earned} gold earned`;
-  let path = $('#advPath'); if (!path) { path = document.createElement('div'); path.id = 'advPath'; path.className = 'adv-path'; $('.adv-top').after(path); }
-  path.innerHTML = ADV_PLAY.map((r, i) => `<i class="${i < ADV.stage ? 'done' : i === ADV.stage ? 'now' : ''}${i === ADV_TARGET.length - 1 ? ' boss' : ''}" title="Stage ${i + 1} · ~${r}">${i < ADV.stage ? '✓' : i === ADV_TARGET.length - 1 ? '♚' : i + 1}</i>`).join('<b></b>');
+  $('#advStage').textContent = `Act ${ADV.act + 1} of 3 · ${ACTS[ADV.act].name} · ${ADV.wins} won · ${ADV.earned} gold earned`;
+  document.body.dataset.act = ADV.act; renderMap();
+  let path = $('#advPath'); if (!path) { path = document.createElement('div'); path.id = 'advPath'; path.hidden = true; $('.adv-top').after(path); }
+  path.innerHTML = '';
   $('#advGold').innerHTML = `<svg><use href="#i-coin"/></svg>${ADV.gold}`;
+  // v5.0: your gold is always in sight: the header stays on top while you scroll, and the Fight row shows it too
+  let g2 = $('#advGold2'); if (!g2) { g2 = document.createElement('span'); g2.id = 'advGold2'; g2.className = 'goldtag gold2'; g2.title = 'Your gold'; $('#advFight').before(g2); }
+  if (+g2.dataset.v !== ADV.gold) { g2.classList.remove('bump'); void g2.offsetWidth; if (g2.dataset.v) g2.classList.add('bump'); $('#advGold').classList.remove('bump'); void g2.offsetWidth; if (g2.dataset.v) $('#advGold').classList.add('bump'); }
+  g2.dataset.v = ADV.gold; g2.innerHTML = `<svg><use href="#i-coin"/></svg><b>${ADV.gold}</b><small>gold</small>`;
   $('#advLives').innerHTML = [0, 1, 2].map(i => `<svg class="${i < ADV.lives ? 'on' : ''}"><use href="#i-heart"/></svg>`).join('');
   $('#advCheat').hidden = S.devMode !== 'on';
   const placedCount = ADV.roster.filter(r => r.sq >= 0).length;
@@ -6723,12 +7306,16 @@ function renderCamp() {
   $('#rerollCost').textContent = rerollCost();
   $('#advReroll').disabled = ADV.gold < rerollCost();
   const gear = ADV.powers.map(k => powerChip(k)).concat(ADV.econ.map(k => `<span class="pchip" style="--pc:${ECON[k].color}" title="${ECON[k].desc}"><svg><use href="#i-coin"/></svg>${ECON[k].name}</span>`));
-  $('#advGear').innerHTML = gear.length ? gear.join('') : '<span class="pchip none">nothing yet</span>';
+  $('#advGear').innerHTML = (gear.length ? gear.join('') : '<span class="pchip none">nothing yet</span>') +
+    `<div class="items"><span class="il">Items <small>${ADV.items.length}/${ADV_ITEM_MAX} · click to use</small></span>${ADV.items.map((k, i) => `<button class="item" data-item="${i}" title="${ITEMS[k].name}: ${ITEMS[k].desc}">${ITEMS[k].ic}<b>${ITEMS[k].name}</b></button>`).join('') || '<span class="pchip none">none: find them at the Merchant and in events</span>'}</div>`;
   $('#advAch').innerHTML = Object.entries(ADV_ACH).map(([k, [n, d]]) => `<span class="ach${ADV.ach[k] ? ' got' : ''}" title="${d}">🏅 ${n}</span>`).join('');
   // the enemy
-  const target = advStage().rating, np = advFoePowers().length;
-  $('#advFoe').innerHTML = `<div class="mystery">?</div><div><b>A mystery challenger</b> <span style="color:${ratingCol(target)}">~${target}</span>
-    <small>Rumour: this one ${RUMOURS[ch.style] || "is hard to read"}. ${np ? `They bring <b>${np} power${np > 1 ? 's' : ''}</b>.` : 'No powers yet.'} Their army grows with yours.</small></div>`;
+  const node = advNode(), target = advStage().rating, fp = advFoePowers(), np = fp.length, know = ADV.fx.spy || ADV.econ.includes('lens') || (node && node.t === 'boss');
+  const fx = [ADV.fx.bribe ? '💰 bribed (−150)' : '', ADV.fx.smoke ? '💨 smoke bomb ready' : '', ADV.fx.curse ? '🕯 cursed: +1 power' : ''].filter(Boolean).map(t => `<span class="fxb">${t}</span>`).join('');
+  $('#advFoe').innerHTML = !node ? `<div class="mystery">🗺</div><div><b>Choose your path</b><small>Pick one of the glowing spots on the map above. Fights, elites and the boss are battles; events, the merchant and rest spots are not.</small></div>`
+    : !isBattle(node.t) ? `<div class="mystery">${NODE[node.t].ic}</div><div><b>${NODE[node.t].name}</b><small>${NODE[node.t].tip}.</small></div>`
+    : `${know ? `<img class="foe-pt" src="${portraitUrl(ch)}" alt="" style="--cbg:${ch.colors.bg}">` : '<div class="mystery">?</div>'}<div><b>${node.t === 'boss' ? `👑 ${ch.name}, boss of ${ACTS[ADV.act].name}` : know ? ch.name : node.t === 'elite' ? 'An elite challenger' : 'A mystery challenger'}</b> <span style="color:${ratingCol(target)}">~${target}</span>
+    <small>${know && np ? `Powers: ${fp.map(k => POWERS[k].name).join(', ')}. ` : `Rumour: this one ${RUMOURS[ch.style] || 'is hard to read'}. ${np ? `They bring <b>${np} power${np > 1 ? 's' : ''}</b>.` : 'No powers yet.'} `}${node.t === 'elite' ? 'Elites bring a bigger army and pay 50% more. ' : node.t === 'boss' ? 'Beat them to clear the act. ' : ''}Their army grows with yours.</small>${fx ? `<div class="fxs">${fx}</div>` : ''}</div>`;
   // board: enemy on top, your two ranks below
   const fb = foeFormation(st), sel = advSel >= 0 ? ADV.roster[advSel] : null;
   let html = '';
@@ -6748,7 +7335,8 @@ function renderCamp() {
   $('#advSell').textContent = advSel >= 0 ? `Sell ${PIECE_NAME[ADV_TYPE[ADV.roster[advSel].t]]} (+${Math.floor((ADV.roster[advSel].paid || ADV_PRICE[ADV.roster[advSel].t]) / 2)})` : 'Sell';
   $('#advNote').innerHTML = sel ? `Click a highlighted square to place your ${PIECE_NAME[ADV_TYPE[sel.t]]}, or click the bench to take it off the board.`
     : placedCount ? 'Click one of your pieces to move or sell it. Pawns stand on your 2nd rank.' : 'Recruit pieces from the shop, then place them on your two back ranks.';
-  $('#advFight').textContent = 'Fight!';
+  $('#advFight').textContent = !node ? 'Choose a path ↑' : isBattle(node.t) ? (node.t === 'boss' ? '👑 Fight the boss!' : node.t === 'elite' ? '💀 Fight the elite!' : '⚔ Fight!') : `${NODE[node.t].ic} Enter`;
+  $('#advFight').disabled = !node;
 }
 function advBuyPiece(t) {
   const c = advPrice(t); if (ADV.gold < c || ADV.roster.length >= 15) return;
@@ -6785,11 +7373,9 @@ $('#advTray').addEventListener('click', e => {
 $('#advAuto').onclick = () => { advAutoPlace(); advSel = -1; Sound.init(); Sound.play('castle'); saveAdv(); renderCamp(); };
 $('#advSell').onclick = () => { if (advSel < 0) return; const r = ADV.roster.splice(advSel, 1)[0]; ADV.gold += Math.floor((r.paid || ADV_PRICE[r.t]) / 2); advSel = -1; Sound.play('sac'); saveAdv(); renderCamp(); };
 $('#advCheat').onclick = () => { ADV.gold += 500; saveAdv(); renderCamp(); };
-$('#advClose').onclick = () => { $('#advOv').classList.remove('on'); openMenu(false); };
-$('#advFight').onclick = () => {
-  if (!ADV.roster.some(r => r.sq >= 0)) { askYesNo('Fight with only your king?', 'Fight').then(ok => { if (ok) advGo(); }); return; }
-  advGo();
-};
+$('#advClose').onclick = () => { $('#advOv').classList.remove('on'); delete document.body.dataset.act; openMenu(false); };
+$('#advFight').onclick = () => advEnterNode();
+$('#advGear').addEventListener('click', e => { const b = e.target.closest('[data-item]'); if (b) { Sound.init(); advUseItem(+b.dataset.item); } });
 function advGo() {
   ADV.foeArmy = advMakeFoeArmy(); ADV.foeKing = 1 + Math.floor(Math.random() * 6); saveAdv();
   if (S.variant !== 'adventure' || S.mode !== 'bot') { S.variant = 'adventure'; S.mode = 'bot'; saveSettings(); }   // the camp always leads to an Adventure battle
@@ -6797,15 +7383,16 @@ function advGo() {
   $('#advOv').classList.remove('on'); Sound.init(); startGame(false);
 }
 function advResult(outcome) {
-  const lines = [], mov = G.hist.filter(h => h.mover === G.player && !h.move.power).length;
+  const lines = [], mov = G.hist.filter(h => h.mover === G.player && !h.move.power).length, node = advNode() || { t: 'fight' }, t = advTier();
   const V = [0, 1, 3, 3, 5, 9, 0], mat = [0, 0]; for (let q = 0; q < 64; q++) if (G.pos.b[q]) mat[G.pos.b[q] >> 3] += V[G.pos.b[q] & 7];
   const caps = G.hist.reduce((a, h) => a + (h.mover === G.player ? (h.move.captured && (h.move.captured & 7) !== K ? 1 : 0) + (h.blown ? h.blown.length : 0) : 0), 0);
   const lost = G.hist.some(h => h.mover !== G.player && (h.move.captured || (h.blown && h.blown.length)));
-  const army = ADV.roster.filter(r => r.sq >= 0).map(r => r.t), st = advStage();
+  const army = ADV.roster.filter(r => r.sq >= 0).map(r => r.t);
   const got = [];
   ADV.battles++;
   if (outcome === 'win') {
-    const base = 30 + 5 * ADV.stage; lines.push(['Victory', base]);
+    const base = Math.round((25 + 4 * t) * (node.t === 'elite' ? 1.5 : 1)); lines.push([node.t === 'boss' ? 'Boss defeated' : node.t === 'elite' ? 'Elite victory' : 'Victory', base]);
+    if (node.t === 'boss') lines.push(['Act cleared', 60]);
     const margin = mat[G.player] - mat[G.player ^ 1]; if (margin > 0) lines.push(['Dominance (+' + margin + ' material)', Math.min(30, margin * 2)]);
     if (mov <= 15) lines.push(['Blitz (won in ' + mov + ' moves)', 15]);
     if (!lost) lines.push(['Untouchable (no pieces lost)', 20]);
@@ -6814,37 +7401,46 @@ function advResult(outcome) {
     got.push(gainAch('firstblood'));
     if (mov <= 15) got.push(gainAch('blitz'));
     if (!lost) got.push(gainAch('flawless'));
-      if (armyVal(army) < armyVal((ADV.foeArmy || '').split('').filter(Boolean))) got.push(gainAch('giant'));
+    if (armyVal(army) < armyVal((ADV.foeArmy || '').split('').filter(Boolean))) got.push(gainAch('giant'));
     if (army.length <= 4) got.push(gainAch('minimal'));
-  } else if (outcome === 'loss') { ADV.lives--; lines.push(['Consolation', 15]); }
-  else lines.push(['Draw', 20]);
+    if (node.t === 'boss') got.push(gainAch(ADV.act === 0 ? 'act1' : ADV.act === 1 ? 'act2' : 'champion'));
+  } else if (outcome === 'loss') {
+    if (ADV.econ.includes('phoenix') && !ADV.phoenixUsed) { ADV.phoenixUsed = true; lines.push(['🔥 Phoenix Feather: no life lost', 0]); }
+    else ADV.lives--;
+    lines.push(['Consolation', 15]);
+  } else lines.push(['Draw', 20]);
   if (ADV.econ.includes('bounty') && caps) lines.push([`Bounty Board (${caps} captures)`, caps * 3]);
   if (ADV.econ.includes('piggy')) lines.push(['Piggy Bank', 12]);
   let gain = lines.reduce((a, l) => a + l[1], 0);
   if (ADV.econ.includes('interest')) { const i = Math.min(15, Math.floor((ADV.gold + gain) / 10)); if (i) { lines.push(['Savings Jar interest', i]); gain += i; } }
-  if (outcome === 'win' && ADV.stage >= ADV_STAGES.length - 1) got.push(gainAch('champion'));
   if (ADV.gold + gain >= 300) got.push(gainAch('tycoon'));
   for (const id of got) if (id) { lines.push([`🏅 Achievement: ${ADV_ACH[id][0]}`, 15]); gain += 15; }
+  let drop = '';
+  if (outcome === 'win' && node.t === 'elite') drop = advGiveItem(pick1(Object.keys(ITEMS)));
   ADV.gold += gain; ADV.earned += gain;
   let head;
   if (outcome === 'win') {
-    if (ADV.stage >= ADV_STAGES.length - 1) { ADV.champion = true; ADV.over = true; head = '🏆 <b>You conquered the park!</b> Adventure complete.'; }
-    else { ADV.stage++; head = `Stage cleared! The next challenger is a mystery…`;
-      if (ADV.stage === ADV_HEAL && ADV.lives < 3) { ADV.lives++; head = `Halfway there! You rest and win back a life (${ADV.lives} now). The next challenger is a mystery…`; } }
-    ADV.offers = null; ADV.rerolls = 0; ADV.foe = null;
-  } else if (ADV.lives <= 0) { ADV.over = true; head = `Out of lives at stage ${ADV.stage + 1}. ${ADV.wins} wins, ${ADV.earned} gold earned.`; }
-  else head = outcome === 'loss' ? `${ADV.lives} ${ADV.lives === 1 ? 'life' : 'lives'} left. Regroup and try again.` : 'A draw: no life lost.';
+    const wasAct = ADV.act;
+    if (node.t === 'boss' && ADV.act < 2 && ADV.lives < 3) ADV.lives++;
+    advAdvance();   // move along the map (a boss win opens the next act)
+    if (ADV.over) head = '🏆 <b>You conquered the city!</b> All three acts cleared. Adventure complete.';
+    else if (node.t === 'boss') head = `👑 <b>${ACTS[wasAct].name} is yours!</b> You heal a life. Next: <b>Act ${ADV.act + 1}, ${ACTS[ADV.act].name}</b>. ${ACTS[ADV.act].blurb}`;
+    else head = `Victory! ${drop ? `The elite dropped an item: <b>${drop}</b>. ` : ''}Choose your next step on the map.`;
+    ADV.offers = null; ADV.rerolls = 0;
+  } else if (ADV.lives <= 0) { ADV.over = true; head = `Out of lives in Act ${ADV.act + 1}, ${ACTS[ADV.act].name}. ${ADV.wins} wins, ${ADV.earned} gold earned.`; }
+  else head = outcome === 'loss' ? `${ADV.lives} ${ADV.lives === 1 ? 'life' : 'lives'} left. Regroup and try again.` : 'A draw: no life lost. Try again.';
   saveAdv();
   $('#endCamp').innerHTML = `${head}<div class="rw-lines">${lines.map(([n, v]) => `<div><span>${n}</span><b>+${v}</b></div>`).join('')}<div class="tot"><span>Gold</span><b><svg><use href="#i-coin"/></svg>${ADV.gold}</b></div></div>`;
   $('#endCamp').classList.add('on');
   $('#eRematch').textContent = ADV.over ? 'Menu' : 'Back to camp';
 }
 function renderAdvPanel() {
-  const st = advStage(), ch = CHARS[st.id] || CHARS.mo;
+  const n = advNode(), act = ACTS[ADV.act];
   $('#advPanel').innerHTML = `<div class="camp-head"><h4>Adventure</h4><div class="lives">${[0, 1, 2].map(i => `<svg class="${i < ADV.lives ? 'on' : ''}"><use href="#i-heart"/></svg>`).join('')}</div></div>
-    <p class="camp-note">Both sides start with <b>only a king</b>. Spend gold on pieces, powers and relics, place your army, and fight 10 opponents whose armies grow every stage. Win fast, win big, and lose nothing for bonus gold. Money-making relics pay you after every battle.</p>
-    <div class="adv-sum"><span class="goldtag"><svg><use href="#i-coin"/></svg>${ADV.gold}</span><span>Stage <b>${ADV.stage + 1}</b>/10</span><span>Army <b>${ADV.roster.length}</b></span><span>Gear <b>${ADV.powers.length + ADV.econ.length}</b></span></div>
-    <div class="foe small"><div class="mystery">?</div><div>${ADV.over ? (ADV.champion ? '<b>Run complete!</b>' : '<b>Run over</b>') : `Next: <b>a mystery challenger</b> ~${ADV_PLAY[Math.min(ADV.stage, 9)]}`}<small>${ADV.over ? 'Start a new run' : `You may field ${advDeployMax()} pieces`}</small></div></div>
+    <p class="camp-note">You start with <b>only a king</b> and 100 gold. Cross <b>3 acts</b> of the city on a <b>branching map</b>: pick fights, elites, events, merchants and rest spots, buy pieces, powers, relics and items, and beat each act's <b>boss</b>. 3 lives for the whole run.</p>
+    <div class="acts-row">${ACTS.map((a, i) => `<div class="act-card${i === ADV.act && !ADV.over ? ' now' : i < ADV.act || ADV.champion ? ' done' : ''}"><span>${a.icon}</span><b>Act ${i + 1}</b><small>${a.name}</small><img src="${portraitUrl(CHARS[a.boss])}" alt="" title="Boss: ${CHARS[a.boss].name}" style="--cbg:${CHARS[a.boss].colors.bg}"></div>`).join('')}</div>
+    <div class="adv-sum"><span class="goldtag"><svg><use href="#i-coin"/></svg>${ADV.gold}</span><span>Act <b>${ADV.act + 1}</b>/3</span><span>Army <b>${ADV.roster.length}</b></span><span>Gear <b>${ADV.powers.length + ADV.econ.length + ADV.items.length}</b></span></div>
+    <div class="foe small"><div class="mystery">${ADV.over ? (ADV.champion ? '🏆' : '✖') : act.icon}</div><div>${ADV.over ? (ADV.champion ? '<b>Run complete!</b>' : '<b>Run over</b>') : `<b>${act.name}</b>, step ${ADV.layer + 1} of 5${n ? ` · next: ${NODE[n.t].name}` : ''}`}<small>${ADV.over ? 'Start a new run' : `You may field ${advDeployMax()} pieces`}</small></div></div>
     <button class="mini" id="advReset">Start a new run</button>`;
   $('#advReset').onclick = async () => { if (ADV.battles && !(await askYesNo('Abandon this run and start over?', 'Start over'))) return; ADV = ADV_NEW(); saveAdv(); Sound.play('blip'); syncMenu(); };
 }
@@ -7022,6 +7618,8 @@ $('#fbText').addEventListener('input', () => { if ($('#fbMsg').classList.contain
 $('#fbOv').addEventListener('mousedown', e => { if (e.target.id === 'fbOv' && !$('#fbText').value.trim()) closeFeedback(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#fbOv').classList.contains('on') && !$('#askOv').classList.contains('on')) closeFeedback(); });
 $('#bFeedback').onclick = openFeedback;
+document.getElementById('bStats') && (document.getElementById('bStats').onclick = () => Stats.open());
+$('#bFeedback2').onclick = openFeedback;
 const SITE_URL = 'https://lazycodey314.github.io/chess-ii/';
 function shareText() {
   const ch = botChar(), foe = isGod() ? 'the Machine God' : `${ch.name} (${botLabel()[1]})`;
@@ -7163,6 +7761,8 @@ function startGame(rematch) {
     setTimeout(() => { if (sid === G.searchId && !G.over) toast('Tip: tap a power, then the piece or square it targets. Press ? for what every power does', 6000); }, (intro || 0) + 4200);
   }
   document.body.classList.toggle('boss-fight', isBoss());
+  if (G.adventure) document.body.dataset.act = ADV.act; else delete document.body.dataset.act;
+  Stats.game(G.net ? 'pvp' : G.daily ? 'daily' : G.adventure ? 'adventure' : G.campaign ? 'campaign' : G.mode === '2p' ? 'friend' : isPowers() ? 'powers' : 'classic');
   if (G.mode === 'bot' && !G.net) Coach.game();   // first power game on this device: the guide
   if (G.mode === 'bot' && !(intro && isBoss())) setTimeout(() => { if (sid === G.searchId && !G.hist.length) Chat.say('greet'); }, intro ? intro + 200 : 650);
   if (G.mode === 'bot' && G.pos.turn !== G.player) setTimeout(() => {
@@ -7171,7 +7771,7 @@ function startGame(rematch) {
 }
 // ---------- the match intro: you vs them ----------
 let vsTimer = null;
-const isBoss = () => G.mode === 'bot' && (G.charId === 'keeper' || G.charId === 'leafy' || isGod());
+const isBoss = () => G.mode === 'bot' && (G.charId === 'keeper' || G.charId === 'leafy' || isGod() || (G.adventure && !!advNode() && advNode().t === 'boss'));
 // the final boss gets a cutscene instead of the plain card
 function showBoss() {
   const ch = botChar(), ov = $('#vsOv'), god = isGod(), name = god ? 'THE MACHINE GOD' : ch.name.toUpperCase();
@@ -7179,7 +7779,7 @@ function showBoss() {
   const powers = (G.botPowers || []).map(k => powerChip(k)).join('');
   ov.classList.add('boss');
   ov.innerHTML = `<div class="boss-cut"><div class="bolt-flash"></div>
-    <div class="boss-tag">${G.campaign && CAMP.stage === CAMPAIGN.length - 1 ? 'FINAL BOSS' : G.adventure && ADV.stage === ADV_STAGES.length - 1 ? 'FINAL BOSS' : god ? 'SECRET BOSS' : 'BOSS'}</div>
+    <div class="boss-tag">${G.campaign && CAMP.stage === CAMPAIGN.length - 1 ? 'FINAL BOSS' : G.adventure && advNode() && advNode().t === 'boss' ? (ADV.act === 2 ? 'FINAL BOSS' : `BOSS · ACT ${ADV.act + 1}`) : god ? 'SECRET BOSS' : 'BOSS'}</div>
     <div class="boss-av"><img src="${portraitUrl(ch)}" alt=""></div>
     <div class="boss-name">${name}</div><div class="boss-title">${god ? 'Every power. No mercy.' : ch.title}</div>
     <div class="boss-gear">${powers}</div><div class="boss-line"></div><div class="vs-tap">click to face them</div></div>`;
@@ -7199,7 +7799,7 @@ function showVs() {
   ov.classList.remove('boss');
   const mine = (G.myPowers || []).map(k => powerChip(k)).join('') || '<span class="pchip none">no powers</span>';
   const theirs = (G.botPowers || []).length ? (god ? '<span class="pchip" style="--pc:#d23cff"><svg><use href="#i-double"/></svg>every power</span>' : G.botPowers.map(k => powerChip(k)).join('')) : '';
-  const mode = G.daily ? `Daily Challenge #${G.daily.n}` : G.adventure ? `Adventure · stage ${ADV.stage + 1}` : G.campaign ? `Campaign · stage ${CAMP.stage + 1} of ${CAMPAIGN.length}` : isPowers() ? 'Powers' : 'Classic';
+  const mode = G.daily ? `Daily Challenge #${G.daily.n}` : G.adventure ? `Adventure · Act ${ADV.act + 1}` : G.campaign ? `Campaign · stage ${CAMP.stage + 1} of ${CAMPAIGN.length}` : isPowers() ? 'Powers' : 'Classic';
   ov.innerHTML = `<div class="vs" style="--cac:${ch.colors.accent};--cbg:${ch.colors.bg}">
     <div class="vs-mode">${mode}</div>
     <div class="vs-row"><div class="vs-side me"><div class="vs-av you"><svg><use href="#i-user"/></svg></div><b>You</b><small>${G.player === WHITE ? 'White' : 'Black'}</small><div class="vs-gear">${isPowers() ? mine : ''}</div></div>
@@ -7600,7 +8200,7 @@ if (/[?&]daily\b/.test(location.search)) {
   setTimeout(() => { Sound.init(); dailyRun = true; $('#menu').classList.remove('on'); startGame(false); }, 300);
 } else if (S.seen !== VERSION) setTimeout(showNews, 350);
 // console helper for testing: __chess.loadFen('<fen>')
-window.__chess = { Dev, drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
+window.__chess = { Stats, Dev, drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
   pieceEls: () => pieceEls, loadFen(fen) {
   G.searchId++; G.pos = new E.Position(fen, G.pos.rules); G.startFen = fen; G.hist = []; G.legal = G.pos.legal(); G.over = false;
   G.view = null; G.premoves = []; G.openingName = ''; G.eval = null; G.evalHist = []; clearSelection(); replaceAllPieces(); renderAll({ instant: true }); requestEval();
