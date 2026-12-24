@@ -4105,8 +4105,9 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.0';
+const VERSION = '5.0.1';
 const CHANGELOG = [
+  { v: '5.0.1', date: '24 Dec 2026', title: 'Menu fix', items: ['Fixed: the menu tabs (Board, Sound, Powers, Trophies, Updates) did nothing when clicked'] },
   { v: '5.0', date: '24 Dec 2026', title: 'The update of updates', items: [
     'Adventure 2.0: three acts across the city (the Park, the Night Market, the Rooftops), each with its own boss',
     'A branching map: pick your path through fights, elites, events, merchants and rest spots',
@@ -6757,7 +6758,7 @@ function moveInk() { const tabs = $('#tabs'), on = $('#tabs button.on'); if (!ta
   let ink = $('#tabInk'); if (!ink) { ink = document.createElement('i'); ink.id = 'tabInk'; tabs.prepend(ink); }
   ink.style.width = on.offsetWidth + 'px'; ink.style.transform = `translateX(${on.offsetLeft}px)`; ink.style.height = on.offsetHeight + 'px'; ink.style.top = on.offsetTop + 'px'; }
 function showTab(t) {
-  const order = $$('#tabs button').filter(b => b.offsetParent !== null).map(b => b.dataset.tab), dir = order.indexOf(t) < order.indexOf(curTab) ? 'slide-l' : 'slide-r';
+  const order = [...$$('#tabs button')].filter(b => b.offsetParent !== null).map(b => b.dataset.tab), dir = order.indexOf(t) < order.indexOf(curTab) ? 'slide-l' : 'slide-r';
   const changed = t !== curTab; curTab = t;
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   moveInk();
@@ -6823,7 +6824,7 @@ function buildMenu() {
     body.addEventListener('touchstart', e => { const t0 = e.touches[0]; ok = !e.target.closest('.tabs,.chars,input,textarea,.mypowers,.slider,.ladder,.pw-mine'); sx = t0.clientX; sy = t0.clientY; st = Date.now(); }, { passive: true });
     body.addEventListener('touchend', e => { if (!ok) return; const t1 = e.changedTouches[0], dx = t1.clientX - sx, dy = t1.clientY - sy;
       if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - st < 600) {
-        const order = $$('#tabs button').filter(b => b.offsetParent !== null).map(b => b.dataset.tab), i = order.indexOf(curTab) + (dx < 0 ? 1 : -1);
+        const order = [...$$('#tabs button')].filter(b => b.offsetParent !== null).map(b => b.dataset.tab), i = order.indexOf(curTab) + (dx < 0 ? 1 : -1);
         if (i >= 0 && i < order.length) { Sound.init(); Sound.play('ui'); showTab(order[i]); } } }, { passive: true }); }
   $$('#menu [data-key]').forEach(seg => seg.addEventListener('click', e => {
     const b = e.target.closest('.opt'); if (!b || b.disabled) return;
