@@ -55,6 +55,7 @@ This is a playtest and every message is read. Press the **feedback** button besi
 - **5.1**: Into the park: Adventure becomes a Slay the Spire style roguelike (parchment map, branching paths, three park acts, one life, free piece rewards, rare merchants), stronger money-makers, Transform made Epic.
 - **5.1.1 – 5.1.3**: New game goes to the main menu, Back to camp, Stats button, merchant training, cancellable double moves, map sounds, phone layout fixes, a redesigned landing page.
 - **5.2**: A fresh coat of paint: all 22 characters redrawn, a player portrait, glossy gem power icons, a new app icon.
+- **5.2.1 – 5.2.2**: The dark knight app icon; the game updates itself when a new version is out, and the Android app finds, downloads and installs its own updates.
 - **5.0**: The update of updates: Adventure 2.0 (3 acts, branching map, bosses, events, items, relics), 10 new powers, a new menu, talking characters, and a fix for a Powers-mode draw bug.
 - **4.21**: Feel the power: new light, blast, ice and lightning effects for every power, and the power's name on the board.
 - **4.20**: Full screen button when the game is embedded (itch.io).

@@ -1667,6 +1667,13 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
 :is(.rar-epic) :is(.pic, .ic, .bp) { box-shadow: inset 0 -3px 6px rgba(0,0,0,.34), inset 0 1.5px 0 rgba(255,255,255,.5), 0 0 0 2px #c48af7, 0 0 12px rgba(176,108,240,.55), 0 3px 7px rgba(0,0,0,.45); }
 :is(.rar-legendary) :is(.pic, .ic, .bp) { box-shadow: inset 0 -3px 6px rgba(0,0,0,.34), inset 0 1.5px 0 rgba(255,255,255,.55), 0 0 0 2px #f6d36b, 0 0 14px rgba(242,193,78,.6), 0 3px 7px rgba(0,0,0,.45); }
 .pchip svg { background: radial-gradient(120% 95% at 32% 14%, color-mix(in srgb, var(--pc) 52%, #fff), var(--pc) 50%, color-mix(in srgb, var(--pc) 55%, #000)); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 1px 2px rgba(0,0,0,.4); fill: #fff; }
+
+/* v5.2.2: update-ready pill */
+#updPill { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 150; display: flex; align-items: center; gap: 2px;
+  background: linear-gradient(180deg, #f2c14e, #d79a2b); border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.5), 0 0 0 2px rgba(255,255,255,.25); animation: updIn .35s ease-out; }
+#updPill button { border: 0; background: none; color: #1d1408; font: 700 14px/1 inherit; cursor: pointer; padding: 10px 6px 10px 16px; }
+#updPill .x { padding: 10px 14px 10px 6px; opacity: .65; font-size: 13px; }
+@keyframes updIn { from { transform: translate(-50%, 30px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
 </style>
 </head>
 <body>
@@ -4219,8 +4226,12 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.2.1';
+const VERSION = '5.2.2';
 const CHANGELOG = [
+  { v: '5.2.2', date: '24 Dec 2026', title: 'Always up to date', items: [
+    'The game checks for a new version whenever you open it or come back to it. On the menu it updates straight away; in a game it asks first',
+    'Android app: it now finds its own updates, downloads them inside the app and opens the install screen. "Check for app update" is at the bottom of the menu',
+  ] },
   { v: '5.2.1', date: '24 Dec 2026', title: 'The dark knight', items: [
     'A new app icon: an armoured knight in a dark forest, emerald eyes glowing through the visor, sword in hand',
   ] },
@@ -8598,6 +8609,43 @@ window.__chess = { Stats, Dev, advShowMap: () => advShowMap(), advMakeMap: a => 
   G.view = null; G.premoves = []; G.openingName = ''; G.eval = null; G.evalHist = []; clearSelection(); replaceAllPieces(); renderAll({ instant: true }); requestEval();
   if (G.mode === 'bot' && G.pos.turn !== G.player) botMove();
 } };
+
+// v5.2.2: live updates. The game checks the site for a newer version whenever it is opened or brought back.
+// On the menu (no game in progress) it refreshes straight away; mid-game it offers a one-tap update instead.
+const LiveUpdate = (() => {
+  let last = 0, offered = '';
+  const busy = () => { const ovs = [...document.querySelectorAll('.overlay.on, .map-ov.on')].filter(o => !['menu', 'newsOv'].includes(o.id));
+    const inGame = G.pos && G.hist.length && !G.over;
+    return inGame || ovs.length > 0 || !$('#menu').classList.contains('on'); };
+  async function check(force) {
+    const now = Date.now(); if (!force && now - last < 5 * 60 * 1000) return; last = now;
+    if (!/^https?:/.test(location.protocol)) return;
+    try {
+      const r = await fetch('version.json?t=' + now, { cache: 'no-store' }); if (!r.ok) return;
+      const v = (await r.json()).version; if (!v || v === VERSION) return;
+      // load a fresh copy (a new address skips any cached page); never auto-reload twice for the same version
+      const go = () => location.replace(location.pathname + '?u=' + encodeURIComponent(v));   // drops one-shot links like ?room=
+      let tried = ''; try { tried = sessionStorage.getItem('chess2.updTried') || ''; } catch (e) {}
+      if (!busy() && tried !== v) { try { sessionStorage.setItem('chess2.updTried', v); } catch (e) {} toast(`Updating to v${esc(v)}…`, 1500); setTimeout(go, 700); return; }
+      if (offered === v) return; offered = v;
+      // a small pill that stays put through moves until it is tapped or closed
+      const pill = document.createElement('div'); pill.id = 'updPill';
+      pill.innerHTML = `<button class="go">⬆ Update ready: v${esc(v)}</button><button class="x" aria-label="Later">✕</button>`;
+      pill.querySelector('.go').onclick = go; pill.querySelector('.x').onclick = () => pill.remove();
+      document.body.appendChild(pill);
+    } catch (e) { /* offline: keep playing */ }
+  }
+  setTimeout(() => check(true), 3500);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(false); });
+  return { check };
+})();
+if (window.__chess) window.__chess.LiveUpdate = LiveUpdate;
+// Inside the Android app: a link to check for an app update (the app shell itself, not the game)
+if (window.Chess2App && $('#creditsFb')) {
+  const a = document.createElement('a'); a.href = '#'; a.id = 'creditsApp'; a.textContent = 'Check for app update';
+  a.onclick = e => { e.preventDefault(); try { window.Chess2App.checkForUpdate(); } catch (x) {} LiveUpdate.check(true); };
+  $('#creditsFb').after(document.createTextNode(' · '), a);
+}
 })();
 
 </script>

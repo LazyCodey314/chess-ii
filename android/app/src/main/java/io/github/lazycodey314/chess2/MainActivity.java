@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -13,7 +14,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/** Chess II for Android: the live game in a full-screen WebView. Updates arrive with the website. */
+/** Chess II for Android: the live game in a full-screen WebView. Game updates arrive with the website; app updates are offered in-app by Updater. */
 public class MainActivity extends Activity {
   static final String HOST = "lazycodey314.github.io";
   static final String HOME = "https://" + HOST + "/chess-ii/play/";
@@ -21,6 +22,15 @@ public class MainActivity extends Activity {
       + "<div><h2>Chess II needs the internet the first time</h2><p>Connect once and the game keeps working offline.</p>"
       + "<p><a style='color:#e3b341;font-size:20px' href='" + HOME + "'>Try again</a></p></div></body></html>";
   private WebView web;
+  private Updater updater;
+
+  /** Lets the game page ask the app to look for an app update (Settings button). */
+  public class Bridge {
+    @JavascriptInterface public void checkForUpdate() { runOnUiThread(() -> updater.check(true)); }
+    @JavascriptInterface public String version() {
+      try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
+    }
+  }
 
   @Override protected void onCreate(Bundle state) {
     super.onCreate(state);
@@ -46,8 +56,12 @@ public class MainActivity extends Activity {
         if (r.isForMainFrame()) v.loadDataWithBaseURL(HOME, OFFLINE, "text/html", "utf-8", null);
       }
     });
+    updater = new Updater(this);
+    web.addJavascriptInterface(new Bridge(), "Chess2App");
     if (state != null) web.restoreState(state);
     else web.loadUrl(startUrl(getIntent()));
+    updater.handle(getIntent());
+    web.postDelayed(() -> updater.check(false), 4000);   // look for a newer app a few seconds after launch
   }
 
   private static String startUrl(Intent i) {
@@ -57,12 +71,13 @@ public class MainActivity extends Activity {
 
   @Override protected void onNewIntent(Intent i) {
     super.onNewIntent(i);
+    if (updater.handle(i)) return;                       // install-session status
     if (i.getData() != null) web.loadUrl(startUrl(i));
   }
 
   @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
   @Override protected void onPause() { web.onPause(); super.onPause(); }
-  @Override protected void onResume() { super.onResume(); web.onResume(); }
+  @Override protected void onResume() { super.onResume(); web.onResume(); if (updater != null) { updater.resume(); updater.check(false); } }
 
   @SuppressWarnings("deprecation")
   @Override public void onBackPressed() {
