@@ -1298,6 +1298,9 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
 #coach .pwchip { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px 1px 3px; border-radius: 7px; background: color-mix(in srgb, var(--pc) 30%, #1b261f); font-weight: 800; }
 #coach .pwchip svg { width: 14px; height: 14px; fill: #fff; background: var(--pc); border-radius: 4px; padding: 2px; }
 .rw .rw-easy { position: absolute; top: 8px; right: 8px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #0c120e; background: #8fd18f; padding: 1px 7px; border-radius: 999px; }
+
+/* v4.18: test tools only in developer mode */
+html:not(.dev) [data-dev] { display: none !important; }
 </style>
 </head>
 <body>
@@ -1448,7 +1451,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
     <div class="menu-head">
       <h2><img src="pieces/cburnett/wN.svg" alt=""><span id="menuTitle">Chess II</span></h2>
       <div class="tabs" id="tabs">
-        <button data-tab="play" class="on">Play</button><button data-tab="board">Board</button><button data-tab="sound">Sound</button><button data-tab="powers">Powers</button><button data-tab="ai">AI chat</button><button data-tab="trophies">Trophies</button><button data-tab="updates">Updates<i class="dot" id="updDot"></i></button>
+        <button data-tab="play" class="on">Play</button><button data-tab="board">Board</button><button data-tab="sound">Sound</button><button data-tab="powers">Powers</button><button data-tab="ai" data-dev>AI chat</button><button data-tab="trophies">Trophies</button><button data-tab="updates">Updates<i class="dot" id="updDot"></i></button>
       </div>
       <button class="icon-btn close" id="menuClose" title="Close">✕</button>
     </div>
@@ -1533,7 +1536,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
     <section class="tab" data-tab="sound" hidden>
       <div class="menu-cols one">
         <div class="col">
-          <div class="row"><label>Music <em>follows the game: battle, winning (+2) or losing (−2)</em></label>
+          <div class="row"><label>Music <em>changes with the game: calm, battle, winning or losing</em></label>
             <div class="sound-row"><button class="icon-btn" id="musToggle" title="Music on/off (M)"><svg><use href="#i-music"/></svg></button>
               <input type="range" class="slider" id="musVol" min="0" max="100"><span class="val" id="musVal"></span></div></div>
           <div class="tg"><span>Café music in the menu<small>A calm jazz loop while the menu is open</small></span><div class="seg pills" data-key="menuMusic"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
@@ -1541,8 +1544,8 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
             <div class="sound-row"><button class="icon-btn" id="sndToggle" title="Sound on/off"><svg><use href="#i-vol"/></svg></button>
               <input type="range" class="slider" id="vol" min="0" max="100"><span class="val" id="volVal"></span></div></div>
           <div class="tg"><span>Character voices<small>Each opponent has their own voice when they talk, use a power, win or lose</small></span><div class="seg pills" data-key="voice"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
-          <div class="row"><label>Hear a voice</label><div class="seg wrap tight" id="voiceTest"></div></div>
-          <div class="row"><label>Try a sound</label><div class="seg wrap tight" id="sndTest">
+          <div class="row" data-dev><label>Hear a voice</label><div class="seg wrap tight" id="voiceTest"></div></div>
+          <div class="row" data-dev><label>Try a sound</label><div class="seg wrap tight" id="sndTest">
             <button class="opt" data-snd="move">Move</button><button class="opt" data-snd="capture">Capture</button><button class="opt" data-snd="castle">Castle</button>
             <button class="opt" data-snd="check">Check</button><button class="opt" data-snd="power">Power</button><button class="opt" data-snd="end">Game end</button></div></div>
         </div>
@@ -2109,7 +2112,7 @@ function ENGINE() {
       const gone = q => { if (this.shSq === q) { this.shSq = -1; this.shBy = -1; this.shLeft = 0; } if (this.frzSq === q) { this.frzSq = -1; this.frzColor = -1; this.frzLeft = 0; } this.castle &= CASTLE_MASK[q]; };
       const k = m.power;
       if (k === 'sac') { b[m.a] = 0; gone(m.a); }
-      else if (k === 'shield') { this.shSq = m.a; this.shBy = them; this.shLeft = 2; }
+      else if (k === 'shield') { this.shSq = m.a; this.shBy = them; this.shLeft = 1; }   // v4.18: one enemy turn
       else if (k === 'freeze') { this.frzSq = m.a; this.frzColor = them; this.frzLeft = 2; }
       else if (k === 'swap') {
         const t = b[m.a]; b[m.a] = b[m.b]; b[m.b] = t;
@@ -3244,7 +3247,7 @@ const CHARACTERS = {
     secret: true,   // hidden from the opponent list until you reach him in the Campaign
     blurb: "The hat comes off at last. Under the Groundskeeper's coat was the park itself: every hedge, every rose, every falling leaf. He planted this ladder. You were the seed.",
     colors: { bg: '#1b4332', accent: '#e5383b' },
-    portrait: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M6 64 Q8 44 32 42 Q56 44 58 64 Z' fill='#2d4a2b'/><path d='M24 43 L32 53 L40 43' fill='#1b3320'/><path d='M44 55 l-2.5 6 M44 55 l3.5 3.5' stroke='#2d6a4f' stroke-width='1.4'/><circle cx='44' cy='52.5' r='3.3' fill='#c1121f'/><path d='M44.6 50.8 a1.8 1.8 0 1 1 -1.9 2.4' stroke='#6a040f' stroke-width='0.9' fill='none'/><rect x='28' y='37' width='8' height='7' fill='#c98d68'/><path d='M18 31 Q16 12 32 11 Q48 12 46 31 L47 43 Q40 37 32 37 Q24 37 17 43 Z' fill='#7a4a2a'/><ellipse cx='32' cy='30' rx='11' ry='12.5' fill='#dba57f'/><path d='M21 25 Q23 15 32 16 Q41 15 43 25 Q38 19.5 32 21.5 Q26 19.5 21 25 Z' fill='#7a4a2a'/><g fill='#40916c'><ellipse cx='17.5' cy='23' rx='4.2' ry='2' transform='rotate(-65 17.5 23)'/><ellipse cx='20.5' cy='15.5' rx='4.2' ry='2' transform='rotate(-35 20.5 15.5)'/><ellipse cx='26.5' cy='11' rx='4.2' ry='2' transform='rotate(-12 26.5 11)'/><ellipse cx='37.5' cy='11' rx='4.2' ry='2' transform='rotate(12 37.5 11)'/><ellipse cx='43.5' cy='15.5' rx='4.2' ry='2' transform='rotate(35 43.5 15.5)'/><ellipse cx='46.5' cy='23' rx='4.2' ry='2' transform='rotate(65 46.5 23)'/></g><g fill='#95d5b2'><ellipse cx='19' cy='19' rx='2.6' ry='1.2' transform='rotate(-50 19 19)'/><ellipse cx='45' cy='19' rx='2.6' ry='1.2' transform='rotate(50 45 19)'/><ellipse cx='32' cy='9.5' rx='2.6' ry='1.2'/></g><g><circle cx='23.5' cy='12.5' r='3' fill='#d00000'/><path d='M24 11.2 a1.4 1.4 0 1 1 -1.5 1.9' stroke='#6a040f' stroke-width='0.8' fill='none'/><circle cx='40.5' cy='12.5' r='3' fill='#d00000'/><path d='M41 11.2 a1.4 1.4 0 1 1 -1.5 1.9' stroke='#6a040f' stroke-width='0.8' fill='none'/><circle cx='32' cy='12' r='3.4' fill='#e5383b'/><path d='M32.6 10.5 a1.6 1.6 0 1 1 -1.7 2.2' stroke='#6a040f' stroke-width='0.8' fill='none'/></g><path d='M24 26.5 Q27.5 24.5 30 26' stroke='#4a2c1d' stroke-width='1.5' fill='none'/><path d='M34 26 Q36.5 24.5 40 26.5' stroke='#4a2c1d' stroke-width='1.5' fill='none'/><ellipse cx='27.3' cy='29.6' rx='2.6' ry='1.7' fill='#fff'/><ellipse cx='36.7' cy='29.6' rx='2.6' ry='1.7' fill='#fff'/><circle cx='27.6' cy='29.6' r='1.3' fill='#2dc653'/><circle cx='36.4' cy='29.6' r='1.3' fill='#2dc653'/><circle cx='27.6' cy='29.6' r='0.55' fill='#081c15'/><circle cx='36.4' cy='29.6' r='0.55' fill='#081c15'/><path d='M32 30 L30.8 35 Q32 35.8 33.2 35' stroke='#b07650' stroke-width='1' fill='none'/><path d='M27.5 38 Q32 41.5 37 37.5' stroke='#7a2e1d' stroke-width='1.6' fill='none'/><g fill='#b5734f'><circle cx='24.5' cy='33' r='0.55'/><circle cx='26' cy='34.2' r='0.5'/><circle cx='39.5' cy='33' r='0.55'/><circle cx='38' cy='34.2' r='0.5'/></g><path d='M21.5 35.5 Q23.5 34 25 36' stroke='#2d6a4f' stroke-width='0.9' fill='none'/><ellipse cx='23' cy='34.3' rx='1.4' ry='0.7' fill='#52b788' transform='rotate(-25 23 34.3)'/></svg>",
+    portrait: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='lfyAura' cx='50%' cy='42%' r='55%'><stop offset='0' stop-color='#ffffff' stop-opacity='.95'/><stop offset='.55' stop-color='#e9fbef' stop-opacity='.55'/><stop offset='1' stop-color='#e9fbef' stop-opacity='0'/></radialGradient><radialGradient id='lfyFace' cx='45%' cy='40%' r='65%'><stop offset='0' stop-color='#fbefe6'/><stop offset='1' stop-color='#e8cdb9'/></radialGradient></defs><circle cx='32' cy='28' r='30' fill='url(#lfyAura)'/><path d='M7 64 Q9 45 32 43 Q55 45 57 64 Z' fill='#1f4d36'/><path d='M25 44 L32 55 L39 44 Q32 46.5 25 44 Z' fill='#f7f7f2'/><path d='M30.5 46.5 L32 55 L33.5 46.5 Z' fill='#c1121f'/><path d='M25 44 L21 64 M39 44 L43 64' stroke='#163a28' stroke-width='1.3'/><path d='M46 56 l-2 6' stroke='#2d6a4f' stroke-width='1.3'/><ellipse cx='47.6' cy='58' rx='2' ry='.9' fill='#52b788' transform='rotate(-30 47.6 58)'/><circle cx='45.6' cy='53.6' r='3.1' fill='#d00000'/><path d='M46.2 52 a1.7 1.7 0 1 1 -1.8 2.2' stroke='#6a040f' stroke-width='.9' fill='none'/><rect x='28.5' y='37' width='7' height='7' rx='2' fill='#e3c3ad'/><ellipse cx='19.6' cy='30' rx='2.4' ry='3.4' fill='#e8cdb9'/><ellipse cx='44.4' cy='30' rx='2.4' ry='3.4' fill='#e8cdb9'/><ellipse cx='32' cy='29' rx='12.5' ry='13.5' fill='url(#lfyFace)'/><g transform='rotate(-80 17.0 25.0)'><ellipse cx='17.0' cy='25.0' rx='5.2' ry='2.5' fill='#2d6a4f'/><path d='M12.8 25.0 H21.2' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-60 18.5 17.5)'><ellipse cx='18.5' cy='17.5' rx='5.2' ry='2.5' fill='#2d6a4f'/><path d='M14.3 17.5 H22.7' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-38 22.5 12.0)'><ellipse cx='22.5' cy='12.0' rx='5.2' ry='2.5' fill='#2d6a4f'/><path d='M18.3 12.0 H26.7' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-15 28.0 9.0)'><ellipse cx='28.0' cy='9.0' rx='5.2' ry='2.5' fill='#2d6a4f'/><path d='M23.8 9.0 H32.2' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(10 35.0 9.0)'><ellipse cx='35.0' cy='9.0' rx='5.2' ry='2.5' fill='#2d6a4f'/><path d='M30.8 9.0 H39.2' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(35 41.0 11.5)'><ellipse cx='41.0' cy='11.5' rx='5.2' ry='2.5' fill='#2d6a4f'/><path d='M36.8 11.5 H45.2' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(58 45.5 17.0)'><ellipse cx='45.5' cy='17.0' rx='5.2' ry='2.5' fill='#2d6a4f'/><path d='M41.3 17.0 H49.7' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(80 47.0 25.0)'><ellipse cx='47.0' cy='25.0' rx='5.2' ry='2.5' fill='#2d6a4f'/><path d='M42.8 25.0 H51.2' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-70 15.0 22.0)'><ellipse cx='15.0' cy='22.0' rx='4.6' ry='2.2' fill='#40916c'/><path d='M11.3 22.0 H18.7' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-50 16.5 15.0)'><ellipse cx='16.5' cy='15.0' rx='4.6' ry='2.2' fill='#40916c'/><path d='M12.8 15.0 H20.2' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-28 21.0 10.5)'><ellipse cx='21.0' cy='10.5' rx='4.6' ry='2.2' fill='#40916c'/><path d='M17.3 10.5 H24.7' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-5 27.0 8.0)'><ellipse cx='27.0' cy='8.0' rx='4.6' ry='2.2' fill='#40916c'/><path d='M23.3 8.0 H30.7' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(18 33.5 8.2)'><ellipse cx='33.5' cy='8.2' rx='4.6' ry='2.2' fill='#40916c'/><path d='M29.8 8.2 H37.2' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(40 40.0 10.0)'><ellipse cx='40.0' cy='10.0' rx='4.6' ry='2.2' fill='#40916c'/><path d='M36.3 10.0 H43.7' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(62 46.0 14.5)'><ellipse cx='46.0' cy='14.5' rx='4.6' ry='2.2' fill='#40916c'/><path d='M42.3 14.5 H49.7' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(78 49.0 21.0)'><ellipse cx='49.0' cy='21.0' rx='4.6' ry='2.2' fill='#40916c'/><path d='M45.3 21.0 H52.7' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-75 20.0 14.5)'><ellipse cx='20.0' cy='14.5' rx='4.4' ry='2.3' fill='#2d6a4f'/><path d='M16.5 14.5 H23.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-55 24.0 12.2)'><ellipse cx='24.0' cy='12.2' rx='4.4' ry='2.3' fill='#40916c'/><path d='M20.5 12.2 H27.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-30 28.5 11.0)'><ellipse cx='28.5' cy='11.0' rx='4.4' ry='2.3' fill='#2d6a4f'/><path d='M25.0 11.0 H32.0' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(0 32.0 10.6)'><ellipse cx='32.0' cy='10.6' rx='4.4' ry='2.3' fill='#40916c'/><path d='M28.5 10.6 H35.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(30 35.5 11.0)'><ellipse cx='35.5' cy='11.0' rx='4.4' ry='2.3' fill='#2d6a4f'/><path d='M32.0 11.0 H39.0' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(55 40.0 12.2)'><ellipse cx='40.0' cy='12.2' rx='4.4' ry='2.3' fill='#40916c'/><path d='M36.5 12.2 H43.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(75 44.0 14.5)'><ellipse cx='44.0' cy='14.5' rx='4.4' ry='2.3' fill='#2d6a4f'/><path d='M40.5 14.5 H47.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-60 23.0 17.5)'><ellipse cx='23.0' cy='17.5' rx='4.4' ry='2.3' fill='#40916c'/><path d='M19.5 17.5 H26.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-30 27.5 15.0)'><ellipse cx='27.5' cy='15.0' rx='4.4' ry='2.3' fill='#2d6a4f'/><path d='M24.0 15.0 H31.0' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(0 32.0 14.2)'><ellipse cx='32.0' cy='14.2' rx='4.4' ry='2.3' fill='#40916c'/><path d='M28.5 14.2 H35.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(30 36.5 15.0)'><ellipse cx='36.5' cy='15.0' rx='4.4' ry='2.3' fill='#2d6a4f'/><path d='M33.0 15.0 H40.0' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(60 41.0 17.5)'><ellipse cx='41.0' cy='17.5' rx='4.4' ry='2.3' fill='#40916c'/><path d='M37.5 17.5 H44.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-45 25.5 19.2)'><ellipse cx='25.5' cy='19.2' rx='4.4' ry='2.3' fill='#2d6a4f'/><path d='M22.0 19.2 H29.0' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(45 38.5 19.2)'><ellipse cx='38.5' cy='19.2' rx='4.4' ry='2.3' fill='#40916c'/><path d='M35.0 19.2 H42.0' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(20 22.5 20.5)'><ellipse cx='22.5' cy='20.5' rx='3.8' ry='1.8' fill='#52b788'/><path d='M19.5 20.5 H25.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-10 27.0 18.0)'><ellipse cx='27.0' cy='18.0' rx='3.8' ry='1.8' fill='#52b788'/><path d='M24.0 18.0 H30.0' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(12 31.5 17.6)'><ellipse cx='31.5' cy='17.6' rx='3.8' ry='1.8' fill='#52b788'/><path d='M28.5 17.6 H34.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-12 36.5 18.2)'><ellipse cx='36.5' cy='18.2' rx='3.8' ry='1.8' fill='#52b788'/><path d='M33.5 18.2 H39.5' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(18 41.0 20.5)'><ellipse cx='41.0' cy='20.5' rx='3.8' ry='1.8' fill='#52b788'/><path d='M38.0 20.5 H44.0' stroke='#1b4332' stroke-width='.35' opacity='.55'/></g><g transform='rotate(-40 18.0 18.0)'><ellipse cx='18.0' cy='18.0' rx='2.4' ry='1.0' fill='#b7e4c7'/></g><g transform='rotate(40 46.0 18.0)'><ellipse cx='46.0' cy='18.0' rx='2.4' ry='1.0' fill='#b7e4c7'/></g><g transform='rotate(0 32.0 8.6)'><ellipse cx='32.0' cy='8.6' rx='2.4' ry='1.0' fill='#b7e4c7'/></g><circle cx='22.5' cy='12.5' r='2.7' fill='#e5383b'/><path d='M23.0 11.2 a1.3 1.3 0 1 1 -1.4 1.8' stroke='#6a040f' stroke-width='.8' fill='none'/><circle cx='42' cy='13' r='2.7' fill='#e5383b'/><path d='M42.5 11.7 a1.3 1.3 0 1 1 -1.4 1.8' stroke='#6a040f' stroke-width='.8' fill='none'/><path d='M22 24.3 Q25.5 21.6 30 23.6 Q26 23.4 22.6 25.4 Z' fill='#fbfbf7' stroke='#c9c9c0' stroke-width='.4'/><path d='M42 24.3 Q38.5 21.6 34 23.6 Q38 23.4 41.4 25.4 Z' fill='#fbfbf7' stroke='#c9c9c0' stroke-width='.4'/><ellipse cx='27' cy='28.6' rx='2.2' ry='1.6' fill='#fff'/><ellipse cx='37' cy='28.6' rx='2.2' ry='1.6' fill='#fff'/><circle cx='27.2' cy='28.7' r='1.15' fill='#2b9348'/><circle cx='36.8' cy='28.7' r='1.15' fill='#2b9348'/><circle cx='27.2' cy='28.7' r='.5' fill='#081c15'/><circle cx='36.8' cy='28.7' r='.5' fill='#081c15'/><g fill='#ffffff' fill-opacity='.18' stroke='#c9a227' stroke-width='1.05'><circle cx='27' cy='28.6' r='4.3'/><circle cx='37' cy='28.6' r='4.3'/></g><path d='M31.3 28.2 Q32 27.4 32.7 28.2 M22.7 28 L20.3 27 M41.3 28 L43.7 27' stroke='#c9a227' stroke-width='1' fill='none'/><path d='M24.6 26.4 Q25.6 25.4 27 25.3 M34.6 26.4 Q35.6 25.4 37 25.3' stroke='#fff' stroke-width='.8' stroke-linecap='round' opacity='.9'/><path d='M32 29.5 Q30.4 33.6 31.2 34.6 Q32 35.2 33 34.6' stroke='#c99a7d' stroke-width='1' fill='none'/><circle cx='24' cy='33.3' r='1.7' fill='#f4978e' opacity='.45'/><circle cx='40' cy='33.3' r='1.7' fill='#f4978e' opacity='.45'/><path d='M32 34.6 Q28 33 24.5 34.6 Q20.6 36.4 18.8 39.4 Q22.2 38.6 24.6 39.6 Q28.4 40.4 32 37.6 Q35.6 40.4 39.4 39.6 Q41.8 38.6 45.2 39.4 Q43.4 36.4 39.5 34.6 Q36 33 32 34.6 Z' fill='#fbfbf7' stroke='#c9c9c0' stroke-width='.5'/><path d='M24 36.2 Q27 35.4 29.5 36.6 M34.5 36.6 Q37 35.4 40 36.2 M22 38 Q24.6 37.2 26.4 38.2 M37.6 38.2 Q39.4 37.2 42 38' stroke='#d8d8cf' stroke-width='.45' fill='none'/><path d='M29.2 39.6 Q32 41.4 34.8 39.6' stroke='#8a3b2a' stroke-width='1' fill='none'/></svg>",
     lines: {
       greet: ["You finally see my face. Most people only ever see the hat.", "Welcome to the real garden. Everything before this was the lawn.", "I planted every rival on your path. Let us see what grew.", "The Groundskeeper was a coat. I am the park."],
       think: ["*petals drift across the board*", "Every rose has a plan. Most of them are thorns.", "Mm. Pruning season.", "*somewhere, a hedge rearranges itself*", "Roots first. Then the bloom."],
@@ -3544,6 +3547,16 @@ Object.assign(CHARACTERS, {
 const E = ENGINE();
 const { P, N, B, R, Q, K, WHITE, BLACK } = E;
 const $ = s => document.querySelector(s);
+// Developer mode: test tools (voice and sound tests, AI chat setup) stay hidden from players.
+// On with ?dev=1 in the link or 7 quick taps on the version number; ?dev=0 turns it off.
+const Dev = (() => {
+  let on = false;
+  try { const q = new URLSearchParams(location.search).get('dev'); if (q === '1' || q === '0') localStorage.setItem('chess2.dev', q); on = localStorage.getItem('chess2.dev') === '1'; } catch (e) {}
+  const apply = () => { document.documentElement.classList.toggle('dev', on);
+    if (!on && document.querySelector('#tabs [data-tab=ai].on') && typeof showTab === 'function') showTab('play'); };
+  apply();
+  return { get on() { return on; }, set(v) { on = !!v; try { localStorage.setItem('chess2.dev', on ? '1' : '0'); } catch (e) {} apply(); } };
+})();
 const $$ = s => document.querySelectorAll(s);
 // ---------- v4.17: the first-time coach. Walks a new player through their first power on the real board, and through the Adventure camp.
 // Non-blocking: the board stays playable; each step waits for the player to actually do the thing. Skippable; remembered per device.
@@ -3619,7 +3632,7 @@ const Coach = (() => {
   // ---- in a game: your first power ----
   const EFFECT = {
     freeze: 'See the ice? That piece is <b>frozen</b>: it can\'t move on its next 2 turns. Freeze a piece that is about to attack you, or one that is defending.',
-    shield: 'See the bubble? That piece is <b>shielded</b>: nothing can capture it on your opponent\'s next 2 turns. Great for a piece that is under attack.',
+    shield: 'See the bubble? That piece is <b>shielded</b>: nothing can capture it on your opponent\'s next turn. Great for a piece that is under attack.',
     smite: '<b>Zap!</b> That pawn is gone, and you did not have to move anything.',
   };
   function game() {
@@ -3683,8 +3696,14 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '4.17';
+const VERSION = '4.18';
 const CHANGELOG = [
+  { v: '4.18', date: '24 Dec 2026', title: 'Stack your powers', items: [
+    'Free powers now stack: Shield one piece and Freeze another in the same turn, then make your move. Each power still has its own cooldown, and Takeback undoes the whole turn',
+    'Shield now lasts for your opponent\'s next turn only (it used to be two)',
+    'Leafy Roseman has a new look: a head of leaves, round glasses and a huge white mustache',
+    'Cleaner settings: the voice and sound test buttons and the AI chat setup are now developer tools, hidden from players',
+  ] },
   { v: '4.17', date: '20 Dec 2026', title: 'Learn your first power', items: [
     'New players get a short guide in their first power game: it points at the board, your power button, the squares it can target, what it just did, and the cooldown. It waits for you to try each step, pauses the clock while it talks, and can be skipped',
     'Your very first Campaign run offers three easy powers to start with (Freeze, Shield, Lightning), with Freeze recommended',
@@ -3867,7 +3886,7 @@ const POWERS = {
   boom:   { name: 'Detonate', icon: 'i-boom', color: '#e0533c', type: 'turn', cd: 24, desc: 'Blow up one of your pieces. Every enemy piece next to it goes too (kings are safe).' },
   reinf:  { name: 'Reinforce', icon: 'i-reinf', color: '#6e9b3c', type: 'turn', cd: 5, desc: 'A new pawn appears on an empty square of your second rank (max 8 pawns).' },
   sac:    { name: 'Sacrifice', icon: 'i-sac', color: '#d9534f', type: 'free', cd: 4, desc: 'Free action: remove one of your own pieces (not the king), then move as normal. Your other powers recharge by its value (pawn 1, knight/bishop 3, rook 5, queen 9 turns).' },
-  shield: { name: 'Shield', icon: 'i-shield', color: '#3d8bfd', type: 'free', cd: 11, desc: "Free action: your piece can't be captured for the opponent's next 2 turns, even if it moves." },
+  shield: { name: 'Shield', icon: 'i-shield', color: '#3d8bfd', type: 'free', cd: 11, desc: "Free action: your piece can't be captured on the opponent's next turn, even if it moves." },
   freeze: { name: 'Freeze', icon: 'i-freeze', color: '#5bc0eb', type: 'free', cd: 16, desc: "Free action: an enemy piece can't move for 2 of its turns. Works on the king once it stands alone." },
   rush:   { name: 'Pawn Rush', icon: 'i-rush', color: '#3fa86b', type: 'relic', cd: 0, desc: 'Relic: an unmoved pawn may advance up to 4 squares, and any pawn may step 2 squares, on a clear path.' },
   bstep:  { name: 'Bishop Step', icon: 'i-bstep', color: '#c9a227', type: 'relic', cd: 0, desc: 'Relic: bishops may also step (or capture) one square straight.' },
@@ -5057,7 +5076,7 @@ function moveSound(m, pos) {
 // ---------- powers ----------
 const powerOn = k => isPowers() && (G.myPowers || []).includes(k);
 function canUsePower(k) {
-  return powerOn(k) && !isRelic(k) && isPlayersTurn() && G.view === null && !G.promoPending && !G.cd[k] && !G.double && !G.usedThisTurn;
+  return powerOn(k) && !isRelic(k) && isPlayersTurn() && G.view === null && !G.promoPending && !G.cd[k] && !G.double && !(G.usedNow || []).includes(k);   // free powers stack: several different ones in one turn
 }
 // squares you may click while a power is armed
 function powerTargets() {
@@ -5075,7 +5094,7 @@ function powerTargets() {
   }
   return G.pos.powerOptions(k);
 }
-const BANNERS = { sac: 'Sacrifice: click one of your pieces to remove it (then move as normal)', shield: 'Shield: click a piece to protect it for 2 turns',
+const BANNERS = { sac: 'Sacrifice: click one of your pieces to remove it (then move as normal)', shield: 'Shield: click a piece to protect it through the opponent\'s next turn',
   swap: 'Swap: click the first piece, then the second', double: '⚡ Double Move: move a piece, then the same piece again',
   haste: "👑 King's Haste: move your king twice", leap: 'Knight Leap: click a piece, then where it jumps',
   freeze: 'Freeze: click an enemy piece to freeze it for 2 turns', boom: 'Detonate: click your piece to blow it up',
@@ -5093,7 +5112,7 @@ function armPower(k) {
   Sound.init(); Sound.play('flick');
   if (k === 'double' || k === 'haste') {
     if (k === 'haste' && !G.legal.some(m => (m.piece & 7) === K && !takesKing(m))) { toast('Your king has no move', 1500); return; }
-    G.double = 2; G.haste = k === 'haste'; G.usedThisTurn = k; G.premoves = []; G.arm = null;
+    G.double = 2; G.haste = k === 'haste'; G.usedThisTurn = k; (G.usedNow = G.usedNow || []).push(k); G.premoves = []; G.arm = null;
     setTimeout(() => Sound.play(k), 70); Chat.say('playerPower', { power: POWERS[k].name }, 0.6);
     banner(doubleBanner(), POWERS[k].color); clearSelection(); renderMarks(); renderPowerBar(); renderControls();
     return;
@@ -5155,7 +5174,8 @@ function usePower(kind, a, b = -1) {
 // called when the player has finished a whole turn: cooldowns tick down, the power just used starts its cooldown
 function endPlayerTurn() {
   for (const k in G.cd) if (G.cd[k] > 0) G.cd[k]--;
-  if (G.usedThisTurn) { G.cd[G.usedThisTurn] = POWERS[G.usedThisTurn].cd; G.usedThisTurn = null; }
+  for (const u of new Set([...(G.usedNow || []), G.usedThisTurn].filter(Boolean))) G.cd[u] = POWERS[u].cd;   // every power used this turn starts its cooldown
+  G.usedThisTurn = null; G.usedNow = [];
   G.freeDone = false;
 }
 function botEndTurn(used) {
@@ -5199,7 +5219,7 @@ function commit(m, dropSq = -1, o = {}) {
   if (G.over) return;
   const mover = G.pos.turn, isPlayer = G.mode === 'bot' && mover === G.player && !o.bot;
   const free = m.power && E.Position.isFree(m.power);
-  const snap = isPlayer ? { cd: { ...G.cd }, botCd: { ...G.botCd }, double: G.double, haste: G.haste, used: G.usedThisTurn, afterFree: G.freeDone } : null;
+  const snap = isPlayer ? { cd: { ...G.cd }, botCd: { ...G.botCd }, double: G.double, haste: G.haste, used: G.usedThisTurn, usedNow: [...(G.usedNow || [])], afterFree: G.freeDone } : null;
   const san = G.pos.san(m, G.legal);
   const before = G.pos.b[m.power ? -1 : m.to] || 0;
   const sacked = m.power === 'sac' ? G.pos.b[m.a] & 7 : 0;
@@ -5212,7 +5232,7 @@ function commit(m, dropSq = -1, o = {}) {
   if (m.power === 'smite') blown = [G.pos.b[m.a]];
   G.pos.make(m);
   G.hist.push({ move: m, san, uci: G.pos.uci(m), snap, sacked, sackedBy: mover, mover, blown });
-  if (isPlayer && m.power && m.power !== 'pass') G.usedThisTurn = m.power;
+  if (isPlayer && m.power && m.power !== 'pass') { G.usedThisTurn = m.power; (G.usedNow = G.usedNow || []).push(m.power); }
   // Sacrifice recharges the sacrificer's other powers by the value of the piece given up
   if (m.power === 'sac' && G.mode === 'bot') { const v = [0, 1, 3, 3, 5, 9, 0][sacked] || 0, cds = mover === G.player ? G.cd : G.botCd;
     for (const k in cds) if (k !== 'sac' && cds[k] > 0) cds[k] = Math.max(0, cds[k] - v); }
@@ -5477,7 +5497,7 @@ function renderChatHead() {
   const ch = botChar(); $('#chatAv').src = portraitUrl(ch); $('#chatAv').style.setProperty('--cbg', ch.colors.bg);
   $('#chatName').textContent = isGod() ? 'The Machine God' : ch.name;
   const st = Brain.status;
-  $('#chatMode').innerHTML = !Brain.key ? '<a href="#" id="chatSetup">built-in lines · bring to life</a>'
+  $('#chatMode').innerHTML = !Brain.key ? (Dev.on ? '<a href="#" id="chatSetup">built-in lines · bring to life</a>' : '')
     : st === 'ready' ? '<svg class="spark"><use href="#i-spark"/></svg> alive (Gemini)' : st === 'quota' ? 'Gemini quota used up · built-in lines'
     : st === 'badkey' ? 'Gemini key rejected · built-in lines' : 'Gemini unreachable · built-in lines';
   const a = $('#chatSetup'); if (a) a.onclick = e => { e.preventDefault(); openMenu(true); showTab('ai'); };
@@ -5865,7 +5885,7 @@ function doRewind() {
   const snap = takeBackTurn();
   if (!snap) { renderAll(); return; }
   G.cd = keep; G.cd.rewind = POWERS.rewind.cd; G.botCd = { ...snap.botCd };
-  G.double = 0; G.haste = false; G.usedThisTurn = null; G.freeDone = false;
+  G.double = 0; G.haste = false; G.usedThisTurn = null; G.usedNow = []; G.freeDone = false;
   G.stats.rewinds = (G.stats.rewinds || 0) + 1;
   banner(''); G.legal = G.pos.legal(); G.view = null; G.viewPos = null; clearSelection();
   G.lastTick = performance.now();
@@ -5885,7 +5905,7 @@ $('#bUndo').onclick = () => {
     const snap = takeBackTurn();
     if (!snap) { renderAll(); return; }
     G.cd = { ...snap.cd }; G.botCd = { ...snap.botCd }; G.double = snap.double === 2 ? 0 : snap.double; G.haste = G.double ? snap.haste : false;
-    G.usedThisTurn = snap.double === 2 ? null : snap.used; G.freeDone = false;
+    G.usedThisTurn = snap.double === 2 ? null : snap.used; G.usedNow = snap.double === 2 ? [] : [...(snap.usedNow || (snap.used ? [snap.used] : []))]; G.freeDone = false;
     if (G.hist.length === 0 && G.pos.turn !== G.player) { /* bot moved first: let it move again */ }
   }
   banner(doubleBanner());
@@ -6030,7 +6050,11 @@ function buildMenu() {
   $('#changelog').innerHTML = CHANGELOG.map((c, i) => `<div class="cl${i === 0 ? ' latest' : ''}"><div class="cl-head"><code>v${c.v}</code><b>${c.title}</b><span>${c.date}</span>${i === 0 ? '<em>current</em>' : ''}</div>
       <ul>${c.items.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
   $('#verTag').textContent = 'v' + VERSION; $('#creditsVer').textContent = 'v' + VERSION + ' · updates';
-  $('#creditsVer').onclick = e => { e.preventDefault(); showTab('updates'); };
+  let verTaps = 0, verT = 0;
+  $('#creditsVer').onclick = e => { e.preventDefault();   // 7 quick taps on the version switch developer mode on/off
+    const now = Date.now(); verTaps = now - verT < 700 ? verTaps + 1 : 1; verT = now;
+    if (verTaps >= 7) { verTaps = 0; Dev.set(!Dev.on); toast(Dev.on ? 'Developer mode on: test tools shown' : 'Developer mode off', 1800); return; }
+    if (verTaps === 1) showTab('updates'); };
   $('#updDot').hidden = S.seen === VERSION;
   $$('#menu img[data-pc]').forEach(img => img.src = `pieces/cburnett/${img.dataset.pc}.svg`);
   $$('#tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
@@ -6779,7 +6803,7 @@ function startGame(rematch) {
   G.view = null; G.viewPos = null; G.over = false; G.result = null; G.thinking = false; G.premoves = []; G.hint = null;
   G.arrows = []; G.marks.clear(); G.openingName = ''; clearSelection(); hideToast(); banner('');
   G.cd = {}; G.botCd = {}; for (const k of G.myPowers) G.cd[k] = 0; for (const k of G.botPowers) G.botCd[k] = 0;
-  prevCd = {}; G.arm = null; G.double = 0; G.haste = false; G.usedThisTurn = null; G.freeDone = false; G.botMood = null;
+  prevCd = {}; G.arm = null; G.double = 0; G.haste = false; G.usedThisTurn = null; G.usedNow = []; G.freeDone = false; G.botMood = null;
   G.assisted = false; G.stats = {};
   G.evalHist = []; G.stung = {}; G.eval = null; G.reason = ''; G.gameId = (G.gameId || 0) + 1;
   $('#endOv').classList.remove('on'); $('#endCamp').classList.remove('on'); $('#endCamp').innerHTML = ''; $('#eRematch').textContent = 'Rematch';
@@ -7241,7 +7265,7 @@ if (/[?&]daily\b/.test(location.search)) {
   setTimeout(() => { Sound.init(); dailyRun = true; $('#menu').classList.remove('on'); startGame(false); }, 300);
 } else if (S.seen !== VERSION) setTimeout(showNews, 350);
 // console helper for testing: __chess.loadFen('<fen>')
-window.__chess = { drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
+window.__chess = { Dev, drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
   pieceEls: () => pieceEls, loadFen(fen) {
   G.searchId++; G.pos = new E.Position(fen, G.pos.rules); G.startFen = fen; G.hist = []; G.legal = G.pos.legal(); G.over = false;
   G.view = null; G.premoves = []; G.openingName = ''; G.eval = null; G.evalHist = []; clearSelection(); replaceAllPieces(); renderAll({ instant: true }); requestEval();

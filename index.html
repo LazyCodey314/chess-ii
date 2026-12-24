@@ -332,7 +332,7 @@
   }
   async function shield() {
     tapBtn('shield'); await wait(450);
-    ring('b6', '#8fc0ff'); say('shield', 'Shield', "Your bishop can't be captured for 2 turns");
+    ring('b6', '#8fc0ff'); say('shield', 'Shield', "Your bishop can't be captured next turn");
     const bub = mark('sc-bubble', 'b6'); anim(bub, [{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: .7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 420 });
     spend('shield', 11); await wait(800);
     // black's pawn on a7 tries to take: the shield holds
