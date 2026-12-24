@@ -1254,7 +1254,7 @@ section[data-tab="sound"] .menu-cols.one { max-width: none; }
 
 /* v4.16: the secret last rung of the Campaign ladder */
 .rung.mystery { display: grid; place-items: center; }
-.rung.mystery .q { font: 900 20px/1 inherit; color: #e5383b; text-shadow: 0 0 8px rgba(229,56,59,.6); }
+.rung.mystery .q { font-weight: 900; font-size: 20px; line-height: 1; color: #e5383b; text-shadow: 0 0 8px rgba(229,56,59,.6); }
 
 /* ---------- v4.17: power bar that stands out, with an obvious READY state ---------- */
 .powerbar { margin: 8px 10px 4px; padding: 8px 8px 9px; border: 1px solid #46604c; border-radius: 13px;
@@ -1552,7 +1552,7 @@ html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; borde
 @keyframes goldbump { 40% { transform: scale(1.18); filter: brightness(1.4); } }
 @media (max-width: 640px) { .adv-top { gap: 8px; padding: 10px 12px; } .adv-top h3 { font-size: 18px; } #advStage { font-size: 11px; } .adv-top .goldtag { font-size: 18px; padding: 4px 10px; } }
 
-/* ---------- v5.1 Adventure map: Slay the Spire paths on Inscryption parchment ---------- */
+/* ---------- v5.1 Adventure map: branching paths on parchment ---------- */
 .adv-map .act-head { margin: 0; } .map-btn { margin-left: 8px; border: none; border-radius: 10px; padding: 8px 14px; font: inherit; font-weight: 800; background: #e8d6ae; color: #3a2a16; cursor: pointer; box-shadow: 0 2px 0 #a58b5a; }
 .map-btn:hover { filter: brightness(1.06); }
 .map-ov { z-index: 110; background: rgba(8,10,9,.72); }
@@ -1671,9 +1671,139 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
 /* v5.2.2: update-ready pill */
 #updPill { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 150; display: flex; align-items: center; gap: 2px;
   background: linear-gradient(180deg, #f2c14e, #d79a2b); border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.5), 0 0 0 2px rgba(255,255,255,.25); animation: updIn .35s ease-out; }
-#updPill button { border: 0; background: none; color: #1d1408; font: 700 14px/1 inherit; cursor: pointer; padding: 10px 6px 10px 16px; }
+#updPill button { border: 0; background: none; color: #1d1408; font-weight: 700; font-size: 14px; line-height: 1; font-family: inherit; cursor: pointer; padding: 10px 6px 10px 16px; }
 #updPill .x { padding: 10px 14px 10px 6px; opacity: .65; font-size: 13px; }
 @keyframes updIn { from { transform: translate(-50%, 30px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+/* v5.3: tab slider feel */
+.tabs { cursor: grab; user-select: none; -webkit-user-select: none; }
+.tabs.dragging { cursor: grabbing; }
+.tabs button.on { touch-action: pan-y; cursor: grab; }
+.tabs button.hot { color: #fff !important; }
+.tabs.dragging #tabInk { box-shadow: 0 4px 14px rgba(0,0,0,.5), inset 0 -3px 0 #f2c14e, 0 0 0 1px rgba(242,193,78,.6); transform-origin: center; }
+.tabs button:active { transform: scale(.94); transition: transform .08s; }
+.menu .tab { will-change: transform; }
+
+/* ---------- v5.3: phone game layout, chess.com style ---------- */
+#mbar, #msheet { display: none; }
+@media (max-width: 640px) and (orientation: portrait) {
+  :root, body.with-chat { --fit: max(260px, min(calc(100vw - 12px), calc(100vh - 236px - env(safe-area-inset-bottom)), 820px)) !important; }
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  #mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; height: calc(60px + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom);
+    background: linear-gradient(180deg, #232a25, #161b18); border-top: 1px solid rgba(255,255,255,.08); box-shadow: 0 -6px 18px rgba(0,0,0,.45); }
+  #mbar button { flex: 1; border: 0; background: none; color: #cfd6d0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    font-weight: 700; font-size: 11px; line-height: 1; font-family: inherit; letter-spacing: .02em; border-radius: 10px; margin: 5px 1px; transition: transform .1s, background .15s, color .15s; }
+  #mbar button svg { width: 25px; height: 25px; fill: currentColor; }
+  #mbar button:active:not(:disabled) { transform: scale(.9); background: rgba(255,255,255,.08); color: #fff; }
+  #mbar button:disabled { opacity: .32; }
+  #mbar button[data-k="menu"] { color: #f2c14e; }
+  #msheet { display: block; position: fixed; inset: 0; z-index: 95; pointer-events: none; }
+  #msheet .ms-back { position: absolute; inset: 0; background: rgba(0,0,0,.5); opacity: 0; transition: opacity .2s; }
+  #msheet .ms-card { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 14px calc(16px + env(safe-area-inset-bottom)); background: #1d2420; border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 30px rgba(0,0,0,.5); transform: translateY(105%); transition: transform .32s cubic-bezier(.2,1.1,.3,1); }
+  #msheet.on { pointer-events: auto; } #msheet.on .ms-back { opacity: 1; } #msheet.on .ms-card { transform: none; }
+  .ms-grab { width: 44px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.25); margin: 2px auto 12px; }
+  .ms-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .ms-grid button { border: 0; background: #29312c; color: #e9ede9; border-radius: 14px; padding: 12px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font-weight: 700; font-size: 12px; line-height: 1.15; font-family: inherit; text-align: center; transition: transform .1s, background .15s; }
+  .ms-grid button svg { width: 24px; height: 24px; fill: #f2c14e; }
+  .ms-grid button:active:not(:disabled) { transform: scale(.93); background: #344039; }
+  .ms-grid button:disabled { opacity: .35; }
+  .ms-links { display: flex; gap: 8px; margin-top: 12px; }
+  .ms-links a { flex: 1; text-align: center; padding: 11px; border-radius: 12px; background: #29312c; color: #fff; font-weight: 800; text-decoration: none; font-size: 14px; }
+  /* hide what the bar and sheet now hold */
+  .panel .nav, .panel .controls, .panel #bNew, .panel .social-row, .panel .panel-head { display: none !important; }
+  /* slim player bars */
+  .card { min-height: 0 !important; padding: 6px 4px !important; }
+  .card .avatar { width: 40px !important; height: 40px !important; }
+  .card .name { font-size: 15px !important; font-weight: 800; }
+  .card .clock { font-size: 20px !important; min-width: 82px; padding: 6px 10px !important; }
+  /* moves as one swipeable line under the board */
+  .panel #moves { display: flex !important; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; max-height: 38px !important; min-height: 34px; gap: 2px; padding: 4px 6px !important;
+    scrollbar-width: none; white-space: nowrap; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
+  .panel #moves::-webkit-scrollbar { display: none; }
+}
+@media all {
+  /* the opponent's speech bubble sits between their name and the clock, never over the name */
+  .card { display: flex !important; align-items: center; gap: 8px; }
+  .card .avatar { order: 0; flex: none; }
+  .card .who { order: 1; flex: 0 1 auto; min-width: 0; max-width: 42%; }
+  .card .bubble, #cardTop .bubble, #cardBottom .bubble { order: 2; position: relative !important; inset: auto !important; top: auto !important; left: auto !important; right: auto !important;
+    flex: 1 1 0; min-width: 0; max-width: none !important; width: auto !important; margin: 0 !important; transform: none !important; max-height: 48px; overflow: hidden;
+    padding: 5px 9px !important; font-size: 12.5px !important; line-height: 1.25 !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+  .card .bubble.on { transform: none !important; }
+  .card .bubble::before, #cardTop .bubble::before, #cardBottom .bubble::before { left: -6px !important; top: 50% !important; bottom: auto !important; margin-top: -6px; border: 6px solid transparent !important; border-left: 0 !important; border-right-color: #fffdf5 !important; }
+  .card .clock { order: 3; flex: none; margin-left: auto; }
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  #coach { width: calc(100vw - 20px) !important; padding: 12px 14px !important; font-size: 14px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.6); }
+  #coach h4 { font-size: 16px; margin-bottom: 4px; } #coach p { margin-bottom: 4px; line-height: 1.35; }
+  #coach .co-btns { margin-top: 6px; } #coach .co-next { padding: 9px 18px; }
+}
+
+/* ---------- v5.3: game feel ---------- */
+.piece { transform-origin: 50% 85%; }
+.piece.land { animation: pland .26s cubic-bezier(.3,1.6,.5,1); }
+@keyframes pland { 0% { scale: 1.14 .86; } 45% { scale: .95 1.06; } 100% { scale: 1 1; } }
+.piece.drag { scale: 1.16; transition: scale .12s !important; filter: drop-shadow(0 10px 10px rgba(0,0,0,.4)); }
+/* springy buttons everywhere */
+:is(.btn, .opt, .newgame, .ev-item, .rw, .offer, .mode, .mp, .pw, .nbtn, .ev-choices button, #bPlay, .tile, .co-next, .ms-grid button):not(:disabled) { transition: scale .14s cubic-bezier(.3,1.6,.5,1), background .15s, box-shadow .15s, color .15s, filter .15s; }
+:is(.btn, .opt, .newgame, .ev-item, .rw, .offer, .mode, .mp, .pw, .nbtn, .ev-choices button, #bPlay, .tile, .co-next):active:not(:disabled) { scale: .94; }
+/* reward cards flip in, one after another */
+.rw, .ev-pc, .draft-card { animation: cardin .55s cubic-bezier(.2,1.3,.4,1) backwards; }
+.rw:nth-child(2), .ev-pc:nth-child(2), .draft-card:nth-child(2) { animation-delay: .09s; }
+.rw:nth-child(3), .ev-pc:nth-child(3), .draft-card:nth-child(3) { animation-delay: .18s; }
+.rw:nth-child(4), .ev-pc:nth-child(4), .draft-card:nth-child(4) { animation-delay: .27s; }
+@keyframes cardin { 0% { opacity: 0; transform: perspective(700px) rotateY(80deg) translateY(16px) scale(.85); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+/* VICTORY / DEFEAT slam over the board */
+.slam { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
+.slam b { font-weight: 900; font-size: calc(var(--board, 400px) * .16); line-height: 1; letter-spacing: .04em; color: #ffe08a; -webkit-text-stroke: max(2px, calc(var(--board, 400px) / 160)) #3a2405;
+  text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 0 30px rgba(255,200,80,.8); animation: slamin .9s cubic-bezier(.2,1.5,.35,1) both, slamout .4s ease-in 1.05s forwards; }
+.slam.loss b { color: #ff6b5b; -webkit-text-stroke-color: #2a0505; text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 0 30px rgba(255,60,40,.7); }
+.slam.draw b { color: #e6ebe7; -webkit-text-stroke-color: #1b211d; text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 0 24px rgba(255,255,255,.35); }
+.slam-rays { position: absolute; width: 160%; aspect-ratio: 1; background: repeating-conic-gradient(rgba(255,220,120,.22) 0 10deg, transparent 10deg 24deg);
+  border-radius: 50%; animation: rays 1.4s linear both; -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 65%); mask-image: radial-gradient(circle, #000 20%, transparent 65%); }
+.slam.loss .slam-rays { background: radial-gradient(circle, rgba(120,0,0,.5), transparent 60%); animation: fadeio 1.4s both; }
+.slam.draw .slam-rays { display: none; }
+@keyframes slamin { 0% { opacity: 0; transform: scale(3) rotate(-8deg); } 45% { opacity: 1; transform: scale(.92) rotate(2deg); } 70% { transform: scale(1.04) rotate(-1deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes slamout { to { opacity: 0; transform: scale(1.15); } }
+@keyframes rays { 0% { opacity: 0; transform: rotate(0) scale(.6); } 25% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: rotate(40deg) scale(1.05); } }
+@keyframes fadeio { 0%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
+/* coins */
+.flycoin { position: fixed; z-index: 200; width: 22px; height: 22px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 35% 30%, #fff6c4, #ffcf3d 45%, #c98a10 80%); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.4); }
+.goldtag.bump { animation: gbump .45s cubic-bezier(.3,1.8,.5,1); }
+@keyframes gbump { 0% { scale: 1; } 35% { scale: 1.35; filter: brightness(1.4); } 100% { scale: 1; } }
+/* the menu pops open */
+#menu.on .menu { animation: menupop .38s cubic-bezier(.2,1.25,.4,1); }
+@keyframes menupop { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .piece.land, .rw, .ev-pc, .draft-card, .slam b, .slam-rays, #menu.on .menu, .goldtag.bump { animation: none !important; } }
+
+/* v5.3: quick rating on the end screen */
+.end-rate { margin: 12px 0 4px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); text-align: center; animation: cardin .5s cubic-bezier(.2,1.3,.4,1) .35s backwards; }
+.qr-q { font-weight: 800; font-size: 14px; margin-bottom: 8px; color: #f3efe4; } .qr-q.done { color: #8fe0a8; margin: 0; }
+.qr-faces { display: flex; justify-content: center; gap: 6px; }
+.qr-faces button { border: 0; background: rgba(255,255,255,.06); border-radius: 12px; padding: 6px 4px 5px; width: 58px; cursor: pointer; color: #cfd6d0; transition: scale .15s cubic-bezier(.3,1.8,.5,1), opacity .2s, background .15s; }
+.qr-faces button span { display: block; font-size: 26px; line-height: 1.1; } .qr-faces button small { font-size: 10px; font-weight: 700; }
+.qr-faces button:hover { scale: 1.12; background: rgba(255,255,255,.12); }
+.qr-faces button.picked { scale: 1.25; background: rgba(242,193,78,.25); box-shadow: 0 0 0 2px #f2c14e; }
+.qr-faces button.dim { opacity: .3; }
+.qr-more { display: flex; gap: 6px; } .qr-more input { flex: 1; min-width: 0; border-radius: 10px; border: 1px solid rgba(255,255,255,.15); background: rgba(0,0,0,.25); color: #fff; padding: 9px 10px; font: inherit; font-size: 14px; }
+.qr-more button { border: 0; border-radius: 10px; background: #f2c14e; color: #1d1408; font-weight: 800; padding: 0 14px; cursor: pointer; }
+.qr-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 8px; }
+.qr-chips button { border: 0; border-radius: 999px; background: rgba(255,255,255,.08); color: #dfe6e0; font-size: 12px; font-weight: 700; padding: 5px 10px; cursor: pointer; }
+.st-fun { text-align: center; font-size: 15px; margin: 6px 0 10px; } .st-fun b { color: #f2c14e; }
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .ms-share { display: block; width: 100%; margin-top: 12px; border: 0; border-radius: 14px; padding: 13px; font-weight: 800; font-size: 15px; font-family: inherit; color: #1d1408;
+    background: linear-gradient(180deg, #f6d06a, #d99c2c); box-shadow: 0 4px 0 #8a5c12; }
+  .ms-share:active { scale: .97; }
+}
+#eShare:not([hidden]) { order: -1; flex-basis: 100%; margin: 4px 0 6px; padding: 11px; border-radius: 12px; font-weight: 800; font-size: 15px; color: #1d1408 !important;
+  background: linear-gradient(180deg, #f6d06a, #d99c2c); box-shadow: 0 4px 0 #8a5c12; text-decoration: none !important; }
+#eShare:not([hidden])::before { content: '📣 '; }
+.end-links { display: flex; flex-wrap: wrap; justify-content: space-around; }
 </style>
 </head>
 <body>
@@ -1845,7 +1975,7 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
       <button class="getapp-banner" id="getAppBanner" data-getapp hidden><span class="ga-ic">📱</span><span><b>Get Chess II for Android</b><small>Its own icon, full screen, works offline</small></span><span class="ga-go">Get it</span></button>
           <div class="row modes-row" data-show="bot"><label>Game mode</label><div class="modes" data-key="variant">
             <button class="opt mode hero big camp-tile" data-v="campaign"><span class="tile-glow"></span><svg class="mi"><use href="#i-trophy"/></svg><span class="mt"><em class="tile-kicker">Main mode</em><b>Campaign</b><small>Climb the park ladder and beat all 20 regulars, then the secret boss</small><span class="tile-tags"><i>20 rivals</i><i>2 lives</i><i>secret boss</i></span></span><span class="strip" id="heroStrip"></span></button>
-            <button class="opt mode hero big adv-tile" data-v="adventure"><span class="tile-glow"></span><svg class="mi"><use href="#i-map"/></svg><span class="mt"><em class="tile-kicker">Roguelike</em><b>Adventure</b><small>Slay the Spire, but chess: pick your path, grow your army, beat 3 bosses. One loss ends the run</small><span class="tile-tags"><i>3 acts</i><i>branching map</i><i>one life</i></span></span><span class="strip acts" id="actStrip"></span></button>
+            <button class="opt mode hero big adv-tile" data-v="adventure"><span class="tile-glow"></span><svg class="mi"><use href="#i-map"/></svg><span class="mt"><em class="tile-kicker">Roguelike</em><b>Adventure</b><small>Pick your path, grow your army, beat 3 bosses. One loss ends the run</small><span class="tile-tags"><i>3 acts</i><i>branching map</i><i>one life</i></span></span><span class="strip acts" id="actStrip"></span></button>
             <button class="opt mode" data-v="powers"><svg class="mi"><use href="#i-double"/></svg><span class="mt"><b>Powers</b><small>Capture the king, any powers</small></span></button>
             <button class="opt mode" data-v="classic"><svg class="mi"><use href="#i-pawn"/></svg><span class="mt"><b>Classic</b><small>Standard FIDE chess</small></span></button>
             <button class="mode daily" id="dailyBtn" title="Daily Challenge: the same match for everyone today"><svg class="mi"><use href="#i-calendar"/></svg><span class="mt"><b id="dailyTitle">Daily</b><small id="dailyText"></small></span></button></div>
@@ -2122,7 +2252,7 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
     <div class="end-foe" id="endFoe" hidden></div>
     <div class="end-stats" id="endStats"></div>
     <div class="end-btns"><button class="primary" id="eRematch">Rematch</button><button id="eNew">New game</button></div>
-    <div class="end-camp" id="endCamp"></div>
+    <div class="end-rate" id="endRate" hidden></div><div class="end-camp" id="endCamp"></div>
     <div class="end-troph" id="endTroph"></div>
     <div class="end-links"><button class="end-close" id="eClose">View board</button><button class="end-close" id="eShare" hidden>Share this win</button><button class="end-close" id="eFeedback">Tell the developer what you think</button></div>
   </div>
@@ -4023,7 +4153,8 @@ const Stats = (() => {
   const GC_CODE = '';   // the GoatCounter name, e.g. 'chess-ii' → https://chess-ii.goatcounter.com
   const KEYS = [['players', 'Players (first visit on a device)'], ['visits', 'Daily visits (one per device per day)'], ['games', 'Games started'],
     ['g-campaign', 'Campaign games'], ['g-adventure', 'Adventure games'], ['g-daily', 'Daily Challenge games'], ['g-powers', 'Powers games'],
-    ['g-classic', 'Classic games'], ['g-friend', 'Same-screen friend games'], ['g-pvp', 'Online PvP games'], ['src-itch', 'Visits from itch.io'], ['src-site', 'Visits from the website']];
+    ['g-classic', 'Classic games'], ['g-friend', 'Same-screen friend games'], ['g-pvp', 'Online PvP games'], ['src-itch', 'Visits from itch.io'], ['src-site', 'Visits from the website'],
+    ['shares', 'Shares'], ['fb-sent', 'Feedback messages'], ['rate-1', 'Rated 😴 1'], ['rate-2', 'Rated 😐 2'], ['rate-3', 'Rated 🙂 3'], ['rate-4', 'Rated 😀 4'], ['rate-5', 'Rated 🤩 5']];
   let owner = false;
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   try { const q = new URLSearchParams(location.search).get('owner'); if (q === '1' || q === '0') ls('chess2.owner', q); } catch (e) {}
@@ -4050,6 +4181,8 @@ const Stats = (() => {
       ov.innerHTML = `<div class="stats-card"><button class="icon-btn close" data-close title="Close">✕</button><h3>📊 Who's playing Chess II</h3>
         <p class="st-note">All-time totals from every player${owner ? ' except you (owner mode is on, so your games are not counted)' : ''}. Updated live.</p>
         <div class="st-big">${KEYS.slice(0, 3).map(([k, n], i) => `<div><b>${vals ? (vals[i] == null ? '–' : vals[i].toLocaleString()) : '…'}</b><small>${n}</small></div>`).join('')}</div>
+        ${vals ? (() => { const r = [1, 2, 3, 4, 5].map(n => vals[KEYS.findIndex(k => k[0] === 'rate-' + n)] || 0), t = r.reduce((x, y) => x + y, 0);
+          return t ? `<p class="st-fun">Fun rating: <b>${(r.reduce((x, y, i) => x + y * (i + 1), 0) / t).toFixed(1)} / 5</b> from ${t} rating${t > 1 ? 's' : ''}</p>` : '<p class="st-fun">Fun rating: no ratings yet</p>'; })() : ''}
         <div class="st-rows">${KEYS.slice(3).map(([k, n], i) => { const v = vals ? vals[i + 3] : null, g = vals && vals[2] ? Math.round(100 * (v || 0) / vals[2]) : 0;
           return `<div class="st-row"><span>${n}</span><i style="--w:${k.startsWith('g-') ? g : 0}%"></i><b>${vals ? (v == null ? '–' : v.toLocaleString()) : '…'}</b></div>`; }).join('')}</div>
         <div class="st-foot">${GC_CODE ? `<a href="https://${GC_CODE}.goatcounter.com" target="_blank" rel="noopener" class="mini">Open the full dashboard ↗</a>` : '<span>Full dashboard: not connected yet</span>'}
@@ -4062,7 +4195,7 @@ const Stats = (() => {
   }
   if (owner) document.documentElement.classList.add('owner');
   try { if (new URLSearchParams(location.search).has('stats')) addEventListener('load', () => setTimeout(open, 400)); } catch (e) {}
-  return { game, open, get owner() { return owner; }, get counting() { return on(); } };
+  return { game, open, hit, get owner() { return owner; }, get counting() { return on(); } };
 })();
 // Full-screen button, shown only when the game runs inside another page (itch.io and other embeds)
 const FullBtn = (() => {
@@ -4110,7 +4243,11 @@ const Coach = (() => {
     const hits = (x, y) => keep.some(k => x < k.right && x + cw > k.left && y < k.bottom && y + ch > k.top);
     const clampX = x => Math.max(10, Math.min(vw - cw - 10, x)), clampY = y => Math.max(10, Math.min(vh - ch - 10, y));
     let pos = null;
-    if (r) {
+    if (vw <= 640 && matchMedia('(orientation: portrait)').matches) {   // phones: dock above the bottom bar, or at the top if that covers the target
+      const bottomY = vh - ch - 72, phoneTries = [[10, bottomY], [10, 10]];
+      for (const [x, y] of phoneTries) if (y >= 10 && !hits(x, y)) { pos = [x, y]; break; }
+    }
+    if (!pos && r) {
       const cx = clampX(r.left + r.width / 2 - cw / 2), cy = clampY(r.top + r.height / 2 - ch / 2);
       const tries = [[cx, r.bottom + m], [cx, r.top - ch - m], [r.right + m, cy], [r.left - cw - m, cy]];
       for (const [x, y] of tries) if (x >= 10 && y >= 10 && x + cw <= vw - 10 && y + ch <= vh - 10 && !hits(x, y)) { pos = [x, y]; break; }
@@ -4226,8 +4363,17 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.2.2';
+const VERSION = '5.3';
 const CHANGELOG = [
+  { v: '5.3', date: '25 Dec 2026', title: 'Game feel', items: [
+    'New phone layout: big buttons at the bottom (Menu, Hint, Takeback, Back, Forward) and everything else under More',
+    'Drag the gold highlight along the menu tabs, or swipe the page itself: it follows your finger',
+    'VICTORY! and DEFEAT slam onto the board, pieces land with a bounce, buttons spring, reward cards flip in',
+    'Adventure gold flies into your purse',
+    'Rate a game with one tap and tell me what to add next',
+    'Share a picture of your win, or share the game with a friend from the menu',
+    'Speech bubbles no longer cover your opponent\'s name, and the Power Guide keeps your powers in view',
+  ] },
   { v: '5.2.2', date: '24 Dec 2026', title: 'Always up to date', items: [
     'The game checks for a new version whenever you open it or come back to it. On the menu it updates straight away; in a game it asks first',
     'Android app: it now finds its own updates, downloads them inside the app and opens the install screen. "Check for app update" is at the bottom of the menu',
@@ -4263,7 +4409,7 @@ const CHANGELOG = [
     'Adventure has its own map icon on the menu',
   ] },
   { v: '5.1', date: '24 Dec 2026', title: 'Into the park', items: [
-    'Adventure is now a real roguelike: a parchment map with branching paths, like Slay the Spire and Inscryption. You can only follow the lines, so plan your route',
+    'Adventure is now a real roguelike: a parchment map with branching paths. You can only follow the lines, so plan your route',
     'Three acts deeper into the park: the Duck Pond, the Old Gardens and the Deep Dark Woods, each with a boss waiting at the top',
     'One life: lose a battle and the run is over, unless a Phoenix Feather or a Lucky Charm saves you. The next run starts from zero',
     'Win a fight and pick one of three pieces for free. Elites also drop a power; bosses a power or relic',
@@ -5294,6 +5440,7 @@ function place(el, s, dur = 0) {
   el.style.transition = dur ? `transform ${dur}ms cubic-bezier(.25,.8,.3,1)` : 'none';
   el.style.transform = `translate(${x * 100}%, ${y * 100}%)`;
   el._at = s;
+  if (dur && !(S.anim === 'off')) { clearTimeout(el._land); el._land = setTimeout(() => { el.classList.remove('land'); void el.offsetWidth; el.classList.add('land'); }, dur - 20); }
 }
 function squareAt(cx, cy) {
   const r = boardEl.getBoundingClientRect();
@@ -6593,6 +6740,8 @@ function endGame(result, reason) {
     $('#endFoe').hidden = false; } else $('#endFoe').hidden = true;
   $('.end').classList.toggle('won', outcome === 'win'); $('.end').classList.toggle('lost', outcome === 'loss');
   if (outcome === 'win' && G.mode === 'bot') setTimeout(confetti, 650);
+  setTimeout(() => { try { Juice.slam(outcome); } catch (e) {} }, 120);
+  try { QuickRate.show(outcome); } catch (e) {}
   $('#eShare').hidden = !(outcome === 'win' && G.mode === 'bot' && !G.net);
   if (G.net) { $('#eRematch').textContent = Net.rematchLabel(); }
   if (G.campaign) campaignResult(outcome);
@@ -6958,6 +7107,89 @@ function randomTheme() {
 }
 function paintSlider(el) { const p = (el.value - el.min) / (el.max - el.min) * 100; el.style.setProperty('--p', p + '%'); }
 let curTab = 'play';
+// v5.3: the tab bar and the menu pages respond to drags like a real game menu:
+//  - drag the gold highlight along the bar and it follows your finger, then snaps to the nearest tab
+//  - drag anywhere else on the bar to scroll it (mouse too), with momentum
+//  - swipe the page itself: it follows your finger, the highlight leans towards the next tab, release to switch
+const TabSlider = (() => {
+  const vis = () => [...$$('#tabs button')].filter(b => b.offsetParent !== null);
+  const ink = () => $('#tabInk');
+  let suppressClick = false;
+  function placeInk(x, w, animate) { const i = ink(); if (!i) return; i.style.transition = animate ? '' : 'none'; i.style.width = w + 'px'; i.style.transform = `translateX(${x}px)`; }
+  function nearest(x) { let best = null, bd = 1e9; for (const b of vis()) { const c = b.offsetLeft + b.offsetWidth / 2, d = Math.abs(c - x); if (d < bd) { bd = d; best = b; } } return best; }
+  function bar() {
+    const tabs = $('#tabs'); if (!tabs) return;
+    let down = null;
+    tabs.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      const onBtn = e.target.closest('button');
+      down = { x: e.clientX, t: performance.now(), sl: tabs.scrollLeft, mode: onBtn && onBtn.classList.contains('on') ? 'ink' : 'scroll', moved: false, hot: null, vx: 0, lx: e.clientX, lt: performance.now(), id: e.pointerId, pt: e.pointerType };
+    });
+    tabs.addEventListener('pointermove', e => {
+      if (!down) return; const dx = e.clientX - down.x;
+      if (!down.moved && Math.abs(dx) > 6) { down.moved = true; tabs.classList.add('dragging'); tabs.style.scrollBehavior = 'auto';
+        // grab the pointer only once it is really a drag, so plain taps and clicks still reach the tab buttons
+        if (down.mode === 'ink' || down.pt === 'mouse') { try { tabs.setPointerCapture(down.id); } catch (x) {} } }
+      if (!down.moved) return;
+      const now = performance.now(); down.vx = (e.clientX - down.lx) / Math.max(1, now - down.lt); down.lx = e.clientX; down.lt = now;
+      if (down.mode === 'ink') {
+        const r = tabs.getBoundingClientRect(), x = e.clientX - r.left + tabs.scrollLeft, b = nearest(x);
+        const w = b ? b.offsetWidth : 60; placeInk(Math.max(0, x - w / 2), w, false);
+        if (b && b !== down.hot) { down.hot && down.hot.classList.remove('hot'); b.classList.add('hot'); down.hot = b; try { Sound.play('flick'); } catch (x) {} }
+        if (e.clientX > r.right - 30) tabs.scrollLeft += 8; else if (e.clientX < r.left + 30) tabs.scrollLeft -= 8;   // nudge the bar along at the edges
+      } else if (e.pointerType === 'mouse') tabs.scrollLeft = down.sl - dx;
+    });
+    const end = e => {
+      if (!down) return; const d = down; down = null;
+      tabs.classList.remove('dragging'); tabs.style.scrollBehavior = '';
+      if (!d.moved) return;
+      suppressClick = true; setTimeout(() => suppressClick = false, 60);
+      if (d.mode === 'ink') { d.hot && d.hot.classList.remove('hot'); const t = d.hot ? d.hot.dataset.tab : curTab; if (t !== curTab) { Sound.play('ui'); showTab(t); } else moveInk(); return; }
+      if (e.pointerType === 'mouse' && Math.abs(d.vx) > .05) {   // momentum
+        let v = -d.vx * 16; const step = () => { tabs.scrollLeft += v; v *= .92; if (Math.abs(v) > .5) requestAnimationFrame(step); }; requestAnimationFrame(step);
+      }
+    };
+    tabs.addEventListener('pointerup', end); tabs.addEventListener('pointercancel', end);
+    tabs.addEventListener('click', e => { if (suppressClick) { e.stopPropagation(); e.preventDefault(); } }, true);
+  }
+  function pages() {
+    const body = $('#menu .menu'); if (!body) return;
+    let g = null;
+    const SKIP = '.tabs,.chars,input,textarea,select,.mypowers,.slider,.ladder,.pw-mine,.hero-strip,.acts-row,[data-noswipe]';
+    body.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1 || e.target.closest(SKIP)) { g = null; return; }
+      const t = e.touches[0]; g = { x: t.clientX, y: t.clientY, t: Date.now(), lock: null, dx: 0, sec: $(`.menu .tab[data-tab="${curTab}"]`) };
+    }, { passive: true });
+    body.addEventListener('touchmove', e => {
+      if (!g || !g.sec) return; const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+      if (!g.lock) { if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; g.lock = Math.abs(dx) > Math.abs(dy) * 1.4 ? 'x' : 'y'; }
+      if (g.lock !== 'x') return;
+      e.preventDefault();
+      const order = vis(), i = order.findIndex(b => b.dataset.tab === curTab), next = order[i + (dx < 0 ? 1 : -1)];
+      const w = body.clientWidth || 360, eff = next ? dx : dx * .3;   // rubber band at the ends
+      g.dx = dx; g.next = next;
+      g.sec.style.transition = 'none'; g.sec.style.transform = `translateX(${eff}px)`; g.sec.style.opacity = String(1 - Math.min(.5, Math.abs(eff) / w));
+      const cur = order[i]; if (cur && next) {   // the highlight leans towards the next tab
+        const p = Math.min(1, Math.abs(dx) / (w * .6)), x = cur.offsetLeft + (next.offsetLeft - cur.offsetLeft) * p, ww = cur.offsetWidth + (next.offsetWidth - cur.offsetWidth) * p;
+        placeInk(x, ww, false);
+      }
+    }, { passive: false });
+    body.addEventListener('touchend', () => {
+      if (!g || !g.sec || g.lock !== 'x') { g = null; return; }
+      const { sec, dx, next } = g, v = Math.abs(dx) / Math.max(1, Date.now() - g.t); g = null;
+      const w = body.clientWidth || 360;
+      if (next && (Math.abs(dx) > w * .22 || (v > .5 && Math.abs(dx) > 40))) {
+        sec.style.transition = 'transform .16s ease-in, opacity .16s'; sec.style.transform = `translateX(${dx < 0 ? -w * .6 : w * .6}px)`; sec.style.opacity = '0';
+        Sound.init(); Sound.play('ui');
+        setTimeout(() => { sec.style.transition = ''; sec.style.transform = ''; sec.style.opacity = ''; showTab(next.dataset.tab); }, 150);
+      } else {
+        sec.style.transition = 'transform .38s cubic-bezier(.3,1.5,.5,1), opacity .25s'; sec.style.transform = ''; sec.style.opacity = '';
+        setTimeout(() => { sec.style.transition = ''; }, 400); moveInk();
+      }
+    });
+  }
+  return { init() { bar(); pages(); }, get suppress() { return suppressClick; } };
+})();
 document.addEventListener('scroll', e => { const t = e.target; if (t && t.id === 'tabs') t.classList.toggle('more', t.scrollLeft + t.clientWidth < t.scrollWidth - 4); }, true);
 function moveInk() { const tabs = $('#tabs'), on = $('#tabs button.on'); if (!tabs || !on) return;
   tabs.classList.toggle('more', tabs.scrollWidth > tabs.clientWidth + 4 && tabs.scrollLeft + tabs.clientWidth < tabs.scrollWidth - 4);
@@ -7029,12 +7261,7 @@ function buildMenu() {
   $$('#menu img[data-pc]').forEach(img => img.src = `pieces/cburnett/${img.dataset.pc}.svg`);
   $$('#tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
   window.addEventListener('resize', () => moveInk());
-  { let sx = 0, sy = 0, st = 0, ok = false; const body = $('#menu .menu');   // swipe left/right on the menu to change tab
-    body.addEventListener('touchstart', e => { const t0 = e.touches[0]; ok = !e.target.closest('.tabs,.chars,input,textarea,.mypowers,.slider,.ladder,.pw-mine'); sx = t0.clientX; sy = t0.clientY; st = Date.now(); }, { passive: true });
-    body.addEventListener('touchend', e => { if (!ok) return; const t1 = e.changedTouches[0], dx = t1.clientX - sx, dy = t1.clientY - sy;
-      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - st < 600) {
-        const order = [...$$('#tabs button')].filter(b => b.offsetParent !== null).map(b => b.dataset.tab), i = order.indexOf(curTab) + (dx < 0 ? 1 : -1);
-        if (i >= 0 && i < order.length) { Sound.init(); Sound.play('ui'); showTab(order[i]); } } }, { passive: true }); }
+  TabSlider.init();
   $$('#menu [data-key]').forEach(seg => seg.addEventListener('click', e => {
     const b = e.target.closest('.opt'); if (!b || b.disabled) return;
     const key = seg.dataset.key; let v = b.dataset.v;
@@ -7249,7 +7476,7 @@ const NODE = { fight: { ic: '⚔', name: 'Fight', tip: 'A challenger from this p
   boss: { ic: '♛', name: 'Boss', tip: 'The boss of this act' } };
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick1 = a => a[Math.floor(Math.random() * a.length)];
-// ---- v5.1: a Slay the Spire style map. 7 rows of stops, then the boss. Paths only go up, one column left, straight or right,
+// ---- v5.1: a branching map. 7 rows of stops, then the boss. Paths only go up, one column left, straight or right,
 // and never cross; you can only follow the lines. Row 0 is always a fight, row 3 a treasure, row 6 a campfire.
 const MAP_ROWS = 7, MAP_COLS = 4, BOSS_ROW = MAP_ROWS;
 function advMakeMap(act) {
@@ -7837,7 +8064,7 @@ function advResult(outcome) {
 function renderAdvPanel() {
   const n = advNode(), act = ACTS[ADV.act];
   $('#advPanel').innerHTML = `<div class="camp-head"><h4>Adventure</h4><div class="lives"><span class="permadeath">☠ one life</span></div></div>
-    <p class="camp-note">Start with a king, two pawns and a recruit. Go <b>3 acts</b> deep into the park on a <b>branching map</b> like Slay the Spire: every win adds a piece to your army, gold is spent only at the rare <b>merchants</b>, and each act ends with a <b>boss</b>. <b>Lose one battle and the run is over</b>, unless a relic or charm saves you.</p>
+    <p class="camp-note">Start with a king, two pawns and a recruit. Go <b>3 acts</b> deep into the park on a <b>branching map</b>: every win adds a piece to your army, gold is spent only at the rare <b>merchants</b>, and each act ends with a <b>boss</b>. <b>Lose one battle and the run is over</b>, unless a relic or charm saves you.</p>
     <div class="acts-row">${ACTS.map((a, i) => `<div class="act-card${i === ADV.act && !ADV.over ? ' now' : i < ADV.act || ADV.champion ? ' done' : ''}"><span>${a.icon}</span><b>Act ${i + 1}</b><small>${a.name}</small><img src="${portraitUrl(CHARS[a.boss])}" alt="" title="Boss: ${CHARS[a.boss].name}" style="--cbg:${CHARS[a.boss].colors.bg}"></div>`).join('')}</div>
     <div class="adv-sum"${ADV.over ? ' hidden' : ''}><span class="goldtag"><svg><use href="#i-coin"/></svg>${ADV.gold}</span><span>Act <b>${ADV.act + 1}</b>/3</span><span>Army <b>${ADV.roster.length}</b></span><span>Gear <b>${ADV.powers.length + ADV.econ.length + ADV.items.length}</b></span></div>
     <div class="foe small"><div class="mystery">${ADV.over ? (ADV.champion ? '🏆' : '✖') : act.icon}</div><div>${ADV.over ? (ADV.champion ? '<b>Run complete!</b>' : '<b>Run over</b>') : `<b>${act.name}</b>, stop ${ADV.layer + 1} of ${BOSS_ROW + 1}${n ? ` · next: ${NODE[n.t].name}` : ''}`}<small>${ADV.over ? 'Start a new run' : `You may field ${advDeployMax()} pieces`}</small></div></div>
@@ -8033,8 +8260,38 @@ function shareText() {
     return `Chess II Daily #${G.daily.n}: I beat ${foe}${how}${G.hist.length > 1 ? ` in ${Math.ceil(G.hist.filter(h => h.uci !== 'pass').length / 2)} moves` : ''}${st > 1 ? `, streak ${st}🔥` : ''}. Same challenge for everyone today: ${SITE_URL}play/?daily`; }
   return `I beat ${foe}${where} in Chess II${how}${G.hist.length > 1 ? ` in ${Math.ceil(G.hist.filter(h => h.uci !== 'pass').length / 2)} moves` : ''}. Chess with superpowers, free in the browser: ${SITE_URL}`;
 }
+// v5.3: a picture to share after a win (opponent, result, powers, the link)
+async function shareCard() {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+  const g = x.createRadialGradient(W / 2, 420, 60, W / 2, 520, 900); g.addColorStop(0, '#2c5a43'); g.addColorStop(.55, '#132219'); g.addColorStop(1, '#050806');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W / 2, 470); x.fillStyle = 'rgba(255,220,120,.07)'; for (let i = 0; i < 18; i++) { x.rotate(Math.PI / 9); x.beginPath(); x.moveTo(0, 0); x.lineTo(900, -80); x.lineTo(900, 80); x.fill(); } x.restore();
+  const ch = botChar(), foe = await img(portraitUrl(ch)), icon = await img('../icon-192.png');
+  x.font = '900 120px system-ui, sans-serif'; x.textAlign = 'center'; x.lineJoin = 'round';
+  x.lineWidth = 16; x.strokeStyle = '#2a1a05'; x.strokeText('VICTORY!', W / 2, 200); x.fillStyle = '#ffd76a'; x.fillText('VICTORY!', W / 2, 200);
+  if (foe) { x.save(); x.beginPath(); x.roundRect(W / 2 - 200, 260, 400, 400, 60); x.clip(); x.drawImage(foe, W / 2 - 200, 260, 400, 400); x.restore();
+    x.lineWidth = 10; x.strokeStyle = '#f2c14e'; x.beginPath(); x.roundRect(W / 2 - 200, 260, 400, 400, 60); x.stroke(); }
+  x.fillStyle = '#fff'; x.font = '800 64px system-ui, sans-serif'; x.fillText(`I beat ${isGod() ? 'the Machine God' : ch.name}`, W / 2, 780);
+  const where = G.daily ? `Daily Challenge #${G.daily.n}` : G.campaign ? `Campaign · stage ${CAMP.stage} of ${CAMPAIGN.length}` : G.adventure ? 'Adventure mode' : isPowers() ? 'Powers mode' : 'Classic chess';
+  x.fillStyle = '#cfe3d5'; x.font = '600 40px system-ui, sans-serif'; x.fillText(where + (G.hist.length > 1 ? ` · ${Math.ceil(G.hist.filter(h => h.uci !== 'pass').length / 2)} moves` : ''), W / 2, 845);
+  const mine = (G.myPowers || []).filter(k => POWERS[k]).slice(0, 4);
+  if (isPowers() && mine.length) { x.font = '700 36px system-ui, sans-serif'; const tw = mine.map(k => x.measureText(POWERS[k].name).width + 60); let px = W / 2 - (tw.reduce((a, b) => a + b, 0) + 16 * (mine.length - 1)) / 2;
+    mine.forEach((k, i) => { x.fillStyle = POWERS[k].color; x.beginPath(); x.roundRect(px, 900, tw[i], 64, 32); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText(POWERS[k].name, px + 30, 945); px += tw[i] + 16; }); x.textAlign = 'center'; }
+  x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, H - 270, W, 270);
+  if (icon) { x.save(); x.beginPath(); x.roundRect(80, H - 220, 150, 150, 34); x.clip(); x.drawImage(icon, 80, H - 220, 150, 150); x.restore(); }
+  x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '900 64px system-ui, sans-serif'; x.fillText('Chess II', 260, H - 150);
+  x.fillStyle = '#f2c14e'; x.font = '700 38px system-ui, sans-serif'; x.fillText('Chess with superpowers · free', 260, H - 98);
+  x.fillStyle = '#cfe3d5'; x.font = '600 30px system-ui, sans-serif'; x.fillText('lazycodey314.github.io/chess-ii', 260, H - 56);
+  return await new Promise(r => { try { c.toBlob(b => r(b), 'image/png'); } catch (e) { r(null); } });
+}
 $('#eShare').onclick = async () => {
-  const text = shareText();
+  const text = shareText(); Stats.hit('shares');
+  try {
+    const blob = await shareCard();
+    if (blob && navigator.canShare) { const file = new File([blob], 'chess-ii-win.png', { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) { await navigator.share({ title: 'Chess II', text, files: [file] }); return; } }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
   try { if (navigator.share) { await navigator.share({ title: 'Chess II', text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text); toast('Copied! Paste it anywhere to challenge your friends', 2200); }
   catch (e) { window.prompt('Copy this and share it:', text); }
@@ -8055,6 +8312,7 @@ $('#fbForm').onsubmit = async e => {
   try {
     // Google Forms sends no CORS headers, so the reply is opaque: a resolved fetch means it was delivered.
     await fetch(FEEDBACK.action, { method: 'POST', mode: 'no-cors', body: data });
+    Stats.hit('fb-sent');
     fb.type = ''; fb.rating = 0; $('#fbText').value = ''; fbSync();
     Sound.play('promote'); fbMsg('Thanks! Your feedback was sent.'); $('#fbSend').textContent = 'Sent';
     setTimeout(() => { if ($('#fbSend').textContent === 'Sent') closeFeedback(); }, 1800);
@@ -8639,13 +8897,142 @@ const LiveUpdate = (() => {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(false); });
   return { check };
 })();
-if (window.__chess) window.__chess.LiveUpdate = LiveUpdate;
+if (window.__chess) { window.__chess.LiveUpdate = LiveUpdate; window.__chess.shareCard = (...a) => shareCard(...a); }
 // Inside the Android app: a link to check for an app update (the app shell itself, not the game)
 if (window.Chess2App && $('#creditsFb')) {
   const a = document.createElement('a'); a.href = '#'; a.id = 'creditsApp'; a.textContent = 'Check for app update';
   a.onclick = e => { e.preventDefault(); try { window.Chess2App.checkForUpdate(); } catch (x) {} LiveUpdate.check(true); };
   $('#creditsFb').after(document.createTextNode(' · '), a);
 }
+
+// v5.3: phone game layout (portrait): a fixed bottom bar of big buttons, everything else in a "More" sheet.
+// Every button proxies an existing control, so all the game logic and disabled states stay in one place.
+const MobileBar = (() => {
+  const ic = id => `<svg><use href="#${id}"/></svg>`;
+  const MAIN = [['menu', 'Menu', '#bNew', '<svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>'],
+                ['hint', 'Hint', '#bHint', ic('i-bulb')], ['undo', 'Takeback', '#bUndo', ic('i-undo')],
+                ['prev', 'Back', '#nPrev', ic('i-prev')], ['next', 'Forward', '#nNext', ic('i-next')],
+                ['more', 'More', null, '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>']];
+  const MORE = [['#bResign', 'Resign', 'i-flag'], ['#bDraw', 'Offer draw', 'i-half'], ['#bFlip', 'Flip board', 'i-flip'], ['#bSettings', 'Settings', 'i-gear'],
+                ['#bMusic', 'Music', 'i-music'], ['#bChat', 'Chat', 'i-chat'], ['#bEval', 'Evaluation bar', 'i-eval'], ['#bPgn', 'Copy game', 'i-copy'],
+                ['#bHelp', 'How to play', 'i-help'], ['#bFeedback', 'Send feedback', 'i-feedback'], ['#nStart', 'First move', 'i-first'], ['#nEnd', 'Latest move', 'i-last']];
+  let bar, sheet;
+  function sync() {
+    if (!bar) return;
+    for (const b of bar.querySelectorAll('[data-src]')) { const src = $(b.dataset.src); b.disabled = !src || src.disabled; }
+  }
+  function openSheet() {
+    for (const b of sheet.querySelectorAll('[data-src]')) { const src = $(b.dataset.src); b.disabled = !src || src.disabled; }
+    sheet.classList.add('on'); Sound.play('ui');
+  }
+  const closeSheet = () => sheet.classList.remove('on');
+  function init() {
+    bar = document.createElement('nav'); bar.id = 'mbar'; bar.setAttribute('aria-label', 'Game controls');
+    bar.innerHTML = MAIN.map(([k, label, src, svg]) => `<button data-k="${k}"${src ? ` data-src="${src}"` : ''}>${svg}<span>${label}</span></button>`).join('');
+    sheet = document.createElement('div'); sheet.id = 'msheet';
+    sheet.innerHTML = `<div class="ms-back"></div><div class="ms-card"><div class="ms-grab"></div><div class="ms-grid">${MORE.map(([src, label, i]) =>
+      `<button data-src="${src}">${ic(i)}<span>${label}</span></button>`).join('')}</div>
+      <button class="ms-share" type="button">📣 Share Chess II with a friend</button><div class="ms-links"><a href="https://www.youtube.com/shorts/kC_AJ8lZkZI" target="_blank" rel="noopener">▶ YouTube</a><a href="https://www.tiktok.com/@kalj77" target="_blank" rel="noopener">♪ TikTok</a></div></div>`;
+    document.body.append(bar, sheet);
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return;
+      if (b.dataset.k === 'more') return openSheet();
+      const src = $(b.dataset.src); if (src && !src.disabled) src.click(); setTimeout(sync, 50); });
+    sheet.addEventListener('click', e => { if (e.target.closest('.ms-back')) return closeSheet();
+      if (e.target.closest('.ms-share')) { closeSheet(); return shareGame(); }
+      const b = e.target.closest('button[data-src]'); if (!b || b.disabled) return; closeSheet(); const src = $(b.dataset.src); setTimeout(() => src && src.click(), 120); });
+    // drag the sheet down to close it
+    let y0 = null; const card = sheet.querySelector('.ms-card');
+    card.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; card.style.transition = 'none'; }, { passive: true });
+    card.addEventListener('touchmove', e => { if (y0 === null) return; const dy = Math.max(0, e.touches[0].clientY - y0); card.style.transform = `translateY(${dy}px)`; }, { passive: true });
+    card.addEventListener('touchend', e => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; card.style.transition = ''; card.style.transform = ''; if (dy > 70) closeSheet(); });
+    setInterval(sync, 400);
+  }
+  return { init, sync };
+})();
+MobileBar.init();
+
+// v5.3: game feel
+const Juice = (() => {
+  function slam(outcome) {
+    if ((S.anim === 'off')) return;
+    const wrap = $('.board-wrap'); if (!wrap) return;
+    const t = { win: ['VICTORY!', 'win'], loss: ['DEFEAT', 'loss'], draw: ['DRAW', 'draw'] }[outcome]; if (!t) return;
+    const el = document.createElement('div'); el.className = 'slam ' + t[1];
+    el.innerHTML = `<div class="slam-rays"></div><b>${t[0]}</b>`;
+    wrap.appendChild(el); setTimeout(() => el.remove(), 1500);
+    if (outcome === 'loss') { wrap.classList.remove('quake2'); void wrap.offsetWidth; wrap.classList.add('quake2'); setTimeout(() => wrap.classList.remove('quake2'), 600); }
+  }
+  // coins fly into the purse whenever Adventure gold goes up
+  let lastGold = null;
+  function coins(n) {
+    if ((S.anim === 'off')) return;
+    const dest = [...$$('.goldtag')].find(e => e.getClientRects().length && e.getBoundingClientRect().top > -10); if (!dest) return;
+    const r = dest.getBoundingClientRect(), tx = r.left + 12, ty = r.top + r.height / 2;
+    const cx = innerWidth / 2, cy = innerHeight * .55, count = Math.max(4, Math.min(14, Math.round(n / 4)));
+    for (let i = 0; i < count; i++) {
+      const c = document.createElement('i'); c.className = 'flycoin';
+      const sx = cx + (Math.random() - .5) * 160, sy = cy + (Math.random() - .5) * 90;
+      c.style.left = sx + 'px'; c.style.top = sy + 'px'; document.body.appendChild(c);
+      const d = 420 + i * 45 + Math.random() * 80;
+      c.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 }, { transform: `translate(-50%,-50%) translate(${(Math.random() - .5) * 60}px, -40px) scale(1.15)`, opacity: 1, offset: .3 },
+        { transform: `translate(-50%,-50%) translate(${tx - sx}px, ${ty - sy}px) scale(.7)`, opacity: 1 }], { duration: d, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' });
+      setTimeout(() => { c.remove(); try { Sound.play('tick'); } catch (e) {} }, d);
+    }
+    setTimeout(() => { dest.classList.remove('bump'); void dest.offsetWidth; dest.classList.add('bump'); }, 520);
+  }
+  setInterval(() => { try { const g = ADV && ADV.gold; if (typeof g !== 'number') return; if (lastGold !== null && g > lastGold) coins(g - lastGold); lastGold = g; } catch (e) {} }, 250);
+  return { slam, coins };
+})();
+
+// v5.3: one-tap "how fun was that?" on the end screen. Goes to the same Google Form, plus a live counter for the Stats panel.
+const QuickRate = (() => {
+  const FACES = [['😴', 'Boring'], ['😐', 'Meh'], ['🙂', 'Fun'], ['😀', 'Really fun'], ['🤩', 'Amazing']];
+  const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  let sent = false;
+  async function post(rating, text, type) {
+    const data = new URLSearchParams();
+    if (type) data.append(FEEDBACK.type, type);
+    if (rating) data.append(FEEDBACK.rating, String(rating));
+    data.append(FEEDBACK.text, text); data.append(FEEDBACK.info, feedbackInfo());
+    const n = ls('chess2.fbName'); if (n) data.append(FEEDBACK.name, n);
+    try { await fetch(FEEDBACK.action, { method: 'POST', mode: 'no-cors', body: data }); return true; } catch (e) { return false; }
+  }
+  function show(outcome) {
+    const box = $('#endRate'); if (!box) return;
+    const games = +(ls('chess2.gamesEnded') || 0) + 1; ls('chess2.gamesEnded', String(games));
+    const runOver = G.adventure && typeof ADV === 'object' && ADV.over;
+    const want = !G.net && (games === 1 || games % 3 === 0 || runOver);
+    box.hidden = !want; sent = false; if (!want) return;
+    box.innerHTML = `<div class="qr-q">How fun was that?</div><div class="qr-faces">${FACES.map(([f, l], i) => `<button data-r="${i + 1}" title="${l}"><span>${f}</span><small>${l}</small></button>`).join('')}</div>`;
+    box.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => {
+      if (sent) return; sent = true; const r = +b.dataset.r;
+      b.classList.add('picked'); box.querySelectorAll('[data-r]').forEach(x => x !== b && x.classList.add('dim'));
+      Sound.play(r >= 4 ? 'ready' : 'premove'); Stats.hit('rate-' + r);
+      post(r, `Quick rating after a game: ${r}/5 (${FACES[r - 1][1]}, ${outcome})`, r >= 4 ? 'Praise' : '');
+      setTimeout(() => {
+        box.innerHTML = `<div class="qr-q">${r >= 4 ? 'Thanks! 🙌' : 'Thanks for being honest.'} What should I add or fix next?</div>
+          <form class="qr-more"><input maxlength="400" placeholder="${r >= 4 ? 'More powers? New bosses? Tell me…' : 'What felt bad? Anything helps…'}"><button>Send</button></form>
+          <div class="qr-chips">${['More powers', 'Harder bots', 'More bosses', 'Online play', 'Better on phone'].map(c => `<button type="button">${c}</button>`).join('')}</div>`;
+        const form = box.querySelector('form'), inp = form.querySelector('input');
+        box.querySelectorAll('.qr-chips button').forEach(c => c.onclick = () => { inp.value = inp.value ? inp.value + ', ' + c.textContent : c.textContent; inp.focus(); });
+        form.onsubmit = async e => { e.preventDefault(); const t = inp.value.trim(); if (t.length < 2) { inp.focus(); return; }
+          form.querySelector('button').disabled = true; const ok = await post(r, t, 'Idea'); Stats.hit('fb-sent');
+          box.innerHTML = `<div class="qr-q done">${ok ? '✓ Sent. I read every message!' : 'Could not send right now. Try the feedback button later.'}</div>`; };
+      }, 450);
+    });
+  }
+  return { show };
+})();
+
+// v5.3: "Share the game" from the menu and the phone More sheet
+async function shareGame() {
+  Stats.hit('shares');
+  const text = 'Chess with superpowers: freeze, detonate and teleport your pieces, climb 20 park rivals or survive a 3-act roguelike. Free in the browser:';
+  try { if (navigator.share) { await navigator.share({ title: 'Chess II', text, url: SITE_URL }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + SITE_URL); toast('Link copied! Send it to a friend 🙌', 2200); } catch (e) { window.prompt('Copy this link:', SITE_URL); }
+}
+if ($('#creditsFb')) { const a = document.createElement('a'); a.href = '#'; a.id = 'creditsShare'; a.textContent = 'Share the game';
+  a.onclick = e => { e.preventDefault(); shareGame(); }; $('#creditsFb').before(a, document.createTextNode(' · ')); }
 })();
 
 </script>

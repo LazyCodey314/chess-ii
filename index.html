@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chess II">
 <meta property="og:title" content="Chess II: a chess roguelike with superpowers">
-<meta property="og:description" content="New: Adventure, a Slay the Spire style chess roguelike. Pick a path up a parchment map, recruit a piece after every win, beat three park bosses on one life. Plus 30 powers, 5 relics, a 20-rival campaign and online PvP. Free in your browser.">
+<meta property="og:description" content="New: Adventure, a chess roguelike. Pick a path up a parchment map, recruit a piece after every win, beat three park bosses on one life. Plus 30 powers, 5 relics, a 20-rival campaign and online PvP. Free in your browser.">
 <meta property="og:url" content="https://lazycodey314.github.io/chess-ii/">
 <meta property="og:image" content="https://lazycodey314.github.io/chess-ii/media/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -295,6 +295,8 @@
   .sc-board, .sc-bar { transition: opacity .45s; }
   @media (max-width: 860px) { .sc { transform: none; } .sc-bar button { font-size: 11px; } }
   @media (max-width: 420px) { .sc-frame { padding: 10px; } .sc-banner small { display: none; } .sc-bar { gap: 6px; } }
+
+  button.btn { font: inherit; cursor: pointer; border: 0; }
 </style>
 </head>
 <body>
@@ -319,6 +321,7 @@
       <div class="ctas2">
         <a class="btn ghost" href="play/?daily">📅 Daily Challenge</a>
         <a class="btn ghost" href="play/?pvp">⚔ <span>Play a friend<span class="lg"> online</span></span></a>
+        <button class="btn ghost" type="button" data-share>📣 Share</button>
       </div>
     </div>
     <ul class="meta"><li>No account</li><li>PC, Android &amp; iPhone</li><li>Works offline once installed</li></ul>
@@ -360,7 +363,7 @@
     <div class="parch rv">
       <span class="eyebrow">New in v5.1 · Adventure</span>
       <h2 id="advH">A chess roguelike on a parchment map</h2>
-      <p class="sub">You start with <b>a king and two pawns</b>. Pick your route up a branching map, Slay the Spire and Inscryption style, and build an army one win at a time. You can only follow the paths, so plan ahead.</p>
+      <p class="sub">You start with <b>a king and two pawns</b>. Pick your route up a branching map and build an army one win at a time. You can only follow the paths, so plan ahead.</p>
       <ul class="legend">
         <li><span class="node go" aria-hidden="true">⚔</span><span><b>Fights</b>Win and pick 1 of 3 pieces to recruit, free.</span></li>
         <li><span class="node el" aria-hidden="true">☠</span><span><b>Elites</b>Tougher rivals that drop a piece and a power.</span></li>
@@ -618,6 +621,14 @@
     }
   })();
 })();
+</script>
+<script>
+document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
+  const url = 'https://lazycodey314.github.io/chess-ii/', text = 'Chess with superpowers: freeze, detonate and teleport your pieces. Free in the browser:';
+  try { fetch('https://abacus.jasoncameron.dev/hit/chess-ii-lazycodey314/shares', { mode: 'cors', keepalive: true }).catch(() => {}); } catch (e) {}
+  try { if (navigator.share) { await navigator.share({ title: 'Chess II', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); b.textContent = '✓ Link copied'; setTimeout(() => b.textContent = '📣 Share', 2000); } catch (e) { prompt('Copy this link:', url); }
+}));
 </script>
 </body>
 </html>
