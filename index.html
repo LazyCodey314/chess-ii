@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chess II: a chess roguelike with superpowers, free in your browser</title>
-<meta name="description" content="Chess II is a free chess roguelike in your browser: 30 powers and 5 relics, a three-act Adventure on a branching parchment map, a 20-rival campaign with a secret final boss, a Daily Challenge and online PvP. PC, Android and iPhone, no download.">
+<title>Chess II: chess with superpowers. Free roguelike and online multiplayer</title>
+<meta name="description" content="Chess II is free chess with superpowers: 30 powers, a roguelike Adventure, a 20-rival campaign and multiplayer. Quick Match a random opponent online, invite a friend with a code, or play Pass &amp; Play on one phone. Browser, Android and iPhone.">
 <link rel="canonical" href="https://lazycodey314.github.io/chess-ii/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chess II">
-<meta property="og:title" content="Chess II: a chess roguelike with superpowers">
-<meta property="og:description" content="New: Adventure, a chess roguelike. Pick a path up a parchment map, recruit a piece after every win, beat three park bosses on one life. Plus 30 powers, 5 relics, a 20-rival campaign and online PvP. Free in your browser.">
+<meta property="og:title" content="Chess II: chess with superpowers">
+<meta property="og:description" content="New in 5.4: Quick Match a random opponent in one tap, or play Pass &amp; Play with powers on one phone. 30 powers, a roguelike Adventure and a 20-rival campaign. Free in your browser and on Android.">
 <meta property="og:url" content="https://lazycodey314.github.io/chess-ii/">
 <meta property="og:image" content="https://lazycodey314.github.io/chess-ii/media/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Chess II: a parchment Adventure map next to a chess board with powers">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chess II: a chess roguelike with superpowers">
-<meta name="twitter:description" content="30 powers, 5 relics, a three-act roguelike Adventure, a 20-rival campaign and online PvP. Free in your browser and on Android.">
+<meta name="twitter:title" content="Chess II: chess with superpowers">
+<meta name="twitter:description" content="30 powers, a roguelike Adventure, a 20-rival campaign, Quick Match and Pass &amp; Play. Free in your browser and on Android.">
 <meta name="twitter:image" content="https://lazycodey314.github.io/chess-ii/media/og.jpg">
 <meta name="theme-color" content="#141a16">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Chess II","url":"https://lazycodey314.github.io/chess-ii/","description":"A free browser chess roguelike with 30 powers and 5 relics, a three-act Adventure on a branching map, a 20-rival campaign with a secret final boss, a Daily Challenge and online PvP.","genre":["Strategy","Board game","Roguelike"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","image":"https://lazycodey314.github.io/chess-ii/media/og.jpg","author":{"@type":"Person","name":"LazyCodey314"},"sameAs":["https://www.youtube.com/shorts/kC_AJ8lZkZI","https://www.tiktok.com/@kalj77"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"VideoGame","name":"Chess II","url":"https://lazycodey314.github.io/chess-ii/","description":"Free chess with superpowers: 30 powers and 5 relics, a three-act roguelike Adventure, a 20-rival campaign with a secret final boss, a Daily Challenge, online Quick Match, private rooms and Pass & Play.","softwareVersion":"5.4","genre":["Strategy","Board game","Roguelike"],"playMode":["SinglePlayer","MultiPlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":2},"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","image":"https://lazycodey314.github.io/chess-ii/media/og.jpg","author":{"@type":"Person","name":"LazyCodey314"},"sameAs":["https://www.youtube.com/shorts/kC_AJ8lZkZI","https://www.tiktok.com/@kalj77"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
   :root { --bg: #121a15; --bg2: #17211b; --card: #1c2820; --card2: #213028; --line: #2d3b32; --text: #f3eee2; --muted: #bdb8aa; --faint: #8f978c; --accent: #e0ab47; --accent2: #f2c86b; --red: #e34b3a;
@@ -231,8 +231,8 @@
     .ctas1 { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .ctas .btn.big { width: 100%; padding: 16px 18px; font-size: 18px; }
     .ctas1 .btn.android { padding: 12px 16px; font-size: 15.5px; }
-    .ctas2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .ctas2 .btn { padding: 11px 6px; font-size: 14px; }
+    .ctas2 { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; }
+    .ctas2 .btn { padding: 11px 4px; font-size: 14px; gap: 6px; }
     .ctas2 .lg { display: none; }
     .kicker { font-size: 12px; letter-spacing: 2px; }
     .meta { font-size: 13px; gap: 4px 14px; margin-top: 16px; }
@@ -296,6 +296,92 @@
   @media (max-width: 860px) { .sc { transform: none; } .sc-bar button { font-size: 11px; } }
   @media (max-width: 420px) { .sc-frame { padding: 10px; } .sc-banner small { display: none; } .sc-bar { gap: 6px; } }
 
+
+  /* ---------- what's new (5.4) ---------- */
+  .whatsnew { padding: 76px 0 64px; }
+  .wn-head { display: flex; flex-direction: column; margin-bottom: 26px; }
+  .wn-head h2 { margin: 0; }
+  .wn { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .wn li { position: relative; display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: center; padding: 16px 18px; border-radius: 14px;
+           background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); border: 1px solid var(--line); }
+  .wn li:first-child { border-color: rgba(224,171,71,.55); background: linear-gradient(135deg, rgba(224,171,71,.16), rgba(224,171,71,.03)); }
+  .wn .wi { grid-row: 1 / span 2; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 23px; background: #1f2b23; border: 1px solid #33443a; }
+  .wn b { font-size: 16.5px; line-height: 1.25; }
+  .wn li > span:last-child { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+
+  /* ---------- play with friends ---------- */
+  .mp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .mpc { position: relative; display: flex; flex-direction: column; padding: 24px 22px 20px; border-radius: 18px; text-decoration: none; color: var(--text);
+         background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); transition: transform .18s, border-color .18s, box-shadow .18s; }
+  .mpc:hover { transform: translateY(-3px); border-color: #4c6152; box-shadow: 0 18px 38px rgba(0,0,0,.35); }
+  .mpc.hot { border-color: rgba(224,171,71,.6); background: radial-gradient(120% 80% at 0% 0%, rgba(224,171,71,.2), transparent 60%), linear-gradient(180deg, var(--card2), var(--card)); box-shadow: 0 0 0 1px rgba(224,171,71,.15), 0 20px 44px rgba(0,0,0,.3); }
+  .mpt { position: absolute; top: 16px; right: 16px; font-size: 11px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: #1b1406; background: var(--accent); padding: 3px 9px; border-radius: 20px; }
+  .mpi { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; color: var(--accent2); background: rgba(224,171,71,.1); border: 1px solid rgba(224,171,71,.3); }
+  .mpi svg { width: 28px; height: 28px; }
+  .mpc h3 { margin: 16px 0 6px; font-size: 21px; }
+  .mpc p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+  .mpc p b { color: var(--text); }
+  .mpgo { margin-top: auto; font-weight: 800; color: var(--accent2); font-size: 15px; }
+  .mpc:hover .mpgo span { display: inline-block; transform: translateX(3px); transition: transform .15s; }
+  .mpc.hot .mpgo { display: inline-flex; gap: 6px; align-self: flex-start; padding: 10px 16px; border-radius: 11px; color: #1b1406; background: linear-gradient(180deg, var(--accent2), var(--accent)); box-shadow: 0 4px 0 #9a6f22; }
+
+  /* ---------- watch ---------- */
+  .watch { padding: 56px 0; background: radial-gradient(700px 300px at 15% 50%, rgba(227,75,58,.13), transparent 70%), radial-gradient(600px 300px at 90% 50%, rgba(37,244,238,.07), transparent 70%), var(--bg); }
+  .watch-in { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+  .watch h2 { margin-bottom: 6px; }
+  .watch p { margin: 0; color: var(--muted); max-width: 460px; }
+  .watch-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .wbtn { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 14px; border-radius: 14px; text-decoration: none; color: #fff; min-width: 210px; transition: transform .14s, filter .14s; }
+  .wbtn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .wbtn svg { width: 30px; height: 30px; flex: none; }
+  .wbtn b { display: block; font-size: 16px; line-height: 1.2; } .wbtn small { display: block; font-size: 13px; opacity: .8; }
+  .wbtn.yt { background: #d8261c; box-shadow: 0 4px 0 #8e170f; }
+  .wbtn.tt { background: #101010; border: 1.5px solid #333; box-shadow: 0 4px 0 #000, -2px 0 0 rgba(37,244,238,.6), 2px 0 0 rgba(254,44,85,.6); }
+
+  /* ---------- android ---------- */
+  .apk { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; border-radius: 22px; overflow: hidden; border: 1px solid #2f5a3b; box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+  .apk-main { padding: 36px 36px 30px; background: radial-gradient(110% 120% at 0% 0%, rgba(61,190,98,.22), transparent 60%), linear-gradient(160deg, #19301f, #13211a); }
+  .apk-main .eyebrow { color: #8fe0a3; }
+  .apk-lead { color: #cfd8cc; font-size: 17px; margin: 0 0 24px; max-width: 520px; }
+  .apk-lead b { color: #fff; }
+  .apk-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; }
+  .btn.android.big { padding: 17px 26px; font-size: 18.5px; border-radius: 14px; box-shadow: 0 5px 0 #1d6b32, 0 16px 34px rgba(47,154,76,.35); }
+  .btn.android svg { width: 24px; height: 24px; }
+  .apk-facts { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 14px; color: #b9cdb9; }
+  .apk-facts li::before { content: '✓'; color: #6fcf86; font-weight: 900; margin-right: 5px; }
+  .apk-note { margin: 18px 0 0; font-size: 14px; color: #93a893; }
+  .apk-side { padding: 32px 30px; background: var(--card); border-left: 1px solid var(--line); }
+  .apk-side h3 { margin: 0 0 6px; font-size: 18px; }
+  .apk-side ol.steps li { font-size: 15px; }
+  .fbrow { display: flex; align-items: center; gap: 14px 24px; margin-top: 22px; padding: 16px 20px; border-radius: 14px; border: 1px dashed #3a4a40; }
+  .fbrow p { margin: 0; color: var(--muted); font-size: 15px; } .fbrow p b { color: var(--text); }
+  .fbrow .btn { flex: none; margin-left: auto; }
+
+  @media (max-width: 960px) {
+    .wn { grid-template-columns: 1fr 1fr; }
+    .mp { grid-template-columns: 1fr; gap: 14px; }
+    .mpc { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; padding: 20px 18px; }
+    .mpc .mpi { grid-row: 1 / span 3; }
+    .mpc h3 { margin: 2px 0 4px; } .mpc p { margin-bottom: 12px; }
+    .mpc .mpgo { grid-column: 2; }
+    .apk { grid-template-columns: 1fr; }
+    .apk-side { border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .whatsnew { padding: 56px 0 44px; }
+    .wn { grid-template-columns: 1fr; gap: 10px; }
+    .wn li { padding: 13px 14px; grid-template-columns: 42px 1fr; }
+    .wn .wi { width: 42px; height: 42px; font-size: 21px; }
+    .mpt { top: 12px; right: 12px; }
+    .mpc { padding-right: 16px; }
+    .mpc.hot h3 { padding-right: 70px; }
+    .watch { padding: 46px 0; }
+    .watch-btns { display: grid; grid-template-columns: 1fr; width: 100%; }
+    .wbtn { min-width: 0; }
+    .apk-main { padding: 26px 20px 24px; } .apk-side { padding: 24px 20px; }
+    .apk-row .btn { width: 100%; }
+    .fbrow { flex-direction: column; align-items: flex-start; } .fbrow .btn { margin-left: 0; }
+  }
   button.btn { font: inherit; cursor: pointer; border: 0; }
 </style>
 </head>
@@ -303,28 +389,28 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="./"><img src="icon-192.png" alt="" width="34" height="34">Chess II</a>
-  <nav class="links" aria-label="Main"><a class="new" href="#adventure">Adventure</a><a href="#modes">Modes</a><a href="#powers">Powers</a><a href="#install">Android &amp; iPhone</a><a href="#feedback">Feedback</a><a class="btn primary small" href="play/">▶ Play</a></nav>
+  <nav class="links" aria-label="Main"><a class="new" href="#new">What's new</a><a href="#friends">Multiplayer</a><a href="#adventure">Adventure</a><a href="#powers">Powers</a><a href="#install">Android</a><a class="btn primary small" href="play/">▶ Play</a></nav>
 </div></header>
 
 <main id="main">
 <div class="hero"><div class="wrap">
   <div>
-    <a class="newchip" href="#adventure"><b>NEW</b> Adventure: the chess roguelike <span class="arr" aria-hidden="true">→</span></a>
-    <div class="kicker">Free chess roguelike · no download</div>
+    <a class="newchip" href="#new"><b>NEW 5.4</b> Quick Match &amp; Pass &amp; Play <span class="arr" aria-hidden="true">→</span></a>
+    <div class="kicker">Free · no account · no download</div>
     <h1>Chess with <span>superpowers</span>.</h1>
-    <p class="lead">Freeze an enemy piece. Blow up your own and take its neighbours with it. Move twice. Then carve a path through a <b>three-act roguelike</b>, or climb a ladder of <b>20 park rivals</b> to a secret final boss.</p>
+    <p class="lead">Freeze their queen. Blow up your knight and take its neighbours with it. Move twice. Fight <b>a random opponent online</b>, a friend on <b>one phone</b>, or carve a path through a <b>three-act roguelike</b>.</p>
     <div class="ctas">
       <div class="ctas1">
         <a class="btn primary big" href="play/">▶ Play free in your browser</a>
         <a class="btn android" href="https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk">📱 Download for Android</a>
       </div>
       <div class="ctas2">
-        <a class="btn ghost" href="play/?daily">📅 Daily Challenge</a>
-        <a class="btn ghost" href="play/?pvp">⚔ <span>Play a friend<span class="lg"> online</span></span></a>
+        <a class="btn ghost" href="play/?daily">📅 <span>Daily<span class="lg"> Challenge</span></span></a>
+        <a class="btn ghost" href="play/?quick">⚡ Quick Match</a>
         <button class="btn ghost" type="button" data-share>📣 Share</button>
       </div>
     </div>
-    <ul class="meta"><li>No account</li><li>PC, Android &amp; iPhone</li><li>Works offline once installed</li></ul>
+    <ul class="meta"><li>PC, Android &amp; iPhone</li><li>Online &amp; same-device multiplayer</li><li>Works offline once installed</li></ul>
   </div>
   <figure class="sc" id="showcase" aria-label="Animated preview: powers being used on a Chess II board">
     <div class="sc-frame">
@@ -358,10 +444,53 @@
   <div role="listitem"><b>Free</b><span>in your browser</span></div>
 </div>
 
+
+<section class="whatsnew" id="new" aria-labelledby="newH"><div class="wrap">
+  <div class="wn-head">
+    <span class="eyebrow">Update 5.4</span>
+    <h2 id="newH">What's new in 5.4</h2>
+  </div>
+  <ul class="wn">
+    <li class="rv"><span class="wi" aria-hidden="true">⚡</span><b>Quick Match</b><span>Play a random online opponent in one tap.</span></li>
+    <li class="rv"><span class="wi" aria-hidden="true">👥</span><b>Pass &amp; Play with powers</b><span>Two friends, one phone, every power on.</span></li>
+    <li class="rv"><span class="wi" aria-hidden="true">🔊</span><b>Louder, punchier sound</b><span>Captures, blasts and freezes hit harder.</span></li>
+    <li class="rv"><span class="wi" aria-hidden="true">📱</span><b>New phone layout</b><span>A bigger board and a bottom bar under your thumb.</span></li>
+    <li class="rv"><span class="wi" aria-hidden="true">💥</span><b>Victory slams</b><span>Every win lands with a bang.</span></li>
+    <li class="rv"><span class="wi" aria-hidden="true">🃏</span><b>Shareable win cards</b><span>Turn a win into a card and send it anywhere.</span></li>
+  </ul>
+</div></section>
+
+<section class="alt friends" id="friends" aria-labelledby="friendsH"><div class="wrap">
+  <span class="eyebrow">Multiplayer</span>
+  <h2 id="friendsH">Play with friends</h2>
+  <p class="sub">Three ways to play a real person. No account, nothing to install.</p>
+  <div class="mp">
+    <a class="mpc hot rv" href="play/?quick">
+      <span class="mpt">Fastest</span>
+      <span class="mpi" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 1 4 14h6l-3 9 13-14h-7z"/></svg></span>
+      <h3>Quick Match</h3>
+      <p>One tap and you're paired with a random opponent online. Live clock, chat and powers.</p>
+      <span class="mpgo">Find a match <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="mpc rv" href="play/?pvp">
+      <span class="mpi" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM7.8 19.8a3.9 3.9 0 0 1-2.8-6.7l2.8-2.8 1.4 1.4-2.8 2.8a2 2 0 1 0 2.8 2.8l2.8-2.8 1.4 1.4-2.8 2.8a3.9 3.9 0 0 1-2.8 1.1zm8.4-6.1-1.4-1.4 2.8-2.8a2 2 0 1 0-2.8-2.8L12 9.5l-1.4-1.4 2.8-2.8a3.9 3.9 0 1 1 5.6 5.6z"/></svg></span>
+      <h3>Private room</h3>
+      <p>Make a room and send the code or link. Your friend joins from any phone or PC. Draft, random or mirrored powers.</p>
+      <span class="mpgo">Make a room <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="mpc rv" href="play/">
+      <span class="mpi" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-7 2-7 5v3h14v-3c0-3-3-5-7-5zm8-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm1 2h-1.3A6.6 6.6 0 0 1 19 18v3h4v-3c0-2.8-2.2-4.6-5-5z"/></svg></span>
+      <h3>Pass &amp; Play</h3>
+      <p>Two players, one device, powers on. The board turns for each player. Open the game and pick <b>Pass &amp; Play</b>.</p>
+      <span class="mpgo">Play on this device <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</div></section>
+
 <section class="adv" id="adventure" aria-labelledby="advH"><div class="wrap">
   <div class="adv-grid">
     <div class="parch rv">
-      <span class="eyebrow">New in v5.1 · Adventure</span>
+      <span class="eyebrow">Roguelike mode · Adventure</span>
       <h2 id="advH">A chess roguelike on a parchment map</h2>
       <p class="sub">You start with <b>a king and two pawns</b>. Pick your route up a branching map and build an army one win at a time. You can only follow the paths, so plan ahead.</p>
       <ul class="legend">
@@ -396,7 +525,7 @@
   <div class="grid">
     <div class="card rv"><div class="ic" aria-hidden="true">🏆</div><h3>Campaign</h3><p>Beat 20 park rivals, from a 300-rated kid to a 2000-rated boss, then a secret final boss, with 2 lives. Start with a power of your choice and earn another every third win.</p></div>
     <div class="card rv"><div class="ic" aria-hidden="true">📅</div><h3>Daily Challenge</h3><p>One seeded match a day, the same for every player. Only your first try counts. Build a streak and share your result.</p><a class="go" href="play/?daily">Play today's →</a></div>
-    <div class="card rv"><div class="ic" aria-hidden="true">⚔</div><h3>Online PvP</h3><p>Fight a friend on another device. Draft your powers, take random ones, or mirror the same set, then play live with a clock and chat. Share a room code or link.</p><a class="go" href="play/?pvp">Make a room →</a></div>
+    <div class="card rv"><div class="ic" aria-hidden="true">🗺</div><h3>Adventure</h3><p>A three-act roguelike. Start with a king and two pawns, recruit after every win, and beat three bosses on one life.</p><a class="go" href="#adventure">See how it works →</a></div>
     <div class="card rv"><div class="ic" aria-hidden="true">⚡</div><h3>Powers</h3><p>Pick any mix of the 30 powers and 5 relics and play any of the 21 characters. With powers on, you win by capturing the king.</p></div>
     <div class="card rv"><div class="ic" aria-hidden="true">♟</div><h3>Classic</h3><p>Standard FIDE chess against 21 characters with their own styles and openings, or a friend on the same screen.</p></div>
     <div class="card rv"><div class="ic" aria-hidden="true">💬</div><h3>Rivals who talk back</h3><p>Every opponent has a voice, music and trash talk. Add a free Google Gemini key and they answer you in character.</p></div>
@@ -428,22 +557,42 @@
   </div>
 </div></section>
 
-<section class="alt" id="install"><div class="wrap two">
-  <div>
-    <span class="eyebrow">Install it like an app</span>
-    <h2>📱 On Android and iPhone</h2>
-    <p class="sub">Chess II installs like an app: its own icon, full screen, no browser bar, and it opens offline.</p>
-    <ol class="steps">
-      <li><b>Android app:</b> <a href="https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk">download Chess-II-Android.apk</a> on your phone and open it (allow installs from your browser if Android asks).</li>
-      <li><b>Android, no download:</b> open <a href="play/">the game</a> in <b>Chrome</b>, tap <b>📱 Install on Android</b> at the bottom of the menu (or ⋮ → <b>Install app</b>).</li>
-      <li><b>iPhone / iPad:</b> open it in <b>Safari</b>, tap <b>Share</b> → <b>Add to Home Screen</b>.</li>
-      <li><b>PC:</b> just play in the browser, or use the install icon in Chrome or Edge's address bar.</li>
-    </ol>
+<section class="watch" id="watch" aria-labelledby="watchH"><div class="wrap watch-in">
+  <div class="watch-txt">
+    <span class="eyebrow">Watch</span>
+    <h2 id="watchH">See it in 30 seconds</h2>
+    <p>Freezes, detonations and last-second king hunts. Short clips, made in the game.</p>
   </div>
-  <div class="card fb" id="feedback">
-    <h3>🗣 This is a playtest</h3>
-    <p>Found a bug? A power that feels broken? An idea for Adventure? Press the <b>feedback</b> button beside the board in the game, it goes straight to the developer. You can also email <a href="mailto:haekal20xx@gmail.com">haekal20xx@gmail.com</a> or open an issue on <a href="https://github.com/LazyCodey314/chess-ii/issues">GitHub</a>.</p>
-    <div class="row"><a class="btn ghost small" href="https://docs.google.com/forms/d/e/1FAIpQLSfdoLmLvTCCsU34RKzRA6i6ZNxAGO5J1aN56y6c5JF2AqlTUw/viewform">✍ Send feedback</a> <a class="btn ghost small" href="https://github.com/LazyCodey314/chess-ii">GitHub</a></div>
+  <div class="watch-btns">
+    <a class="wbtn yt" href="https://www.youtube.com/shorts/kC_AJ8lZkZI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg><span><b>Watch the Short</b><small>YouTube</small></span></a>
+    <a class="wbtn tt" href="https://www.tiktok.com/@kalj77" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg><span><b>Follow on TikTok</b><small>@kalj77</small></span></a>
+  </div>
+</div></section>
+
+<section class="alt" id="install" aria-labelledby="installH"><div class="wrap">
+  <div class="apk rv">
+    <div class="apk-main">
+      <span class="eyebrow">Android app</span>
+      <h2 id="installH">Get Chess II for Android</h2>
+      <p class="apk-lead">Its own icon, full screen, no browser bar. <b>The app updates itself</b>: when a new version is out, it asks once and installs in a tap.</p>
+      <div class="apk-row">
+        <a class="btn android big" href="https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4L16.9 9.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>Download for Android</a>
+        <ul class="apk-facts"><li>Free</li><li>Under 1 MB</li><li>Android 7+</li></ul>
+      </div>
+      <p class="apk-note">Open the file on your phone. If Android asks, allow installs from your browser.</p>
+    </div>
+    <div class="apk-side">
+      <h3>iPhone, iPad or PC?</h3>
+      <ol class="steps">
+        <li><b>iPhone / iPad:</b> open <a href="play/">the game</a> in <b>Safari</b>, tap <b>Share</b> → <b>Add to Home Screen</b>.</li>
+        <li><b>PC:</b> just play in the browser, or click the install icon in Chrome or Edge's address bar.</li>
+        <li><b>Android, no download:</b> in <b>Chrome</b>, tap ⋮ → <b>Install app</b>.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="fbrow rv" id="feedback">
+    <p><b>🗣 This is a playtest.</b> Found a bug, a broken power or an idea? Tap <b>Feedback</b> in the game, email <a href="mailto:haekal20xx@gmail.com">haekal20xx@gmail.com</a> or open an issue on <a href="https://github.com/LazyCodey314/chess-ii/issues">GitHub</a>.</p>
+    <a class="btn ghost small" href="https://docs.google.com/forms/d/e/1FAIpQLSfdoLmLvTCCsU34RKzRA6i6ZNxAGO5J1aN56y6c5JF2AqlTUw/viewform">✍ Send feedback</a>
   </div>
 </div></section>
 </main>
@@ -456,7 +605,7 @@
   </div>
   <div>
     <h4>Game</h4>
-    <ul><li><a href="play/">Play in your browser</a></li><li><a href="https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk">Android app (APK)</a></li><li><a href="play/?daily">Daily Challenge</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfdoLmLvTCCsU34RKzRA6i6ZNxAGO5J1aN56y6c5JF2AqlTUw/viewform">Feedback form</a></li></ul>
+    <ul><li><a href="play/">Play in your browser</a></li><li><a href="https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk">Android app (APK)</a></li><li><a href="play/?quick">Quick Match</a></li><li><a href="play/?daily">Daily Challenge</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfdoLmLvTCCsU34RKzRA6i6ZNxAGO5J1aN56y6c5JF2AqlTUw/viewform">Feedback form</a></li></ul>
   </div>
   <div>
     <h4>Follow</h4>

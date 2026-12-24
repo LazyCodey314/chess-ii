@@ -1,8 +1,9 @@
 <p align="center"><img src="icon-192.png" width="96" alt="Chess II icon"></p>
 <h1 align="center">Chess II</h1>
-<p align="center"><b>Chess with superpowers.</b> Freeze, Detonate, Double Move. A 20-opponent campaign, a final boss, a Daily Challenge and a roguelike mode.</p>
+<p align="center"><b>Chess with superpowers.</b> Freeze, Detonate, Double Move. Quick Match a random opponent online, play Pass &amp; Play on one phone, climb a 20-rival campaign or survive a three-act roguelike.</p>
 <p align="center">
   <a href="https://lazycodey314.github.io/chess-ii/play/"><b>▶ Play free in your browser</b></a> ·
+  <a href="https://lazycodey314.github.io/chess-ii/play/?pvp">⚡ Quick Match</a> ·
   <a href="https://lazycodey314.github.io/chess-ii/play/?daily">📅 Today's Daily Challenge</a> ·
   <a href="#-android-and-iphone">📱 Android &amp; iPhone</a> ·
   <a href="https://lazycodey314.github.io/chess-ii/">Website</a>
@@ -24,13 +25,20 @@
 ## Why Chess II?
 Regular chess, but you bring **powers** into the match. Freeze an attacker, shield your queen, blink your king out of a mating net, detonate a crowded square. With powers on, **you win by capturing the king**, so every trick is visible on the board. Each power has a cooldown, and every one was balanced with simulated bot-versus-bot games.
 
+## Play with friends
+| | |
+|---|---|
+| ⚡ **[Quick Match](https://lazycodey314.github.io/chess-ii/play/?pvp)** | One tap and you're paired with a random opponent online. Live clock, chat and powers. |
+| 🔗 **[Private room](https://lazycodey314.github.io/chess-ii/play/?pvp)** | Make a room and send the code or link. Draft, random or mirrored powers. |
+| 👥 **[Pass & Play](https://lazycodey314.github.io/chess-ii/play/)** | Two players, one device, powers on. The board turns for each player. |
+
 ## Modes
 | Mode | What it is |
 |---|---|
 | 🏆 **Campaign** | Beat 20 park regulars, from Little Bao (300) to the Groundskeeper (2000), then a secret final boss, with 2 lives. Start with a power of your choice and earn another every third win. From stage 2 the bots use their own powers. |
 | 📅 **Daily Challenge** | One seeded match a day, the same for every player: same opponent, same side, same powers. Only the first try counts. Keep a streak and share your result. |
-| 🪙 **Adventure** | A roguelike. Both sides start with only a king. Buy pieces, powers and relics, place your army and survive 10 battles against a hidden challenger. |
-| ⚡ **Powers** | Any mix of 25 powers and relics, from Common to gold Legendary against any of 21 characters. |
+| 🗺 **Adventure** | A three-act roguelike on a branching parchment map. Start with a king and two pawns, recruit a piece after every win, find relics and gold, and beat three park bosses on one life. |
+| ⚡ **Powers** | Any mix of the 30 powers and 5 relics, from Common to gold Legendary, against any of 21 characters. |
 | ♟ **Classic** | Standard FIDE chess against 21 characters, or a friend on the same screen. |
 
 ## The powers
@@ -44,7 +52,7 @@ In the game, press **?** (or **H**) to see exactly what each power in your match
 
 ## 📱 Android and iPhone
 Chess II installs like an app: its own icon, full screen, no browser bar, and it works offline.
-- **Android app (APK):** [download Chess-II-Android.apk](https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk) on your phone and open it. If Android asks, allow installs from your browser. The app always runs the latest version of the game.
+- **Android app (APK, under 1 MB, Android 7+):** [download Chess-II-Android.apk](https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk) on your phone and open it. If Android asks, allow installs from your browser. The app always runs the latest version of the game, and **updates itself**: when a new app version is out it asks once and installs in a tap.
 - **Android, no download:** open the [game](https://lazycodey314.github.io/chess-ii/play/) in **Chrome**, tap **📱 Install on Android** at the bottom of the menu (or ⋮ → **Install app**).
 - **iPhone / iPad:** open it in **Safari** → Share → **Add to Home Screen**.
 
@@ -52,6 +60,7 @@ Chess II installs like an app: its own icon, full screen, no browser bar, and it
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **5.4**: Play with friends: Quick Match a random online opponent in one tap, Pass &amp; Play with powers on one phone, louder and punchier sound, a new phone layout with a bottom bar, victory slams and shareable win cards. The Android app gets a proper "No connection" screen with a Retry button.
 - **5.1**: Into the park: Adventure becomes a full roguelike (parchment map, branching paths, three park acts, one life, free piece rewards, rare merchants), stronger money-makers, Transform made Epic.
 - **5.1.1 – 5.1.3**: New game goes to the main menu, Back to camp, Stats button, merchant training, cancellable double moves, map sounds, phone layout fixes, a redesigned landing page.
 - **5.2**: A fresh coat of paint: all 22 characters redrawn, a player portrait, glossy gem power icons, a new app icon.

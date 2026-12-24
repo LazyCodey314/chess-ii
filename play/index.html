@@ -1804,6 +1804,47 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
   background: linear-gradient(180deg, #f6d06a, #d99c2c); box-shadow: 0 4px 0 #8a5c12; text-decoration: none !important; }
 #eShare:not([hidden])::before { content: '📣 '; }
 .end-links { display: flex; flex-wrap: wrap; justify-content: space-around; }
+
+/* v5.4 Pass & Play */
+.hot-turn{position:absolute;left:50%;top:50%;z-index:60;display:flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;
+  transform:translate(-50%,-50%);pointer-events:none;font-weight:900;font-size:clamp(18px,4.6vw,28px);letter-spacing:.02em;
+  background:rgba(20,22,28,.86);color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.14);animation:hotTurn 1.2s cubic-bezier(.2,.9,.3,1.3) forwards}
+.hot-turn.w{background:rgba(250,246,236,.94);color:#2a2116}
+.hot-turn img{width:38px;height:38px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+@keyframes hotTurn{0%{opacity:0;scale:.4}18%{opacity:1;scale:1.08}30%{scale:1}78%{opacity:1}100%{opacity:0;scale:.96}}
+.hot-draft{display:flex;align-items:center;justify-content:center;z-index:200;background:rgba(8,10,14,.82);backdrop-filter:blur(6px);padding:14px}
+.hot-draft .hd-box{background:var(--panel,#1c1f26);color:var(--text,#eee);border-radius:18px;max-width:760px;width:100%;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 70px rgba(0,0,0,.6);overflow:hidden}
+.hot-draft h3{margin:0;padding:16px 18px 2px;display:flex;align-items:center;gap:10px;font-size:20px}
+.hot-draft h3 img{width:30px;height:30px}
+.hot-draft .hd-sub{margin:0;padding:0 18px 10px;opacity:.7;font-size:13px}
+.hot-draft .hd-grid{overflow:auto;padding:4px 14px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.hot-draft .pk{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;gap:0 8px;text-align:left;padding:8px;border-radius:12px;border:2px solid transparent;background:rgba(255,255,255,.05);color:inherit;cursor:pointer;font:inherit}
+.hot-draft .pk .ic{grid-row:span 2;width:34px;height:34px;border-radius:10px;background:var(--pc);display:grid;place-items:center}
+.hot-draft .pk .ic svg{width:20px;height:20px;fill:#fff;color:#fff}
+.hot-draft .pk b{font-size:13.5px}.hot-draft .pk small{font-size:11px;opacity:.65}
+.hot-draft .pk em{display:none}
+.hot-draft .pk.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 22%,transparent);scale:1.02}
+.hot-draft .hd-foot{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px 14px;border-top:1px solid rgba(255,255,255,.08)}
+@media (prefers-reduced-motion:reduce){.hot-turn{animation:none;opacity:0}}
+.hot-draft .hd-btn{height:46px;padding:0 20px;border:0;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;background:rgba(255,255,255,.08);color:inherit}
+.hot-draft .hd-btn.go{background:linear-gradient(#7fd14d,#4f9f2c);color:#10200a;min-width:140px}
+.hot-draft .hd-btn:disabled{opacity:.35;cursor:default}
+/* v5.4 Quick Match */
+.pvp-qm{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 4px;padding:14px 16px;border:0;border-radius:16px;cursor:pointer;font:inherit;text-align:left;color:#1d1405;
+  background:linear-gradient(135deg,#ffe082,#ffb300 55%,#ff8f00);box-shadow:0 5px 0 #b86a00,0 10px 30px rgba(255,170,0,.25);transition:transform .12s}
+.pvp-qm:active{transform:translateY(3px);box-shadow:0 2px 0 #b86a00}
+.pvp-qm .qm-bolt{font-size:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));animation:qmPulse 1.6s ease-in-out infinite}
+.pvp-qm .qm-t{flex:1;display:flex;flex-direction:column}.pvp-qm b{font-size:19px;font-weight:900}.pvp-qm small{font-size:12.5px;opacity:.75}
+.pvp-qm .qm-go{background:#1d1405;color:#ffd54f;font-weight:900;padding:8px 16px;border-radius:999px}
+@keyframes qmPulse{50%{transform:scale(1.18) rotate(-8deg)}}
+.pvp-or{display:flex;align-items:center;gap:10px;margin:12px 0 2px;font-size:12px;opacity:.6;text-transform:uppercase;letter-spacing:.08em}
+.pvp-or::before,.pvp-or::after{content:'';flex:1;height:1px;background:currentColor;opacity:.35}
+.qm-search{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0}
+.qm-radar{width:92px;height:92px;border-radius:50%;position:relative;background:radial-gradient(circle,rgba(255,193,7,.25),transparent 70%)}
+.qm-radar::before,.qm-radar::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #ffc107;animation:qmRing 1.8s ease-out infinite}
+.qm-radar::after{animation-delay:.9s}.qm-radar i{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;font-style:normal}
+@keyframes qmRing{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.qm-time{font-variant-numeric:tabular-nums;opacity:.7;font-size:13px}
 </style>
 </head>
 <body>
@@ -1984,10 +2025,16 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
         <div class="col">
           <div class="row"><label>Opponent</label><div class="seg" data-key="mode">
             <button class="opt" data-v="bot"><svg><use href="#i-bot"/></svg>Computer</button>
-            <button class="opt" data-v="2p"><svg><use href="#i-user"/></svg>Friend (same screen)</button></div></div>
-          <button class="pvp-cta" id="bPvp" type="button"><svg><use href="#i-swords"/></svg><span><b>Online PvP <em class="beta">NEW</em></b><small>Fight a friend on another device: draft, random or mirror powers</small></span><i>›</i></button>
+            <button class="opt" data-v="2p"><svg><use href="#i-user"/></svg>Pass &amp; Play</button></div></div>
+          <button class="pvp-cta" id="bPvp" type="button"><svg><use href="#i-swords"/></svg><span><b>Online PvP <em class="beta">QUICK MATCH</em></b><small>Find a random opponent in one tap, or invite a friend with a code</small></span><i>›</i></button>
 
-          <div class="row" data-show="bot" data-hide-camp><label>Play as</label><div class="seg" data-key="side">
+          <div class="row" data-show="2p"><label>Powers</label><div class="seg" data-key="hotFmt">
+              <button class="opt" data-v="random">Random</button><button class="opt" data-v="mirror">Mirror</button><button class="opt" data-v="draft">Pick</button><button class="opt" data-v="none">Off</button></div></div>
+           <div class="row" data-show="2p" id="hotNRow"><label>Powers each</label><div class="seg" data-key="hotN">
+              <button class="opt" data-v="1">1</button><button class="opt" data-v="2">2</button><button class="opt" data-v="3">3</button></div></div>
+           <div class="row" data-show="2p" id="hotFlipRow"><label>Turn the board</label><div class="seg" data-key="hotFlip">
+              <button class="opt" data-v="on">Each turn</button><button class="opt" data-v="off">Never</button></div></div>
+           <div class="row" data-show="bot" data-hide-camp><label>Play as</label><div class="seg" data-key="side">
             <button class="opt" data-v="w"><img data-pc="wK" alt="">White</button>
             <button class="opt" data-v="random"><span class="rnd"><img data-pc="wK" alt=""><img data-pc="bK" alt=""></span>Random</button>
             <button class="opt" data-v="b"><img data-pc="bK" alt="">Black</button></div></div>
@@ -2055,6 +2102,7 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
             <div class="sound-row"><button class="icon-btn" id="musToggle" title="Music on/off (M)"><svg><use href="#i-music"/></svg></button>
               <input type="range" class="slider" id="musVol" min="0" max="100"><span class="val" id="musVal"></span></div></div>
           <div class="tg"><span>Café music in the menu<small>A calm jazz loop while the menu is open</small></span><div class="seg pills" data-key="menuMusic"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
+          <div class="tg"><span>Vibration<small>Little buzzes on captures, powers and wins (phones and the Android app)</small></span><div class="seg pills" data-key="haptics"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="row"><label>Sound effects</label>
             <div class="sound-row"><button class="icon-btn" id="sndToggle" title="Sound on/off"><svg><use href="#i-vol"/></svg></button>
               <input type="range" class="slider" id="vol" min="0" max="100"><span class="val" id="volVal"></span></div></div>
@@ -2138,9 +2186,11 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
     <div class="news-badge"><svg><use href="#i-swords"/></svg>Online PvP</div>
     <div class="pvp-s" data-s="home">
       <h3>Fight for your life</h3>
-      <p class="news-date">Two players, two devices, a direct connection. Make a room and send the code, or join one.</p>
+      <p class="news-date">Two players, two devices, a direct connection. Jump into Quick Match, or make a room for a friend.</p>
       <label class="fb-label" for="pvpName">Your name</label>
       <input id="pvpName" class="pvp-in" maxlength="20" placeholder="Player" autocomplete="off">
+      <button class="pvp-qm" id="pvpQuick" type="button"><span class="qm-bolt">⚡</span><span class="qm-t"><b>Quick Match</b><small>Random opponent · 2 random powers each · 5+3</small></span><span class="qm-go">Find</span></button>
+      <div class="pvp-or"><span>or play a friend</span></div>
       <div class="pvp-cols">
         <div class="pvp-box">
           <h4>Create a room</h4>
@@ -4297,7 +4347,7 @@ const Coach = (() => {
     smite: '<b>Zap!</b> That pawn is gone, and you did not have to move anything.',
   };
   function game() {
-    if (done('power') || run || G.over || G.mode !== 'bot' || G.net || !isPowers()) return true;
+    if (done('power') || run || G.over || G.mode !== 'bot' || G.net || G.hot || !isPowers()) return true;
     const NOTARGET = ['double', 'haste', 'rally', 'quake'];
     // only teach a power that can be used right now (Reinforce needs an empty square on your 2nd rank, Lightning an enemy pawn, ...)
     const ready = p => !isRelic(p) && p !== 'rewind' && canUsePower(p) && (p === 'double' || p === 'haste' || powerTargetsFor(p).length > 0);
@@ -4363,8 +4413,17 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.3.1';
+const VERSION = '5.4';
 const CHANGELOG = [
+  { v: '5.4', date: '25 Dec 2026', title: 'Play with people', items: [
+    'Quick Match: tap once and get paired with a random online opponent. Random powers, 5+3 clock, no code needed',
+    'Pass & Play with powers: two friends on one phone. Each side gets its own powers and cooldowns, and the board turns to whoever is to move',
+    'Pick mode for Pass & Play: each player drafts their own powers in turn (no peeking!)',
+    'Players without a name get a fun one, like Swift Knight or Lucky Duck',
+    'Phones buzz gently on captures, powers and wins (turn it off in Sound)',
+    'The Android app gets a native share sheet, vibration and a proper "No connection" screen with Retry',
+    'New website sections: what is new, ways to play with friends, and the Android download',
+  ] },
   { v: '5.3.1', date: '25 Dec 2026', title: 'Turn it up', items: [
     'Louder, fuller sound: music and effects now play at a proper game volume out of the box',
     'Every music track is balanced to the same loudness, so no track is suddenly quiet',
@@ -4605,7 +4664,7 @@ const CHANGELOG = [
 ];
 
 // ---------- settings ----------
-const DEFAULTS = { mode: 'bot', side: 'random', rating: 1000, char: 'mo', variant: 'campaign', base: '5', inc: '0', cMin: 10,
+const DEFAULTS = { haptics: 'on', hotFmt: 'random', hotN: '2', hotFlip: 'on', mode: 'bot', side: 'random', rating: 1000, char: 'mo', variant: 'campaign', base: '5', inc: '0', cMin: 10,
   pieces: 'cburnett', theme: 'parkstone', sound: 'on', volume: 85, anim: 'normal', input: 'both', boardSize: 0,
   evalBar: 'off', music: 'on', musicVol: 65, showDests: 'on', showLast: 'on', coords: 'rim', premove: 'on', autoQueen: 'off',
   confirmResign: 'on', notation: 'figurine', voice: 'on', intro: 'on', chatBox: 'on', aiModel: 'gemini-3.1-flash-lite', aiTalk: 'normal', myPower: 'double', botPowers: 'on', devMode: 'off', rarity: 'on', scene: 'dusk', ambience: 'on', menuMusic: 'on', seen: '' };
@@ -5931,6 +5990,7 @@ const botLabel = () => { const c = botChar(); if (G.net) return [c.name, Net.con
   return [isGod() ? 'The Machine God' : c.name, c.rating === 'max' ? (isPowers() ? 'every power · max' : 'Stockfish') : '~' + c.rating]; };
 function sideName(c) {
   if (G.mode === '2p') return [c === WHITE ? 'White' : 'Black', ''];
+  if (G.hot) return [c === WHITE ? 'White' : 'Black', !G.over && G.pos && G.pos.turn === c ? '⚡ to move' : '⚡ Pass & Play'];
   if (c === G.player) return ['You', G.campaign ? `Campaign · stage ${CAMP.stage + 1}` : G.adventure ? `Adventure · Act ${ADV.act + 1}` : isPowers() ? '⚡ Powers' : ''];
   return botLabel();
 }
@@ -6045,7 +6105,7 @@ function gameInfoText() {
 }
 function renderControls() {
   const live = G.view === null;
-  $('#bUndo').disabled = !!G.net || G.campaign || G.adventure || G.over || !G.hist.length || (G.mode === 'bot' && G.hist.length < 2 && G.pos.turn === G.player);
+  $('#bUndo').disabled = !!G.net || !!G.hot || G.campaign || G.adventure || G.over || !G.hist.length || (G.mode === 'bot' && G.hist.length < 2 && G.pos.turn === G.player);
   $('#bHint').disabled = !!G.net || G.campaign || G.adventure || G.over || !live || !isPlayersTurn();
   $('#bResign').disabled = G.over || !G.hist.length;
   const d = $('#bDraw');
@@ -6286,7 +6346,7 @@ function renderPowerBar() {
   }).join('');
   const theirs = (G.botPowers || []).map(k => {
     const pw = POWERS[k], cd = G.botCd[k] || 0;
-    return `<span class="bp${cd ? ' cool' : ''}" style="--pc:${pw.color}" title="${botChar().name}: ${pw.name}. ${pw.desc}${cd ? ` Ready in ${cd}.` : ' Ready!'}"><svg><use href="#${pw.icon}"/></svg>${cd ? `<b>${cd}</b>` : ''}</span>`;
+    return `<span class="bp${cd ? ' cool' : ''}" style="--pc:${pw.color}" title="${G.hot ? (G.player ? 'White' : 'Black') : botChar().name}: ${pw.name}. ${pw.desc}${cd ? ` Ready in ${cd}.` : ' Ready!'}"><svg><use href="#${pw.icon}"/></svg>${cd ? `<b>${cd}</b>` : ''}</span>`;
   }).join('');
   if (Object.keys(G.cd).some(k => prevCd[k] > 0 && !G.cd[k])) Sound.play('ready');
   prevCd = { ...G.cd };
@@ -6296,7 +6356,7 @@ function renderPowerBar() {
   bar.classList.toggle('many', nAct > 6); bar.classList.toggle('lots', nAct > 12);
   bar.innerHTML = `<div class="pw-head"><svg><use href="#i-double"/></svg>Your powers${nAct > 6 ? `<span class="pw-count">${nAct}</span>` : ''}</div><div class="pw-mine">${mine || (relics ? '' : '<span class="none">No powers this game</span>')}</div>` +
     (relics ? `<div class="pw-relics"><span class="lab">Relics</span>${relics}</div>` : '') +
-    (theirs ? `<div class="pw-theirs"><span class="lab">${botChar().name}</span>${theirs}</div>` : '');
+    (theirs ? `<div class="pw-theirs"><span class="lab">${G.hot ? (G.player ? 'White' : 'Black') : botChar().name}</span>${theirs}</div>` : '');
 }
 // Powers tab: tap a card to open its details (phones show slim rows)
 { const pcs = $('#powerCards'), tog = c => { const o = !c.classList.contains('open'); pcs.querySelectorAll('.pcard.open').forEach(x => { x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); });
@@ -6349,6 +6409,7 @@ function commit(m, dropSq = -1, o = {}) {
   clearSelection(); hideToast();
   if (passed && !G.haste) selectSq(G.dblSq);   // Double Move: the same piece is picked up for its second step
   const snd = moveSound(m, G.pos); if (snd) Sound.play(snd);
+  try { if (m.power && m.power !== 'pass') window.__chessApp.buzz(28); else if (before) window.__chessApp.buzz((before & 7) >= 4 ? 22 : 12); } catch (e) {}
   renderAll({ dropSq });
   if (m.power === 'leap' || m.power === 'reinf') { const c = pieceEls.find(c => c.s === (m.power === 'leap' ? m.b : m.a)); if (c) { c.el.classList.add(m.power === 'leap' ? 'hop' : 'born'); setTimeout(() => c.el.classList.remove('hop'), 450); } }
   // banter about captures and checks
@@ -6397,6 +6458,7 @@ function botLimits() {
 }
 function botMove() {
   if (G.net) { Net.myTurnDone(); return; }   // online: send my turn, then wait for theirs
+  if (G.hot) { Hot.swap(); return; }          // Pass & Play: the other player takes over
   const id = ++G.searchId; G.thinking = true; renderCards(); renderControls();
   const { limit, minDelay, max } = botLimits();
   const t0 = performance.now();
@@ -6581,11 +6643,11 @@ function chatAdd(who, text) {
 }
 function chatReset() {
   chatLog.length = 0; $('#chatLog').innerHTML = '';
-  if (G.mode === 'bot') chatAdd('sys', `${isGod() ? 'The Machine God' : botChar().name} sits down across the stone table.`);
+  if (G.mode === 'bot' && !G.hot) chatAdd('sys', `${isGod() ? 'The Machine God' : botChar().name} sits down across the stone table.`);
   renderChatHead();
 }
 function renderChatHead() {
-  const show = S.chatBox !== 'off' && G.mode === 'bot';
+  const show = S.chatBox !== 'off' && G.mode === 'bot' && !G.hot;
   document.body.classList.toggle('with-chat', show); $('#chatCol').hidden = !show; $('#bChat').classList.toggle('off', S.chatBox === 'off');
   if (G.mode !== 'bot') return;
   const ch = botChar(); $('#chatAv').src = portraitUrl(ch); $('#chatAv').style.setProperty('--cbg', ch.colors.bg);
@@ -6739,7 +6801,7 @@ function endGame(result, reason) {
   if (result === '1/2-1/2') { title = 'Draw'; icon = '½'; }
   else {
     const winner = result === '1-0' ? WHITE : BLACK;
-    title = G.mode === '2p' ? (winner === WHITE ? 'White wins' : 'Black wins') : (winner === G.player ? 'You won!' : `${botChar().name} wins`);
+    title = G.mode === '2p' || G.hot ? (winner === WHITE ? 'White wins' : 'Black wins') : (winner === G.player ? 'You won!' : `${botChar().name} wins`);
     icon = `<img src="${pieceUrl((winner << 3) + K)}" alt="">`;
   }
   G.endTitle = title;
@@ -6747,20 +6809,21 @@ function endGame(result, reason) {
   SF.stop(); renderAll(); renderEvalBar();
   const pov = povColor(), outcome = result === '1/2-1/2' ? 'draw' : ((result === '1-0') === (pov === WHITE) ? 'win' : 'loss');
   Music.gameOver(outcome);
-  if (G.mode === 'bot') setTimeout(() => Chat.say(outcome === 'win' ? 'botLose' : outcome === 'loss' ? 'botWin' : 'draw'), 350);
-  if (G.mode === 'bot') { const ch = botChar(), ev = outcome === 'win' ? 'botLose' : outcome === 'loss' ? 'botWin' : 'draw', ls = ch.lines[ev] || [''];
+  if (G.mode === 'bot' && !G.hot) setTimeout(() => Chat.say(outcome === 'win' ? 'botLose' : outcome === 'loss' ? 'botWin' : 'draw'), 350);
+  if (G.mode === 'bot' && !G.hot) { const ch = botChar(), ev = outcome === 'win' ? 'botLose' : outcome === 'loss' ? 'botWin' : 'draw', ls = ch.lines[ev] || [''];
     $('#endFoe').innerHTML = `<img src="${portraitUrl(ch)}" style="--cbg:${ch.colors.bg}" alt=""><div><b>${isGod() ? 'The Machine God' : ch.name}</b><q>${ls[Math.floor(Math.random() * ls.length)]}</q></div>`;
     $('#endFoe').hidden = false; } else $('#endFoe').hidden = true;
   $('.end').classList.toggle('won', outcome === 'win'); $('.end').classList.toggle('lost', outcome === 'loss');
-  if (outcome === 'win' && G.mode === 'bot') setTimeout(confetti, 650);
-  setTimeout(() => { try { Juice.slam(outcome); } catch (e) {} }, 120);
+  if ((outcome === 'win' && G.mode === 'bot') || (G.hot && result !== '1/2-1/2')) setTimeout(confetti, 650);
+  try { window.__chessApp.buzz(outcome === 'loss' && !G.hot ? 90 : 45); } catch (e) {}
+  setTimeout(() => { try { Juice.slam(G.hot ? (result === '1/2-1/2' ? 'draw' : 'win') : outcome, G.hot && result !== '1/2-1/2' ? title.toUpperCase() + '!' : null); } catch (e) {} }, 120);
   try { QuickRate.show(outcome); } catch (e) {}
-  $('#eShare').hidden = !(outcome === 'win' && G.mode === 'bot' && !G.net);
+  $('#eShare').hidden = !(outcome === 'win' && G.mode === 'bot' && !G.net && !G.hot);
   if (G.net) { $('#eRematch').textContent = Net.rematchLabel(); }
   if (G.campaign) campaignResult(outcome);
   if (G.daily) dailyResult(outcome);
   if (G.adventure) advResult(outcome);
-  const fresh = evalTrophies(outcome, reason);
+  const fresh = G.hot ? [] : evalTrophies(outcome, reason);
   $('#endTroph').innerHTML = fresh.map(t => `<div class="tro-pop"><i>${t.ic}</i><span><small>Trophy unlocked</small><b>${t.name}</b></span></div>`).join('');
   if (fresh.length) setTimeout(() => Sound.play('ready'), 900);
   $('#endTitle').textContent = title; $('#endReason').textContent = RESULT_TEXT[reason] || reason; $('#endIcon').innerHTML = icon;
@@ -7340,9 +7403,10 @@ function syncMenu() {
   const camp = S.variant === 'campaign' && S.mode === 'bot', powers = S.variant === 'powers' && S.mode === 'bot', adv = S.variant === 'adventure' && S.mode === 'bot';
   $$('#menu [data-show]').forEach(r => r.style.display = S.mode === r.dataset.show ? '' : 'none');
   { let fn = $('#friendNote'); if (!fn) { fn = document.createElement('div'); fn.id = 'friendNote'; fn.className = 'hintline friend-note';
-      fn.innerHTML = '👥 Same-screen games are <b>classic chess</b> for two people on one device. Pick <b>Computer</b> for Campaign, Adventure, Powers and the Daily, or <b>Online PvP</b> to play a friend with powers.';
+      fn.innerHTML = '👥 <b>Pass & Play</b>: two players, one device. With powers on, each side gets its own powers and the board turns to whoever is to move.';
       const row = $('#menu [data-key="mode"]'); row && row.closest('.row').after(fn); }
     fn.hidden = S.mode !== '2p'; }
+  { const on = S.mode === '2p'; const pw = on && S.hotFmt !== 'none'; const nr = $('#hotNRow'), fr = $('#hotFlipRow'); if (nr) nr.style.display = pw ? '' : 'none'; if (fr) fr.style.display = on ? '' : 'none'; }
   $$('#menu [data-hide-camp]').forEach(r => { if (camp || adv) r.style.display = 'none'; });
   $('#advPanel').style.display = adv ? '' : 'none'; if (adv) renderAdvPanel();
   $$('#menu [data-show-powers]').forEach(r => r.style.display = powers ? '' : 'none');
@@ -8305,6 +8369,7 @@ $('#eShare').onclick = async () => {
     if (blob && navigator.canShare) { const file = new File([blob], 'chess-ii-win.png', { type: 'image/png' });
       if (navigator.canShare({ files: [file] })) { await navigator.share({ title: 'Chess II', text, files: [file] }); return; } }
   } catch (e) { if (e && e.name === 'AbortError') return; }
+  if (App.share(text)) return;
   try { if (navigator.share) { await navigator.share({ title: 'Chess II', text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text); toast('Copied! Paste it anywhere to challenge your friends', 2200); }
   catch (e) { window.prompt('Copy this and share it:', text); }
@@ -8370,6 +8435,11 @@ function applyScene() {
 
 function startGame(rematch) {
   const net = netStart; netStart = null;   // an online match: set up by Net.begin()
+  let hot = net ? null : hotStart; hotStart = null;   // v5.4 Pass & Play with powers
+  if (!net && !hot && !dailyRun && S.mode === '2p' && S.hotFmt && S.hotFmt !== 'none') {
+    if (S.hotFmt === 'draft') { $('#menu').classList.remove('on'); Hot.draft(sp => { hotStart = sp; startGame(rematch); }); return; }
+    hot = Hot.spec();
+  }
   if (!net && G.net) Net.leave();
   G.net = net ? { mark: 0, remoteEnd: false, drawSent: -1, cfg: net.cfg } : null;
   if (net) dailyRun = false;
@@ -8377,23 +8447,26 @@ function startGame(rematch) {
   if (!net && !daily && S.mode === 'bot' && S.variant === 'campaign' && !CAMP.over && !CAMP.kit.length) CAMP.rewardDue = true;   // a roguelike run never starts empty-handed
   if (!net && !daily && S.mode === 'bot' && S.variant === 'campaign' && CAMP.rewardDue && !CAMP.over) { offerReward(() => startGame(rematch)); return; }
   G.searchId++; SFBot.stop(); SF.stop(); Chat.hide();
-  G.mode = daily || net ? 'bot' : S.mode;
-  G.campaign = !net && !daily && G.mode === 'bot' && S.variant === 'campaign';
-  G.adventure = !net && !daily && G.mode === 'bot' && S.variant === 'adventure';
+  G.mode = daily || net || hot ? 'bot' : S.mode;
+  G.hot = hot ? { fmt: hot.fmt } : null;
+  G.campaign = !net && !hot && !daily && G.mode === 'bot' && S.variant === 'campaign';
+  G.adventure = !net && !hot && !daily && G.mode === 'bot' && S.variant === 'adventure';
   if (G.campaign && CAMP.over) resetCampaign();
   G.daily = daily ? dailySpec() : null;
-  G.charId = net ? 'net' : G.campaign ? CAMPAIGN[CAMP.stage] : G.adventure ? advStage().id : G.daily ? G.daily.foe : S.char;
+  G.charId = net ? 'net' : hot ? 'hot' : G.campaign ? CAMPAIGN[CAMP.stage] : G.adventure ? advStage().id : G.daily ? G.daily.foe : S.char;
   G.ratingOverride = G.adventure ? advStage().rating : 0;
   if (net) G.player = net.color;
+  else if (hot) G.player = WHITE;
   else if (G.adventure) G.player = WHITE;
   else if (G.daily) G.player = G.daily.side;
   else if (G.mode === 'bot') {
     if (S.side === 'random' || G.campaign) G.player = rematch && !G.campaign ? G.player ^ 1 : (Math.random() < 0.5 ? WHITE : BLACK);
     else G.player = S.side === 'w' ? WHITE : BLACK;
   } else G.player = WHITE;
-  G.variant = net ? (net.powersOn ? 'powers' : 'classic') : G.daily ? 'powers' : G.mode === 'bot' ? S.variant : 'classic';
+  G.variant = hot ? 'powers' : net ? (net.powersOn ? 'powers' : 'classic') : G.daily ? 'powers' : G.mode === 'bot' ? S.variant : 'classic';
   // powers: Powers mode = your chosen power(s) + the opponent's signature; Campaign = your kit (+ theirs from stage 3)
   if (net) { G.myPowers = net.mine.slice(); G.botPowers = net.theirs.slice(); }
+  else if (hot) { G.myPowers = hot.w.slice(); G.botPowers = hot.b.slice(); }
   else if (G.adventure) { G.myPowers = ADV.powers.slice(); G.botPowers = S.botPowers === 'on' ? advBotPowers() : []; }
   else if (G.campaign) { G.myPowers = CAMP.kit.slice(); G.botPowers = S.botPowers === 'on' ? campBotPowers(CAMP.stage) : []; }
   else if (G.daily) { G.myPowers = G.daily.powers.slice(); const ch = CHARS[G.charId]; G.botPowers = ch.power ? [ch.power] : []; }
@@ -8436,7 +8509,7 @@ function startGame(rematch) {
   }
   document.body.classList.toggle('boss-fight', isBoss());
   if (G.adventure) document.body.dataset.act = ADV.act; else delete document.body.dataset.act;
-  Stats.game(G.net ? 'pvp' : G.daily ? 'daily' : G.adventure ? 'adventure' : G.campaign ? 'campaign' : G.mode === '2p' ? 'friend' : isPowers() ? 'powers' : 'classic');
+  Stats.game(G.net ? 'pvp' : G.hot ? 'friend' : G.daily ? 'daily' : G.adventure ? 'adventure' : G.campaign ? 'campaign' : G.mode === '2p' ? 'friend' : isPowers() ? 'powers' : 'classic');
   if (G.mode === 'bot' && !G.net) Coach.game();   // first power game on this device: the guide
   if (G.mode === 'bot' && !(intro && isBoss())) setTimeout(() => { if (sid === G.searchId && !G.hist.length) Chat.say('greet'); }, intro ? intro + 200 : 650);
   if (G.mode === 'bot' && G.pos.turn !== G.player) setTimeout(() => {
@@ -8473,6 +8546,13 @@ function showVs() {
   ov.classList.remove('boss');
   const mine = (G.myPowers || []).map(k => powerChip(k)).join('') || '<span class="pchip none">no powers</span>';
   const theirs = (G.botPowers || []).length ? (god ? '<span class="pchip" style="--pc:#d23cff"><svg><use href="#i-double"/></svg>every power</span>' : G.botPowers.map(k => powerChip(k)).join('')) : '';
+  if (G.hot) {   // Pass & Play: White vs Black on one device
+    const side = (c, pw) => `<div class="vs-side ${c ? 'foe' : 'me'}"><div class="vs-av"><img src="${pieceUrl((c << 3) + K)}" alt="" style="padding:12%;background:${c ? '#2a2620' : '#f3ead7'}"></div><b>${c ? 'Black' : 'White'}</b><small>${c ? 'moves second' : 'moves first'}</small><div class="vs-gear">${pw.map(k => powerChip(k)).join('')}</div></div>`;
+    ov.classList.remove('boss');
+    ov.innerHTML = `<div class="vs" style="--cac:#3a2208;--cbg:#e9a23b"><div class="vs-mode">Pass &amp; Play · ${G.hot.fmt === 'mirror' ? 'mirror powers' : G.hot.fmt === 'draft' ? 'picked powers' : 'random powers'}</div><div class="vs-row">${side(WHITE, G.myPowers)}<div class="vs-mid">VS</div>${side(BLACK, G.botPowers)}</div><div class="vs-tap">White starts: tap to begin</div></div>`;
+    ov.classList.add('on'); Sound.play('vs');
+    const close = () => { ov.classList.remove('on'); clearTimeout(vsTimer); }; ov.onclick = close; clearTimeout(vsTimer); vsTimer = setTimeout(close, 2600); return 2600;
+  }
   const mode = G.daily ? `Daily Challenge #${G.daily.n}` : G.adventure ? `Adventure · Act ${ADV.act + 1}` : G.campaign ? `Campaign · stage ${CAMP.stage + 1} of ${CAMPAIGN.length}` : isPowers() ? 'Powers' : 'Classic';
   ov.innerHTML = `<div class="vs" style="--cac:${ch.colors.accent};--cbg:${ch.colors.bg}">
     <div class="vs-mode">${mode}</div>
@@ -8574,6 +8654,56 @@ function renderTrophies() {
     return `<div class="tro${at ? ' got' : ''}" title="${at ? 'Earned ' + new Date(at).toLocaleDateString() : 'Locked'}"><i>${t.ic}</i><b>${t.name}</b><small>${t.desc}</small></div>`; }).join('');
 }
 
+// ---------- v5.4 Pass & Play: two players, one device, powers on. After every turn the sides swap places,
+// so whoever is to move always gets the player's controls, their own powers and their own cooldowns.
+let hotStart = null;
+CHARS.hot = { id: 'hot', name: 'Black', title: 'Pass & Play', rating: 0, style: 'balanced', power: null, blurb: '', colors: { bg: '#e9a23b', accent: '#3a2208' },
+  portrait: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='#e9a23b'/><circle cx='22' cy='26' r='9' fill='#fff6e3'/><circle cx='42' cy='26' r='9' fill='#3a2208'/><path d='M4 64 Q6 44 22 44 Q32 44 32 54 Q32 44 42 44 Q58 44 60 64 Z' fill='#fff6e3'/></svg>", lines: {} };
+const Hot = (() => {
+  const roll = n => { const pool = BOT_POWERS().sort(() => Math.random() - 0.5).slice(0, n);
+    if (pool.every(isRelic)) { const act = BOT_POWERS().filter(k => !isRelic(k)); pool[0] = act[Math.floor(Math.random() * act.length)]; } return pool; };
+  const n = () => Math.max(1, Math.min(3, +S.hotN || 2));
+  function spec(fmt) { fmt = fmt || S.hotFmt; const w = roll(n()); return { fmt, w, b: fmt === 'mirror' ? w.slice() : roll(n()) }; }
+  // Pick: each player chooses their powers in turn on the same screen
+  function draft(done) {
+    const k = n(), picks = [];
+    const ov = document.createElement('div'); ov.className = 'overlay on hot-draft'; ov.id = 'hotDraft';
+    const step = side => {
+      ov.innerHTML = `<div class="hd-box"><h3><img src="${pieceUrl((side << 3) + K)}" alt=""> ${side ? 'Black' : 'White'}: pick ${k === 1 ? '1 power' : k + ' powers'}</h3>
+        <p class="hd-sub">${side ? 'White has picked. No peeking!' : 'Black, look away while White picks.'}</p>
+        <div class="hd-grid">${BOT_POWERS().map(key => { const pw = POWERS[key];
+          return `<button type="button" class="pk" data-k="${key}" style="--pc:${pw.color}"><span class="ic"><svg><use href="#${pw.icon}"/></svg></span><b>${pw.name}</b><small>${isRelic(key) ? 'relic' : pw.type === 'free' ? 'free · cd ' + pw.cd : 'cd ' + pw.cd}</small><em>${pw.desc}</em></button>`; }).join('')}</div>
+        <div class="hd-foot"><button type="button" class="hd-btn" data-x>Cancel</button><button type="button" class="hd-btn go" data-go disabled>Lock in</button></div></div>`;
+      const go = ov.querySelector('[data-go]');
+      ov.querySelector('.hd-grid').onclick = e => { const b = e.target.closest('.pk'); if (!b) return;
+        const on = [...ov.querySelectorAll('.pk.on')]; if (!b.classList.contains('on') && on.length >= k) on[0].classList.remove('on');
+        b.classList.toggle('on'); Sound.play('ui'); go.disabled = ov.querySelectorAll('.pk.on').length !== k; };
+      ov.querySelector('[data-x]').onclick = () => { ov.remove(); openMenu(false); };
+      go.onclick = () => { picks[side] = [...ov.querySelectorAll('.pk.on')].map(b => b.dataset.k); Sound.play('flick');
+        if (side === WHITE) step(BLACK); else { ov.remove(); done({ fmt: 'draft', w: picks[0], b: picks[1] }); } };
+    };
+    document.body.appendChild(ov); step(WHITE);
+  }
+  // the mover has finished their turn: hand the device to the other player
+  function swap() {
+    G.thinking = false; G.premoves = [];
+    G.player ^= 1;
+    [G.myPowers, G.botPowers] = [G.botPowers, G.myPowers];
+    [G.cd, G.botCd] = [G.botCd, G.cd];
+    G.usedThisTurn = null; G.usedNow = []; G.freeDone = false; G.double = 0; G.haste = false; prevCd = {};
+    if (S.hotFlip !== 'off' && G.orient !== G.player) setTimeout(() => { if (!G.over && G.hot && G.orient !== G.player) { flip(); flash(); } }, Math.max(260, (ANIM_MS[S.anim] || 200) + 160));
+    else flash();
+    renderAll();
+  }
+  function flash() {
+    const el = document.createElement('div'); el.className = 'hot-turn ' + (G.player ? 'b' : 'w');
+    el.innerHTML = `<img src="${pieceUrl((G.player << 3) + K)}" alt=""><b>${G.player ? 'Black' : 'White'} to move</b>`;
+    ($('.board-wrap') || document.body).appendChild(el); setTimeout(() => el.remove(), 1200); Sound.play('flick');
+    try { if (window.Chess2App && Chess2App.vibrate) Chess2App.vibrate(18); } catch (e) {}
+  }
+  return { spec, draft, swap };
+})();
+
 // ---------- Online PvP: two browsers play each other directly (WebRTC through PeerJS; no game server) ----------
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 const PVP_FMT = {
@@ -8592,7 +8722,9 @@ const Net = (() => {
   let rem = { me: false, them: false }, lastHostWhite = null, joinTimer = null, lobby = 'home', oppVer = '';
   try { const c = JSON.parse(localStorage.getItem('chess2.pvpCfg') || 'null'); if (c && PVP_FMT[c.fmt]) cfg = { ...cfg, ...c }; } catch (e) {}
   const ov = () => $('#pvpOv');
-  const myName = () => (($('#pvpName').value || '').trim() || 'Player').slice(0, 20);
+  const anon = () => { try { let n = localStorage.getItem('chess2.anonName'); if (!n) { const A = ['Swift', 'Sneaky', 'Bold', 'Frosty', 'Lucky', 'Mighty', 'Clever', 'Wild', 'Royal', 'Sly'], P = ['Knight', 'Bishop', 'Rook', 'Pawn', 'Queen', 'Duck', 'Wizard', 'Goose'];
+      n = A[Math.floor(Math.random() * A.length)] + ' ' + P[Math.floor(Math.random() * P.length)]; localStorage.setItem('chess2.anonName', n); } return n; } catch (e) { return 'Player'; } };
+  const myName = () => (($('#pvpName').value || '').trim() || anon()).slice(0, 20);
   const connected = () => !!(conn && conn.open);
   const send = m => { try { if (connected()) conn.send(m); } catch (e) {} };
   const clockCfg = () => { const c = PVP_CLOCKS[cfg.clock] || PVP_CLOCKS[1]; return { base: c[1], inc: c[2] }; };
@@ -8613,6 +8745,7 @@ const Net = (() => {
     try { $('#pvpName').value = localStorage.getItem('chess2.pvpName') || localStorage.getItem('chess2.fbName') || ''; } catch (e) {}
     $('#pvpClock').innerHTML = PVP_CLOCKS.map((c, i) => `<button type="button" data-v="${i}">${c[0]}</button>`).join('');
     syncCfg();
+    if (!connected() && qm && qm.prevCfg) { cfg = { ...qm.prevCfg }; syncCfg(); }
     if (!connected()) screen('home');
     ov().classList.add('on');
     if (joinCode) { $('#pvpCode').value = joinCode.toUpperCase();
@@ -8634,6 +8767,7 @@ const Net = (() => {
     try { if (conn) conn.close(); } catch (e) {}
     try { if (peer) peer.destroy(); } catch (e) {}
     conn = null; peer = null; role = null; picks = { me: null, them: null }; rem = { me: false, them: false };
+    if (qm && !qm.matched) qmStop();
   }
   function leave() {
     send({ t: 'bye' });
@@ -8672,6 +8806,88 @@ const Net = (() => {
     peer.on('error', e => { if (e.type === 'peer-unavailable') fail(`No room called <b>${want}</b>. Codes are case-insensitive; check for typos.`);
       else if (!connected()) fail(`Connection problem (${esc(e.type || 'network')}). Try again.`); });
   }
+  // ---- v5.4 Quick Match: no server of our own. A few well-known "seat" ids on the public broker act as the queue.
+  // Seekers knock on each seat in turn; an empty seat is claimed and waited in. A waiter in a higher seat keeps
+  // knocking on the lower seats, so two people waiting always end up meeting.
+  const QM = 'chess2-qm5-', SEATS = 10, QM_CFG = { fmt: 'random', n: 2, clock: 1 };
+  let qm = null;   // { tok, seat, matched, probe, t0, tick }
+  const qmLive = t => qm && qm.tok === t && !qm.matched;
+  function qmScreen(text) {
+    const secs = qm ? Math.floor((performance.now() - qm.t0) / 1000) : 0;
+    screen('msg', `<div class="qm-search"><div class="qm-radar"><i>⚡</i></div><b>${text}</b><span class="qm-time" id="qmTime">${secs}s</span>
+      <small>Random powers · 5+3. Keep this page open.</small></div>`);
+  }
+  async function quick() {
+    saveName(); const prevCfg = qm && qm.prevCfg ? qm.prevCfg : { ...cfg }; cleanup(); const tok = Math.random();
+    qm = { tok, seat: -1, matched: false, probe: null, t0: performance.now(), tick: null, prevCfg };
+    cfg = { ...cfg, ...QM_CFG };
+    qmScreen('Finding an opponent…');
+    qm.tick = setInterval(() => { const el = $('#qmTime'); if (!qm) return; if (el) el.textContent = Math.floor((performance.now() - qm.t0) / 1000) + 's';
+      if (!qm.matched && performance.now() - qm.t0 > 180000) { fail('No one turned up in 3 minutes. Try again soon, or invite a friend with a room code.'); } }, 1000);
+    try { await loadPeer(); } catch (e) { fail("Couldn't load the online module. Check your connection and try again."); return; }
+    if (!qmLive(tok)) return;
+    peer = new Peer({ config: ICE, debug: 0, ...(window.PVP_SERVER || {}) }); role = 'seek';
+    peer.on('open', () => { if (qmLive(tok)) qmKnock(tok, 0, () => qmClaim(tok, 0)); });
+    peer.on('error', e => { if (e.type === 'peer-unavailable') { if (qm && qm.probe) qm.probe(false); return; }
+      if (qmLive(tok) && !connected()) fail(`Connection problem (${esc(e.type || 'network')}). Try again.`); });
+  }
+  // knock on seats i, i+1, … (below `upto`); join the first waiter who answers; otherwise call next()
+  function qmKnock(tok, i, next, upto = SEATS) {
+    if (!qmLive(tok)) return;
+    if (i >= upto) { next(); return; }
+    let settled = false, c = null;
+    const done = ok => { if (settled) return; settled = true; clearTimeout(to); if (qm) qm.probe = null;
+      if (ok) { qmMatched(c); return; }
+      try { if (c) c.close(); } catch (e) {} if (qmLive(tok)) qmKnock(tok, i + 1, next, upto); };
+    const to = setTimeout(() => done(false), 4500);
+    qm.probe = done;
+    try { c = peer.connect(QM + i, { reliable: true }); } catch (e) { done(false); return; }
+    c.on('open', () => { try { c.send({ t: 'qm?', v: VERSION }); } catch (e) { done(false); } });
+    c.on('data', m => { if (m && m.t === 'qm-ok') done(true); else if (m && m.t === 'full') done(false); });
+    c.on('error', () => done(false));
+  }
+  function qmClaim(tok, seat) {
+    if (!qmLive(tok)) return;
+    if (seat >= SEATS) { fail('Quick Match is busy right now. Try again in a minute, or invite a friend with a room code.'); return; }
+    try { if (peer) peer.destroy(); } catch (e) {}
+    peer = new Peer(QM + seat, { config: ICE, debug: 0, ...(window.PVP_SERVER || {}) });
+    peer.on('open', () => {
+      if (!qmLive(tok)) return;
+      qm.seat = seat; role = 'host'; qmScreen('Waiting for an opponent…');
+      // a waiter in a higher seat keeps checking the lower ones
+      const sweep = () => { if (!qmLive(tok) || qm.probe) return; if (seat > 0) qmKnock(tok, 0, () => { if (qmLive(tok)) qm.sweepT = setTimeout(sweep, 6000 + Math.random() * 3000); }, seat); };
+      if (seat > 0) qm.sweepT = setTimeout(sweep, 2500 + Math.random() * 2000);
+    });
+    peer.on('error', e => {
+      if (e.type === 'unavailable-id') { qmClaim(tok, seat + 1); return; }
+      if (e.type === 'peer-unavailable') { if (qm && qm.probe) qm.probe(false); return; }
+      if (qmLive(tok) && !connected()) fail(`Connection problem (${esc(e.type || 'network')}). Try again.`);
+    });
+    peer.on('connection', c => {
+      c.on('data', function first(m) {
+        if (!m || m.t !== 'qm?') return;
+        c.off && c.off('data', first);
+        if (!qmLive(tok) || connected() || (qm && qm.probe)) { try { c.send({ t: 'full' }); } catch (e) {} setTimeout(() => { try { c.close(); } catch (e) {} }, 400); return; }
+        try { c.send({ t: 'qm-ok' }); } catch (e) { return; }
+        qm.matched = true; clearTimeout(qm.sweepT); role = 'host'; cfg = { ...cfg, ...QM_CFG };
+        bindLive(c); Sound.play('notify'); screen('msg', '<i class="spin"></i> Opponent found! Starting…');
+      });
+    });
+  }
+  // we knocked and a waiter let us in: we are the guest
+  function qmMatched(c) {
+    qm.matched = true; clearTimeout(qm.sweepT); role = 'guest';
+    bindLive(c); Sound.play('notify'); screen('msg', '<i class="spin"></i> Opponent found! Starting…');
+    send({ t: 'hi', name: myName(), v: VERSION });
+  }
+  // attach the normal match handlers to a connection that is already open
+  function bindLive(c) {
+    conn = c; heartbeat();
+    c.on('data', m => { if (c === conn && m && typeof m === 'object' && m.t !== 'qm?' && m.t !== 'qm-ok') onMsg(m); });
+    c.on('close', () => { if (c === conn) onClose(); });
+    c.on('error', () => {});
+  }
+  function qmStop() { if (!qm) return; clearInterval(qm.tick); clearTimeout(qm.sweepT); qm = null; }
   function bind(c) {
     conn = c;
     c.on('open', () => { clearTimeout(joinTimer); heartbeat(); if (role === 'guest') send({ t: 'hi', name: myName(), v: VERSION }); });
@@ -8726,6 +8942,7 @@ const Net = (() => {
     begin({ color: hostWhite ? WHITE : BLACK, mine: hp, theirs: gp, cfg: c });
   }
   function begin(spec) {
+    if (qm) { clearInterval(qm.tick); clearTimeout(qm.sweepT); }
     rem = { me: false, them: false }; picks = { me: null, them: null };
     CHARS.net = { id: 'net', name: oppName, title: 'Online opponent', rating: 0, style: 'balanced', power: null, blurb: '',
       colors: { bg: '#4aa3df', accent: '#0e2a3d' },
@@ -8844,18 +9061,20 @@ const Net = (() => {
   $('#pvpN').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cfg.n = +b.dataset.v; syncCfg(); Sound.play('ui'); } });
   $('#pvpClock').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cfg.clock = +b.dataset.v; syncCfg(); Sound.play('ui'); } });
   $('#pvpHost').onclick = host;
+  $('#pvpQuick').onclick = () => { Sound.play('ui'); quick(); };
   $('#pvpJoin').onclick = join;
   $('#pvpCode').addEventListener('keydown', e => { if (e.key === 'Enter') join(); });
   $('#pvpGrid').addEventListener('click', e => { const b = e.target.closest('.pk'); if (b) toggleTile(b); });
   $('#pvpReady').onclick = lockIn;
   $('#pvpCopy').onclick = () => { const t = link(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Invite link copied', 1500), () => toast(t, 6000)); };
   $('#pvpShare').onclick = () => { const t = link();
+    if (window.__chessApp && __chessApp.share(`Fight me in Chess II! Room ${code}: ${t}`)) return;
     if (navigator.share) navigator.share({ title: 'Chess II', text: `Fight me in Chess II! Room ${code}`, url: t }).catch(() => {});
     else $('#pvpCopy').onclick(); };
   $('#pvpCancel').onclick = () => { leave(); screen('home'); };
   $('#pvpBack').onclick = () => { cleanup(); screen('home'); };
   $('#pvpClose').onclick = () => { if (lobby === 'draft' && connected()) { toast('Pick your powers first, or leave the room', 1800); return; } if (lobby === 'wait' || (lobby === 'msg' && peer)) leave(); close(); if (!G.net) openMenu(false); };
-  return { open, close, leave, send, connected, myTurnDone, onEnd, offerDraw, rematch, rematchLabel, desync, state: () => ({ role, code, lobby, cfg, oppName, picks }) };
+  return { open, close, leave, send, connected, quick, myTurnDone, onEnd, offerDraw, rematch, rematchLabel, desync, state: () => ({ role, code, lobby, cfg, oppName, picks }) };
 })();
 $('#bPvp').onclick = () => { $('#menu').classList.remove('on'); Net.open(); };
 
@@ -8865,7 +9084,8 @@ buildMenu(); syncMenu(); applyScene();
 G.theme = S.theme === 'random' ? randomTheme() : THEMES[S.theme];
 applyTheme(); buildSquares(); replaceAllPieces(); renderAll({ instant: true }); renderEvalBar();
 // ?pvp opens the online lobby (from the website's "Challenge a friend" button)
-if (/[?&]pvp\b/.test(location.search)) { if (S.seen !== VERSION) { S.seen = VERSION; saveSettings(); } setTimeout(() => Net.open(), 300); }
+if (/[?&]quick\b/.test(location.search)) { if (S.seen !== VERSION) { S.seen = VERSION; saveSettings(); } setTimeout(() => { Net.open(); Net.quick(); }, 350); }
+else if (/[?&]pvp\b/.test(location.search)) { if (S.seen !== VERSION) { S.seen = VERSION; saveSettings(); } setTimeout(() => Net.open(), 300); }
 // a link with ?room=CODE joins that online match
 { const rm = /[?&]room=([A-Za-z0-9]{5})\b/.exec(location.search); if (rm) { if (S.seen !== VERSION) { S.seen = VERSION; saveSettings(); } setTimeout(() => Net.open(rm[1]), 300); } }
 // a link ending in ?daily (from a shared daily result) opens today's Daily Challenge straight away
@@ -8881,6 +9101,13 @@ window.__chess = { Stats, Dev, advShowMap: () => advShowMap(), advMakeMap: a => 
   if (G.mode === 'bot' && G.pos.turn !== G.player) botMove();
 } };
 
+// v5.4: the Android app's native extras (older app builds don't have them, so check each one)
+const App = {
+  has: k => !!(window.Chess2App && typeof Chess2App[k] === 'function'),
+  buzz(ms) { if (S.haptics === 'off') return; try { if (App.has('vibrate')) Chess2App.vibrate(ms); else if (navigator.vibrate && matchMedia('(pointer:coarse)').matches) navigator.vibrate(ms); } catch (e) {} },
+  share(text) { try { if (App.has('share')) { Chess2App.share(text); return true; } } catch (e) {} return false; }
+};
+window.__chessApp = App;
 // v5.2.2: live updates. The game checks the site for a newer version whenever it is opened or brought back.
 // On the menu (no game in progress) it refreshes straight away; mid-game it offers a one-tap update instead.
 const LiveUpdate = (() => {
@@ -8966,12 +9193,12 @@ MobileBar.init();
 
 // v5.3: game feel
 const Juice = (() => {
-  function slam(outcome) {
+  function slam(outcome, label) {
     if ((S.anim === 'off')) return;
     const wrap = $('.board-wrap'); if (!wrap) return;
     const t = { win: ['VICTORY!', 'win'], loss: ['DEFEAT', 'loss'], draw: ['DRAW', 'draw'] }[outcome]; if (!t) return;
     const el = document.createElement('div'); el.className = 'slam ' + t[1];
-    el.innerHTML = `<div class="slam-rays"></div><b>${t[0]}</b>`;
+    el.innerHTML = `<div class="slam-rays"></div><b>${label || t[0]}</b>`;
     wrap.appendChild(el); setTimeout(() => el.remove(), 1500);
     if (outcome === 'loss') { wrap.classList.remove('quake2'); void wrap.offsetWidth; wrap.classList.add('quake2'); setTimeout(() => wrap.classList.remove('quake2'), 600); }
   }
@@ -9041,6 +9268,7 @@ const QuickRate = (() => {
 async function shareGame() {
   Stats.hit('shares');
   const text = 'Chess with superpowers: freeze, detonate and teleport your pieces, climb 20 park rivals or survive a 3-act roguelike. Free in the browser:';
+  if (App.share(text + ' ' + SITE_URL)) return;
   try { if (navigator.share) { await navigator.share({ title: 'Chess II', text, url: SITE_URL }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text + ' ' + SITE_URL); toast('Link copied! Send it to a friend 🙌', 2200); } catch (e) { window.prompt('Copy this link:', SITE_URL); }
 }
