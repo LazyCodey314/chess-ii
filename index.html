@@ -3,87 +3,256 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chess II: chess with superpowers, free in your browser</title>
-<meta name="description" content="Chess II is a free browser chess game with 30 powers: freeze, detonate, swap, double move. Climb a 20-opponent campaign, beat the final boss, play the Daily Challenge. Works on PC, Android and iPhone.">
+<title>Chess II: a chess roguelike with superpowers, free in your browser</title>
+<meta name="description" content="Chess II is a free chess roguelike in your browser: 30 powers and 5 relics, a three-act Adventure on a branching parchment map, a 20-rival campaign with a secret final boss, a Daily Challenge and online PvP. PC, Android and iPhone, no download.">
 <link rel="canonical" href="https://lazycodey314.github.io/chess-ii/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Chess II: chess with superpowers">
-<meta property="og:description" content="Freeze, Detonate, Double Move. 30 powers, 20 rivals, a final boss and a Daily Challenge. Free in your browser and on Android.">
+<meta property="og:site_name" content="Chess II">
+<meta property="og:title" content="Chess II: a chess roguelike with superpowers">
+<meta property="og:description" content="New: Adventure, a Slay the Spire style chess roguelike. Pick a path up a parchment map, recruit a piece after every win, beat three park bosses on one life. Plus 30 powers, 5 relics, a 20-rival campaign and online PvP. Free in your browser.">
 <meta property="og:url" content="https://lazycodey314.github.io/chess-ii/">
-<meta property="og:image" content="https://lazycodey314.github.io/chess-ii/media/cover.jpg">
-<meta property="og:image:width" content="630"><meta property="og:image:height" content="500">
+<meta property="og:image" content="https://lazycodey314.github.io/chess-ii/media/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chess II: a parchment Adventure map next to a chess board with powers">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chess II: a chess roguelike with superpowers">
+<meta name="twitter:description" content="30 powers, 5 relics, a three-act roguelike Adventure, a 20-rival campaign and online PvP. Free in your browser and on Android.">
+<meta name="twitter:image" content="https://lazycodey314.github.io/chess-ii/media/og.jpg">
 <meta name="theme-color" content="#141a16">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Chess II","url":"https://lazycodey314.github.io/chess-ii/","description":"A free browser chess game with 30 powers, a 20-opponent campaign, a final boss, a daily challenge and a roguelike Adventure mode.","genre":["Strategy","Board game","Roguelike"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","image":"https://lazycodey314.github.io/chess-ii/media/cover.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"VideoGame","name":"Chess II","url":"https://lazycodey314.github.io/chess-ii/","description":"A free browser chess roguelike with 30 powers and 5 relics, a three-act Adventure on a branching map, a 20-rival campaign with a secret final boss, a Daily Challenge and online PvP.","genre":["Strategy","Board game","Roguelike"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","image":"https://lazycodey314.github.io/chess-ii/media/og.jpg","author":{"@type":"Person","name":"LazyCodey314"},"sameAs":["https://www.youtube.com/shorts/kC_AJ8lZkZI","https://www.tiktok.com/@kalj77"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
-  :root { --bg: #121a15; --bg2: #18221c; --card: #1d2921; --line: #2c3a31; --text: #f1ece0; --muted: #b9b4a6; --faint: #868f84; --accent: #d9a441; --red: #e34b3a; }
+  :root { --bg: #121a15; --bg2: #17211b; --card: #1c2820; --card2: #213028; --line: #2d3b32; --text: #f3eee2; --muted: #bdb8aa; --faint: #8f978c; --accent: #e0ab47; --accent2: #f2c86b; --red: #e34b3a;
+          --wood: #4a2f1b; --wood2: #2a1a0e; --parch: #f2e5c3; --parch2: #e3cc97; --ink: #33230f; --ink2: #5e4628; --blood: #932414; --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Segoe UI", Roboto, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent); }
-  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-  header.top { position: sticky; top: 0; z-index: 10; background: rgba(18,26,21,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 58px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", Roboto, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { max-width: 100%; }
+  a { color: var(--accent2); text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; border-radius: 8px; }
+  .wrap { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 50; background: var(--accent); color: #1b1406; padding: 8px 14px; border-radius: 8px; font-weight: 800; }
+  .skip:focus { left: 8px; }
+
+  /* ---------- header ---------- */
+  header.top { position: sticky; top: 0; z-index: 30; background: rgba(18,26,21,.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 14px; height: 60px; }
   .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; color: var(--text); text-decoration: none; letter-spacing: -.3px; }
-  .logo img { width: 32px; height: 32px; border-radius: 8px; }
-  nav.links { margin-left: auto; display: flex; align-items: center; gap: 22px; font-size: 14.5px; line-height: 1; }
-  nav.links a { color: var(--muted); text-decoration: none; } nav.links a:hover { color: var(--text); }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 800; font-size: 16.5px; text-decoration: none; border: 0; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+  .logo img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(224,171,71,.35); }
+  nav.links { margin-left: auto; display: flex; align-items: center; gap: 24px; font-size: 14.5px; line-height: 1; }
+  nav.links a { color: var(--muted); text-decoration: none; font-weight: 600; } nav.links a:hover { color: var(--text); }
+  nav.links a.new::after { content: 'NEW'; margin-left: 6px; font-size: 10px; font-weight: 900; letter-spacing: .6px; color: #1b1406; background: var(--accent); padding: 2px 5px; border-radius: 5px; vertical-align: 2px; }
+
+  /* ---------- buttons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 800; font-size: 16px; line-height: 1.2; text-decoration: none; border: 0; cursor: pointer; transition: transform .14s, box-shadow .14s, background .14s, border-color .14s; }
   .btn:hover { transform: translateY(-1px); }
-  .btn.primary { background: var(--accent); color: #1b1406; box-shadow: 0 6px 0 #9c7424, 0 14px 30px rgba(217,164,65,.25); }
-  .btn.primary:active { transform: translateY(3px); box-shadow: 0 3px 0 #9c7424; }
-  .btn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--line); }
-  .btn.small { padding: 8px 14px; font-size: 14px; border-radius: 9px; box-shadow: none; }
-  .hero { position: relative; overflow: hidden; padding: 64px 0 56px; background: radial-gradient(900px 500px at 78% 30%, rgba(227,75,58,.18), transparent 70%), radial-gradient(700px 500px at 10% 0%, rgba(63,174,90,.12), transparent 70%); }
-  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
-  .kicker { color: var(--accent); font-weight: 800; letter-spacing: 3px; font-size: 13px; text-transform: uppercase; }
-  h1 { font-size: clamp(42px, 6vw, 72px); line-height: .98; margin: 10px 0 16px; letter-spacing: -2px; font-weight: 900; }
-  h1 span { color: var(--accent); }
-  .lead { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 520px; }
-  .ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .meta { margin-top: 18px; font-size: 13.5px; color: var(--faint); }
-  .shot { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.55); width: 100%; height: auto; display: block; }
-  .hero .shot { transform: perspective(1400px) rotateY(-7deg) rotateX(3deg); }
-  section { padding: 64px 0; }
+  .btn.primary { background: linear-gradient(180deg, var(--accent2), var(--accent)); color: #1b1406; box-shadow: 0 5px 0 #9a6f22, 0 14px 32px rgba(224,171,71,.28); }
+  .btn.primary:hover { box-shadow: 0 6px 0 #9a6f22, 0 18px 38px rgba(224,171,71,.38); }
+  .btn.primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #9a6f22; }
+  .btn.big { padding: 17px 30px; font-size: 19px; border-radius: 14px; }
+  .btn.ghost { background: rgba(255,255,255,.03); color: var(--text); border: 1.5px solid #3a4a40; }
+  .btn.ghost:hover { border-color: var(--accent); background: rgba(224,171,71,.07); }
+  .btn.small { padding: 8px 15px; font-size: 14px; border-radius: 10px; box-shadow: 0 3px 0 #9a6f22; }
+  .btn.ghost.small { box-shadow: none; }
+  .btn.android { background: #2f9a4c; color: #fff; box-shadow: 0 4px 0 #1d6b32; }
+  .btn.android:hover { background: #37aa57; }
+  .btn.inkbtn { background: var(--ink); color: var(--parch); box-shadow: 0 5px 0 #120b04, 0 12px 26px rgba(40,22,6,.35); }
+  .btn.inkbtn:hover { background: #45301a; }
+  .btn.inkbtn:active { transform: translateY(3px); box-shadow: 0 2px 0 #120b04; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 64px 0 60px;
+          background: radial-gradient(900px 520px at 80% 28%, rgba(227,75,58,.17), transparent 70%), radial-gradient(760px 520px at 6% -4%, rgba(63,174,90,.14), transparent 70%), linear-gradient(180deg, #131c16, var(--bg)); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(224,171,71,.35), transparent); }
+  .hero .wrap { display: grid; grid-template-columns: 1.12fr .95fr; gap: 44px; align-items: center; }
+  .newchip { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 40px; background: rgba(224,171,71,.1); border: 1px solid rgba(224,171,71,.4); color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; margin-bottom: 18px; transition: background .15s, border-color .15s; }
+  .newchip b { background: var(--accent); color: #1b1406; font-size: 11.5px; letter-spacing: .8px; padding: 3px 9px; border-radius: 30px; font-weight: 900; }
+  .newchip:hover { background: rgba(224,171,71,.18); border-color: var(--accent); }
+  .newchip .arr { color: var(--accent2); transition: transform .15s; } .newchip:hover .arr { transform: translateX(3px); }
+  .kicker { color: var(--accent2); font-weight: 800; letter-spacing: 3px; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: clamp(40px, 6vw, 74px); line-height: .98; margin: 10px 0 18px; letter-spacing: -2px; font-weight: 900; text-wrap: balance; }
+  h1 span { background: linear-gradient(180deg, #f6d27e, #d99a2e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 540px; }
+  .lead b { color: var(--text); font-weight: 700; }
+  .ctas { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .ctas1 { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .ctas1 .btn.android { padding: 15px 20px; font-size: 16.5px; border-radius: 14px; }
+  .ctas2 { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ctas2 .btn { padding: 11px 16px; font-size: 15px; }
+  .meta { margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+  .meta li::before { content: '✓'; color: #6fcf86; font-weight: 900; margin-right: 6px; }
+
+  /* ---------- stats strip ---------- */
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin: -28px auto 0; position: relative; z-index: 2; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .stats div { background: var(--card); padding: 16px 12px 14px; text-align: center; }
+  .stats b { display: block; font-size: 28px; line-height: 1.05; font-weight: 900; color: var(--accent2); letter-spacing: -.5px; }
+  .stats span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.3; }
+
+  section { padding: 84px 0; }
   section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -1px; margin: 0 0 10px; }
-  .sub { color: var(--muted); margin: 0 0 30px; max-width: 680px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-  .card .ic { font-size: 26px; }
-  .card h3 { margin: 8px 0 6px; font-size: 18px; }
-  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
-  .powers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .pill { background: #22302a; border: 1px solid var(--line); border-radius: 30px; padding: 6px 12px; font-size: 13.5px; color: var(--text); }
-  .pill b { color: var(--accent); }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
-  ol.steps { padding-left: 20px; color: var(--muted); } ol.steps li { margin: 6px 0; } ol.steps b { color: var(--text); }
-  .daily { display: flex; gap: 22px; align-items: center; background: linear-gradient(135deg, rgba(217,164,65,.16), rgba(217,164,65,.03)); border: 1px dashed rgba(217,164,65,.6); border-radius: 16px; padding: 24px; }
-  .daily .big { font-size: 44px; }
-  .daily h3 { margin: 0 0 4px; font-size: 22px; }
+  .eyebrow { display: inline-block; color: var(--accent2); font-weight: 800; letter-spacing: 2.5px; font-size: 12.5px; text-transform: uppercase; margin-bottom: 10px; }
+  h2 { font-size: clamp(30px, 3.8vw, 44px); line-height: 1.08; letter-spacing: -1px; margin: 0 0 14px; text-wrap: balance; }
+  .sub { color: var(--muted); margin: 0 0 32px; max-width: 680px; font-size: 17px; }
+
+  /* ---------- adventure ---------- */
+  .adv { position: relative; overflow: hidden; padding: 96px 0 90px;
+         background:
+           radial-gradient(800px 420px at 85% 10%, rgba(242,200,107,.10), transparent 70%),
+           repeating-linear-gradient(92deg, rgba(0,0,0,.09) 0 2px, transparent 2px 9px, rgba(255,255,255,.018) 9px 11px, transparent 11px 23px),
+           linear-gradient(180deg, #3a2414, #2a190c 55%, #22140a); }
+  .adv::before, .adv::after { content: ''; position: absolute; left: 0; right: 0; height: 10px; background: linear-gradient(180deg, rgba(0,0,0,.45), transparent); }
+  .adv::before { top: 0; } .adv::after { bottom: 0; transform: scaleY(-1); }
+  .adv-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; }
+  .parch { position: relative; color: var(--ink); border-radius: 20px; padding: 40px 40px 36px;
+           background: radial-gradient(120% 90% at 20% 10%, #f8edd2, transparent 60%), radial-gradient(90% 80% at 100% 100%, #d9bf86, transparent 65%), var(--parch);
+           box-shadow: inset 0 0 0 2px rgba(90,60,30,.25), inset 0 0 60px rgba(120,80,30,.28), 0 0 0 6px var(--wood), 0 0 0 7px #160d05, 0 30px 70px rgba(0,0,0,.55); }
+  .parch .eyebrow { color: var(--blood); margin-bottom: 8px; }
+  .parch h2 { font-family: var(--serif); font-weight: 700; letter-spacing: -.3px; color: var(--ink); font-size: clamp(30px, 3.6vw, 44px); }
+  .parch .sub { color: var(--ink2); font-size: 17px; margin-bottom: 22px; }
+  .parch .sub b { color: var(--ink); }
+  .legend { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+  .legend li { display: grid; grid-template-columns: 38px 1fr; gap: 10px; align-items: start; font-size: 14.5px; line-height: 1.4; color: var(--ink2); }
+  .legend li b { display: block; color: var(--ink); font-size: 15.5px; margin-bottom: 1px; }
+  .node { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font: 700 18px/1 var(--serif); color: var(--ink); background: #f5ead0; box-shadow: inset 0 0 0 2.5px #7d6a52; }
+  .node.el { background: #776650; color: #f5ead0; box-shadow: none; }
+  .node.go { box-shadow: inset 0 0 0 2.5px #33230f, 0 0 0 3px #f5ead0, 0 0 0 5px var(--blood); }
+  .perma { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 12px; background: rgba(147,36,20,.08); border: 1.5px dashed rgba(147,36,20,.55); margin: 0 0 24px; font-size: 15px; color: var(--ink2); }
+  .perma .sk { font-size: 26px; line-height: 1; color: var(--blood); }
+  .perma b { color: var(--blood); }
+  .adv-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .adv-cta small { color: var(--ink2); font-size: 14px; }
+
+  .adv-media { position: relative; max-width: 420px; justify-self: center; width: 100%; padding-bottom: 40px; }
+  .mapframe { margin: 0; border-radius: 16px; padding: 10px; background: linear-gradient(145deg, #6b4526, #3b2412); box-shadow: inset 0 0 0 1px rgba(255,220,160,.18), 0 0 0 1px #140b04, 0 34px 70px rgba(0,0,0,.6); transform: rotate(1.6deg); }
+  .mapframe img { display: block; width: 100%; height: auto; border-radius: 9px; }
+  .recruit { position: absolute; left: -34px; bottom: 0; width: 62%; margin: 0; border-radius: 14px; transform: rotate(-5deg); box-shadow: 0 0 0 4px #5a3a20, 0 0 0 5px #140b04, 0 24px 50px rgba(0,0,0,.6); overflow: hidden; }
+  .recruit img { display: block; width: 100%; height: auto; }
+  .tag { position: absolute; z-index: 2; right: -14px; top: 38%; transform: rotate(6deg); background: var(--blood); color: #fff3e0; font: 800 13px/1.2 inherit; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 14px; border-radius: 6px; box-shadow: 0 10px 20px rgba(0,0,0,.45); }
+
+  .acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 64px; position: relative; }
+  .acts::before { content: ''; position: absolute; left: 12%; right: 12%; top: 46px; border-top: 3px dashed rgba(242,200,107,.35); }
+  .act { position: relative; text-align: center; color: var(--parch); padding: 0 10px; }
+  .act .pt { width: 92px; height: 92px; margin: 0 auto 14px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #a33a28, #5c1a10); box-shadow: 0 0 0 4px #2b1a0d, 0 0 0 7px var(--parch2), 0 14px 28px rgba(0,0,0,.5); overflow: hidden; position: relative; }
+  .act .pt svg { width: 100%; height: 100%; display: block; }
+  .act .no { font-family: var(--serif); font-style: italic; color: var(--accent2); font-size: 15px; }
+  .act h3 { font-family: var(--serif); margin: 2px 0 6px; font-size: 22px; line-height: 1.2; letter-spacing: .2px; }
+  .act p { margin: 0 auto; color: #d7c7a5; font-size: 14.5px; max-width: 280px; }
+  .act p b { color: var(--parch); }
+
+  /* ---------- modes ---------- */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; transition: transform .18s, border-color .18s, box-shadow .18s; }
+  .grid .card:hover { transform: translateY(-3px); border-color: #45594b; box-shadow: 0 16px 34px rgba(0,0,0,.3); }
+  .card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: rgba(224,171,71,.1); border: 1px solid rgba(224,171,71,.28); }
+  .card h3 { margin: 14px 0 6px; font-size: 18.5px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card .go { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 14.5px; text-decoration: none; }
+  .card .go:hover { text-decoration: underline; }
+
+  /* ---------- powers ---------- */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .powers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .pill { background: #22302a; border: 1px solid #34453a; border-radius: 30px; padding: 6px 12px; font-size: 14px; color: var(--muted); }
+  .pill b { color: var(--accent2); }
+  .pill.relic { background: rgba(111,207,134,.08); border-color: rgba(111,207,134,.35); } .pill.relic b { color: #8fe0a3; }
+  .pill.more { color: var(--text); font-weight: 700; border-style: dashed; }
+  .plabel { font-size: 12.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--faint); font-weight: 800; margin: 20px 0 8px; }
+  .shot { border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.55); width: 100%; height: auto; display: block; }
+  figure.cap { margin: 0; } figure.cap figcaption { color: var(--faint); font-size: 14px; margin-top: 10px; text-align: center; }
+
+  /* ---------- daily ---------- */
+  .daily { display: flex; gap: 22px; align-items: center; background: linear-gradient(135deg, rgba(224,171,71,.17), rgba(224,171,71,.03)); border: 1.5px dashed rgba(224,171,71,.6); border-radius: 18px; padding: 26px 28px; }
+  .daily .big { font-size: 46px; line-height: 1; }
+  .daily h3 { margin: 0 0 4px; font-size: 23px; }
   .daily p { margin: 0; color: var(--muted); }
   .daily .btn { margin-left: auto; flex: none; }
-  footer { padding: 34px 0 50px; color: var(--faint); font-size: 13.5px; border-top: 1px solid var(--line); }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; }
+
+  /* ---------- install / feedback ---------- */
+  ol.steps { padding-left: 22px; color: var(--muted); margin: 0; } ol.steps li { margin: 10px 0; padding-left: 4px; } ol.steps b { color: var(--text); }
+  ol.steps li::marker { color: var(--accent2); font-weight: 800; }
+  .fb h3 { margin: 0 0 8px; font-size: 21px; }
+  .fb p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .fb .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .fb .btn.ghost { padding: 9px 15px; font-size: 14.5px; }
+
+  /* ---------- footer ---------- */
+  footer { padding: 52px 0 46px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--line); background: #0e1410; }
+  .fgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+  footer h4 { margin: 0 0 10px; color: var(--text); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+  footer ul { list-style: none; margin: 0; padding: 0; } footer li { margin: 6px 0; }
+  footer a { color: var(--muted); text-decoration: none; } footer a:hover { color: var(--accent2); text-decoration: underline; }
+  footer .soc { display: inline-flex; align-items: center; gap: 8px; }
+  footer .soc svg { width: 18px; height: 18px; flex: none; }
+  footer .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 900; font-size: 18px; margin-bottom: 8px; }
+  footer .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  footer .credits { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 4px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; }
+  footer .credits a { color: var(--accent2); }
+
   .sticky-play { display: none; }
+
+  /* scroll-in reveal (only when JS is on and motion is allowed) */
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1); }
+  .js .rv.in { opacity: 1; transform: none; }
+
+  @media (max-width: 960px) {
+    .adv-grid { grid-template-columns: 1fr; gap: 48px; }
+    .adv-media { max-width: 380px; }
+  }
   @media (max-width: 860px) {
-    .hero { padding: 34px 0 40px; } .hero .wrap, .two { grid-template-columns: 1fr; gap: 28px; }
+    .hero { padding: 26px 0 58px; } .hero .wrap, .two { grid-template-columns: 1fr; gap: 34px; }
     .hero .shot { transform: none; }
     .grid { grid-template-columns: 1fr 1fr; }
     nav.links a:not(.btn) { display: none; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
     .daily { flex-direction: column; align-items: flex-start; } .daily .btn { margin-left: 0; }
-    .sticky-play { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; text-align: center; }
-    .sticky-play .btn { width: 100%; justify-content: center; }
-    footer { padding-bottom: 96px; }
+    .sticky-play { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; text-align: center; transform: translateY(160%); transition: transform .3s cubic-bezier(.2,1.2,.4,1); }
+    .sticky-play.on { transform: none; }
+    .sticky-play .btn { width: 100%; box-shadow: 0 5px 0 #9a6f22, 0 12px 30px rgba(0,0,0,.6); }
+    footer { padding-bottom: 104px; }
+    .fgrid { grid-template-columns: 1fr 1fr; } .fgrid > div:first-child { grid-column: 1 / -1; }
+    section { padding: 64px 0; } .adv { padding: 70px 0 66px; }
+    .acts { grid-template-columns: 1fr; gap: 28px; margin-top: 52px; }
+    .acts::before { left: 53px; right: auto; top: 40px; bottom: 40px; border-top: 0; border-left: 3px dashed rgba(242,200,107,.35); }
+    .act { display: grid; grid-template-columns: 84px 1fr; gap: 16px; text-align: left; align-items: center; padding: 14px 16px; border-radius: 16px; background: #24160b; border: 1px solid rgba(242,200,107,.2); }
+    .act .pt { width: 76px; height: 76px; margin: 0; }
+    .act p { margin: 0; max-width: none; }
   }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .lead { font-size: 17px; } }
-  .btn.android { background: #3fae5a; color: #fff; border-color: #3fae5a; }
-  .btn.android:hover { background: #4cc46a; }
+  @media (max-width: 560px) {
+    .wrap { width: calc(100% - 32px); }
+    .grid { grid-template-columns: 1fr; }
+    .lead { font-size: 16.5px; margin-bottom: 22px; }
+    .newchip { font-size: 13px; margin-bottom: 14px; }
+    h1 { margin-bottom: 14px; }
+    .ctas { align-items: stretch; gap: 12px; }
+    .ctas1 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .ctas .btn.big { width: 100%; padding: 16px 18px; font-size: 18px; }
+    .ctas1 .btn.android { padding: 12px 16px; font-size: 15.5px; }
+    .ctas2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ctas2 .btn { padding: 11px 6px; font-size: 14px; }
+    .ctas2 .lg { display: none; }
+    .kicker { font-size: 12px; letter-spacing: 2px; }
+    .meta { font-size: 13px; gap: 4px 14px; margin-top: 16px; }
+    .stats b { font-size: 23px; } .stats span { font-size: 12px; } .stats div { padding: 13px 6px 11px; }
+    .parch { padding: 28px 20px 24px; border-radius: 16px; }
+    .legend { grid-template-columns: 1fr; gap: 12px; }
+    .adv-media { max-width: 300px; padding-bottom: 54px; }
+    .recruit { left: -18px; width: 66%; }
+    .tag { right: -8px; font-size: 11.5px; padding: 6px 11px; }
+    .daily { padding: 22px 20px; } .daily .btn { width: 100%; }
+    .grid .card { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 18px; }
+    .grid .card .ic { grid-row: 1 / span 3; }
+    .grid .card h3 { margin-top: 9px; } .grid .card p, .grid .card .go { grid-column: 2; }
+    .daily .big { font-size: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    .js .rv { opacity: 1; transform: none; }
+  }
   /* hero showcase: a small live board that loops through real powers */
   .sc { margin: 0; transform: perspective(1400px) rotateY(-7deg) rotateX(3deg); }
   .sc-frame { background: linear-gradient(180deg, #1e2a22, #17201a); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: 0 30px 70px rgba(0,0,0,.55); }
@@ -129,23 +298,30 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="./"><img src="icon-192.png" alt="">Chess II</a>
-  <nav class="links"><a href="#modes">Modes</a><a href="#powers">Powers</a><a href="#install">Android &amp; iPhone</a><a href="#feedback">Feedback</a><a class="btn primary small" href="play/">▶ Play</a></nav>
+  <a class="logo" href="./"><img src="icon-192.png" alt="" width="34" height="34">Chess II</a>
+  <nav class="links" aria-label="Main"><a class="new" href="#adventure">Adventure</a><a href="#modes">Modes</a><a href="#powers">Powers</a><a href="#install">Android &amp; iPhone</a><a href="#feedback">Feedback</a><a class="btn primary small" href="play/">▶ Play</a></nav>
 </div></header>
 
+<main id="main">
 <div class="hero"><div class="wrap">
   <div>
-    <div class="kicker">A chess roguelike · free</div>
+    <a class="newchip" href="#adventure"><b>NEW</b> Adventure: the chess roguelike <span class="arr" aria-hidden="true">→</span></a>
+    <div class="kicker">Free chess roguelike · no download</div>
     <h1>Chess with <span>superpowers</span>.</h1>
-    <p class="lead">Freeze an enemy piece. Blow up your own and take its neighbours with it. Move twice. Blink your king out of a mating net. Then climb a ladder of 20 park regulars and face the Groundskeeper.</p>
+    <p class="lead">Freeze an enemy piece. Blow up your own and take its neighbours with it. Move twice. Then carve a path through a <b>three-act roguelike</b>, or climb a ladder of <b>20 park rivals</b> to a secret final boss.</p>
     <div class="ctas">
-      <a class="btn primary" href="play/">▶ Play free in your browser</a>
-      <a class="btn android" href="https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk">📱 Download for Android</a>
-      <a class="btn ghost" href="play/?daily">📅 Today's Daily Challenge</a>
-      <a class="btn ghost" href="play/?pvp">⚔ Challenge a friend online</a>
+      <div class="ctas1">
+        <a class="btn primary big" href="play/">▶ Play free in your browser</a>
+        <a class="btn android" href="https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk">📱 Download for Android</a>
+      </div>
+      <div class="ctas2">
+        <a class="btn ghost" href="play/?daily">📅 Daily Challenge</a>
+        <a class="btn ghost" href="play/?pvp">⚔ <span>Play a friend<span class="lg"> online</span></span></a>
+      </div>
     </div>
-    <div class="meta">No download, no account · PC, Android and iPhone · works offline once installed</div>
+    <ul class="meta"><li>No account</li><li>PC, Android &amp; iPhone</li><li>Works offline once installed</li></ul>
   </div>
   <figure class="sc" id="showcase" aria-label="Animated preview: powers being used on a Chess II board">
     <div class="sc-frame">
@@ -170,34 +346,80 @@
   </figure>
 </div></div>
 
+<div class="wrap stats" role="list" aria-label="Chess II in numbers">
+  <div role="listitem"><b>30</b><span>powers</span></div>
+  <div role="listitem"><b>5</b><span>relics</span></div>
+  <div role="listitem"><b>3</b><span>roguelike acts</span></div>
+  <div role="listitem"><b>20+1</b><span>rivals &amp; a secret boss</span></div>
+  <div role="listitem"><b>21</b><span>characters</span></div>
+  <div role="listitem"><b>Free</b><span>in your browser</span></div>
+</div>
+
+<section class="adv" id="adventure" aria-labelledby="advH"><div class="wrap">
+  <div class="adv-grid">
+    <div class="parch rv">
+      <span class="eyebrow">New in v5.1 · Adventure</span>
+      <h2 id="advH">A chess roguelike on a parchment map</h2>
+      <p class="sub">You start with <b>a king and two pawns</b>. Pick your route up a branching map, Slay the Spire and Inscryption style, and build an army one win at a time. You can only follow the paths, so plan ahead.</p>
+      <ul class="legend">
+        <li><span class="node go" aria-hidden="true">⚔</span><span><b>Fights</b>Win and pick 1 of 3 pieces to recruit, free.</span></li>
+        <li><span class="node el" aria-hidden="true">☠</span><span><b>Elites</b>Tougher rivals that drop a piece and a power.</span></li>
+        <li><span class="node" aria-hidden="true">?</span><span><b>Events</b>Strange offers and gambles around the park.</span></li>
+        <li><span class="node" aria-hidden="true">✦</span><span><b>Treasure</b>A chest: a power, a relic or gold.</span></li>
+        <li><span class="node" aria-hidden="true">♨</span><span><b>Campfires</b>Heal a life, drill your army or earn gold.</span></li>
+        <li><span class="node" aria-hidden="true">$</span><span><b>Merchants</b>Rare, and the only place to spend gold.</span></li>
+      </ul>
+      <div class="perma"><span class="sk" aria-hidden="true">☠</span><span><b>One life.</b> Lose a battle and the run is over, unless a Phoenix Feather or a Lucky Charm saves you.</span></div>
+      <div class="adv-cta"><a class="btn inkbtn" href="play/">🗺 Start an Adventure</a><small>Open the game and tap <b>Adventure</b>.</small></div>
+    </div>
+    <div class="adv-media rv">
+      <span class="tag">Permadeath</span>
+      <figure class="mapframe"><img src="media/adventure-map.webp" width="600" height="1123" alt="The Adventure map for Act 1, the Duck Pond: branching dashed paths of fights, elites, events, treasure, a merchant and campfires lead up to the boss Big Mo." loading="lazy" decoding="async"></figure>
+      <figure class="recruit"><img src="media/adventure-recruit.webp" width="880" height="580" alt="A parchment card: Your first recruit. Choose one: Knight or Bishop." loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+
+  <div class="acts">
+    <div class="act rv"><div class="pt" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' viewBox='0 0 128 128'><defs><radialGradient id='mob1' cx='.5' cy='.42' r='.75'><stop offset='0' stop-color='#94b59e'/><stop offset='.6' stop-color='#e8831a'/><stop offset='1' stop-color='#21432b'/></radialGradient><clipPath id='mob2'><path d='M8 132 Q8 98 48 94 Q64 102 80 94 Q120 98 120 132Z' fill='#000'  /></clipPath><clipPath id='mob3'><path d='M40 132 L44 100 Q64 108 84 100 L88 132Z' fill='#000'  /></clipPath><clipPath id='mob4'><ellipse cx='64' cy='60' rx='29' ry='29' fill='#000'  /></clipPath><clipPath id='mob5'><path d='M35 58 Q36 86 64 90 Q92 86 93 58 Q88 74 64 76 Q40 74 35 58Z' fill='#000'  /></clipPath><clipPath id='mob6'><path d='M34 46 Q36 24 64 24 Q92 24 94 46 L94 50 Q64 38 34 50Z' fill='#000'  /></clipPath><clipPath id='mob7'><path d='M92 40 L108 30 L104 46Z' fill='#000'  /></clipPath><clipPath id='mob8'><path d='M93 44 L110 46 L100 56Z' fill='#000'  /></clipPath></defs><rect width='128' height='128' fill='url(#mob1)'/><g fill='#fff' opacity='.1'><path d='M64 52 L184.0 52.0 L181.6 75.8Z'/><path d='M64 52 L174.9 97.9 L163.5 119.0Z'/><path d='M64 52 L148.9 136.9 L130.3 152.0Z'/><path d='M64 52 L109.9 162.9 L87.0 169.8Z'/><path d='M64 52 L64.0 172.0 L40.2 169.6Z'/><path d='M64 52 L18.1 162.9 L-3.0 151.5Z'/><path d='M64 52 L-20.9 136.9 L-36.0 118.3Z'/><path d='M64 52 L-46.9 97.9 L-53.8 75.0Z'/><path d='M64 52 L-56.0 52.0 L-53.6 28.2Z'/><path d='M64 52 L-46.9 6.1 L-35.5 -15.0Z'/><path d='M64 52 L-20.9 -32.9 L-2.3 -48.0Z'/><path d='M64 52 L18.1 -58.9 L41.0 -65.8Z'/><path d='M64 52 L64.0 -68.0 L87.8 -65.6Z'/><path d='M64 52 L109.9 -58.9 L131.0 -47.5Z'/><path d='M64 52 L148.9 -32.9 L164.0 -14.3Z'/><path d='M64 52 L174.9 6.1 L181.8 29.0Z'/></g><circle cx='64' cy='60' r='40' fill='#fff' opacity='.10'/><path d='M55 80 L73 80 L74 100 L54 100Z' fill='#9c6440' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M8 132 Q8 98 48 94 Q64 102 80 94 Q120 98 120 132Z' fill='#a0613a' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#mob2)'><rect x='0' y='0' width='128' height='128' fill='#76472a'/><path d='M8 132 Q8 98 48 94 Q64 102 80 94 Q120 98 120 132Z' transform='translate(-4 -4)' fill='#a0613a'  /></g><path d='M8 132 Q8 98 48 94 Q64 102 80 94 Q120 98 120 132Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M40 132 L44 100 Q64 108 84 100 L88 132Z' fill='#2b2d42' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#mob3)'><rect x='0' y='0' width='128' height='128' fill='#1f2130'/><path d='M40 132 L44 100 Q64 108 84 100 L88 132Z' transform='translate(-4 -4)' fill='#2b2d42'  /></g><path d='M40 132 L44 100 Q64 108 84 100 L88 132Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><rect x='58' y='96' width='12' height='8' rx='3' fill='#c79a2e' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><ellipse cx='36' cy='64' rx='5' ry='7' fill='#b8754a' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><ellipse cx='92' cy='64' rx='5' ry='7' fill='#b8754a' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><ellipse cx='64' cy='60' rx='29' ry='29' fill='#b8754a' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#mob4)'><rect x='0' y='0' width='128' height='128' fill='#885636'/><ellipse cx='64' cy='60' rx='29' ry='29' transform='translate(-4 -4)' fill='#b8754a'  /></g><ellipse cx='64' cy='60' rx='29' ry='29' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><ellipse cx='47' cy='70' rx='5.5' ry='3.5' fill='#ff6f61' opacity='.45'/><ellipse cx='81' cy='70' rx='5.5' ry='3.5' fill='#ff6f61' opacity='.45'/><path d='M35 58 Q36 86 64 90 Q92 86 93 58 Q88 74 64 76 Q40 74 35 58Z' fill='#3d2618' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#mob5)'><rect x='0' y='0' width='128' height='128' fill='#2d1c11'/><path d='M35 58 Q36 86 64 90 Q92 86 93 58 Q88 74 64 76 Q40 74 35 58Z' transform='translate(-4 -4)' fill='#3d2618'  /></g><path d='M35 58 Q36 86 64 90 Q92 86 93 58 Q88 74 64 76 Q40 74 35 58Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M34 46 Q36 24 64 24 Q92 24 94 46 L94 50 Q64 38 34 50Z' fill='#e63946' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#mob6)'><rect x='0' y='0' width='128' height='128' fill='#aa2a33'/><path d='M34 46 Q36 24 64 24 Q92 24 94 46 L94 50 Q64 38 34 50Z' transform='translate(-4 -4)' fill='#e63946'  /></g><path d='M34 46 Q36 24 64 24 Q92 24 94 46 L94 50 Q64 38 34 50Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M92 40 L108 30 L104 46Z' fill='#e63946' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#mob7)'><rect x='0' y='0' width='128' height='128' fill='#aa2a33'/><path d='M92 40 L108 30 L104 46Z' transform='translate(-4 -4)' fill='#e63946'  /></g><path d='M92 40 L108 30 L104 46Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M93 44 L110 46 L100 56Z' fill='#c92a37' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#mob8)'><rect x='0' y='0' width='128' height='128' fill='#941f28'/><path d='M93 44 L110 46 L100 56Z' transform='translate(-4 -4)' fill='#c92a37'  /></g><path d='M93 44 L110 46 L100 56Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g fill='#fff' opacity='.85'><circle cx='50' cy='36' r='1.6'/><circle cx='62' cy='32' r='1.6'/><circle cx='75' cy='34' r='1.6'/><circle cx='86' cy='40' r='1.6'/></g><path d='M46 52.5 Q52 47 58 47.5' stroke='#2a1a10' stroke-width='4.2' stroke-linecap='round' fill='none'/><path d='M70 47.5 Q76 47 82 52.5' stroke='#2a1a10' stroke-width='4.2' stroke-linecap='round' fill='none'/><ellipse cx='52' cy='58' rx='4.6' ry='5.289999999999999' fill='#fff' stroke='#1e1714' stroke-width='1.6'/><circle cx='52.6' cy='58.3' r='3.128' fill='#4a2c1d'/><circle cx='52.6' cy='58.3' r='1.564' fill='#120c09'/><circle cx='51.22' cy='56.69' r='1.1039999999999999' fill='#fff'/><ellipse cx='76' cy='58' rx='4.6' ry='5.289999999999999' fill='#fff' stroke='#1e1714' stroke-width='1.6'/><circle cx='76.6' cy='58.3' r='3.128' fill='#4a2c1d'/><circle cx='76.6' cy='58.3' r='1.564' fill='#120c09'/><circle cx='75.22' cy='56.69' r='1.1039999999999999' fill='#fff'/><path d='M61 64 Q64 68 67 64' stroke='#72482d' stroke-width='2' stroke-linecap='round' fill='none'/><path d='M52 72 Q64 86 76 72Z' fill='#5c1f1f' stroke='#1e1714' stroke-width='1.8' stroke-linejoin='round'/><path d='M54 73 L74 73 L72 76 L56 76Z' fill='#fff'/><ellipse cx='64' cy='80' rx='5' ry='2.4' fill='#e86a6a'/></svg></div><div><div class="no">Act I</div><h3>The Duck Pond</h3><p>Lily pads and lunch-break hustlers. Boss: <b>Big Mo</b>, the outdoor gym legend.</p></div></div>
+    <div class="act rv"><div class="pt" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' viewBox='0 0 128 128'><defs><radialGradient id='ry1' cx='.5' cy='.42' r='.75'><stop offset='0' stop-color='#b8c2a7'/><stop offset='.6' stop-color='#7f9160'/><stop offset='1' stop-color='#454f34'/></radialGradient><clipPath id='ry2'><path d='M14 132 Q14 98 48 94 Q64 102 80 94 Q114 98 114 132Z' fill='#000'  /></clipPath><clipPath id='ry3'><ellipse cx='64' cy='62' rx='27' ry='28' fill='#000'  /></clipPath><clipPath id='ry4'><path d='M30 46 Q36 26 64 26 Q94 26 100 42 L100 46 Q64 40 30 50Z' fill='#000'  /></clipPath><clipPath id='ry5'><path d='M30 48 Q64 40 102 44 L100 52 Q64 46 32 54Z' fill='#000'  /></clipPath><clipPath id='ry6'><ellipse cx='64' cy='70' rx='6' ry='5' fill='#000'  /></clipPath><clipPath id='ry7'><path d='M42 80 Q50 68 64 74 Q78 68 86 80 Q76 80 64 78 Q52 80 42 80Z' fill='#000'  /></clipPath></defs><rect width='128' height='128' fill='url(#ry1)'/><g fill='#fff' opacity='.1'><path d='M64 52 L184.0 52.0 L181.6 75.8Z'/><path d='M64 52 L174.9 97.9 L163.5 119.0Z'/><path d='M64 52 L148.9 136.9 L130.3 152.0Z'/><path d='M64 52 L109.9 162.9 L87.0 169.8Z'/><path d='M64 52 L64.0 172.0 L40.2 169.6Z'/><path d='M64 52 L18.1 162.9 L-3.0 151.5Z'/><path d='M64 52 L-20.9 136.9 L-36.0 118.3Z'/><path d='M64 52 L-46.9 97.9 L-53.8 75.0Z'/><path d='M64 52 L-56.0 52.0 L-53.6 28.2Z'/><path d='M64 52 L-46.9 6.1 L-35.5 -15.0Z'/><path d='M64 52 L-20.9 -32.9 L-2.3 -48.0Z'/><path d='M64 52 L18.1 -58.9 L41.0 -65.8Z'/><path d='M64 52 L64.0 -68.0 L87.8 -65.6Z'/><path d='M64 52 L109.9 -58.9 L131.0 -47.5Z'/><path d='M64 52 L148.9 -32.9 L164.0 -14.3Z'/><path d='M64 52 L174.9 6.1 L181.8 29.0Z'/></g><circle cx='64' cy='60' r='40' fill='#fff' opacity='.10'/><path d='M55 80 L73 80 L74 100 L54 100Z' fill='#e0ac84' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M14 132 Q14 98 48 94 Q64 102 80 94 Q114 98 114 132Z' fill='#6b705c' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#ry2)'><rect x='0' y='0' width='128' height='128' fill='#4f5244'/><path d='M14 132 Q14 98 48 94 Q64 102 80 94 Q114 98 114 132Z' transform='translate(-4 -4)' fill='#6b705c'  /></g><path d='M14 132 Q14 98 48 94 Q64 102 80 94 Q114 98 114 132Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M52 96 L64 116 L76 96 L72 94 L64 106 L56 94Z' fill='#ddd' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g stroke='#1e1714' stroke-width='1.2'><circle cx='42' cy='110' r='5' fill='#e63946'/><circle cx='42' cy='110' r='2' fill='#9d0208'/></g><path d='M44 114 L48 122' stroke='#2d6a4f' stroke-width='2'/><ellipse cx='38' cy='66' rx='5' ry='7' fill='#e0ac84' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><ellipse cx='90' cy='66' rx='5' ry='7' fill='#e0ac84' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><ellipse cx='64' cy='62' rx='27' ry='28' fill='#e0ac84' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#ry3)'><rect x='0' y='0' width='128' height='128' fill='#a57f61'/><ellipse cx='64' cy='62' rx='27' ry='28' transform='translate(-4 -4)' fill='#e0ac84'  /></g><ellipse cx='64' cy='62' rx='27' ry='28' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><ellipse cx='47' cy='72' rx='5.5' ry='3.5' fill='#ff6f61' opacity='.45'/><ellipse cx='81' cy='72' rx='5.5' ry='3.5' fill='#ff6f61' opacity='.45'/><path d='M36 64 Q34 52 40 46 L44 64Z' fill='#eeeeee' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M92 64 Q94 52 88 46 L84 64Z' fill='#eeeeee' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M30 46 Q36 26 64 26 Q94 26 100 42 L100 46 Q64 40 30 50Z' fill='#7f5539' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#ry4)'><rect x='0' y='0' width='128' height='128' fill='#5d3e2a'/><path d='M30 46 Q36 26 64 26 Q94 26 100 42 L100 46 Q64 40 30 50Z' transform='translate(-4 -4)' fill='#7f5539'  /></g><path d='M30 46 Q36 26 64 26 Q94 26 100 42 L100 46 Q64 40 30 50Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M30 48 Q64 40 102 44 L100 52 Q64 46 32 54Z' fill='#5c3d28' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#ry5)'><rect x='0' y='0' width='128' height='128' fill='#442d1d'/><path d='M30 48 Q64 40 102 44 L100 52 Q64 46 32 54Z' transform='translate(-4 -4)' fill='#5c3d28'  /></g><path d='M30 48 Q64 40 102 44 L100 52 Q64 46 32 54Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M44 32 Q56 28 70 28' stroke='#fff' stroke-width='2.4' stroke-linecap='round' fill='none' opacity='0.55'/><path d='M46 59 Q52 55 58 59 M70 59 Q76 55 82 59' stroke='#2b1d14' stroke-width='2.6' stroke-linecap='round' fill='none'/><path d='M42 54 Q50 46 60 52 M68 52 Q78 46 86 54' stroke='#f5f5f5' stroke-width='4.4' stroke-linecap='round' fill='none'/><ellipse cx='64' cy='70' rx='6' ry='5' fill='#d9946a' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#ry6)'><rect x='0' y='0' width='128' height='128' fill='#a06d4e'/><ellipse cx='64' cy='70' rx='6' ry='5' transform='translate(-4 -4)' fill='#d9946a'  /></g><ellipse cx='64' cy='70' rx='6' ry='5' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M42 80 Q50 68 64 74 Q78 68 86 80 Q76 80 64 78 Q52 80 42 80Z' fill='#f5f5f5' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#ry7)'><rect x='0' y='0' width='128' height='128' fill='#b5b5b5'/><path d='M42 80 Q50 68 64 74 Q78 68 86 80 Q76 80 64 78 Q52 80 42 80Z' transform='translate(-4 -4)' fill='#f5f5f5'  /></g><path d='M42 80 Q50 68 64 74 Q78 68 86 80 Q76 80 64 78 Q52 80 42 80Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M58 84 Q64 86 70 84' stroke='#3a1d1d' stroke-width='2' stroke-linecap='round' fill='none'/></svg></div><div><div class="no">Act II</div><h3>The Old Gardens</h3><p>Rose hedges and mossy stone tables. Boss: <b>Old Ray</b>, the park legend.</p></div></div>
+    <div class="act rv"><div class="pt" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' viewBox='0 0 128 128'><defs><radialGradient id='kp1' cx='.5' cy='.42' r='.75'><stop offset='0' stop-color='#86a295'/><stop offset='.6' stop-color='#24563f'/><stop offset='1' stop-color='#132f22'/></radialGradient><clipPath id='kp2'><path d='M12 132 Q12 98 48 94 Q64 102 80 94 Q116 98 116 132Z' fill='#000'  /></clipPath><clipPath id='kp3'><ellipse cx='60' cy='64' rx='25' ry='27' fill='#000'  /></clipPath><clipPath id='kp4'><path d='M14 48 Q60 32 106 48 Q60 58 14 48Z' fill='#000'  /></clipPath><clipPath id='kp5'><path d='M36 46 Q36 14 60 14 Q84 14 84 46Z' fill='#000'  /></clipPath></defs><rect width='128' height='128' fill='url(#kp1)'/><g fill='#fff' opacity='.1'><path d='M64 52 L184.0 52.0 L181.6 75.8Z'/><path d='M64 52 L174.9 97.9 L163.5 119.0Z'/><path d='M64 52 L148.9 136.9 L130.3 152.0Z'/><path d='M64 52 L109.9 162.9 L87.0 169.8Z'/><path d='M64 52 L64.0 172.0 L40.2 169.6Z'/><path d='M64 52 L18.1 162.9 L-3.0 151.5Z'/><path d='M64 52 L-20.9 136.9 L-36.0 118.3Z'/><path d='M64 52 L-46.9 97.9 L-53.8 75.0Z'/><path d='M64 52 L-56.0 52.0 L-53.6 28.2Z'/><path d='M64 52 L-46.9 6.1 L-35.5 -15.0Z'/><path d='M64 52 L-20.9 -32.9 L-2.3 -48.0Z'/><path d='M64 52 L18.1 -58.9 L41.0 -65.8Z'/><path d='M64 52 L64.0 -68.0 L87.8 -65.6Z'/><path d='M64 52 L109.9 -58.9 L131.0 -47.5Z'/><path d='M64 52 L148.9 -32.9 L164.0 -14.3Z'/><path d='M64 52 L174.9 6.1 L181.8 29.0Z'/></g><circle cx='64' cy='60' r='40' fill='#fff' opacity='.10'/><g fill='#0c2318' opacity='.6'><path d='M0 128 L0 60 L10 40 L20 64 L28 34 L40 70 L40 128Z'/><path d='M128 128 L128 56 L118 36 L108 62 L100 30 L90 72 L90 128Z'/></g><path d='M55 80 L73 80 L74 100 L54 100Z' fill='#2b2b2b' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M12 132 Q12 98 48 94 Q64 102 80 94 Q116 98 116 132Z' fill='#2f3e2a' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#kp2)'><rect x='0' y='0' width='128' height='128' fill='#222d1f'/><path d='M12 132 Q12 98 48 94 Q64 102 80 94 Q116 98 116 132Z' transform='translate(-4 -4)' fill='#2f3e2a'  /></g><path d='M12 132 Q12 98 48 94 Q64 102 80 94 Q116 98 116 132Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M44 100 L44 132 M84 100 L84 132' stroke='#1d2a1a' stroke-width='3'/><g fill='#b08d57' stroke='#1e1714' stroke-width='1'><circle cx='50' cy='112' r='2'/><circle cx='78' cy='112' r='2'/></g><path d='M108 128 L108 24' stroke='#8d6e4a' stroke-width='5' stroke-linecap='round'/><path d='M96 24 L120 24 M98 24 L98 12 M103 24 L103 12 M108 24 L108 12 M113 24 L113 12 M118 24 L118 12' stroke='#9aa0a6' stroke-width='3' stroke-linecap='round'/><ellipse cx='60' cy='64' rx='25' ry='27' fill='#1f1f1f' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#kp3)'><rect x='0' y='0' width='128' height='128' fill='#161616'/><ellipse cx='60' cy='64' rx='25' ry='27' transform='translate(-4 -4)' fill='#1f1f1f'  /></g><ellipse cx='60' cy='64' rx='25' ry='27' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><ellipse cx='60' cy='70' rx='20' ry='18' fill='#0b0b0b'/><path d='M14 48 Q60 32 106 48 Q60 58 14 48Z' fill='#4f3d2b' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#kp4)'><rect x='0' y='0' width='128' height='128' fill='#3a2d1f'/><path d='M14 48 Q60 32 106 48 Q60 58 14 48Z' transform='translate(-4 -4)' fill='#4f3d2b'  /></g><path d='M14 48 Q60 32 106 48 Q60 58 14 48Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><path d='M36 46 Q36 14 60 14 Q84 14 84 46Z' fill='#5f4a35' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><g clip-path='url(#kp5)'><rect x='0' y='0' width='128' height='128' fill='#463627'/><path d='M36 46 Q36 14 60 14 Q84 14 84 46Z' transform='translate(-4 -4)' fill='#5f4a35'  /></g><path d='M36 46 Q36 14 60 14 Q84 14 84 46Z' fill='none' stroke='#1e1714' stroke-width='2.6' stroke-linejoin='round' /><rect x='36' y='38' width='48' height='6' fill='#2d6a4f' stroke='#1e1714' stroke-width='1.6'/><path d='M70 38 Q78 26 74 18' stroke='#d8f3dc' stroke-width='2' fill='none'/><path d='M44 22 Q52 16 62 16' stroke='#fff' stroke-width='2.4' stroke-linecap='round' fill='none' opacity='0.3'/><ellipse cx='51' cy='64' rx='7' ry='4' fill='#59ff9a' opacity='.35'/><ellipse cx='51' cy='64' rx='4' ry='2.6' fill='#b9ffd2'/><ellipse cx='69' cy='64' rx='7' ry='4' fill='#59ff9a' opacity='.35'/><ellipse cx='69' cy='64' rx='4' ry='2.6' fill='#b9ffd2'/><path d='M46 78 Q60 88 74 78 L72 82 Q60 90 48 82Z' fill='#cfe9d6' stroke='#1e1714' stroke-width='1.4'/><path d='M52 80 L52 85 M58 81 L58 87 M64 81 L64 87 M70 80 L70 84' stroke='#1e1714' stroke-width='1.2'/></svg></div><div><div class="no">Act III</div><h3>The Deep Dark Woods</h3><p>Where the paths run out. Boss: <b>the Groundskeeper</b>, keeper of the park.</p></div></div>
+  </div>
+</div></section>
+
 <section id="modes"><div class="wrap">
-  <h2>Five ways to play</h2>
+  <span class="eyebrow">More ways to play</span>
+  <h2>Pick a fight</h2>
   <p class="sub">Every mode runs on a full chess engine (Stockfish for the strongest opponents) with your powers layered on top.</p>
   <div class="grid">
-    <div class="card"><div class="ic">⚔</div><h3>Online PvP <small style="color:#7cc4f0">NEW</small></h3><p>Fight a friend on another device. Draft your powers, take random ones, or mirror the same set, then play live with a clock and chat. Share a room code or link. No account needed.</p></div>
-    <div class="card"><div class="ic">🏆</div><h3>Campaign</h3><p>Beat 20 opponents from a 300-rated kid to a 2000-rated boss and a secret final boss, with 2 lives. Start with a power of your choice and earn another every third win.</p></div>
-    <div class="card"><div class="ic">📅</div><h3>Daily Challenge</h3><p>One seeded match a day, the same for every player. Only your first try counts. Build a streak and share your result.</p></div>
-    <div class="card"><div class="ic">🪙</div><h3>Adventure</h3><p>A roguelike in the style of Slay the Spire: three acts on a branching map, a new piece after every win, merchants, events, bosses. One loss ends the run.</p></div>
-    <div class="card"><div class="ic">⚡</div><h3>Powers</h3><p>Pick any mix of 35 powers and relics and play any of the 21 characters. With powers on, you win by capturing the king.</p></div>
-    <div class="card"><div class="ic">♟</div><h3>Classic</h3><p>Standard FIDE chess against 21 characters with their own styles and openings, or a friend on the same screen.</p></div>
-    <div class="card"><div class="ic">💬</div><h3>Rivals who talk back</h3><p>Every opponent has a voice, music and trash talk. Add a free Google Gemini key and they answer you in character.</p></div>
+    <div class="card rv"><div class="ic" aria-hidden="true">🏆</div><h3>Campaign</h3><p>Beat 20 park rivals, from a 300-rated kid to a 2000-rated boss, then a secret final boss, with 2 lives. Start with a power of your choice and earn another every third win.</p></div>
+    <div class="card rv"><div class="ic" aria-hidden="true">📅</div><h3>Daily Challenge</h3><p>One seeded match a day, the same for every player. Only your first try counts. Build a streak and share your result.</p><a class="go" href="play/?daily">Play today's →</a></div>
+    <div class="card rv"><div class="ic" aria-hidden="true">⚔</div><h3>Online PvP</h3><p>Fight a friend on another device. Draft your powers, take random ones, or mirror the same set, then play live with a clock and chat. Share a room code or link.</p><a class="go" href="play/?pvp">Make a room →</a></div>
+    <div class="card rv"><div class="ic" aria-hidden="true">⚡</div><h3>Powers</h3><p>Pick any mix of the 30 powers and 5 relics and play any of the 21 characters. With powers on, you win by capturing the king.</p></div>
+    <div class="card rv"><div class="ic" aria-hidden="true">♟</div><h3>Classic</h3><p>Standard FIDE chess against 21 characters with their own styles and openings, or a friend on the same screen.</p></div>
+    <div class="card rv"><div class="ic" aria-hidden="true">💬</div><h3>Rivals who talk back</h3><p>Every opponent has a voice, music and trash talk. Add a free Google Gemini key and they answer you in character.</p></div>
   </div>
 </div></section>
 
 <section class="alt" id="powers"><div class="wrap two">
   <div>
-    <h2>35 powers and relics. Powers recharge on a cooldown.</h2>
-    <p class="sub">Click a power, then the board. Some use your turn, some are free actions, and relics are always on. Every power was balanced with simulated bot-versus-bot games.</p>
+    <span class="eyebrow">30 powers · 5 relics</span>
+    <h2>Break the rules. Capture the king.</h2>
+    <p class="sub">Click a power, then the board. Powers recharge on a cooldown; some use your turn, some are free actions. Relics are always on. Every power was balanced with simulated bot-versus-bot games.</p>
+    <div class="plabel">Powers</div>
     <div class="powers">
-      <span class="pill"><b>Rewind</b> undo your last move</span><span class="pill"><b>Freeze</b> stop a piece for 2 turns</span><span class="pill"><b>Shield</b> make a piece uncapturable</span><span class="pill"><b>Detonate</b> blow up a piece and its neighbours</span><span class="pill"><b>Double Move</b> one piece moves twice</span><span class="pill"><b>Swap</b> trade two pieces</span><span class="pill"><b>Knight Leap</b> any piece jumps</span><span class="pill"><b>Blink</b> teleport two squares</span><span class="pill"><b>Gust</b> push a piece away</span><span class="pill"><b>Demote</b> rook → bishop → knight</span><span class="pill"><b>Lightning</b> strike a pawn</span><span class="pill"><b>Royal Leap</b> king jumps like a knight, can take minor pieces</span><span class="pill"><b>Pawn Rush</b> relic</span><span class="pill"><b>Cavalry</b> relic</span><span class="pill">+ 9 more</span>
+      <span class="pill"><b>Freeze</b> stop a piece for 2 turns</span><span class="pill"><b>Detonate</b> blow up a piece and its neighbours</span><span class="pill"><b>Double Move</b> one piece moves twice</span><span class="pill"><b>Shield</b> make a piece uncapturable</span><span class="pill"><b>Knight Leap</b> any piece jumps</span><span class="pill"><b>Rewind</b> undo your last move</span><span class="pill"><b>Swap</b> trade two pieces</span><span class="pill"><b>Blink</b> teleport two squares</span><span class="pill"><b>Royal Leap</b> king jumps like a knight</span><span class="pill"><b>Convert</b> an enemy pawn turns sides</span><span class="pill"><b>Firewall</b> burn a whole file</span><span class="pill"><b>Lightning</b> strike a pawn</span><span class="pill"><b>Demote</b> rook → bishop → knight</span><span class="pill"><b>Gust</b> push a piece away</span><span class="pill more">+ 16 more</span>
+    </div>
+    <div class="plabel">Relics, always on</div>
+    <div class="powers">
+      <span class="pill relic"><b>Pawn Rush</b></span><span class="pill relic"><b>Bishop Step</b></span><span class="pill relic"><b>Retreat</b></span><span class="pill relic"><b>Phalanx</b></span><span class="pill relic"><b>Cavalry</b></span>
     </div>
   </div>
-  <img class="shot" src="media/boss.jpg" alt="The Groundskeeper boss intro" width="1280" height="720" loading="lazy">
+  <figure class="cap rv"><img class="shot" src="media/boss.jpg" alt="The Groundskeeper boss intro screen" width="1280" height="720" loading="lazy" decoding="async"><figcaption>The Groundskeeper, keeper of the park. Can you get past him?</figcaption></figure>
 </div></section>
 
 <section><div class="wrap">
-  <div class="daily">
-    <div class="big">📅</div>
+  <div class="daily rv">
+    <div class="big" aria-hidden="true">📅</div>
     <div><h3>Daily Challenge</h3><p>Same opponent, same side, same powers for everyone today. One shot. Can you keep the streak?</p></div>
     <a class="btn primary" href="play/?daily">Play today's challenge</a>
   </div>
@@ -205,6 +427,7 @@
 
 <section class="alt" id="install"><div class="wrap two">
   <div>
+    <span class="eyebrow">Install it like an app</span>
     <h2>📱 On Android and iPhone</h2>
     <p class="sub">Chess II installs like an app: its own icon, full screen, no browser bar, and it opens offline.</p>
     <ol class="steps">
@@ -214,20 +437,54 @@
       <li><b>PC:</b> just play in the browser, or use the install icon in Chrome or Edge's address bar.</li>
     </ol>
   </div>
-  <div class="card" id="feedback">
-    <h3 style="margin-top:0">🗣 This is a playtest</h3>
-    <p>Found a bug? A power that feels broken? An idea? Press the <b>feedback</b> button beside the board in the game, it goes straight to the developer. You can also open an issue on <a href="https://github.com/LazyCodey314/chess-ii/issues">GitHub</a>.</p>
-    <p style="margin-top:14px"><a class="btn ghost small" href="https://docs.google.com/forms/d/e/1FAIpQLSfdoLmLvTCCsU34RKzRA6i6ZNxAGO5J1aN56y6c5JF2AqlTUw/viewform">Send feedback</a> <a class="btn ghost small" href="https://github.com/LazyCodey314/chess-ii">GitHub</a></p>
+  <div class="card fb" id="feedback">
+    <h3>🗣 This is a playtest</h3>
+    <p>Found a bug? A power that feels broken? An idea for Adventure? Press the <b>feedback</b> button beside the board in the game, it goes straight to the developer. You can also email <a href="mailto:haekal20xx@gmail.com">haekal20xx@gmail.com</a> or open an issue on <a href="https://github.com/LazyCodey314/chess-ii/issues">GitHub</a>.</p>
+    <div class="row"><a class="btn ghost small" href="https://docs.google.com/forms/d/e/1FAIpQLSfdoLmLvTCCsU34RKzRA6i6ZNxAGO5J1aN56y6c5JF2AqlTUw/viewform">✍ Send feedback</a> <a class="btn ghost small" href="https://github.com/LazyCodey314/chess-ii">GitHub</a></div>
   </div>
 </div></section>
+</main>
 
-<footer><div class="wrap">
-  <div>© Chess II · made by LazyCodey314 · free to play</div>
-  <div>Engine: Stockfish (GPLv3, <a href="licenses/NOTICE.txt">licence</a>) · Pieces via Lichess · Music: Makai-symphony, MUSIC4VIDEO</div>
+<footer><div class="wrap fgrid">
+  <div>
+    <div class="brand"><img src="icon-192.png" alt="" width="30" height="30" loading="lazy">Chess II</div>
+    <p style="margin:0 0 14px;max-width:340px">A free chess roguelike with superpowers. Made by LazyCodey314.</p>
+    <a class="btn primary small" href="play/">▶ Play now</a>
+  </div>
+  <div>
+    <h4>Game</h4>
+    <ul><li><a href="play/">Play in your browser</a></li><li><a href="https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk">Android app (APK)</a></li><li><a href="play/?daily">Daily Challenge</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSfdoLmLvTCCsU34RKzRA6i6ZNxAGO5J1aN56y6c5JF2AqlTUw/viewform">Feedback form</a></li></ul>
+  </div>
+  <div>
+    <h4>Follow</h4>
+    <ul>
+      <li><a class="soc" href="https://www.youtube.com/shorts/kC_AJ8lZkZI" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>YouTube</a></li>
+      <li><a class="soc" href="https://www.tiktok.com/@kalj77" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/></svg>TikTok</a></li>
+      <li><a class="soc" href="https://github.com/LazyCodey314/chess-ii" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a></li>
+      <li><a class="soc" href="mailto:haekal20xx@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.8-8 5-8-5V17h16z"/></svg>Email</a></li>
+    </ul>
+  </div>
+  <div class="credits"><span>© Chess II · made by LazyCodey314 · free to play</span><span>Engine: Stockfish (GPLv3, <a href="licenses/NOTICE.txt">licence</a>) · Pieces via Lichess · Music: Makai-symphony, MUSIC4VIDEO</span></div>
 </div></footer>
 
-<div class="sticky-play"><a class="btn primary" href="play/">▶ Play Chess II</a></div>
+<div class="sticky-play" id="stickyPlay"><a class="btn primary" href="play/">▶ Play Chess II free</a></div>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+<script>
+// Scroll-in reveals and the phone "Play" bar (shown once the hero buttons scroll away).
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, io = 'IntersectionObserver' in window;
+  if (io && !reduce) {
+    document.documentElement.classList.add('js');
+    const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ob.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(el => ob.observe(el));
+  }
+  const bar = document.getElementById('stickyPlay'), cta = document.querySelector('.hero .ctas'), foot = document.querySelector('footer');
+  if (!io) { bar.classList.add('on'); return; }
+  let ctaVis = true, footVis = false; const upd = () => bar.classList.toggle('on', !ctaVis && !footVis);
+  new IntersectionObserver(es => { ctaVis = es[0].isIntersecting; upd(); }).observe(cta);
+  new IntersectionObserver(es => { footVis = es[0].isIntersecting; upd(); }).observe(foot);
+})();
+</script>
 <script>
 // Hero showcase: loops through four real powers on a small board. Pauses when off screen or in a background tab.
 (() => {

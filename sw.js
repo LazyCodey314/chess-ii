@@ -1,5 +1,5 @@
 // Chess II service worker: network first, cache as a fallback so the installed app also opens offline.
-const CACHE = 'chess2-v5-1-2';
+const CACHE = 'chess2-v5-2';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'play/', 'manifest.webmanifest', 'icon-192.png']).catch(() => {}))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
