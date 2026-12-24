@@ -52,6 +52,7 @@ Chess II installs like an app: its own icon, full screen, no browser bar, and it
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **4.19**: pixel-art look for the secret final boss.
 - **4.18**: free powers stack (Shield and Freeze in one turn), Shield lasts one enemy turn, a new look for Leafy Roseman, and cleaner settings for players.
 - **4.17**: a short guide teaches new players their first power (where the button is, which squares it can hit, what it did, the cooldown), an easy first Campaign pick, a clearer power bar that glows READY when a power can be used, and boss music that builds up through the fight.
 - **4.16**: a secret true final boss at the end of the Campaign, Royal Leap's king can take a pawn, knight or bishop where it lands, Cavalry's knight step can capture (even the king), and Campaign is now 2 lives.
