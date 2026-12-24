@@ -52,6 +52,7 @@ Chess II installs like an app: its own icon, full screen, no browser bar, and it
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **4.21**: Feel the power: new light, blast, ice and lightning effects for every power, and the power's name on the board.
 - **4.20**: Full screen button when the game is embedded (itch.io).
 - **4.19**: pixel-art look for the secret final boss.
 - **4.18**: free powers stack (Shield and Freeze in one turn), Shield lasts one enemy turn, a new look for Leafy Roseman, and cleaner settings for players.

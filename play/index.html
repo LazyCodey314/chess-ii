@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Chess II: chess with superpowers</title>
-<meta name="description" content="A free browser chess game with 22 powers: freeze, detonate, swap, double move. Climb a campaign of 20 rivals and beat the final boss. No download.">
+<meta name="description" content="A free browser chess game with 25 powers: freeze, detonate, swap, double move. Climb a campaign of 20 rivals and beat the final boss. No download.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chess II: chess with superpowers">
-<meta property="og:description" content="Freeze, Detonate, Double Move. 22 powers, 20 rivals, a final boss and a roguelike mode. Free in your browser.">
+<meta property="og:description" content="Freeze, Detonate, Double Move. 25 powers, 20 rivals, a final boss and a roguelike mode. Free in your browser.">
 <meta property="og:url" content="https://lazycodey314.github.io/chess-ii/">
 <meta property="og:image" content="https://lazycodey314.github.io/chess-ii/media/cover.jpg">
 <meta property="og:image:width" content="630"><meta property="og:image:height" content="500">
@@ -1310,6 +1310,56 @@ html:not(.dev) [data-dev] { display: none !important; }
 #fsBtn:hover { background: rgba(36,50,42,.95); border-color: #e9b949; }
 :fullscreen #fsBtn { opacity: .55; } :fullscreen #fsBtn:hover { opacity: 1; }
 @media (max-width: 560px) { #fsBtn { padding: 6px 10px; font-size: 12px; } }
+
+/* ---------- v4.21: power FX ---------- */
+.board-wrap canvas.pfx { position: absolute; pointer-events: none; z-index: 30; }
+#pfxFlash { position: fixed; inset: 0; pointer-events: none; z-index: 95; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 50% 50%, var(--fc, #fff) 0%, transparent 72%); }
+#pfxFlash.go { animation: pfxflash .5s ease-out; }
+@keyframes pfxflash { from { opacity: var(--fa, .4); } to { opacity: 0; } }
+.board-wrap.punch { animation: pfxpunch .32s cubic-bezier(.2,1.6,.4,1); }
+@keyframes pfxpunch { 0% { transform: scale(1); } 30% { transform: scale(1.025); } 100% { transform: scale(1); } }
+.board-wrap.quake1 { animation: pfxq1 .38s linear; }
+.board-wrap.quake2 { animation: pfxq2 .62s linear; }
+@keyframes pfxq1 { 10% { transform: translate(-6px, 3px); } 25% { transform: translate(5px, -4px); } 40% { transform: translate(-4px, -2px); }
+  60% { transform: translate(3px, 2px); } 80% { transform: translate(-1px, 1px); } 100% { transform: none; } }
+@keyframes pfxq2 { 0% { transform: scale(1.04); } 8% { transform: translate(-14px, 8px) rotate(-.8deg) scale(1.03); } 18% { transform: translate(12px, -10px) rotate(.7deg) scale(1.02); }
+  30% { transform: translate(-10px, -6px) rotate(-.5deg); } 44% { transform: translate(8px, 6px) rotate(.4deg); } 60% { transform: translate(-5px, 3px); }
+  78% { transform: translate(3px, -2px); } 100% { transform: none; } }
+/* frozen: a block of ice over the piece; shielded: a glass dome */
+.layer.over { z-index: 6; pointer-events: none; }
+.over > div { position: absolute; width: 12.5%; height: 12.5%; }
+.over .frost { border-radius: 6%; overflow: hidden;
+  background: linear-gradient(160deg, rgba(235,250,255,.55) 0%, rgba(160,220,255,.18) 38%, rgba(120,200,255,.32) 60%, rgba(220,245,255,.5) 100%);
+  box-shadow: inset 0 0 0 2px rgba(210,240,255,.95), inset 0 0 calc(var(--board) / 30) rgba(170,225,255,.9), 0 0 calc(var(--board) / 50) rgba(120,200,255,.8); }
+.over .frost::before { content: ""; position: absolute; inset: 0; opacity: .75;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23ffffff' stroke-width='2.2' fill='none' stroke-linecap='round' opacity='.9'%3E%3Cpath d='M0 18 L16 12 L24 0M0 40 L10 30 L30 26 L38 8 L44 0M100 78 L86 84 L78 100M100 60 L88 66 L70 70 L64 88 L58 100M12 30 L4 22M30 26 L26 16M86 84 L94 92M70 70 L76 80'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100%; }
+.over .frost::after { content: ""; position: absolute; top: -50%; left: -60%; width: 40%; height: 200%; transform: rotate(25deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: frostshine 2.8s ease-in-out infinite; }
+@keyframes frostshine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+.over .dome { border-radius: 50%; transform: scale(.94);
+  background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.45) 0 9%, rgba(160,205,255,.1) 30%, rgba(80,150,255,.14) 62%, rgba(90,170,255,.45) 92%, rgba(90,170,255,0) 100%);
+  box-shadow: 0 0 calc(var(--board) / 45) rgba(80,160,255,.85), inset 0 0 calc(var(--board) / 60) rgba(150,205,255,.8); animation: domepulse 1.8s ease-in-out infinite; }
+@keyframes domepulse { 50% { box-shadow: 0 0 calc(var(--board) / 30) rgba(80,160,255,1), inset 0 0 calc(var(--board) / 45) rgba(170,215,255,.95); } }
+@media (prefers-reduced-motion: reduce) { .over .frost::after, .over .dome { animation: none; } .board-wrap.punch, .board-wrap.quake1, .board-wrap.quake2 { animation: none; } }
+.pfx-title { position: absolute; left: 0; right: 0; top: 30%; z-index: 31; pointer-events: none; text-align: center; opacity: 0; }
+.pfx-title b { display: block; font-weight: 900; font-style: italic; letter-spacing: .02em; line-height: 1; color: #fff;
+  font-size: calc(var(--board) / 7.5); font-family: "Arial Black", "Segoe UI Black", Impact, system-ui, sans-serif;
+  -webkit-text-stroke: max(1px, calc(var(--board) / 400)) var(--pc); text-shadow: 0 4px 0 rgba(0,0,0,.6), 0 0 18px var(--pc), 0 0 42px var(--pc); }
+.pfx-title small { display: block; font-weight: 800; font-size: calc(var(--board) / 30); color: #fff; letter-spacing: .12em; text-transform: uppercase;
+  text-shadow: 0 2px 6px rgba(0,0,0,.8); margin-bottom: .3em; }
+.pfx-title.go { animation: pfxtitle 1.15s ease-out forwards; }
+@keyframes pfxtitle { 0% { opacity: 0; transform: scale(1.9); } 10% { opacity: 1; transform: scale(.96); } 16% { transform: scale(1.02); } 22% { transform: scale(1); }
+  70% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(1.06) translateY(-6%); } }
+@media (prefers-reduced-motion: reduce) { .pfx-title.go { animation: pfxtitlefade 1s ease-out forwards; } }
+@keyframes pfxtitlefade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+/* v4.21: phones, the opponent's speech bubble sits inside their row, beside the portrait, so it never covers the board */
+@media (max-width: 980px) {
+  #cardTop .bubble { top: 50% !important; bottom: auto; left: 54px; right: 132px; max-height: none; padding: 4px 9px; font-size: 12px; line-height: 1.25;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; background: #fffdf5; transform: translateY(-50%) scale(.96) !important; }
+  #cardTop .bubble.on { opacity: .97; transform: translateY(-50%) !important; }
+  #cardTop .bubble::before { top: 50%; left: -6px; margin-top: -6px; border: 6px solid transparent; border-left: 0; border-right-color: #fffdf5; border-bottom-color: transparent; }
+}
 </style>
 </head>
 <body>
@@ -3730,8 +3780,17 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '4.20';
+const VERSION = '4.21';
 const CHANGELOG = [
+  { v: '4.21', date: '24 Dec 2026', title: 'Feel the power', items: [
+    'Every power now lands with a punch: light, shockwaves, sparks and a shake of the board. Detonate goes off like a real blast with a fireball, smoke and a scorch mark; Lightning darkens the board and strikes from the sky; Freeze bursts into ice shards and snow',
+    'The power\'s name slams onto the board when anyone uses it, and the bot\'s name shows above it when it is their power',
+    'A frozen piece now sits in a block of ice, and a shielded piece under a glowing glass dome, for as long as they last',
+    'Knight Leap, Swap, Blink, Escape and Royal Leap leave a trail of light; Reinforce and Rally rise in beams; Double Move and King\'s Haste charge the edge of the board; Rewind sweeps the board back',
+    'Bigger sounds for Detonate and Lightning, and a crack of ice for Freeze',
+    'Phones: the opponent\'s speech bubble sits beside their portrait instead of over your board',
+    'All of it stays calm with Animation set to Off or your device\'s Reduce Motion setting'
+  ] },
   { v: '4.20', date: '24 Dec 2026', title: 'Full screen on itch.io', items: [
     'When Chess II runs inside another page (like itch.io), a Full screen button sits in the bottom-left corner: one click and the game fills your whole screen with the full desktop layout. Press it again or Esc to go back',
     'The first-power guide now waits until your power can actually be used. Reinforce, for example, needs a free square on your second rank and fewer than 8 pawns, so the guide starts once that is true instead of asking you to use it on move one. Powers with no target (Double Move, King\'s Haste, Rally) skip the "pick a target" step',
@@ -4089,9 +4148,10 @@ const Sound = (() => {
       case 'flick': tick(t, 5200, 0.012, 0.9, 'highpass', 0.8); tick(t + 0.004, 2600, 0.03, 0.5, 'bandpass', 3); pop(t + 0.002, 1900, 3400, 0.035, 0.22); break;
       case 'unflick': tick(t, 3000, 0.012, 0.45, 'bandpass', 2); pop(t, 1500, 900, 0.04, 0.15); break;
       case 'haste': [392, 523, 659].forEach((f, i) => chime(t + i * 0.06, f, 0.3, 0.17)); place(t + 0.05, 1.15, 0.7); break;
-      case 'freeze': [2637, 3136, 2349, 3520, 2794].forEach((f, i) => chime(t + i * 0.035, f, 0.45, 0.08)); tick(t, 6000, 0.25, 0.25, 'highpass', 0.6); break;
+      case 'freeze': tick(t, 3800, 0.05, 0.7, 'bandpass', 2); [2637, 3136, 2349, 3520, 2794].forEach((f, i) => chime(t + i * 0.035, f, 0.45, 0.08)); tick(t, 6000, 0.25, 0.25, 'highpass', 0.6); break;
       case 'leap': pop(t, 300, 1400, 0.16, 0.45); place(t + 0.2, 1.1, 1); break;
-      case 'boom': mode(t, 48, 0.8, 1.1); mode(t, 90, 0.45, 0.6); tick(t, 700, 0.5, 1, 'lowpass', 0.4); tick(t + 0.01, 2400, 0.15, 0.5, 'bandpass', 0.7); pop(t, 260, 50, 0.5, 0.8); break;
+      case 'boom': tick(t, 5200, 0.035, 1, 'highpass', 0.6); mode(t, 48, 0.8, 1.1); mode(t, 90, 0.45, 0.6); tick(t, 700, 0.5, 1, 'lowpass', 0.4); tick(t + 0.01, 2400, 0.15, 0.5, 'bandpass', 0.7); pop(t, 260, 50, 0.5, 0.8);
+        pop(t, 110, 28, 1.1, 0.9); tick(t + 0.04, 170, 1.7, 0.85, 'lowpass', 0.5); break;   // v4.21: a sharper crack and a long rumble
       case 'reinf': place(t, 1.2, 0.8); chime(t + 0.05, 784, 0.25, 0.12); chime(t + 0.12, 1175, 0.3, 0.1); break;
       case 'transform': [523, 784, 659, 1047].forEach((f, i) => chime(t + i * 0.05, f, 0.3, 0.12)); pop(t, 500, 1600, 0.2, 0.3); break;
       case 'blink': pop(t, 2400, 600, 0.12, 0.35); pop(t + 0.12, 600, 2400, 0.12, 0.3); tick(t, 7000, 0.15, 0.25, 'highpass', 0.6); break;
@@ -4100,7 +4160,7 @@ const Sound = (() => {
       case 'royal': pop(t, 400, 1400, 0.16, 0.4); [659, 880].forEach((f, i) => chime(t + 0.05 + i * 0.07, f, 0.35, 0.12)); place(t + 0.22, 1.05, 0.8); break;
       case 'escape': pop(t, 300, 1800, 0.25, 0.4); tick(t + 0.05, 5000, 0.2, 0.3, 'highpass', 0.7); place(t + 0.28, 1.1, 0.7); break;
       case 'rally': [0, 0.07, 0.14, 0.21].forEach((d, i) => place(t + d, 1 + i * 0.04, 0.7)); chime(t + 0.25, 880, 0.3, 0.1); break;
-      case 'smite': tick(t, 3000, 0.25, 1.1, 'highpass', 0.5); mode(t + 0.02, 60, 0.6, 0.9); tick(t + 0.02, 900, 0.4, 0.8, 'lowpass', 0.4); pop(t, 1800, 80, 0.35, 0.5); break;
+      case 'smite': tick(t, 6500, 0.03, 0.9, 'highpass', 0.6); tick(t + 0.14, 140, 1.5, 0.75, 'lowpass', 0.6); tick(t, 3000, 0.25, 1.1, 'highpass', 0.5); mode(t + 0.02, 60, 0.6, 0.9); tick(t + 0.02, 900, 0.4, 0.8, 'lowpass', 0.4); pop(t, 1800, 80, 0.35, 0.5); break;
       case 'demote': [784, 622, 523, 392].forEach((f, i) => chime(t + i * 0.07, f, 0.3, 0.12)); break;
       case 'gust': { const s2 = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s2.buffer = noise; s2.loop = true; f.type = 'bandpass'; f.Q.value = 0.8;
         f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(1800, t + 0.35); f.frequency.exponentialRampToValueAtTime(500, t + 0.6);
@@ -4800,6 +4860,11 @@ function renderMarks() {
   if (G.view === null) for (const pm of G.premoves) { sqDiv(hlLayer, pm.from, 'pre'); sqDiv(hlLayer, pm.to, 'pre'); }
   if (p.shSq >= 0 && p.shLeft > 0) sqDiv(hlLayer, p.shSq, 'shield').dataset.n = p.shLeft;
   if (p.frzSq >= 0 && p.frzLeft > 0) sqDiv(hlLayer, p.frzSq, 'frozen').dataset.n = p.frzLeft;
+  let ov = boardEl.querySelector('.layer.over');
+  if (!ov) { ov = document.createElement('div'); ov.className = 'layer over'; ov.setAttribute('aria-hidden', 'true'); pcLayer.after(ov); }
+  ov.innerHTML = '';
+  if (p.shSq >= 0 && p.shLeft > 0) sqDiv(ov, p.shSq, 'dome');
+  if (p.frzSq >= 0 && p.frzLeft > 0) sqDiv(ov, p.frzSq, 'frost');
   if (G.sel !== null) sqDiv(hlLayer, G.sel, 'sel');
   if (G.hint && G.view === null) { sqDiv(hlLayer, G.hint.from, 'hintsq'); sqDiv(hlLayer, G.hint.to, 'hintsq'); }
   if (p.inCheck() && !(G.view === null && G.premoves.length) && !(isPowers() && G.view === null)) sqDiv(hlLayer, p.kings[p.turn], 'check');
@@ -4834,6 +4899,255 @@ function fx(cls, s, color) {
   d.className = cls; d.style.left = x * 12.5 + '%'; d.style.top = y * 12.5 + '%'; if (color) d.style.setProperty('--rc', color);
   layer.appendChild(d); setTimeout(() => d.remove(), 800);
 }
+// ---------- v4.21: power FX. A canvas over (and a little past) the board draws light, shockwaves, sparks and smoke
+// with additive blending, so every power lands with a punch. Off with Animation: Off; calmer with Reduce Motion. ----------
+const PFX = (() => {
+  let cv = null, ctx = null, fxs = [], raf = 0, geo = null, last = 0;
+  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const on = () => S.anim !== 'off';
+  function ensure() {
+    const wrap = boardEl.parentElement;
+    if (!cv) {
+      cv = document.createElement('canvas'); cv.className = 'pfx'; cv.setAttribute('aria-hidden', 'true');
+      wrap.appendChild(cv); ctx = cv.getContext('2d');
+    }
+    const r = boardEl.getBoundingClientRect(), wr = wrap.getBoundingClientRect(), pad = Math.round(r.width * 0.38);
+    const dpr = Math.min(window.devicePixelRatio || 1, r.width > 640 ? 1 : 1.5);
+    const w = r.width + pad * 2, h = r.height + pad * 2;
+    cv.style.left = (r.left - wr.left - pad) + 'px'; cv.style.top = (r.top - wr.top - pad) + 'px';
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    geo = { pad, sq: r.width / 8, w, h, dpr, bw: r.width };
+  }
+  // centre of a square in canvas px
+  const C = s => { const [x, y] = xy(s); return [geo.pad + (x + .5) * geo.sq, geo.pad + (y + .5) * geo.sq]; };
+  const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+  // a soft glow under every line, drawn as a wide faint stroke (canvas shadows are too slow on phones)
+  function gstroke(build, c, a, w) { ctx.lineWidth = w * 3.2; ctx.strokeStyle = rgba(c, a * .22); ctx.beginPath(); build(); ctx.stroke();
+    ctx.lineWidth = w; ctx.strokeStyle = rgba(c, a); ctx.beginPath(); build(); ctx.stroke(); }
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0, Math.min(1, a))})`;
+  const eo = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+  const add = (dur, draw, delay = 0, under = false) => { fxs.push({ t0: null, delay, dur, draw, under }); if (!raf) raf = requestAnimationFrame(tick); };
+  function tick(now) {
+    raf = 0; if (!cv) return;
+    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    ctx.setTransform(geo.dpr, 0, 0, geo.dpr, 0, 0); ctx.clearRect(0, 0, geo.w, geo.h);
+    for (const f of fxs) if (f.t0 === null) f.t0 = now + Math.min(f.delay, 120);   // an effect starts when first drawn, so a busy frame never eats its bright start
+    fxs = fxs.filter(f => now < f.t0 + f.dur);
+    for (const f of fxs.filter(f => f.under).concat(fxs.filter(f => !f.under))) { const u = (now - f.t0) / f.dur; if (u < 0) continue; ctx.save(); f.draw(u, now - f.t0, dt); ctx.restore(); }
+    if (fxs.length) raf = requestAnimationFrame(tick); else { ctx.clearRect(0, 0, geo.w, geo.h); last = 0; }
+  }
+  // ---- primitives ----
+  const glow = (p, r, c, a, dur = 500, delay = 0) => add(dur, u => {
+    ctx.globalCompositeOperation = 'lighter'; const R = r * (0.6 + 0.6 * eo(u)), g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], R);
+    g.addColorStop(0, rgba([255, 255, 255], a * (1 - u))); g.addColorStop(0.25, rgba(c, a * (1 - u) * 0.9)); g.addColorStop(1, rgba(c, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], R, 0, 7); ctx.fill(); }, delay);
+  const ring = (p, r0, r1, c, w, dur = 520, delay = 0) => add(dur, u => {
+    ctx.globalCompositeOperation = 'lighter'; const e = eo(u);
+    const R = r0 + (r1 - r0) * e; gstroke(() => ctx.arc(p[0], p[1], R, 0, 7), c, 1 - u, Math.max(1, w * (1 - u))); }, delay);
+  function sparks(p, n, c, o = {}) {
+    const ps = []; const sp = o.speed || geo.sq * 7, grav = o.grav ?? geo.sq * 10, life = o.life || 700;
+    for (let i = 0; i < n; i++) { const a = (o.dir ?? 0) + (o.spread ?? Math.PI * 2) * (Math.random() - (o.spread ? .5 : 0)), v = sp * (0.35 + Math.random() * 0.65);
+      ps.push({ x: p[0], y: p[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v - (o.up || 0), s: (o.size || geo.sq * .045) * (0.6 + Math.random()), l: life * (0.5 + Math.random() * 0.5) }); }
+    add(life, (u, ms, dt) => {
+      ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      for (const q of ps) { if (ms > q.l) continue; q.vy += grav * dt; q.vx *= 1 - 1.8 * dt; q.vy *= 1 - 1.2 * dt; const ox = q.x, oy = q.y; q.x += q.vx * dt; q.y += q.vy * dt;
+        const k = 1 - ms / q.l; ctx.strokeStyle = rgba(c, k); ctx.lineWidth = q.s * 2 * k + .5;
+        ctx.beginPath(); ctx.moveTo(ox - (q.x - ox) * 1.5, oy - (q.y - oy) * 1.5); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+    }, o.delay || 0);
+  }
+  function smoke(p, n, dur = 1600) {
+    const ps = []; for (let i = 0; i < n; i++) { const a = Math.random() * 7, d = Math.random() * geo.sq * .9; ps.push({ x: p[0] + Math.cos(a) * d, y: p[1] + Math.sin(a) * d, r: geo.sq * (.35 + Math.random() * .4), vx: Math.cos(a) * geo.sq * .5, vy: -geo.sq * (.3 + Math.random() * .5) }); }
+    add(dur, (u, ms, dt) => { ctx.globalCompositeOperation = 'source-over';
+      for (const q of ps) { q.x += q.vx * dt; q.y += q.vy * dt; const R = q.r * (1 + u * 1.6), g = ctx.createRadialGradient(q.x, q.y, 0, q.x, q.y, R);
+        g.addColorStop(0, `rgba(28,24,22,${.45 * (1 - u)})`); g.addColorStop(1, 'rgba(28,24,22,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q.x, q.y, R, 0, 7); ctx.fill(); } }, 260, true);
+  }
+  function scorch(p, r, dur = 2600) { add(dur, u => { ctx.globalCompositeOperation = 'source-over'; const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r);
+    const a = .55 * (u < .1 ? u / .1 : 1 - (u - .1) / .9); g.addColorStop(0, `rgba(20,12,8,${a})`); g.addColorStop(.6, `rgba(30,16,10,${a * .5})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill(); }, 200, true); }
+  function bolt(from, to, c, dur = 420) {
+    let pts = null, seed = -1;
+    add(dur, (u, ms) => {
+      const s = Math.floor(ms / 45); if (s !== seed) { seed = s; pts = [from]; const n = 10;
+        for (let i = 1; i < n; i++) { const f = i / n; pts.push([from[0] + (to[0] - from[0]) * f + (Math.random() - .5) * geo.sq * .9 * (1 - f * .5), from[1] + (to[1] - from[1]) * f]); } pts.push(to); }
+      const flick = ms < 90 || (ms > 150 && ms < 230) || ms > 300 ? 1 : 0.25; ctx.globalCompositeOperation = 'lighter'; ctx.lineJoin = 'round';
+      for (const [w, a] of [[geo.sq * .4, .3], [geo.sq * .15, .85], [geo.sq * .055, 1]]) {
+        ctx.strokeStyle = w < geo.sq * .05 ? rgba([255, 255, 255], a * flick * (1 - u)) : rgba(c, a * flick * (1 - u)); ctx.lineWidth = w;
+        ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); }
+      // a forked branch
+      if (pts.length > 6) { const b = pts[4]; ctx.lineWidth = geo.sq * .03; ctx.strokeStyle = rgba(c, .8 * flick * (1 - u)); ctx.beginPath(); ctx.moveTo(b[0], b[1]);
+        ctx.lineTo(b[0] + geo.sq * .9, b[1] + geo.sq * .6); ctx.lineTo(b[0] + geo.sq * 1.2, b[1] + geo.sq * 1.4); ctx.stroke(); }
+    });
+  }
+  function shards(p, n, c, len, dur = 650) {
+    const sh = []; for (let i = 0; i < n; i++) sh.push({ a: i / n * 6.283 + Math.random() * .3, l: len * (.6 + Math.random() * .5), w: geo.sq * (.06 + Math.random() * .05) });
+    add(dur, u => { ctx.globalCompositeOperation = 'lighter'; const e = eo(u * 1.6);
+      for (const s of sh) { const r0 = geo.sq * .25 + s.l * .2 * e, r1 = geo.sq * .3 + s.l * e, ca = Math.cos(s.a), sa = Math.sin(s.a);
+        ctx.fillStyle = rgba(c, 1 - u); ctx.beginPath();
+        ctx.moveTo(p[0] + ca * r0 - sa * s.w, p[1] + sa * r0 + ca * s.w); ctx.lineTo(p[0] + ca * r1, p[1] + sa * r1); ctx.lineTo(p[0] + ca * r0 + sa * s.w, p[1] + sa * r0 - ca * s.w); ctx.fill(); } });
+  }
+  function snow(p, n, dur = 1400) {
+    const ps = []; for (let i = 0; i < n; i++) { const a = Math.random() * 7, v = geo.sq * (1 + Math.random() * 2.2); ps.push({ x: p[0], y: p[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: geo.sq * (.025 + Math.random() * .04), ph: Math.random() * 7 }); }
+    add(dur, (u, ms, dt) => { ctx.globalCompositeOperation = 'lighter';
+      for (const q of ps) { q.vx *= 1 - 2.5 * dt; q.vy = q.vy * (1 - 2.5 * dt) + geo.sq * .5 * dt; q.x += (q.vx + Math.sin(ms / 200 + q.ph) * geo.sq * .3) * dt; q.y += q.vy * dt;
+        ctx.fillStyle = `rgba(230,248,255,${(1 - u) * .95})`; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 7); ctx.fill(); } });
+  }
+  function arc(a, b, c, dur = 520, h = 1.4) {
+    add(dur, u => { ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; const head = eo(Math.min(1, u * 1.8)), tail = Math.max(0, eo(u * 1.8) - .45 - u * .4);
+      const P = f => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f - Math.sin(f * Math.PI) * geo.sq * h];
+      for (let i = 0; i < 18; i++) { const f0 = tail + (head - tail) * i / 18, f1 = tail + (head - tail) * (i + 1) / 18, p0 = P(f0), p1 = P(f1);
+        gstroke(() => { ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); }, c, (i / 18) * (1 - Math.max(0, u - .5) * 2), geo.sq * (.04 + .12 * i / 18)); }
+      const hp = P(head); const g = ctx.createRadialGradient(hp[0], hp[1], 0, hp[0], hp[1], geo.sq * .45); g.addColorStop(0, rgba([255, 255, 255], 1 - u)); g.addColorStop(1, rgba(c, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hp[0], hp[1], geo.sq * .45, 0, 7); ctx.fill(); });
+  }
+  function pillar(p, c, dur = 800, delay = 0) {
+    add(dur, u => { ctx.globalCompositeOperation = 'lighter'; const w = geo.sq * .5 * (1 - u * .6), top = p[1] - geo.sq * 3.2 * eo(u * 2);
+      const g = ctx.createLinearGradient(0, top, 0, p[1]); g.addColorStop(0, rgba(c, 0)); g.addColorStop(1, rgba(c, .75 * (1 - u)));
+      ctx.fillStyle = g; ctx.fillRect(p[0] - w / 2, top, w, p[1] - top); }, delay);
+  }
+  function swirl(p, c, dur = 800, down = false) {
+    add(dur, u => { ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283 + u * 9, r = geo.sq * (.75 - .45 * u), y = p[1] + (down ? 1 : -1) * geo.sq * .5 * (u - .5);
+        ctx.fillStyle = rgba(c, 1 - u); ctx.beginPath(); ctx.arc(p[0] + Math.cos(a) * r, y + Math.sin(a) * r * .45, geo.sq * .05, 0, 7); ctx.fill(); } });
+  }
+  function streaks(p, dir, c, dur = 600) {   // wind
+    const ls = []; for (let i = 0; i < 16; i++) ls.push({ o: (Math.random() - .5) * geo.sq * 1.6, d: Math.random() * .4, l: geo.sq * (.8 + Math.random() * 1.4) });
+    add(dur, u => { ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      for (const s of ls) { const f = Math.min(1, Math.max(0, (u - s.d) / .6)); if (!f || f >= 1) continue; const along = -geo.sq * 2.2 + geo.sq * 4.4 * f;
+        const x = p[0] + dir[0] * along - dir[1] * s.o, y = p[1] + dir[1] * along + dir[0] * s.o;
+        ctx.strokeStyle = rgba(c, Math.sin(f * Math.PI) * .9); ctx.lineWidth = geo.sq * .045; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - dir[0] * s.l, y - dir[1] * s.l); ctx.stroke(); } });
+  }
+  // fireball: hot blobs that swell and cool from white to orange to red
+  function fire(p, n, dur = 850) {
+    const bs = []; for (let i = 0; i < n; i++) { const a = Math.random() * 7, d = geo.sq * (.3 + Math.random() * .9); bs.push({ dx: Math.cos(a) * d, dy: Math.sin(a) * d - geo.sq * .2, r: geo.sq * (.6 + Math.random() * .6) }); }
+    add(dur, u => { ctx.globalCompositeOperation = 'lighter'; const e = eo(u);
+      for (const b of bs) { const x = p[0] + b.dx * (0.4 + e), y = p[1] + b.dy * (0.4 + e) - geo.sq * .6 * u, R = b.r * (0.5 + e * 1.1), g = ctx.createRadialGradient(x, y, 0, x, y, R);
+        const hot = [255, Math.round(240 - 150 * u), Math.round(200 - 180 * u)]; g.addColorStop(0, rgba(hot, (1 - u) * .9)); g.addColorStop(.5, rgba([255, 110, 30], (1 - u) * .5)); g.addColorStop(1, rgba([200, 40, 10], 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill(); } });
+  }
+  function boardFlash(c, a, dur = 260) { add(dur, u => { ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rgba(c, a * (1 - u) * (1 - u));
+    ctx.fillRect(geo.pad, geo.pad, geo.bw, geo.bw); }); }
+  function dim(a, dur = 380) { add(dur, u => { ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = `rgba(4,6,14,${a * Math.sin(Math.PI * Math.min(1, u * 1.3))})`;
+    ctx.fillRect(geo.pad, geo.pad, geo.bw, geo.bw); }, 0, true); }
+  // whole-screen flash and board shake (CSS)
+  function screenFlash(col, a) {
+    if (reduced()) a *= .35;
+    let d = document.getElementById('pfxFlash'); if (!d) { d = document.createElement('div'); d.id = 'pfxFlash'; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); }
+    d.style.setProperty('--fc', col); d.style.setProperty('--fa', a); d.classList.remove('go'); void d.offsetWidth; d.classList.add('go');
+  }
+  function quake(level) {
+    if (reduced()) return; const w = boardEl.parentElement, cls = level > 1 ? 'quake2' : 'quake1';
+    w.classList.remove('quake1', 'quake2', 'punch'); void w.offsetWidth; w.classList.add(cls);
+    clearTimeout(w._qt); w._qt = setTimeout(() => w.classList.remove(cls), 700);
+  }
+  function punch() { if (reduced()) return; const w = boardEl.parentElement; w.classList.remove('punch'); void w.offsetWidth; w.classList.add('punch'); setTimeout(() => w.classList.remove('punch'), 400); }
+  // the power's name slams onto the board, as in the trailer
+  function title(text, color, who) {
+    const wrap = boardEl.parentElement; let d = wrap.querySelector('.pfx-title');
+    if (!d) { d = document.createElement('div'); d.className = 'pfx-title'; d.setAttribute('aria-hidden', 'true'); wrap.appendChild(d); }
+    d.innerHTML = (who ? `<small>${who}</small>` : '') + `<b>${text}</b>`; d.style.setProperty('--pc', color);
+    d.classList.remove('go'); void d.offsetWidth; d.classList.add('go');
+  }
+  // ---- one look per power ----
+  function play(m, who) {
+    if (!on() || !boardEl) return;
+    ensure();
+    if (POWERS[m.power]) title(POWERS[m.power].name.toUpperCase(), POWERS[m.power].color, who);
+    const k = m.power, P0 = POWERS[k] || {}, col = rgb(P0.color || '#ffd54f'), b = G.pos.b, me = G.pos.turn;
+    const A = m.a >= 0 ? C(m.a) : null, B = m.b >= 0 && k !== 'transform' ? C(m.b) : null, sq = geo.sq;
+    const ownUp = (G.orient === WHITE) === (me === WHITE) ? -1 : 1;   // screen direction of the mover's forward
+    switch (k) {
+      case 'freeze':
+        boardFlash([150, 220, 255], .28); glow(A, sq * 2.2, [120, 210, 255], .95, 600); ring(A, sq * .3, sq * 2.4, [170, 230, 255], sq * .14, 560);
+        ring(A, sq * .2, sq * 1.4, [255, 255, 255], sq * .06, 420, 80); shards(A, 12, [200, 240, 255], sq * 1.5); snow(A, 34); punch(); screenFlash('#8fd8ff', .22); break;
+      case 'shield':
+        glow(A, sq * 1.8, [80, 150, 255], .8, 650); ring(A, sq * .4, sq * 2.2, [90, 170, 255], sq * .12, 600);
+        add(900, u => { ctx.globalCompositeOperation = 'lighter'; const r = sq * .72 * eo(u * 3), a = u < .7 ? 1 : (1 - u) / .3;
+          gstroke(() => { for (let i = 0; i <= 6; i++) { const t = i / 6 * 6.283 + u * 1.5 + .52; i ? ctx.lineTo(A[0] + Math.cos(t) * r, A[1] + Math.sin(t) * r) : ctx.moveTo(A[0] + Math.cos(t) * r, A[1] + Math.sin(t) * r); } }, [140, 200, 255], a, sq * .07); });
+        sparks(A, 18, [150, 210, 255], { speed: sq * 2.5, grav: -sq * 4, life: 900 }); punch(); screenFlash('#5aa0ff', .15); break;
+      case 'boom': {
+        screenFlash('#ffb060', .55); quake(2);
+        boardFlash([255, 200, 120], .5, 320); glow(A, sq * 3.6, [255, 140, 40], 1, 900); glow(A, sq * 2.6, [255, 240, 200], 1, 380); fire(A, 9);
+        ring(A, sq * .5, sq * 3.6, [255, 170, 80], sq * .28, 560); ring(A, sq * .3, sq * 5.2, [255, 110, 40], sq * .12, 800, 60);
+        sparks(A, 70, [255, 190, 90], { speed: sq * 12, life: 900 }); sparks(A, 24, [255, 255, 220], { speed: sq * 7, life: 500 });
+        smoke(A, 12); scorch(A, sq * 1.6);
+        const f = m.a & 7, r = m.a >> 3, mine = b[m.a] >> 3;
+        for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) { const ff = f + df, rr = r + dr, q = rr * 8 + ff;
+          if ((df || dr) && ff >= 0 && ff < 8 && rr >= 0 && rr < 8 && b[q] && (b[q] >> 3) !== mine && (b[q] & 7) !== K) {
+            const Q = C(q); if (isShielded(q, mine)) ring(Q, sq * .3, sq * .8, [90, 170, 255], sq * .1, 500, 80);
+            else { glow(Q, sq * 1.2, [255, 120, 40], .9, 500, 70); sparks(Q, 12, [255, 170, 80], { speed: sq * 5, life: 600, delay: 70 }); } } }
+        break; }
+      case 'smite':
+        dim(.55, 420); boardFlash([255, 250, 220], .35, 200); bolt([A[0] + sq * .6, A[1] - sq * 5.2], A, [255, 230, 120], 480); screenFlash('#fff3c0', .45); quake(1);
+        glow(A, sq * 2.4, [255, 220, 120], 1, 500, 40); ring(A, sq * .3, sq * 2.6, [255, 240, 160], sq * .16, 480, 40);
+        sparks(A, 36, [255, 245, 190], { speed: sq * 8, grav: sq * 2, life: 600, delay: 40 }); scorch(A, sq * .9); smoke(A, 5, 1100); break;
+      case 'leap': case 'swap': {
+        arc(A, B, col, 520); if (k === 'swap') arc(B, A, col, 520, -1.2);
+        glow(B, sq * 1.6, col, .9, 500, 260); ring(B, sq * .3, sq * 1.9, col, sq * .12, 480, 260); sparks(B, 18, col, { speed: sq * 5, life: 600, delay: 260 });
+        glow(A, sq * 1.1, col, .7, 400); setTimeout(punch, 250);
+        if (k === 'leap' && b[m.b]) { glow(B, sq * 2, [255, 160, 80], 1, 500, 260); sparks(B, 26, [255, 190, 100], { speed: sq * 7, life: 700, delay: 260 }); setTimeout(() => quake(1), 260); }
+        break; }
+      case 'blink':
+        swirl(A, col, 500); glow(A, sq * 1.3, col, .8, 350); sparks(A, 16, col, { speed: sq * 3, grav: -sq * 3, life: 500 });
+        glow(B, sq * 1.6, col, 1, 500, 220); ring(B, sq * .2, sq * 1.6, col, sq * .1, 420, 220); sparks(B, 16, col, { speed: sq * 4, life: 600, delay: 220 }); break;
+      case 'escape': case 'royal': {
+        const KS = C(G.pos.kings[me]); arc(KS, A, col, 480, k === 'royal' ? 1.2 : .7); glow(A, sq * 1.6, col, .9, 500, 240); ring(A, sq * .3, sq * 1.8, col, sq * .12, 480, 240);
+        if (k === 'royal' && b[m.a]) { glow(A, sq * 2, [255, 150, 70], 1, 500, 240); sparks(A, 30, [255, 190, 100], { speed: sq * 7, life: 700, delay: 240 }); }
+        break; }
+      case 'gust': {
+        const tgtCol = b[m.a] >> 3, away = (G.orient === WHITE) === (tgtCol === WHITE) ? 1 : -1;   // blown toward its own back rank
+        streaks(A, [0, away], [200, 240, 255], 650); glow(A, sq * 1.2, [180, 235, 255], .7, 450); sparks(A, 20, [220, 245, 255], { dir: away > 0 ? Math.PI / 2 : -Math.PI / 2, spread: 1.2, speed: sq * 6, grav: 0, life: 550 }); punch(); break; }
+      case 'magnet': {
+        const T = C(m.a + (me === WHITE ? -8 : 8));
+        add(600, u => { ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 5; i++) { const f = ((u * 2 + i / 5) % 1); ctx.strokeStyle = rgba(col, (1 - f) * .9); ctx.lineWidth = sq * .05;
+          ctx.beginPath(); ctx.arc(A[0] + (T[0] - A[0]) * f, A[1] + (T[1] - A[1]) * f, sq * (.9 - .6 * f), 0, 7); ctx.stroke(); } });
+        glow(T, sq * 1.4, col, .9, 500, 250); punch(); break; }
+      case 'reinf':
+        pillar(A, col, 800); glow(A, sq * 1.5, col, .9, 600, 120); sparks(A, 22, [190, 255, 150], { speed: sq * 3, grav: -sq * 5, life: 800, delay: 120 }); break;
+      case 'rally': {
+        const dir = me === WHITE ? 8 : -8;
+        for (let q = 0; q < 64; q++) if (b[q] === (me << 3) + P && !b[q + dir]) { const Q = C(q + dir); pillar(Q, col, 650, (q & 7) * 30); sparks(Q, 6, col, { speed: sq * 2, grav: -sq * 4, life: 600, delay: (q & 7) * 30 }); }
+        boardFlash(col, .15); break; }
+      case 'transform': case 'ascend':
+        swirl(A, k === 'ascend' ? [255, 215, 90] : col, 800); pillar(A, k === 'ascend' ? [255, 215, 90] : col, 900, 150);
+        glow(A, sq * 2, k === 'ascend' ? [255, 210, 90] : col, 1, 600, 300); ring(A, sq * .3, sq * 2, k === 'ascend' ? [255, 230, 140] : col, sq * .12, 500, 300);
+        sparks(A, 28, k === 'ascend' ? [255, 235, 150] : col, { speed: sq * 5, grav: -sq * 2, life: 800, delay: 300 }); setTimeout(punch, 300);
+        if (k === 'ascend') screenFlash('#ffe08a', .25); break;
+      case 'demote':
+        swirl(A, [170, 185, 195], 700, true); glow(A, sq * 1.4, [150, 170, 185], .7, 500); sparks(A, 18, [190, 200, 210], { dir: Math.PI / 2 * -ownUp, spread: 1.4, speed: sq * 3, life: 600 }); break;
+      case 'sac':
+        glow(A, sq * 1.8, [255, 70, 50], 1, 600); ring(A, sq * .3, sq * 1.8, [255, 90, 60], sq * .12, 480); sparks(A, 26, [255, 120, 80], { speed: sq * 4, grav: -sq * 6, life: 800 }); smoke(A, 6, 1200); break;
+      case 'double': case 'haste': aura(col); break;
+      default: if (A) { glow(A, sq * 1.5, col, .9, 500); ring(A, sq * .3, sq * 1.8, col, sq * .1, 480); sparks(A, 16, col, { speed: sq * 4, life: 600 }); }
+    }
+  }
+  // Double Move / King's Haste / Rewind: energy runs round the board's edge
+  function aura(col, dur = 1100) {
+    if (!on() || !boardEl) return; ensure(); const sq = geo.sq, x0 = geo.pad, y0 = geo.pad, L = geo.bw;
+    add(dur, u => { ctx.globalCompositeOperation = 'lighter'; const a = Math.sin(Math.PI * Math.min(1, u * 1.2));
+      gstroke(() => ctx.rect(x0 - sq * .1, y0 - sq * .1, L + sq * .2, L + sq * .2), col, a * .9, sq * .12);
+      for (let i = 0; i < 4; i++) { const f = (u * 1.6 + i / 4) % 1, per = f * 4, side = Math.floor(per), t = per - side;
+        const pt = [[x0 + L * t, y0], [x0 + L, y0 + L * t], [x0 + L * (1 - t), y0 + L], [x0, y0 + L * (1 - t)]][side];
+        const g = ctx.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], sq * .8); g.addColorStop(0, rgba([255, 255, 255], a)); g.addColorStop(1, rgba(col, 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(pt[0], pt[1], sq * .8, 0, 7); ctx.fill(); } });
+    screenFlash('rgb(' + col.join(',') + ')', .2); punch();
+  }
+  function rewind() {
+    if (!on() || !boardEl) return; ensure(); const sq = geo.sq;
+    add(650, u => { ctx.globalCompositeOperation = 'lighter'; const y = geo.pad + geo.bw * (1 - eo(u));
+      const g = ctx.createLinearGradient(0, y - sq, 0, y + sq * .3); g.addColorStop(0, 'rgba(74,163,223,0)'); g.addColorStop(.8, `rgba(140,210,255,${.7 * (1 - u)})`); g.addColorStop(1, 'rgba(74,163,223,0)');
+      ctx.fillStyle = g; ctx.fillRect(geo.pad, y - sq, geo.bw, sq * 1.3);
+      ctx.fillStyle = `rgba(120,190,255,${.12 * (1 - u)})`; for (let i = 0; i < 16; i++) ctx.fillRect(geo.pad, geo.pad + i * geo.bw / 16 + (u * 40 % (geo.bw / 16)), geo.bw, 2); });
+    screenFlash('#4aa3df', .2);
+  }
+  // pieces taken by an ordinary capture: a small hit
+  function capture(s, big) {
+    if (!on() || !boardEl || reduced()) return; ensure(); const p = C(s), sq = geo.sq;
+    glow(p, sq * (big ? 1.6 : 1.1), [255, 210, 150], big ? .9 : .55, 320); sparks(p, big ? 18 : 9, [255, 220, 170], { speed: sq * (big ? 5 : 3.5), life: 420 });
+    if (big) quake(1);
+  }
+  return { play, aura, rewind, capture, resize: () => { if (cv) ensure(); } };
+})();
 const ARROW_COLORS = { o: 'rgba(255,170,0,.85)', g: 'rgba(52,155,58,.85)', r: 'rgba(214,40,40,.82)', b: 'rgba(30,90,200,.82)' };
 function arrowPath(from, to) {
   const [x1, y1] = xy(from), [x2, y2] = xy(to);
@@ -5154,7 +5468,7 @@ function armPower(k) {
   if (k === 'double' || k === 'haste') {
     if (k === 'haste' && !G.legal.some(m => (m.piece & 7) === K && !takesKing(m))) { toast('Your king has no move', 1500); return; }
     G.double = 2; G.haste = k === 'haste'; G.usedThisTurn = k; (G.usedNow = G.usedNow || []).push(k); G.premoves = []; G.arm = null;
-    setTimeout(() => Sound.play(k), 70); Chat.say('playerPower', { power: POWERS[k].name }, 0.6);
+    setTimeout(() => Sound.play(k), 70); PFX.play({ power: k, a: -1, b: -1 }); Chat.say('playerPower', { power: POWERS[k].name }, 0.6);
     banner(doubleBanner(), POWERS[k].color); clearSelection(); renderMarks(); renderPowerBar(); renderControls();
     return;
   }
@@ -5175,34 +5489,11 @@ function chooseTransform(a) {
 const powerTargetsFor = k => { const keep = G.arm; G.arm = { kind: k, first: -1 }; const t = powerTargets(); G.arm = keep; return t; };
 const isShielded = (q, attacker) => G.pos.shSq === q && G.pos.shBy === attacker && G.pos.shLeft > 0;
 // visual + sound for any power move (yours or the bot's), shown before it is made
-function powerFx(m) {
-  const k = m.power, col = (POWERS[k] || {}).color, b = G.pos.b;
+function powerFx(m, who) {
+  const k = m.power;
   if (k === 'pass') return;
   Sound.play(k);
-  if (k === 'sac') fx('burst', m.a);
-  else if (k === 'shield') fx('ring', m.a, col);
-  else if (k === 'freeze') fx('ice', m.a, col);
-  else if (k === 'swap' || k === 'leap') { fx('ring', m.a, col); fx('ring', m.b, col); }
-  else if (k === 'reinf') fx('spawn', m.a, col);
-  else if (k === 'transform') { fx('ring', m.a, col); fx('spawn', m.a, col); }
-  else if (k === 'blink') { fx('ice', m.a, col); fx('spawn', m.b, col); }
-  else if (k === 'escape' || k === 'royal') { fx(k === 'royal' ? 'ring' : 'ice', G.pos.kings[G.pos.turn], col); fx('spawn', m.a, col);
-    if (k === 'royal' && b[m.a]) { fx('burst', m.a); Sound.play('capture'); boardEl.classList.remove('shake'); void boardEl.offsetWidth; boardEl.classList.add('shake'); } }
-  else if (k === 'smite') { fx('bolt', m.a); fx('burst', m.a); boardEl.classList.remove('shake'); void boardEl.offsetWidth; boardEl.classList.add('shake'); }
-  else if (k === 'demote') fx('ring', m.a, col);
-  else if (k === 'gust') fx('ice', m.a, col);
-  else if (k === 'ascend') { fx('ring', m.a, col); fx('spawn', m.a, col); fx('burst', m.a); }
-  else if (k === 'magnet') { fx('ring', m.a, col); fx('spawn', m.a + (G.pos.turn === WHITE ? -8 : 8), col); }
-  else if (k === 'rally') { const dir = G.pos.turn === WHITE ? 8 : -8; for (let q = 0; q < 64; q++) if (G.pos.b[q] === (G.pos.turn << 3) + P && !G.pos.b[q + dir]) fx('spawn', q + dir, col); }
-  else if (k === 'boom') {
-    fx('blast', m.a); fx('burst', m.a);
-    const f = m.a & 7, r = m.a >> 3, me = b[m.a] >> 3;
-    for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) {
-      const ff = f + df, rr = r + dr, q = rr * 8 + ff;
-      if ((df || dr) && ff >= 0 && ff < 8 && rr >= 0 && rr < 8 && b[q] && (b[q] >> 3) !== me && (b[q] & 7) !== K) fx(isShielded(q, me) ? 'ring' : 'burst', q, '#3d8bfd');
-    }
-    boardEl.classList.remove('shake'); void boardEl.offsetWidth; boardEl.classList.add('shake');
-  }
+  PFX.play(m, who);
 }
 function usePower(kind, a, b = -1) {
   const m = { power: kind, a, b };
@@ -5272,6 +5563,7 @@ function commit(m, dropSq = -1, o = {}) {
     blown.self = G.pos.b[m.a] & 7; }
   if (m.power === 'smite') blown = [G.pos.b[m.a]];
   G.pos.make(m);
+  if (!m.power && before) { const big = (before & 7) >= 4; setTimeout(() => PFX.capture(m.to, big), Math.max(40, ANIM_MS[S.anim] * 0.85)); }
   G.hist.push({ move: m, san, uci: G.pos.uci(m), snap, sacked, sackedBy: mover, mover, blown });
   if (isPlayer && m.power && m.power !== 'pass') { G.usedThisTurn = m.power; (G.usedNow = G.usedNow || []).push(m.power); }
   // Sacrifice recharges the sacrificer's other powers by the value of the piece given up
@@ -5380,6 +5672,7 @@ function runBotActions(list, power, fast) {
   if (power) {
     Sound.play('flick');
     banner(`${c.name} used ${POWERS[power].name}!`, POWERS[power].color);
+    if (power === 'double' || power === 'haste') PFX.play({ power, a: -1, b: -1 }, c.name);
     Chat.say('botPower', { power: POWERS[power].name });
   }
   let i = 0;
@@ -5398,7 +5691,7 @@ function runBotActions(list, power, fast) {
     const tok = list[i++], m = G.pos.findUci(tok, G.legal);
     const ok = m && (!m.power || m.power === 'pass' || G.pos.powerValid(m)) && (m.power || G.legal.includes(m));
     if (!ok) { if (G.net) Net.desync(tok); finish(); return; }
-    if (m.power) powerFx(m);
+    if (m.power) powerFx(m, c.name);
     commit(m, -1, { bot: true, noFollow: true });
     if (G.net) G.net.mark = G.hist.length;
     if (G.over) return;
@@ -5925,6 +6218,7 @@ function doRewind() {
   G.searchId++; G.thinking = false; G.premoves = []; G.hint = null; SFBot.stop(); closePromo(); G.arm = null;
   const snap = takeBackTurn();
   if (!snap) { renderAll(); return; }
+  PFX.rewind();
   G.cd = keep; G.cd.rewind = POWERS.rewind.cd; G.botCd = { ...snap.botCd };
   G.double = 0; G.haste = false; G.usedThisTurn = null; G.usedNow = []; G.freeDone = false;
   G.stats.rewinds = (G.stats.rewinds || 0) + 1;
