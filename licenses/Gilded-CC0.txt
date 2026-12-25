@@ -1,1 +1,1 @@
-Gilded piece set (pieces/gilded): original artwork drawn for Chess II, released under CC0 1.0.
+Gilded piece set (pieces/gilded): original artwork drawn for Chess Roguelike, released under CC0 1.0.

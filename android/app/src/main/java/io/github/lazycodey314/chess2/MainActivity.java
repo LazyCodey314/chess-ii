@@ -19,7 +19,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-/** Chess II for Android: the live game in a full-screen WebView. Game updates arrive with the website; app updates are offered in-app by Updater. */
+/** Chess Roguelike for Android: the live game in a full-screen WebView. Game updates arrive with the website; app updates are offered in-app by Updater. */
 public class MainActivity extends Activity {
   static final String HOST = "lazycodey314.github.io";
   static final String HOME = "https://" + HOST + "/chess-ii/play/";
@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
       + "button{font:800 18px sans-serif;color:#1b1406;background:#e0ab47;border:0;border-radius:14px;padding:15px 40px;box-shadow:0 5px 0 #9a6f22}"
       + "button:active{transform:translateY(3px);box-shadow:0 2px 0 #9a6f22}</style></head><body><div>"
       + "<div class='k'>&#9822;</div><h1>No connection</h1>"
-      + "<p>Chess II needs the internet the first time.<br>After that it keeps working offline.</p>"
+      + "<p>Chess Roguelike needs the internet the first time.<br>After that it keeps working offline.</p>"
       + "<button id='r' onclick=\"this.textContent='Loading\u2026';try{Chess2App.retry()}catch(e){location.href='" + HOME + "'}\">Retry</button>"
       + "</div></body></html>";
   private WebView web;
@@ -150,8 +150,8 @@ public class MainActivity extends Activity {
     Intent send = new Intent(Intent.ACTION_SEND);
     send.setType("text/plain");
     send.putExtra(Intent.EXTRA_TEXT, text);
-    send.putExtra(Intent.EXTRA_SUBJECT, "Chess II");
-    try { startActivity(Intent.createChooser(send, "Share Chess II")); } catch (Exception e) { /* nothing can share */ }
+    send.putExtra(Intent.EXTRA_SUBJECT, "Chess Roguelike");
+    try { startActivity(Intent.createChooser(send, "Share Chess Roguelike")); } catch (Exception e) { /* nothing can share */ }
   }
 
   @Override protected void onNewIntent(Intent i) {

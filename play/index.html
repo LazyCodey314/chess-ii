@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Chess II: chess with superpowers</title>
+<title>Chess Roguelike: Powers &amp; Tactics</title>
 <meta name="description" content="A free browser chess game with 30 powers: freeze, detonate, swap, double move. Climb a campaign of 20 rivals and beat the final boss. No download.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Chess II: chess with superpowers">
+<meta property="og:title" content="Chess Roguelike: Powers &amp; Tactics">
 <meta property="og:description" content="Freeze, Detonate, Double Move. 30 powers, 20 rivals, a final boss and a roguelike mode. Free in your browser.">
 <meta property="og:url" content="https://lazycodey314.github.io/chess-ii/">
 <meta property="og:image" content="https://lazycodey314.github.io/chess-ii/media/cover.jpg">
@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Chess II">
+<meta name="apple-mobile-web-app-title" content="Chess Roguelike">
 
 <style>
 :root {
@@ -2054,7 +2054,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
   <div class="panel">
     <div class="panel-head">
       <div class="ph-top">
-        <h1><img src="pieces/cburnett/wN.svg" alt="">Chess II</h1>
+        <h1><img src="pieces/cburnett/wN.svg" alt="">Chess Roguelike</h1>
         <button class="icon-btn" id="bSettings" title="Settings"><svg><use href="#i-gear"/></svg></button>
       </div>
       <div class="gameinfo" id="gameinfo"></div>
@@ -2082,7 +2082,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
       <button class="btn" id="bHint"><svg><use href="#i-bulb"/></svg><span>Hint</span></button>
     </div>
     <button class="newgame" id="bNew">New game</button>
-    <div class="social-row"><button type="button" class="st-pill" id="bStats" title="Play stats (owner only)">📊 Stats</button><button type="button" class="fb-pill" id="bFeedback2"><svg><use href="#i-feedback"/></svg>Feedback</button><a href="https://www.youtube.com/shorts/kC_AJ8lZkZI" target="_blank" rel="noopener" class="soc yt" title="Chess II on YouTube">▶ YouTube</a><a href="https://www.tiktok.com/@kalj77" target="_blank" rel="noopener" class="soc tt" title="Chess II on TikTok">♪ TikTok</a></div>
+    <div class="social-row"><button type="button" class="st-pill" id="bStats" title="Play stats (owner only)">📊 Stats</button><button type="button" class="fb-pill" id="bFeedback2"><svg><use href="#i-feedback"/></svg>Feedback</button><a href="https://www.youtube.com/channel/UC31Qvr2xpEB-9KeB8VSM3WQ" target="_blank" rel="noopener" class="soc yt" title="Chess Roguelike on YouTube">▶ YouTube</a><a href="https://www.tiktok.com/@kalj77" target="_blank" rel="noopener" class="soc tt" title="Chess Roguelike on TikTok">♪ TikTok</a></div>
   </div>
 </div>
 
@@ -2090,7 +2090,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
 <div class="overlay on" id="menu">
   <div class="menu">
     <div class="menu-head">
-      <h2><img src="pieces/cburnett/wN.svg" alt=""><span id="menuTitle">Chess II</span></h2>
+      <h2><img src="pieces/cburnett/wN.svg" alt=""><span id="menuTitle">Chess Roguelike</span></h2>
       <button type="button" class="st-pill st-head" id="mStats" title="Player numbers (only you see this button)">📊 Stats</button><div class="tabs" id="tabs">
         <button data-tab="play" class="on">Play</button><button data-tab="board">Board</button><button data-tab="sound">Sound</button><button data-tab="powers">Powers</button><button data-tab="ai" data-dev>AI chat</button><button data-tab="trophies">Trophies</button><button data-tab="updates">Updates<i class="dot" id="updDot"></i></button>
       </div>
@@ -2098,7 +2098,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
     </div>
 
     <section class="tab" data-tab="play">
-      <button class="getapp-banner" id="getAppBanner" data-getapp hidden><span class="ga-ic">📱</span><span><b>Get Chess II for Android</b><small>Its own icon, full screen, works offline</small></span><span class="ga-go">Get it</span></button>
+      <button class="getapp-banner" id="getAppBanner" data-getapp hidden><span class="ga-ic">📱</span><span><b>Get Chess Roguelike for Android</b><small>Its own icon, full screen, works offline</small></span><span class="ga-go">Get it</span></button>
           <div class="row modes-row" data-show="bot"><label>Game mode</label><div class="modes" data-key="variant">
             <button class="opt mode hero big camp-tile" data-v="campaign"><span class="tile-glow"></span><svg class="mi"><use href="#i-trophy"/></svg><span class="mt"><em class="tile-kicker">Main mode</em><b>Campaign</b><small>Climb the park ladder and beat all 20 regulars, then the secret boss</small><span class="tile-tags"><i>20 rivals</i><i>2 lives</i><i>secret boss</i></span></span><span class="strip" id="heroStrip"></span></button>
             <button class="opt mode hero big adv-tile" data-v="adventure"><span class="tile-glow"></span><svg class="mi"><use href="#i-map"/></svg><span class="mt"><em class="tile-kicker">Roguelike</em><b>Adventure</b><small>Pick your path, grow your army, beat 3 bosses. One loss ends the run</small><span class="tile-tags"><i>3 acts</i><i>branching map</i><i>one life</i></span></span><span class="strip acts" id="actStrip"></span></button>
@@ -2174,7 +2174,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
           <div class="tg"><span>Premoves<small>Queue moves while the bot thinks</small></span><div class="seg pills" data-key="premove"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="tg"><span>Auto-queen<small>Promote to a queen without asking</small></span><div class="seg pills" data-key="autoQueen"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="tg"><span>Confirm resign</span><div class="seg pills" data-key="confirmResign"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
-          <div class="tg wide app-row"><span>📱 Chess II on your phone<small>Android app, or install from Chrome. Works offline</small></span><button class="mini getapp-btn" data-getapp>Get the app</button></div>
+          <div class="tg wide app-row"><span>📱 Chess Roguelike on your phone<small>Android app, or install from Chrome. Works offline</small></span><button class="mini getapp-btn" data-getapp>Get the app</button></div>
           <div class="tg"><span>Move list</span><div class="seg pills" data-key="notation"><button class="opt" data-v="figurine">♞ Icons</button><button class="opt" data-v="letters">N Letters</button></div></div>
         </div>
       </div>
@@ -2234,7 +2234,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
       <div class="tro-grid" id="troGrid"></div>
     </section>
     <section class="tab" data-tab="updates" hidden>
-      <div class="dev-head"><div><b>Chess II</b> <code id="verTag"></code><small>Build history, newest first</small></div>
+      <div class="dev-head"><div><b>Chess Roguelike</b> <code id="verTag"></code><small>Build history, newest first</small></div>
         <div class="tg"><span>Developer mode<small>Campaign: jump to any stage · Adventure: +500 gold button</small></span><div class="seg pills" data-key="devMode"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div></div>
       <div class="changelog" id="changelog"></div>
     </section>
@@ -2253,14 +2253,14 @@ body.leafy-fight .board-wrap { isolation: isolate; }
     <p class="news-date">Bugs, balance, ideas or praise. Every message is read for the next patch.</p>
     <div class="fb-label">What kind?</div>
     <div class="fb-chips" id="fbType"><button type="button" data-v="Bug">Bug</button><button type="button" data-v="Balance">Balance</button><button type="button" data-v="Idea">Idea</button><button type="button" data-v="Praise">Praise</button><button type="button" data-v="Other">Other</button></div>
-    <div class="fb-label">How fun is Chess II so far?</div>
+    <div class="fb-label">How fun is Chess Roguelike so far?</div>
     <div class="fb-stars" id="fbStars"><button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button></div>
     <textarea id="fbText" maxlength="3000" rows="5" placeholder="What was fun, what broke, what would you change?"></textarea>
     <input id="fbName" maxlength="60" placeholder="Name or Reddit username (optional)">
     <p class="fb-note">Sent with: <span id="fbInfo"></span></p>
     <p class="fb-msg" id="fbMsg" hidden></p>
     <div class="news-btns"><button type="button" id="fbCancel">Close</button><button type="submit" class="primary" id="fbSend">Send feedback</button></div>
-    <div class="fb-contact"><span>Or reach the developer directly</span><a href="mailto:haekal20xx@gmail.com?subject=Chess%20II" target="_blank" rel="noopener"><svg><use href="#i-feedback"/></svg>haekal20xx@gmail.com</a><a href="https://www.youtube.com/shorts/kC_AJ8lZkZI" target="_blank" rel="noopener" class="yt">▶ YouTube</a><a href="https://www.tiktok.com/@kalj77" target="_blank" rel="noopener" class="tt">♪ TikTok</a></div>
+    <div class="fb-contact"><span>Or reach the developer directly</span><a href="mailto:haekal20xx@gmail.com?subject=Chess%20II" target="_blank" rel="noopener"><svg><use href="#i-feedback"/></svg>haekal20xx@gmail.com</a><a href="https://www.youtube.com/channel/UC31Qvr2xpEB-9KeB8VSM3WQ" target="_blank" rel="noopener" class="yt">▶ YouTube</a><a href="https://www.tiktok.com/@kalj77" target="_blank" rel="noopener" class="tt">♪ TikTok</a></div>
   </form>
 </div>
 
@@ -2397,7 +2397,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
 <script type="text/plain" id="sf-wasm"></script>
 <script type="text/plain" id="sf-src"></script>
 <script>
-// ===== Chess II rules engine =====
+// ===== Chess Roguelike rules engine =====
 // Wrapped in a function so the same source runs on the page and inside the bot's worker thread.
 function ENGINE() {
   'use strict';
@@ -3152,7 +3152,7 @@ function ENGINE() {
 
 </script>
 <script>
-// ===== Chess II bot =====
+// ===== Chess Roguelike bot =====
 // Negamax alpha-beta (iterative deepening, quiescence, transposition table, null move) with
 // human-like strength settings and play styles. Understands Powers-mode rules (king capture, shields, rush).
 function AI(E) {
@@ -3721,7 +3721,7 @@ const OPENINGS = {
 
 </script>
 <script>
-// Chess II — park opponents: personalities, portraits and banter.
+// Chess Roguelike — park opponents: personalities, portraits and banter.
 // Placeholders: {piece} {square} (capture/check events), {power} (power events).
 const CHARACTERS = {
   pidge: {
@@ -4018,7 +4018,7 @@ if (typeof module !== 'undefined') module.exports = CHARACTERS;
 
 </script>
 <script>
-// Chess II — 10 more park regulars (v4.2)
+// Chess Roguelike — 10 more park regulars (v4.2)
 // Same shape as characters.js. Placeholders: {piece} {square} (capture/check events), {power} (power events).
 Object.assign(CHARACTERS, {
   bao: {
@@ -4264,7 +4264,7 @@ Object.assign(CHARACTERS, {
 
 </script>
 <script>
-// ===== Chess II: game screen, input, animation, sound, clocks =====
+// ===== Chess Roguelike: game screen, input, animation, sound, clocks =====
 (() => {
 'use strict';
 const E = ENGINE();
@@ -4313,7 +4313,7 @@ const Stats = (() => {
     if (!ov) { ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'statsOv'; document.body.appendChild(ov);
       ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) ov.classList.remove('on'); }); }
     const paint = vals => {
-      ov.innerHTML = `<div class="stats-card"><button class="icon-btn close" data-close title="Close">✕</button><h3>📊 Who's playing Chess II</h3>
+      ov.innerHTML = `<div class="stats-card"><button class="icon-btn close" data-close title="Close">✕</button><h3>📊 Who's playing Chess Roguelike</h3>
         <p class="st-note">All-time totals from every player${owner ? ' except you (owner mode is on, so your games are not counted)' : ''}. Updated live.</p>
         <div class="st-big">${KEYS.slice(0, 3).map(([k, n], i) => `<div><b>${vals ? (vals[i] == null ? '–' : vals[i].toLocaleString()) : '…'}</b><small>${n}</small></div>`).join('')}</div>
         ${vals ? (() => { const r = [1, 2, 3, 4, 5].map(n => vals[KEYS.findIndex(k => k[0] === 'rate-' + n)] || 0), t = r.reduce((x, y) => x + y, 0);
@@ -4498,8 +4498,13 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.4.3';
+const VERSION = '5.5.0';
 const CHANGELOG = [
+  { v: '5.5.0', date: '25 Dec 2026', title: 'A new name', items: [
+    'The game has a new name: Chess Roguelike: Powers & Tactics. Same game, same link, same saves',
+    'One page with every link: play the game, the YouTube channel, TikTok and the Android app, at lazycodey314.github.io/chess-ii/links',
+    'YouTube buttons now open the channel',
+  ] },
   { v: '5.4.3', date: '25 Dec 2026', title: 'A map worth reading', items: [
     'Every Adventure act now looks like its own place: a real pond with ducks and lily pads, a rose fountain and hedges in the Old Gardens, a wall of dark pines in the Woods',
     'Trees and plants grow in groves on open ground and never sit on top of your route',
@@ -4551,7 +4556,7 @@ const CHANGELOG = [
   ] },
   { v: '5.2', date: '24 Dec 2026', title: 'A fresh coat of paint', items: [
     'Every character redrawn: all 22 park rivals have new portraits, with bolder lines, shading and their own backdrops',
-    'You get a portrait too: the Chess II knight',
+    'You get a portrait too: the Chess Roguelike knight',
     'Power icons are now glossy gems, with a gold, purple or blue ring for Legendary, Epic and Rare',
     'A new app icon: a gold knight with a glowing eye inside a ring of chess runes (Android, iPhone and install)',
   ] },
@@ -4613,7 +4618,7 @@ const CHANGELOG = [
     'All of it stays calm with Animation set to Off or your device\'s Reduce Motion setting'
   ] },
   { v: '4.20', date: '24 Dec 2026', title: 'Full screen on itch.io', items: [
-    'When Chess II runs inside another page (like itch.io), a Full screen button sits in the bottom-left corner: one click and the game fills your whole screen with the full desktop layout. Press it again or Esc to go back',
+    'When Chess Roguelike runs inside another page (like itch.io), a Full screen button sits in the bottom-left corner: one click and the game fills your whole screen with the full desktop layout. Press it again or Esc to go back',
     'The first-power guide now waits until your power can actually be used. Reinforce, for example, needs a free square on your second rank and fewer than 8 pawns, so the guide starts once that is true instead of asking you to use it on move one. Powers with no target (Double Move, King\'s Haste, Rally) skip the "pick a target" step',
   ] },
   { v: '4.19', date: '24 Dec 2026', title: 'A pixel boss', items: [
@@ -4652,14 +4657,14 @@ const CHANGELOG = [
     'Everything new is in the stall: Magnet, Ascend and Rewind, with rarity colours; run badges have their own names so they no longer clash with Trophies',
     'Phones: the Fight! button stays on screen while you shop'] },
   { v: '4.13', date: '19 Dec 2026', title: 'Get the app, and Ascend', items: [
-    'Chess II for Android: a proper app download. Find "Get the app" in Board settings, on the banner at the top of the menu on Android phones, or on the website and GitHub page',
+    'Chess Roguelike for Android: a proper app download. Find "Get the app" in Board settings, on the banner at the top of the menu on Android phones, or on the website and GitHub page',
     'New Legendary power, Ascend: crown one of your pawns that has crossed the middle of the board as a queen. Cooldown 40',
     'Phones: your opponent\'s speech bubble is slimmer and see-through, so it no longer hides their back rank'] },
   { v: '4.12', date: '19 Dec 2026', title: 'Rarity, gold Legendaries and the Magnet', items: [
     'Legendary comeback: Double Move can capture on both steps again, and Knight Leap can land on any piece but the king. To pay for it, their cooldowns are now 50 and 30 turns. They are meant to feel strong',
     'Power rarity: every power is Common, Rare, Epic or Legendary. Rarer powers are stronger and turn up less often as Campaign rewards and in the Adventure stall. Legendaries get a gold trim. Prefer it plain? Powers tab → Power rarity → Off',
     'New power, Magnet (Rare): pull an enemy piece (not a pawn or the king) one square towards you. Drag a rook into a fork or a queen into range. Cooldown 6',
-    'New piece set, Gilded: an original set drawn for Chess II, ivory and onyx with gold trim. Pick it in Board → Pieces',
+    'New piece set, Gilded: an original set drawn for Chess Roguelike, ivory and onyx with gold trim. Pick it in Board → Pieces',
     'Three new boards: Midnight, Coral and Marble',
     'Phones: the Powers tab is now a tidy list, rarest first. Tap a power to open its details',
     'Phones: up to four powers fit in one slim row under the board',
@@ -4683,7 +4688,7 @@ const CHANGELOG = [
     'Trophies: 24 achievements across every mode (Speedrun, Regicide, Deicide, Duelist, Hat Trick…), with your lifetime stats in the new Trophies tab and an unlock card at the end of a game',
     'Long tips now wrap on phones instead of running off the screen'] },
   { v: '4.8', date: '19 Dec 2026', title: 'A new home page and a smoother app', items: [
-    'Chess II has a proper website now: lazycodey314.github.io/chess-ii shows the modes, the powers and how to install it; the game itself lives at /play/',
+    'Chess Roguelike has a proper website now: lazycodey314.github.io/chess-ii shows the modes, the powers and how to install it; the game itself lives at /play/',
     'Daily Challenge links (from the share button) open today\'s challenge straight away',
     'Installed app on Android: the Back button closes panels and returns to the menu instead of quitting; sound pauses when you switch apps; no accidental zoom or pull-to-refresh; nothing hides behind the camera notch',
     'First powers game: a quick tip shows how to use a power',
@@ -4693,15 +4698,15 @@ const CHANGELOG = [
     'Phones held sideways now put the board and the power buttons side by side',
     'The button row under the board no longer overflows on narrow panels',
     'Music now plays on iPhones and older Safari too (the website sends them an AAC version of every track)',
-    'Chess II for Android: in Chrome tap "📱 Install on Android" on the menu (or ⋮ → Install app) to get it as an app with its own icon, full screen. On iPhone use Share → Add to Home Screen'] },
+    'Chess Roguelike for Android: in Chrome tap "📱 Install on Android" on the menu (or ⋮ → Install app) to get it as an app with its own icon, full screen. On iPhone use Share → Add to Home Screen'] },
   { v: '4.6', date: '19 Dec 2026', title: 'Daily Challenge', items: [
     'Daily Challenge: one match a day, the same for every player. A seeded opponent, a seeded side and a seeded set of powers for you. Only your first try counts; win on consecutive days to build a streak',
     'Share your daily result with one tap and see if your friends can do better',
     'The website version loads about 6x faster: music now streams in per opponent instead of all at once'] },
   { v: '4.5', date: '19 Dec 2026', title: 'Phones, tablets and a fairer Double Move', items: [
     'Share your wins: a "Share this win" button on the victory screen copies a challenge for your friends (or opens your phone\'s share sheet)',
-    'Chess II now has a home on the web: https://lazycodey314.github.io/chess-ii/ (links show a preview card when shared)',
-    'Chess II now plays properly on phones and tablets: the board fills the screen, the menu stacks into one column and the speech bubbles no longer squash beside the clock',
+    'Chess Roguelike now has a home on the web: https://lazycodey314.github.io/chess-ii/ (links show a preview card when shared)',
+    'Chess Roguelike now plays properly on phones and tablets: the board fills the screen, the menu stacks into one column and the speech bubbles no longer squash beside the clock',
     'Double Move reworked: move one piece twice in a row, and the second step cannot capture. In test games the old version won 94% of the time; the new one sits with the other powers',
     'First-time players get a short welcome that explains Campaign, Powers and Adventure',
     'A "Tell the developer what you think" link on the game-over screen'] },
@@ -6656,7 +6661,7 @@ const Brain = (() => {
     const st = BOTAI.STYLES[c.style] || BOTAI.STYLES.balanced, L = c.lines, god = isGod();
     const voice = ['greet', 'botCapture', 'botLosing', 'botWinning', 'playerBlunder', 'botWin'].map(k => (L[k] || [])[0]).filter(Boolean).join(' | ');
     const pw = god ? ' You wield every special power in the game.' : c.power && POWERS[c.power] ? ` Your signature power: ${POWERS[c.power].name} (${POWERS[c.power].desc})` : '';
-    return `You are ${god ? 'The Machine God' : c.name}, "${c.title}", one of the regulars at the stone chess tables of a city park, playing a game of chess against the user in the video game "Chess II".
+    return `You are ${god ? 'The Machine God' : c.name}, "${c.title}", one of the regulars at the stone chess tables of a city park, playing a game of chess against the user in the video game "Chess Roguelike".
 Character: ${c.blurb}
 Chess: you play at about ${c.rating === 'max' ? 'superhuman' : c.rating} rating with a ${st.name} style (${st.desc}).${pw}
 Your voice, from lines you have said before: ${voice}
@@ -7245,11 +7250,11 @@ $('#bResign').onclick = () => {
 
 function pgn() {
   const d = new Date(), date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
-  const names = [0, 1].map(c => G.mode === '2p' ? (c ? 'Black' : 'White') : (c === G.player ? 'You' : `Chess II ${botLabel()[0]} (${botLabel()[1]})`));
+  const names = [0, 1].map(c => G.mode === '2p' ? (c ? 'Black' : 'White') : (c === G.player ? 'You' : `Chess Roguelike ${botLabel()[0]} (${botLabel()[1]})`));
   const res = G.over ? G.result : '*';
-  let head = `[Event "Chess II game"]\n[Site "Chess II"]\n[Date "${date}"]\n[White "${names[0]}"]\n[Black "${names[1]}"]\n[Result "${res}"]\n`;
+  let head = `[Event "Chess Roguelike game"]\n[Site "Chess Roguelike"]\n[Date "${date}"]\n[White "${names[0]}"]\n[Black "${names[1]}"]\n[Result "${res}"]\n`;
   if (G.startFen !== E.START_FEN) head += `[SetUp "1"]\n[FEN "${G.startFen}"]\n`;
-  if (isPowers()) head += `[Variant "Chess II Powers (king capture)"]\n`;
+  if (isPowers()) head += `[Variant "Chess Roguelike Powers (king capture)"]\n`;
   if (G.clockOn) head += `[TimeControl "${Math.round(G.baseMin * 60)}+${G.inc / 1000}"]\n`;
   let body = '', ply0 = new E.Position(G.startFen).turn;
   G.hist.forEach((h, i) => {
@@ -7391,7 +7396,7 @@ function showTab(t) {
   if (t === 'updates') { S.seen = VERSION; saveSettings(); $('#updDot').hidden = true; }
 }
 const portraitUrl = ch => 'data:image/svg+xml,' + encodeURIComponent(ch.portrait);
-// v5.2: the player's own portrait (the Chess II knight)
+// v5.2: the player's own portrait (the Chess Roguelike knight)
 const YOU_PORTRAIT = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><defs><radialGradient id='yu1' cx='.5' cy='.42' r='.75'><stop offset='0' stop-color='#83ad99'/><stop offset='.6' stop-color='#1f6b47'/><stop offset='1' stop-color='#113a27'/></radialGradient><linearGradient id='yug' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fff4c4'/><stop offset='.4' stop-color='#f6cf5e'/><stop offset='.75' stop-color='#c7912e'/><stop offset='1' stop-color='#7a5216'/></linearGradient><linearGradient id='yui' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#fff'/><stop offset='1' stop-color='#cdbb94'/></linearGradient></defs><rect width='128' height='128' fill='url(#yu1)'/><g fill='#fff' opacity='.1'><path d='M64 52 L184.0 52.0 L181.6 75.8Z'/><path d='M64 52 L174.9 97.9 L163.5 119.0Z'/><path d='M64 52 L148.9 136.9 L130.3 152.0Z'/><path d='M64 52 L109.9 162.9 L87.0 169.8Z'/><path d='M64 52 L64.0 172.0 L40.2 169.6Z'/><path d='M64 52 L18.1 162.9 L-3.0 151.5Z'/><path d='M64 52 L-20.9 136.9 L-36.0 118.3Z'/><path d='M64 52 L-46.9 97.9 L-53.8 75.0Z'/><path d='M64 52 L-56.0 52.0 L-53.6 28.2Z'/><path d='M64 52 L-46.9 6.1 L-35.5 -15.0Z'/><path d='M64 52 L-20.9 -32.9 L-2.3 -48.0Z'/><path d='M64 52 L18.1 -58.9 L41.0 -65.8Z'/><path d='M64 52 L64.0 -68.0 L87.8 -65.6Z'/><path d='M64 52 L109.9 -58.9 L131.0 -47.5Z'/><path d='M64 52 L148.9 -32.9 L164.0 -14.3Z'/><path d='M64 52 L174.9 6.1 L181.8 29.0Z'/></g><circle cx='64' cy='60' r='40' fill='#fff' opacity='.10'/><circle cx='64' cy='62' r='44' fill='none' stroke='#ffe08a' stroke-width='2.4' opacity='.55'/><g transform='translate(64 66) scale(2.55) translate(-22.5 -22.5)' stroke='#1e1714' stroke-width='1.05' stroke-linejoin='round'><path d='M30.5 31 C31 23 29.5 15.5 24.5 11.3 L23.2 6.8 L20.6 10 L18.2 7.8 L17.4 12.3 C13.8 14.8 10.8 19.6 9.8 24.3 C9.5 26 11 27.4 12.6 26.8 L17 24.6 C18 24.2 19.2 24.4 19.8 25 C17.8 27 16 29 15.4 31 Z' fill='url(#yug)'/><path d='M24.6 11.6 C28.6 15.6 30 22.5 29.4 30.6 L31 30.6 C31.6 22.5 30 15 25.4 10.6 Z' fill='url(#yui)' stroke-width='.7'/><rect x='13' y='31' width='19' height='2.5' rx='.8' fill='url(#yui)'/><rect x='10' y='33.5' width='25' height='5' rx='1.8' fill='url(#yug)'/><circle cx='18.6' cy='15.2' r='1.6' fill='#4dffb0' stroke='none'/><circle cx='18.3' cy='14.9' r='.6' fill='#fff' stroke='none'/><circle cx='12.4' cy='24.7' r='.7' fill='#1e1714' stroke='none'/></g><path d='M44 38 Q50 30 58 28' stroke='#fff' stroke-width='2.4' stroke-linecap='round' fill='none' opacity='0.45'/></svg>";
 const youUrl = () => 'data:image/svg+xml,' + encodeURIComponent(YOU_PORTRAIT);
 const powerChip = (k, extra = '') => { const pw = POWERS[k];
@@ -7555,7 +7560,7 @@ function openMenu(settingsOnly) {
   setTimeout(moveInk, 40);
   $('#endOv').classList.remove('on');
   $('.menu').classList.toggle('settings-only', settingsOnly);
-  $('#menuTitle').textContent = settingsOnly ? 'Settings' : 'Chess II';
+  $('#menuTitle').textContent = settingsOnly ? 'Settings' : 'Chess Roguelike';
   showTab(settingsOnly ? 'board' : 'play');
   syncMenu(); $('#menu').classList.add('on');
   { const m = $('#menu .menu'); if (m) m.scrollTop = 0; const mo = $('#menu'); if (mo) mo.scrollTop = 0; }   // always open at the top
@@ -8391,7 +8396,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
 // ---------- install as an app (Android Chrome and other browsers that support it) ----------
 let installEvt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installWrap').hidden = false; });
-window.addEventListener('appinstalled', () => { installEvt = null; $('#installWrap').hidden = true; toast('Chess II is installed. Find the knight icon on your home screen', 2600); });
+window.addEventListener('appinstalled', () => { installEvt = null; $('#installWrap').hidden = true; toast('Chess Roguelike is installed. Find the knight icon on your home screen', 2600); });
 // v4.13: one clear "Get the app" place (Board tab, a banner on phones, the footer link)
 const APK_URL = 'https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk';
 const IN_APP = /Chess2Android/.test(navigator.userAgent), IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
@@ -8403,8 +8408,8 @@ function getApp() {
     ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) ov.classList.remove('on'); }); }
   const chrome = installEvt ? '<button class="as-btn alt" id="asChrome">Install from Chrome instead (no download)</button>' : '';
   ov.innerHTML = IS_IOS
-    ? `<div class="as-card"><h3>📱 Chess II on iPhone / iPad</h3><p>Open this page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>. You get an app icon, full screen, and it works offline.</p><button class="as-btn" data-close>Got it</button></div>`
-    : `<div class="as-card"><h3>📱 Chess II for Android</h3><ol><li>Tap <b>Download</b> below.</li><li>Open <b>Chess-II-Android.apk</b> from your downloads.</li><li>If Android asks, allow installs from your browser, then tap <b>Install</b>.</li></ol>
+    ? `<div class="as-card"><h3>📱 Chess Roguelike on iPhone / iPad</h3><p>Open this page in <b>Safari</b>, tap <b>Share</b>, then <b>Add to Home Screen</b>. You get an app icon, full screen, and it works offline.</p><button class="as-btn" data-close>Got it</button></div>`
+    : `<div class="as-card"><h3>📱 Chess Roguelike for Android</h3><ol><li>Tap <b>Download</b> below.</li><li>Open <b>Chess-II-Android.apk</b> from your downloads.</li><li>If Android asks, allow installs from your browser, then tap <b>Install</b>.</li></ol>
        <a class="as-btn" href="${APK_URL}">⬇ Download the Android app</a>${chrome}<button class="as-btn ghost" data-close>Not now</button>
        <small>The app always runs the newest version of the game, so it updates itself.</small></div>`;
   const c = $('#asChrome'); if (c) c.onclick = async () => { installEvt.prompt(); try { await installEvt.userChoice; } catch (err) {} installEvt = null; ov.classList.remove('on'); };
@@ -8445,7 +8450,7 @@ function powerRow(k) {
 function openHelp() {
   Sound.play('blip');
   const inGame = !$('#menu').classList.contains('on') && G && G.pos, pw = inGame && isPowers();
-  $('#helpTitle').textContent = !inGame ? 'Chess II in a minute' : pw ? (G.daily ? `Daily Challenge #${G.daily.n}` : G.campaign ? 'Campaign rules' : G.adventure ? 'Adventure rules' : 'Powers rules') : 'Classic chess';
+  $('#helpTitle').textContent = !inGame ? 'Chess Roguelike in a minute' : pw ? (G.daily ? `Daily Challenge #${G.daily.n}` : G.campaign ? 'Campaign rules' : G.adventure ? 'Adventure rules' : 'Powers rules') : 'Classic chess';
   const rules = pw ? [
     'It is chess, but <b>you win by capturing the king</b>. Check is not enforced: leaving your king attacked is allowed, and losing it ends the game',
     'To use a power, <b>click its button</b> under the board (or press 1-9), then click the square or piece it targets. The banner above the board says what to click; press Esc to cancel',
@@ -8569,8 +8574,8 @@ function shareText() {
   const where = G.campaign ? (CAMP.champion ? ' and became Champion of the park' : ` on stage ${CAMP.stage}/${CAMPAIGN.length} of the campaign`) : G.adventure ? ' in Adventure mode' : '';
   const how = isPowers() && mine.length ? ` using ${mine.slice(0, 3).join(', ')}` : '';
   if (G.daily) { const st = DAILY.results[G.daily.n] === 'win' && DAILY.last === G.daily.n ? DAILY.streak : 0;
-    return `Chess II Daily #${G.daily.n}: I beat ${foe}${how}${G.hist.length > 1 ? ` in ${Math.ceil(G.hist.filter(h => h.uci !== 'pass').length / 2)} moves` : ''}${st > 1 ? `, streak ${st}🔥` : ''}. Same challenge for everyone today: ${SITE_URL}play/?daily`; }
-  return `I beat ${foe}${where} in Chess II${how}${G.hist.length > 1 ? ` in ${Math.ceil(G.hist.filter(h => h.uci !== 'pass').length / 2)} moves` : ''}. Chess with superpowers, free in the browser: ${SITE_URL}`;
+    return `Chess Roguelike Daily #${G.daily.n}: I beat ${foe}${how}${G.hist.length > 1 ? ` in ${Math.ceil(G.hist.filter(h => h.uci !== 'pass').length / 2)} moves` : ''}${st > 1 ? `, streak ${st}🔥` : ''}. Same challenge for everyone today: ${SITE_URL}play/?daily`; }
+  return `I beat ${foe}${where} in Chess Roguelike${how}${G.hist.length > 1 ? ` in ${Math.ceil(G.hist.filter(h => h.uci !== 'pass').length / 2)} moves` : ''}. Chess with superpowers, free in the browser: ${SITE_URL}`;
 }
 // v5.3: a picture to share after a win (opponent, result, powers, the link)
 async function shareCard() {
@@ -8592,8 +8597,8 @@ async function shareCard() {
     mine.forEach((k, i) => { x.fillStyle = POWERS[k].color; x.beginPath(); x.roundRect(px, 900, tw[i], 64, 32); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText(POWERS[k].name, px + 30, 945); px += tw[i] + 16; }); x.textAlign = 'center'; }
   x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, H - 270, W, 270);
   if (icon) { x.save(); x.beginPath(); x.roundRect(80, H - 220, 150, 150, 34); x.clip(); x.drawImage(icon, 80, H - 220, 150, 150); x.restore(); }
-  x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '900 64px system-ui, sans-serif'; x.fillText('Chess II', 260, H - 150);
-  x.fillStyle = '#f2c14e'; x.font = '700 38px system-ui, sans-serif'; x.fillText('Chess with superpowers · free', 260, H - 98);
+  x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '900 64px system-ui, sans-serif'; x.fillText('Chess Roguelike', 260, H - 150);
+  x.fillStyle = '#f2c14e'; x.font = '700 38px system-ui, sans-serif'; x.fillText('Powers & Tactics · free to play', 260, H - 98);
   x.fillStyle = '#cfe3d5'; x.font = '600 30px system-ui, sans-serif'; x.fillText('lazycodey314.github.io/chess-ii', 260, H - 56);
   return await new Promise(r => { try { c.toBlob(b => r(b), 'image/png'); } catch (e) { r(null); } });
 }
@@ -8602,10 +8607,10 @@ $('#eShare').onclick = async () => {
   try {
     const blob = await shareCard();
     if (blob && navigator.canShare) { const file = new File([blob], 'chess-ii-win.png', { type: 'image/png' });
-      if (navigator.canShare({ files: [file] })) { await navigator.share({ title: 'Chess II', text, files: [file] }); return; } }
+      if (navigator.canShare({ files: [file] })) { await navigator.share({ title: 'Chess Roguelike: Powers & Tactics', text, files: [file] }); return; } }
   } catch (e) { if (e && e.name === 'AbortError') return; }
   if (App.share(text)) return;
-  try { if (navigator.share) { await navigator.share({ title: 'Chess II', text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { if (navigator.share) { await navigator.share({ title: 'Chess Roguelike: Powers & Tactics', text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text); toast('Copied! Paste it anywhere to challenge your friends', 2200); }
   catch (e) { window.prompt('Copy this and share it:', text); }
 };
@@ -8649,7 +8654,7 @@ function showNews() {
   const c = CHANGELOG[0], first = !S.seen;   // brand-new players get a welcome instead of patch notes
   $('#newsOv .news').classList.toggle('welcome', first);
   $('#newsOv .news-badge').lastChild.textContent = first ? 'Welcome' : "What's new";
-  $('#newsTitle').textContent = first ? 'Welcome to Chess II' : `v${c.v}: ${c.title}`;
+  $('#newsTitle').textContent = first ? 'Welcome to Chess Roguelike' : `v${c.v}: ${c.title}`;
   $('#newsDate').textContent = first ? `Chess with superpowers · v${c.v}` : c.date;
   $('#newsList').innerHTML = (first ? WELCOME : c.items).map(x => `<li>${x}</li>`).join('');
   $('#newsAll').hidden = first; $('#newsOk').textContent = first ? 'Start playing' : "Let's play";
@@ -8768,7 +8773,7 @@ const Champion = (() => {
         <div class="ch-kicker">The final boss has fallen</div>
         <h2 class="ch-title"><span>CHAMPION</span><small>OF THE PARK</small></h2>
         <p class="ch-sub">You beat <b>Leafy Roseman</b>, the true keeper of the park.</p>
-        <div class="ch-ach"><span class="ch-ach-ic">🏆</span><span><em>ACHIEVEMENT UNLOCKED</em><b>Champion of the Park</b><small>The rarest trophy in Chess II</small></span></div>
+        <div class="ch-ach"><span class="ch-ach-ic">🏆</span><span><em>ACHIEVEMENT UNLOCKED</em><b>Champion of the Park</b><small>The rarest trophy in Chess Roguelike</small></span></div>
         <button type="button" class="ch-go">Continue</button></div>`;
     document.body.appendChild(ov);
     requestAnimationFrame(() => ov.classList.add('on'));
@@ -9162,9 +9167,9 @@ const Net = (() => {
     qm.tick = setInterval(() => { const el = $('#qmTime'); if (!qm) return; const sec = Math.floor((performance.now() - qm.t0) / 1000); if (el) el.textContent = sec + 's';
       if (sec >= 25 && !qm.matched && !$('#qmHelp') && el) { const h = document.createElement('div'); h.id = 'qmHelp'; h.className = 'qm-help';
         h.innerHTML = '<span>Quiet right now. Send this link to a friend: anyone who opens it joins the queue and gets matched with you.</span><button type="button" class="primary">📣 Share Quick Match</button>';
-        h.querySelector('button').onclick = () => { const t = SITE_URL + 'play/?quick', msg = 'Quick Match me in Chess II (chess with superpowers): ' + t;
+        h.querySelector('button').onclick = () => { const t = SITE_URL + 'play/?quick', msg = 'Quick Match me in Chess Roguelike (chess with superpowers): ' + t;
           if (window.__chessApp && __chessApp.share(msg)) return;
-          if (navigator.share) navigator.share({ title: 'Chess II', text: 'Quick Match me in Chess II!', url: t }).catch(() => {});
+          if (navigator.share) navigator.share({ title: 'Chess Roguelike: Powers & Tactics', text: 'Quick Match me in Chess Roguelike!', url: t }).catch(() => {});
           else (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(() => toast('Link copied', 1500), () => toast(t, 6000)); };
         el.closest('.qm-search').appendChild(h); }
       if (!qm.matched && performance.now() - qm.t0 > 180000) { fail('No one turned up in 3 minutes. Try again soon, or invite a friend with a room code.'); } }, 1000);
@@ -9412,8 +9417,8 @@ const Net = (() => {
   $('#pvpReady').onclick = lockIn;
   $('#pvpCopy').onclick = () => { const t = link(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Invite link copied', 1500), () => toast(t, 6000)); };
   $('#pvpShare').onclick = () => { const t = link();
-    if (window.__chessApp && __chessApp.share(`Fight me in Chess II! Room ${code}: ${t}`)) return;
-    if (navigator.share) navigator.share({ title: 'Chess II', text: `Fight me in Chess II! Room ${code}`, url: t }).catch(() => {});
+    if (window.__chessApp && __chessApp.share(`Fight me in Chess Roguelike! Room ${code}: ${t}`)) return;
+    if (navigator.share) navigator.share({ title: 'Chess Roguelike: Powers & Tactics', text: `Fight me in Chess Roguelike! Room ${code}`, url: t }).catch(() => {});
     else $('#pvpCopy').onclick(); };
   $('#pvpCancel').onclick = () => { leave(); screen('home'); };
   $('#pvpBack').onclick = () => { cleanup(); screen('home'); };
@@ -9516,7 +9521,7 @@ const MobileBar = (() => {
     sheet = document.createElement('div'); sheet.id = 'msheet';
     sheet.innerHTML = `<div class="ms-back"></div><div class="ms-card"><div class="ms-grab"></div><div class="ms-grid">${MORE.map(([src, label, i]) =>
       `<button data-src="${src}">${ic(i)}<span>${label}</span></button>`).join('')}</div>
-      <button class="ms-share" type="button">📣 Share Chess II with a friend</button><div class="ms-links"><a href="https://www.youtube.com/shorts/kC_AJ8lZkZI" target="_blank" rel="noopener">▶ YouTube</a><a href="https://www.tiktok.com/@kalj77" target="_blank" rel="noopener">♪ TikTok</a></div></div>`;
+      <button class="ms-share" type="button">📣 Share Chess Roguelike with a friend</button><div class="ms-links"><a href="https://www.youtube.com/channel/UC31Qvr2xpEB-9KeB8VSM3WQ" target="_blank" rel="noopener">▶ YouTube</a><a href="https://www.tiktok.com/@kalj77" target="_blank" rel="noopener">♪ TikTok</a></div></div>`;
     document.body.append(bar, sheet);
     bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return;
       if (b.dataset.k === 'more') return openSheet();
@@ -9615,7 +9620,7 @@ async function shareGame() {
   Stats.hit('shares');
   const text = 'Chess with superpowers: freeze, detonate and teleport your pieces, climb 20 park rivals or survive a 3-act roguelike. Free in the browser:';
   if (App.share(text + ' ' + SITE_URL)) return;
-  try { if (navigator.share) { await navigator.share({ title: 'Chess II', text, url: SITE_URL }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { if (navigator.share) { await navigator.share({ title: 'Chess Roguelike: Powers & Tactics', text, url: SITE_URL }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text + ' ' + SITE_URL); toast('Link copied! Send it to a friend 🙌', 2200); } catch (e) { window.prompt('Copy this link:', SITE_URL); }
 }
 if ($('#creditsFb')) { const a = document.createElement('a'); a.href = '#'; a.id = 'creditsShare'; a.textContent = 'Share the game';

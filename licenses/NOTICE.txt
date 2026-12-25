@@ -1,4 +1,4 @@
-Chess II - third-party notices
+Chess Roguelike - third-party notices
 
 Engine: Stockfish 10 compiled to WebAssembly (stockfish.js by Nathan Rugg).
   Licence: GNU GPL v3 (full text in Stockfish-GPLv3.txt).

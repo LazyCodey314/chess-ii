@@ -1,5 +1,5 @@
-<p align="center"><img src="icon-192.png" width="96" alt="Chess II icon"></p>
-<h1 align="center">Chess II</h1>
+<p align="center"><img src="icon-192.png" width="96" alt="Chess Roguelike icon"></p>
+<h1 align="center">Chess Roguelike: Powers &amp; Tactics</h1>
 <p align="center"><b>Chess with superpowers.</b> Freeze, Detonate, Double Move. Quick Match a random opponent online, play Pass &amp; Play on one phone, climb a 20-rival campaign or survive a three-act roguelike.</p>
 <p align="center">
   <a href="https://lazycodey314.github.io/chess-ii/play/"><b>▶ Play free in your browser</b></a> ·
@@ -20,9 +20,9 @@
   <img alt="Status" src="https://img.shields.io/badge/status-playtest-e34b3a">
 </p>
 
-![Chess II: a powers match in the park](media/midgame.jpg)
+![Chess Roguelike: a powers match in the park](media/midgame.jpg)
 
-## Why Chess II?
+## Why Chess Roguelike?
 Regular chess, but you bring **powers** into the match. Freeze an attacker, shield your queen, blink your king out of a mating net, detonate a crowded square. With powers on, **you win by capturing the king**, so every trick is visible on the board. Each power has a cooldown, and every one was balanced with simulated bot-versus-bot games.
 
 ## Play with friends
@@ -51,7 +51,7 @@ In the game, press **?** (or **H**) to see exactly what each power in your match
 ![The Groundskeeper](media/boss.jpg)
 
 ## 📱 Android and iPhone
-Chess II installs like an app: its own icon, full screen, no browser bar, and it works offline.
+Chess Roguelike installs like an app: its own icon, full screen, no browser bar, and it works offline.
 - **Android app (APK, under 1 MB, Android 7+):** [download Chess-II-Android.apk](https://github.com/LazyCodey314/chess-ii/releases/download/android/Chess-II-Android.apk) on your phone and open it. If Android asks, allow installs from your browser. The app always runs the latest version of the game, and **updates itself**: when a new app version is out it asks once and installs in a tap.
 - **Android, no download:** open the [game](https://lazycodey314.github.io/chess-ii/play/) in **Chrome**, tap **📱 Install on Android** at the bottom of the menu (or ⋮ → **Install app**).
 - **iPhone / iPad:** open it in **Safari** → Share → **Add to Home Screen**.
@@ -60,6 +60,7 @@ Chess II installs like an app: its own icon, full screen, no browser bar, and it
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **5.5.0**: New name, Chess Roguelike: Powers & Tactics, and a links page at [/links](https://lazycodey314.github.io/chess-ii/links/).
 - **5.4.3**: Hand-drawn Adventure maps: a pond, a rose fountain and a dark pine forest, scenery that stays off your route.
 - **5.4.2**: Clear power icons, rose garden boss arena, Champion of the Park finale, smoother pieces.
 - **5.4**: Play with friends: Quick Match a random online opponent in one tap, Pass &amp; Play with powers on one phone, louder and punchier sound, a new phone layout with a bottom bar, victory slams and shareable win cards. The Android app gets a proper "No connection" screen with a Retry button.

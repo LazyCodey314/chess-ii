@@ -70,7 +70,7 @@ final class Updater {
         long installed = act.getPackageManager().getPackageInfo(act.getPackageName(), 0).lastUpdateTime;
         final String url = apk.optString("browser_download_url", FALLBACK);
         final long size = apk.optLong("size", 0);
-        if (published <= installed + MARGIN) { done(manual ? "Chess II is up to date." : null); return; }
+        if (published <= installed + MARGIN) { done(manual ? "Chess Roguelike is up to date." : null); return; }
         if (!manual && prefs.getLong("snooze_" + published, 0) > System.currentTimeMillis()) { done(null); return; }
         act.runOnUiThread(() -> { busy = false; offer(url, size, published); });
       } catch (Exception e) {
@@ -88,7 +88,7 @@ final class Updater {
     String mb = size > 0 ? String.format(Locale.US, " (%.1f MB)", size / 1048576.0) : "";
     new AlertDialog.Builder(act)
         .setTitle("Update available")
-        .setMessage("A new version of the Chess II app is ready" + mb + ". Update now? It only takes a few seconds.")
+        .setMessage("A new version of the Chess Roguelike app is ready" + mb + ". Update now? It only takes a few seconds.")
         .setPositiveButton("Update", (d, w) -> start(url, size))
         .setNegativeButton("Later", (d, w) -> prefs.edit().putLong("snooze_" + published, System.currentTimeMillis() + SNOOZE).apply())
         .show();
@@ -100,7 +100,7 @@ final class Updater {
       pendingUrl = url; pendingSize = size; waitingForPermission = true;
       new AlertDialog.Builder(act)
           .setTitle("One-time permission")
-          .setMessage("Android needs your OK for Chess II to install its own updates. On the next screen, switch on \"Allow from this source\", then come back.")
+          .setMessage("Android needs your OK for Chess Roguelike to install its own updates. On the next screen, switch on \"Allow from this source\", then come back.")
           .setPositiveButton("Continue", (d, w) -> {
             try { act.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + act.getPackageName()))); }
             catch (Exception e) { waitingForPermission = false; browser(url); }
@@ -130,7 +130,7 @@ final class Updater {
     final ProgressBar bar = new ProgressBar(act, null, android.R.attr.progressBarStyleHorizontal);
     bar.setMax(100);
     box.addView(label); box.addView(bar);
-    final AlertDialog dlg = new AlertDialog.Builder(act).setTitle("Updating Chess II").setView(box).setCancelable(false).show();
+    final AlertDialog dlg = new AlertDialog.Builder(act).setTitle("Updating Chess Roguelike").setView(box).setCancelable(false).show();
     busy = true;
     new Thread(() -> {
       PackageInstaller.Session session = null;
@@ -178,7 +178,7 @@ final class Updater {
       Intent confirm = i.getParcelableExtra(Intent.EXTRA_INTENT);
       if (confirm != null) try { act.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { browser(FALLBACK); }
     } else if (st == PackageInstaller.STATUS_SUCCESS) {
-      Toast.makeText(act, "Chess II is up to date.", Toast.LENGTH_SHORT).show();
+      Toast.makeText(act, "Chess Roguelike is up to date.", Toast.LENGTH_SHORT).show();
     } else if (st != PackageInstaller.STATUS_FAILURE_ABORTED) {
       String msg = i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
       Toast.makeText(act, "Update failed" + (msg != null ? ": " + msg : "") + ". Opening the download instead.", Toast.LENGTH_LONG).show();
