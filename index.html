@@ -26,6 +26,8 @@
 {"@context":"https://schema.org","@type":"VideoGame","name":"Chess Roguelike: Powers & Tactics","url":"https://lazycodey314.github.io/chess-ii/","description":"Free chess with superpowers: 30 powers and 5 relics, a three-act roguelike Adventure, a 20-rival campaign with a secret final boss, a Daily Challenge, online Quick Match, private rooms and Pass & Play.","softwareVersion":"5.4","genre":["Strategy","Board game","Roguelike"],"playMode":["SinglePlayer","MultiPlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":2},"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"Game","operatingSystem":"Any","image":"https://lazycodey314.github.io/chess-ii/media/og.jpg","author":{"@type":"Person","name":"LazyCodey314"},"sameAs":["https://www.youtube.com/channel/UC31Qvr2xpEB-9KeB8VSM3WQ","https://www.youtube.com/shorts/kC_AJ8lZkZI","https://www.tiktok.com/@kalj77"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
+  @font-face { font-family: Cinzel; font-weight: 700; font-display: swap; src: url(play/fonts/cinzel-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: Cinzel; font-weight: 900; font-display: swap; src: url(play/fonts/cinzel-latin-900-normal.woff2) format('woff2'); }
   :root { --bg: #121a15; --bg2: #17211b; --card: #1c2820; --card2: #213028; --line: #2d3b32; --text: #f3eee2; --muted: #bdb8aa; --faint: #8f978c; --accent: #e0ab47; --accent2: #f2c86b; --red: #e34b3a;
           --wood: #4a2f1b; --wood2: #2a1a0e; --parch: #f2e5c3; --parch2: #e3cc97; --ink: #33230f; --ink2: #5e4628; --blood: #932414; --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif; }
   * { box-sizing: border-box; }
@@ -383,12 +385,18 @@
     .fbrow { flex-direction: column; align-items: flex-start; } .fbrow .btn { margin-left: 0; }
   }
   button.btn { font: inherit; cursor: pointer; border: 0; }
+  .logo.brand-lock { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo.brand-lock img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 2px #b9822a; }
+  .logo.brand-lock .wordmark { height: 38px; width: auto; display: block; }
+  footer .brand img { width: 44px !important; height: 44px !important; border-radius: 11px; box-shadow: 0 0 0 2px #b9822a; }
+  footer .brand .wordmark { height: 40px; width: auto; }
+  @media (max-width: 640px) { .logo.brand-lock .wordmark { height: 30px; } .logo.brand-lock img { width: 34px; height: 34px; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="./"><img src="icon-192.png" alt="" width="34" height="34">Chess Roguelike</a>
+  <a class="logo brand-lock" href="./" aria-label="Chess Roguelike: Powers &amp; Tactics home"><img src="icon-192.png" alt="" width="40" height="40"><svg class="wordmark" viewBox="0 0 680 122" role="img" aria-label="Chess Roguelike: Powers &amp; Tactics" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgnav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f2c86b"/><stop offset="1" stop-color="#b9822a"/></linearGradient></defs><text x="340" y="68" text-anchor="middle" textLength="670" lengthAdjust="spacingAndGlyphs" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="900" font-size="64" fill="url(#bgnav)" stroke="#1b1206" stroke-width="2.2" paint-order="stroke" style="letter-spacing:0">CHESS ROGUELIKE</text><g fill="none" stroke="#d9a441" stroke-width="2"><path d="M6 101 H112"/><path d="M568 101 H674"/></g><g fill="#f2c86b"><path d="M120 101 l7 -7 l7 7 l-7 7z"/><path d="M546 101 l7 -7 l7 7 l-7 7z"/><circle cx="6" cy="101" r="3"/><circle cx="674" cy="101" r="3"/></g><text x="340" y="110" text-anchor="middle" textLength="384" lengthAdjust="spacing" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="700" font-size="25" fill="#eadfc3">POWERS &amp; TACTICS</text></svg></a>
   <nav class="links" aria-label="Main"><a class="new" href="#new">What's new</a><a href="#friends">Multiplayer</a><a href="#adventure">Adventure</a><a href="#powers">Powers</a><a href="#install">Android</a><a class="btn primary small" href="play/">▶ Play</a></nav>
 </div></header>
 
@@ -599,7 +607,7 @@
 
 <footer><div class="wrap fgrid">
   <div>
-    <div class="brand"><img src="icon-192.png" alt="" width="30" height="30" loading="lazy">Chess Roguelike</div>
+    <div class="brand"><img src="icon-192.png" alt="" width="44" height="44" loading="lazy"><svg class="wordmark" viewBox="0 0 680 122" role="img" aria-label="Chess Roguelike: Powers &amp; Tactics" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f2c86b"/><stop offset="1" stop-color="#b9822a"/></linearGradient></defs><text x="340" y="68" text-anchor="middle" textLength="670" lengthAdjust="spacingAndGlyphs" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="900" font-size="64" fill="url(#bgft)" stroke="#1b1206" stroke-width="2.2" paint-order="stroke" style="letter-spacing:0">CHESS ROGUELIKE</text><g fill="none" stroke="#d9a441" stroke-width="2"><path d="M6 101 H112"/><path d="M568 101 H674"/></g><g fill="#f2c86b"><path d="M120 101 l7 -7 l7 7 l-7 7z"/><path d="M546 101 l7 -7 l7 7 l-7 7z"/><circle cx="6" cy="101" r="3"/><circle cx="674" cy="101" r="3"/></g><text x="340" y="110" text-anchor="middle" textLength="384" lengthAdjust="spacing" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="700" font-size="25" fill="#eadfc3">POWERS &amp; TACTICS</text></svg></div>
     <p style="margin:0 0 14px;max-width:340px">A free chess roguelike with superpowers. Made by LazyCodey314.</p>
     <a class="btn primary small" href="play/">▶ Play now</a>
   </div>

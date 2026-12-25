@@ -19,7 +19,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Chess Roguelike">
 
-<style>
+<style>@font-face { font-family: Cinzel; font-weight: 700; font-display: swap; src: url(fonts/cinzel-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: Cinzel; font-weight: 900; font-display: swap; src: url(fonts/cinzel-latin-900-normal.woff2) format('woff2'); }
+
 :root {
   --bg: #141a16; --panel: #1e2620; --panel2: #18201a; --line: #2f3a31; --text: #ecebe8; --muted: #a09d97; --faint: #6f6c67;
   --green: #d9a441; --green-hi: #95c95e; --green-d: #45753c;
@@ -1930,6 +1932,27 @@ body.leafy-fight .board-wrap { isolation: isolate; }
   background: linear-gradient(#ffe08a, #e0a823); box-shadow: 0 5px 0 #8a5a10, 0 10px 24px rgba(0,0,0,.5); animation: chach .5s ease 1.6s both; }
 .ch-go:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a5a10; }
 @media (prefers-reduced-motion: reduce) { .ch-rays, .ch-rain, .ch-cupwrap { animation: none; } .ch-rain { display: none; } }
+
+/* v5.5.1 brand: the knight icon + the Chess Roguelike wordmark everywhere */
+.brand-lock { display: flex; align-items: center; gap: 12px; margin: 0; min-width: 0; }
+.brand-lock .brand-ic, .news-brand .brand-ic { width: 46px; height: 46px; border-radius: 12px; flex: none; box-shadow: 0 0 0 2px #b9822a, 0 4px 12px rgba(0,0,0,.45); }
+.brand-lock .wordmark { height: 44px; width: auto; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+.menu-head .brand-lock #menuTitle { display: none; }
+.menu.settings-only .menu-head .brand-lock #menuTitle { display: inline; }
+.menu.settings-only .menu-head .brand-lock .wordmark { display: none; }
+.ph-top .brand-lock .brand-ic { width: 38px; height: 38px; border-radius: 10px; }
+.ph-top .brand-lock .wordmark { height: 34px; }
+.news-brand { display: flex; align-items: center; gap: 12px; margin: -2px 0 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(217,164,65,.25); }
+.news-brand .wordmark { height: 40px; width: auto; flex: 1; min-width: 0; }
+.end-brand { display: flex; justify-content: center; margin: -4px 0 8px; opacity: .92; }
+.end-brand .wordmark { height: 24px; width: auto; }
+@media (max-width: 640px) {
+  .brand-lock { gap: 9px; }
+  .brand-lock .brand-ic { width: 36px; height: 36px; border-radius: 9px; }
+  .brand-lock .wordmark { height: 32px; max-width: calc(100vw - 120px); }
+  .ph-top .brand-lock .wordmark { height: 28px; }
+  .news-brand .brand-ic { width: 38px; height: 38px; }
+}
 </style>
 </head>
 <body>
@@ -2054,7 +2077,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
   <div class="panel">
     <div class="panel-head">
       <div class="ph-top">
-        <h1><img src="pieces/cburnett/wN.svg" alt="">Chess Roguelike</h1>
+        <h1 class="brand-lock"><img class="brand-ic" src="icon-192.png" alt=""><svg class="wordmark" viewBox="0 0 680 122" role="img" aria-label="Chess Roguelike: Powers &amp; Tactics" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f2c86b"/><stop offset="1" stop-color="#b9822a"/></linearGradient></defs><text x="340" y="68" text-anchor="middle" textLength="670" lengthAdjust="spacingAndGlyphs" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="900" font-size="64" fill="url(#bgp)" stroke="#1b1206" stroke-width="2.2" paint-order="stroke" style="letter-spacing:0">CHESS ROGUELIKE</text><g fill="none" stroke="#d9a441" stroke-width="2"><path d="M6 101 H112"/><path d="M568 101 H674"/></g><g fill="#f2c86b"><path d="M120 101 l7 -7 l7 7 l-7 7z"/><path d="M546 101 l7 -7 l7 7 l-7 7z"/><circle cx="6" cy="101" r="3"/><circle cx="674" cy="101" r="3"/></g><text x="340" y="110" text-anchor="middle" textLength="384" lengthAdjust="spacing" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="700" font-size="25" fill="#eadfc3">POWERS &amp; TACTICS</text></svg></h1>
         <button class="icon-btn" id="bSettings" title="Settings"><svg><use href="#i-gear"/></svg></button>
       </div>
       <div class="gameinfo" id="gameinfo"></div>
@@ -2090,7 +2113,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
 <div class="overlay on" id="menu">
   <div class="menu">
     <div class="menu-head">
-      <h2><img src="pieces/cburnett/wN.svg" alt=""><span id="menuTitle">Chess Roguelike</span></h2>
+      <h2 class="brand-lock"><img class="brand-ic" src="icon-192.png" alt=""><span id="menuTitle">Chess Roguelike</span><svg class="wordmark" viewBox="0 0 680 122" role="img" aria-label="Chess Roguelike: Powers &amp; Tactics" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f2c86b"/><stop offset="1" stop-color="#b9822a"/></linearGradient></defs><text x="340" y="68" text-anchor="middle" textLength="670" lengthAdjust="spacingAndGlyphs" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="900" font-size="64" fill="url(#bgm)" stroke="#1b1206" stroke-width="2.2" paint-order="stroke" style="letter-spacing:0">CHESS ROGUELIKE</text><g fill="none" stroke="#d9a441" stroke-width="2"><path d="M6 101 H112"/><path d="M568 101 H674"/></g><g fill="#f2c86b"><path d="M120 101 l7 -7 l7 7 l-7 7z"/><path d="M546 101 l7 -7 l7 7 l-7 7z"/><circle cx="6" cy="101" r="3"/><circle cx="674" cy="101" r="3"/></g><text x="340" y="110" text-anchor="middle" textLength="384" lengthAdjust="spacing" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="700" font-size="25" fill="#eadfc3">POWERS &amp; TACTICS</text></svg></h2>
       <button type="button" class="st-pill st-head" id="mStats" title="Player numbers (only you see this button)">📊 Stats</button><div class="tabs" id="tabs">
         <button data-tab="play" class="on">Play</button><button data-tab="board">Board</button><button data-tab="sound">Sound</button><button data-tab="powers">Powers</button><button data-tab="ai" data-dev>AI chat</button><button data-tab="trophies">Trophies</button><button data-tab="updates">Updates<i class="dot" id="updDot"></i></button>
       </div>
@@ -2335,6 +2358,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
 <!-- What's new -->
 <div class="overlay" id="newsOv">
   <div class="news">
+    <div class="news-brand"><img class="brand-ic" src="icon-192.png" alt=""><svg class="wordmark" viewBox="0 0 680 122" role="img" aria-label="Chess Roguelike: Powers &amp; Tactics" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f2c86b"/><stop offset="1" stop-color="#b9822a"/></linearGradient></defs><text x="340" y="68" text-anchor="middle" textLength="670" lengthAdjust="spacingAndGlyphs" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="900" font-size="64" fill="url(#bgn)" stroke="#1b1206" stroke-width="2.2" paint-order="stroke" style="letter-spacing:0">CHESS ROGUELIKE</text><g fill="none" stroke="#d9a441" stroke-width="2"><path d="M6 101 H112"/><path d="M568 101 H674"/></g><g fill="#f2c86b"><path d="M120 101 l7 -7 l7 7 l-7 7z"/><path d="M546 101 l7 -7 l7 7 l-7 7z"/><circle cx="6" cy="101" r="3"/><circle cx="674" cy="101" r="3"/></g><text x="340" y="110" text-anchor="middle" textLength="384" lengthAdjust="spacing" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="700" font-size="25" fill="#eadfc3">POWERS &amp; TACTICS</text></svg></div>
     <div class="news-badge"><svg><use href="#i-news"/></svg>What's new</div>
     <h3 id="newsTitle"></h3><p class="news-date" id="newsDate"></p>
     <ul id="newsList"></ul>
@@ -2383,6 +2407,7 @@ body.leafy-fight .board-wrap { isolation: isolate; }
 <!-- End of game -->
 <div class="overlay" id="endOv">
   <div class="end">
+    <div class="end-brand"><svg class="wordmark" viewBox="0 0 680 122" role="img" aria-label="Chess Roguelike: Powers &amp; Tactics" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f2c86b"/><stop offset="1" stop-color="#b9822a"/></linearGradient></defs><text x="340" y="68" text-anchor="middle" textLength="670" lengthAdjust="spacingAndGlyphs" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="900" font-size="64" fill="url(#bge)" stroke="#1b1206" stroke-width="2.2" paint-order="stroke" style="letter-spacing:0">CHESS ROGUELIKE</text><g fill="none" stroke="#d9a441" stroke-width="2"><path d="M6 101 H112"/><path d="M568 101 H674"/></g><g fill="#f2c86b"><path d="M120 101 l7 -7 l7 7 l-7 7z"/><path d="M546 101 l7 -7 l7 7 l-7 7z"/><circle cx="6" cy="101" r="3"/><circle cx="674" cy="101" r="3"/></g><text x="340" y="110" text-anchor="middle" textLength="384" lengthAdjust="spacing" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="700" font-size="25" fill="#eadfc3">POWERS &amp; TACTICS</text></svg></div>
     <div class="end-top"><div class="end-icon" id="endIcon"></div><h3 id="endTitle"></h3><p id="endReason"></p></div>
     <div class="end-foe" id="endFoe" hidden></div>
     <div class="end-stats" id="endStats"></div>
@@ -4498,8 +4523,12 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.5.0';
+const VERSION = '5.5.1';
 const CHANGELOG = [
+  { v: '5.5.1', date: '25 Dec 2026', title: 'A proper logo', items: [
+    'A new gold logo, Chess Roguelike: Powers & Tactics, with the dark knight icon: in the menu, beside the board, on the welcome card and on the results screen',
+    'Shared victory pictures carry the new logo',
+  ] },
   { v: '5.5.0', date: '25 Dec 2026', title: 'A new name', items: [
     'The game has a new name: Chess Roguelike: Powers & Tactics. Same game, same link, same saves',
     'One page with every link: play the game, the YouTube channel, TikTok and the Android app, at lazycodey314.github.io/chess-ii/links',
@@ -7560,7 +7589,7 @@ function openMenu(settingsOnly) {
   setTimeout(moveInk, 40);
   $('#endOv').classList.remove('on');
   $('.menu').classList.toggle('settings-only', settingsOnly);
-  $('#menuTitle').textContent = settingsOnly ? 'Settings' : 'Chess Roguelike';
+  $('#menuTitle').textContent = settingsOnly ? 'Settings' : 'Chess Roguelike'; try { $('#menuTitle').closest('.menu').classList.toggle('settings-only', !!settingsOnly); } catch (e) {}
   showTab(settingsOnly ? 'board' : 'play');
   syncMenu(); $('#menu').classList.add('on');
   { const m = $('#menu .menu'); if (m) m.scrollTop = 0; const mo = $('#menu'); if (mo) mo.scrollTop = 0; }   // always open at the top
@@ -8597,8 +8626,10 @@ async function shareCard() {
     mine.forEach((k, i) => { x.fillStyle = POWERS[k].color; x.beginPath(); x.roundRect(px, 900, tw[i], 64, 32); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'left'; x.fillText(POWERS[k].name, px + 30, 945); px += tw[i] + 16; }); x.textAlign = 'center'; }
   x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, H - 270, W, 270);
   if (icon) { x.save(); x.beginPath(); x.roundRect(80, H - 220, 150, 150, 34); x.clip(); x.drawImage(icon, 80, H - 220, 150, 150); x.restore(); }
-  x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '900 64px system-ui, sans-serif'; x.fillText('Chess Roguelike', 260, H - 150);
-  x.fillStyle = '#f2c14e'; x.font = '700 38px system-ui, sans-serif'; x.fillText('Powers & Tactics · free to play', 260, H - 98);
+  try { await Promise.all([document.fonts.load('900 58px Cinzel'), document.fonts.load('700 30px Cinzel')]); } catch (e) {}
+  x.textAlign = 'left'; { const gr = x.createLinearGradient(0, H - 205, 0, H - 140); gr.addColorStop(0, '#fff1c2'); gr.addColorStop(.5, '#f2c86b'); gr.addColorStop(1, '#b9822a'); x.fillStyle = gr; }
+  x.font = '900 58px Cinzel, Georgia, serif'; x.fillText('CHESS ROGUELIKE', 260, H - 150);
+  x.fillStyle = '#eadfc3'; x.font = '700 30px Cinzel, Georgia, serif'; if ('letterSpacing' in x) x.letterSpacing = '6px'; x.fillText('POWERS & TACTICS', 262, H - 100); if ('letterSpacing' in x) x.letterSpacing = '0px';
   x.fillStyle = '#cfe3d5'; x.font = '600 30px system-ui, sans-serif'; x.fillText('lazycodey314.github.io/chess-ii', 260, H - 56);
   return await new Promise(r => { try { c.toBlob(b => r(b), 'image/png'); } catch (e) { r(null); } });
 }

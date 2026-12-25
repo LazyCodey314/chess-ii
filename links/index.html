@@ -17,6 +17,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://lazycodey314.github.io/chess-ii/links/">
 <style>
+  @font-face { font-family: Cinzel; font-weight: 700; font-display: swap; src: url(../play/fonts/cinzel-latin-700-normal.woff2) format('woff2'); }
+  @font-face { font-family: Cinzel; font-weight: 900; font-display: swap; src: url(../play/fonts/cinzel-latin-900-normal.woff2) format('woff2'); }
   :root { --bg: #121a15; --card: #1c2820; --line: #2d3b32; --text: #f3eee2; --muted: #bdb8aa; --accent: #e0ab47; --accent2: #f2c86b; }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -45,12 +47,13 @@
   footer { margin-top: 26px; font-size: 12.5px; color: #8f978c; }
   footer a { color: var(--accent2); }
   @media (prefers-reduced-motion: reduce) { .icon { animation: none; } a.l { transition: none; } }
+  h1.wm { margin: 20px auto 0; width: min(380px, 92%); } h1.wm .wordmark { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 6px rgba(0,0,0,.5)); }
 </style>
 </head>
 <body>
 <main class="card">
   <img class="icon" src="../icon-512.png" alt="Chess Roguelike icon" width="104" height="104">
-  <h1>Chess Roguelike<span>Powers &amp; Tactics</span></h1>
+  <h1 class="wm"><svg class="wordmark" viewBox="0 0 680 122" role="img" aria-label="Chess Roguelike: Powers &amp; Tactics" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bglk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f2c86b"/><stop offset="1" stop-color="#b9822a"/></linearGradient></defs><text x="340" y="68" text-anchor="middle" textLength="670" lengthAdjust="spacingAndGlyphs" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="900" font-size="64" fill="url(#bglk)" stroke="#1b1206" stroke-width="2.2" paint-order="stroke" style="letter-spacing:0">CHESS ROGUELIKE</text><g fill="none" stroke="#d9a441" stroke-width="2"><path d="M6 101 H112"/><path d="M568 101 H674"/></g><g fill="#f2c86b"><path d="M120 101 l7 -7 l7 7 l-7 7z"/><path d="M546 101 l7 -7 l7 7 l-7 7z"/><circle cx="6" cy="101" r="3"/><circle cx="674" cy="101" r="3"/></g><text x="340" y="110" text-anchor="middle" textLength="384" lengthAdjust="spacing" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="700" font-size="25" fill="#eadfc3">POWERS &amp; TACTICS</text></svg></h1>
   <p class="tag">Chess with superpowers. Freeze, Detonate, Double Move. Free in your browser.</p>
   <nav class="links" aria-label="Links">
     <a class="l play" href="../play/"><span class="ic"><svg viewBox="0 0 24 24" fill="#1b1406"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="t">Play the game<small>Free, no sign-up, phone or computer</small></span><span class="go">›</span></a>

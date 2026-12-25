@@ -13,3 +13,5 @@ Piece sets (via Lichess, https://github.com/lichess-org/lila/tree/master/public/
 Music: Makai-symphony, MUSIC4VIDEO (credited in the game's menu).
 
 Online PvP: PeerJS 1.5.5 - Michelle Bu, Eric Zhang and contributors, MIT (see PeerJS-MIT.txt).
+
+Logo font: Cinzel (c) 2020 The Cinzel Project Authors, SIL Open Font License 1.1 (licenses/Cinzel-OFL.txt).

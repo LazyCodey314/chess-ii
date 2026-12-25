@@ -60,6 +60,7 @@ Chess Roguelike installs like an app: its own icon, full screen, no browser bar,
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **5.5.1**: New gold logo with the knight icon, in the game, on the website and on the links page.
 - **5.5.0**: New name, Chess Roguelike: Powers & Tactics, and a links page at [/links](https://lazycodey314.github.io/chess-ii/links/).
 - **5.4.3**: Hand-drawn Adventure maps: a pond, a rose fountain and a dark pine forest, scenery that stays off your route.
 - **5.4.2**: Clear power icons, rose garden boss arena, Champion of the Park finale, smoother pieces.
