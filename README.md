@@ -62,6 +62,7 @@ This is a playtest and every message is read. Press the **feedback** button besi
 ## What's new
 - **5.6.0**: Profile icons and banners to unlock, your own picture, and 5 Adventure Ascensions.
 - **5.7.0**: Pixel-art portraits with boss auras, engraved emblem icons everywhere, a slow-motion final blow and a sword-and-shield victory.
+- **5.7.1**: New steel knight app icon, a realistic sword-and-shield victory, cleaner and more varied portraits, glowing armed powers.
 - **5.5.1**: New gold logo with the knight icon, in the game, on the website and on the links page.
 - **5.5.0**: New name, Chess Roguelike: Powers & Tactics, and a links page at [/links](https://lazycodey314.github.io/chess-ii/links/).
 - **5.4.3**: Hand-drawn Adventure maps: a pond, a rose fountain and a dark pine forest, scenery that stays off your route.
