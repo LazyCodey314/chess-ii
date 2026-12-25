@@ -1906,7 +1906,6 @@ body.leafy-fight .board-wrap { isolation: isolate; }
 @keyframes chspin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 .ch-rain { position: absolute; inset: 0; pointer-events: none; }
 .ch-rain i { position: absolute; top: -30px; width: 14px; height: 14px; animation: chfall 4s linear infinite both; }
-.ch-rain i.g { width: 9px; height: 14px; border-radius: 2px; background: linear-gradient(#fff2b0, #e0a823); }
 .ch-rain i.p { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1C16 4 19 11 14 17C11 20 6 19 4 15C1 10 4 3 10 1Z' fill='%23c4283a'/%3E%3Cpath d='M10 1C7 6 7 12 4 15C1 10 4 3 10 1Z' fill='%238a1022'/%3E%3C/svg%3E") center / contain no-repeat; width: 18px; height: 18px; }
 @keyframes chfall { from { transform: translate(0, -5vh) rotate(0); } to { transform: translate(var(--dx), 110vh) rotate(var(--r)); } }
 .ch-box { position: relative; text-align: center; padding: 20px; max-width: 560px; color: #fff; transform: scale(.6); opacity: 0; transition: transform .7s cubic-bezier(.2,1.5,.4,1) .15s, opacity .4s .15s; }
@@ -1953,9 +1952,10 @@ body.leafy-fight .board-wrap { isolation: isolate; }
 }
 
 /* v5.6 profile: your icon and banner */
-.card.bannered { background: var(--banner); border-radius: 12px; padding: 0 6px 0 4px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 4px 14px rgba(0,0,0,.35); }
-.card.bannered .avatar { margin-left: 2px; }
-.vs-side.me[style*="--banner"] { background: var(--banner); border-radius: 18px; padding: 14px 10px 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 10px 30px rgba(0,0,0,.45); }
+.card.bannered { background: var(--banner); border-radius: 10px; padding: 0 5px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 3px 10px rgba(0,0,0,.35); }
+.card.bannered .avatar { width: 38px; height: 38px; }   /* the bar wraps the icon with the same gap on every side */
+.card.bannered .avatar::after { right: -2px; bottom: -2px; }
+.card.bannered .caps:empty { display: none; }   /* the name sits level with the icon until there are captures to show */
 .pf-preview { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: var(--banner); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 8px 24px rgba(0,0,0,.35); }
 .pf-preview img { width: 64px; height: 64px; border-radius: 14px; box-shadow: 0 0 0 2px #d9a441, 0 4px 10px rgba(0,0,0,.5); object-fit: cover; }
 .pf-preview b { display: block; font-size: 20px; text-shadow: 0 1px 3px rgba(0,0,0,.6); } .pf-preview small { opacity: .85; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
@@ -2735,6 +2735,51 @@ function ENGINE() {
   CASTLE_MASK[0] = 15 & ~2; CASTLE_MASK[7] = 15 & ~1; CASTLE_MASK[4] = 15 & ~3;
   CASTLE_MASK[56] = 15 & ~8; CASTLE_MASK[63] = 15 & ~4; CASTLE_MASK[60] = 15 & ~12;
 
+  // v5.7.2 hidden combos, one per power. when(p, m) reads the board before the power lands; apply(p, m, before) adds the extra
+  // effect after it, and returns false if there was nothing to hit. p.turn is still the side using the power in both.
+  const forward = p => p.turn === WHITE ? 8 : -8;
+  const COMBO_VALUE = { [P]: 1, [N]: 3, [B]: 3, [R]: 5, [Q]: 9 }, DEMOTED = { [Q]: R, [R]: B, [B]: N, [N]: P };
+  function neighbours(q, straightOnly) {
+    const out = [];
+    for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) {
+      const f = (q & 7) + df, r = (q >> 3) + dr;
+      if ((!df && !dr) || (straightOnly && df && dr) || f < 0 || f > 7 || r < 0 || r > 7) continue;
+      out.push(r * 8 + f);
+    }
+    return out;
+  }
+  const COMBOS = {
+    smite: { id: 'shatter', when: (p, m) => p.foeFrozen(m.a),
+      apply(p, m) { for (const q of neighbours(m.a, true)) if (p.killable(q) && p.isFoe(q, P)) p.destroy(q); } },
+    boom: { id: 'bulwark', when: (p, m) => p.ownShielded(m.a),   // the shield takes the blast instead of the bomber
+      apply(p, m, before) { p.b[m.a] = before.board[m.a]; } },
+    reinf: { id: 'martyr', when: p => p.lastFree === 'sac',
+      apply(p) { const home = p.turn === WHITE ? 8 : 48; for (let q = home; q < home + 8; q++) if (!p.b[q]) { p.b[q] = (p.turn << 3) + P; break; } } },
+    ascend: { id: 'bloodcrown', when: p => p.lastFree === 'sac', apply(p, m) { p.shieldOwn(m.a); } },
+    firewall: { id: 'wildfire', when: (p, m) => p.foeFrozen(p.frzSq) && (p.frzSq & 7) === (m.a & 7) && p.killable(p.frzSq) && !p.isFoe(p.frzSq, P),
+      apply(p) { p.destroy(p.frzSq); } },
+    gust: { id: 'brittle', when: (p, m) => p.foeFrozen(m.a) && p.isFoe(m.a, P) && p.killable(m.a), apply(p) { p.destroy(p.frzSq); } },
+    magnet: { id: 'irongrip', when: (p, m) => p.foeFrozen(m.a),   // pulled one square further
+      apply(p, m) {
+        const at = m.a - forward(p), to = at - forward(p);
+        if (to < 0 || to > 63 || p.b[to] || (p.isFoe(at, P) && (to < 8 || to > 55))) return;
+        p.b[to] = p.b[at]; p.b[at] = 0; p.frzSq = to;
+      } },
+    demote: { id: 'crack', when: (p, m) => p.foeFrozen(m.a),   // demoted a second time
+      apply(p, m) { const lower = DEMOTED[p.b[m.a] & 7]; if (lower) p.b[m.a] = ((p.turn ^ 1) << 3) + lower; } },
+    blink: { id: 'phase', when: (p, m) => p.ownShielded(m.a),   // freezes the strongest enemy beside the landing square
+      apply(p, m) {
+        let best = -1; for (const q of neighbours(m.b)) if (p.killable(q) && (best < 0 || COMBO_VALUE[p.b[q] & 7] > COMBO_VALUE[p.b[best] & 7])) best = q;
+        if (best < 0) return false;
+        p.frzSq = best; p.frzColor = p.turn ^ 1; p.frzLeft = 2;
+      } },
+    quake: { id: 'faultline', when: p => p.foeFrozen(p.frzSq) && p.isFoe(p.frzSq, P) && (p.turn === WHITE ? p.frzSq < 32 : p.frzSq > 31),
+      apply(p) { p.destroy(p.frzSq); } },
+    rocket: { id: 'ram', when: (p, m) => p.ownShielded(m.a),
+      apply(p, m) { const ahead = m.a + 3 * forward(p); if (!p.killable(ahead) || !p.isFoe(ahead, P)) return false; p.destroy(ahead); } },
+    leap: { id: 'coldsteel', when: (p, m) => p.foeFrozen(m.b), apply(p, m) { p.shieldOwn(m.b); } },
+  };
+
   class Position {
     // rules: { kingCapture: bool (Powers mode: win by taking the king), rush: colour whose unmoved pawns may advance up to 4, or -1 }
     // rules: { kingCapture: bool (Powers mode: win by taking the king), relics: [[white relics], [black relics]] }
@@ -3041,30 +3086,9 @@ function ENGINE() {
       const st = { m, board: new Int8Array(b), castle: this.castle, ep: this.ep, half: this.half, full: this.full, turn: us, h1: this.h1, h2: this.h2,
                    kings: this.kings.slice(), shSq: this.shSq, shBy: this.shBy, shLeft: this.shLeft, frzSq: this.frzSq, frzColor: this.frzColor, frzLeft: this.frzLeft, lf: this.lastFree };
       this.stack.push(st); this.hashes.push(this.h1, this.h2);
-      const gone = q => { if (this.shSq === q) { this.shSq = -1; this.shBy = -1; this.shLeft = 0; } if (this.frzSq === q) { this.frzSq = -1; this.frzColor = -1; this.frzLeft = 0; } this.castle &= CASTLE_MASK[q]; };
+      const gone = q => this.dropMarks(q);
       const k = m.power;
-      // ---- v5.7.2 hidden combos: read the board (and the free power used just before) before this power lands ----
-      const prev = this.lastFree;
-      const frozenFoe = q => q >= 0 && this.frzSq === q && this.frzColor === them && this.frzLeft > 0;
-      const myShield = q => q >= 0 && this.shSq === q && this.shBy === them && this.shLeft > 0;
-      const foeShield = q => this.shSq === q && this.shBy === us && this.shLeft > 0;
-      const killable = q => q >= 0 && q < 64 && b[q] && (b[q] >> 3) === them && (b[q] & 7) !== K && !foeShield(q);
-      const near4 = q => [[0, 1], [0, -1], [1, 0], [-1, 0]].map(([df, dr]) => { const f = (q & 7) + df, r = (q >> 3) + dr; return f >= 0 && f < 8 && r >= 0 && r < 8 ? r * 8 + f : -1; }).filter(x => x >= 0);
-      const near8 = q => { const o = []; for (let df = -1; df <= 1; df++) for (let dr = -1; dr <= 1; dr++) { if (!df && !dr) continue; const f = (q & 7) + df, r = (q >> 3) + dr; if (f >= 0 && f < 8 && r >= 0 && r < 8) o.push(r * 8 + f); } return o; };
-      let combo = null, comboSq = -1;
-      if (k === 'smite' && frozenFoe(m.a)) { combo = 'shatter'; comboSq = m.a; }
-      else if (k === 'boom' && myShield(m.a)) { combo = 'bulwark'; comboSq = m.a; }
-      else if (k === 'reinf' && prev === 'sac') combo = 'martyr';
-      else if (k === 'ascend' && prev === 'sac') combo = 'bloodcrown';
-      else if (k === 'firewall' && this.frzColor === them && this.frzLeft > 0 && this.frzSq >= 0 && (this.frzSq & 7) === (m.a & 7) && killable(this.frzSq) && (b[this.frzSq] & 7) !== P) { combo = 'wildfire'; comboSq = this.frzSq; }
-      else if (k === 'gust' && frozenFoe(m.a) && (b[m.a] & 7) === P && !foeShield(m.a)) { combo = 'brittle'; comboSq = m.a; }
-      else if (k === 'magnet' && frozenFoe(m.a)) combo = 'irongrip';
-      else if (k === 'demote' && frozenFoe(m.a)) combo = 'crack';
-      else if (k === 'blink' && myShield(m.a)) combo = 'phase';
-      else if (k === 'quake' && this.frzColor === them && this.frzLeft > 0 && this.frzSq >= 0 && (b[this.frzSq] & 7) === P && (us === WHITE ? (this.frzSq >> 3) <= 3 : (this.frzSq >> 3) >= 4)) { combo = 'faultline'; comboSq = this.frzSq; }
-      else if (k === 'rocket' && myShield(m.a)) combo = 'ram';
-      else if (k === 'leap' && frozenFoe(m.b)) combo = 'coldsteel';
-      const shieldKeep = combo === 'bulwark' ? { sq: m.a, p: b[m.a] } : null;
+      const combo = COMBOS[k] && COMBOS[k].when(this, m) ? COMBOS[k] : null;   // read the board before the power lands
       if (k === 'sac') { b[m.a] = 0; gone(m.a); }
       else if (k === 'shield') { this.shSq = m.a; this.shBy = them; this.shLeft = 1; }   // v4.18: one enemy turn
       else if (k === 'freeze') { this.frzSq = m.a; this.frzColor = them; this.frzLeft = 2; }
@@ -3125,22 +3149,7 @@ function ENGINE() {
         const order = [...Array(64).keys()]; if (us === WHITE) order.reverse();
         for (const q of order) { const mine = us === WHITE ? (q >> 3) <= 3 : (q >> 3) >= 4;
           if (mine && b[q] === foe && !b[q + d] && ((q + d) >> 3) !== (them === WHITE ? 0 : 7)) { b[q + d] = foe; b[q] = 0; if (this.shSq === q) this.shSq = q + d; if (this.frzSq === q) this.frzSq = q + d; } } }
-      if (combo) {
-        if (combo === 'shatter') { for (const q of near4(comboSq)) if (killable(q) && (b[q] & 7) === P) { b[q] = 0; gone(q); } }
-        else if (combo === 'bulwark') { b[shieldKeep.sq] = shieldKeep.p; this.shSq = -1; this.shBy = -1; this.shLeft = 0; }   // the shield takes the blast instead of the bomber
-        else if (combo === 'martyr') { const rank = us === WHITE ? 1 : 6; for (let f = 0; f < 8; f++) { const q = rank * 8 + f; if (!b[q] && q !== m.a) { b[q] = (us << 3) + P; break; } } }
-        else if (combo === 'bloodcrown') { this.shSq = m.a; this.shBy = them; this.shLeft = 1; }
-        else if (combo === 'wildfire' || combo === 'brittle' || combo === 'faultline') { const q = combo === 'brittle' ? (b[comboSq] ? comboSq : -1) : combo === 'faultline' && this.frzSq >= 0 ? this.frzSq : comboSq;
-          if (combo === 'brittle') { const d = us === WHITE ? 8 : -8; for (const z of [m.a + d, m.a + 2 * d]) if (z >= 0 && z < 64 && b[z] === (them << 3) + P && this.frzSq === z) { b[z] = 0; gone(z); } }
-          else if (q >= 0 && b[q] && (b[q] >> 3) === them) { b[q] = 0; gone(q); } }
-        else if (combo === 'irongrip') { const d = us === WHITE ? -8 : 8, at = m.a + d, to = at + d; if (to >= 0 && to < 64 && !b[to] && b[at] && !((b[at] & 7) === P && ((to >> 3) === 0 || (to >> 3) === 7))) { b[to] = b[at]; b[at] = 0; if (this.frzSq === at) this.frzSq = to; } }
-        else if (combo === 'crack') { const t = b[m.a] & 7; if (t !== P && t !== K) b[m.a] = (them << 3) + (t === Q ? R : t === R ? B : t === B ? N : P); }   // demoted a second time
-        else if (combo === 'phase') { let best = -1, bv = 0; const val = { 1: 1, 2: 3, 3: 3, 4: 5, 5: 9 }; for (const q of near8(m.b)) if (killable(q) && val[b[q] & 7] > bv) { bv = val[b[q] & 7]; best = q; }
-          if (best >= 0) { this.frzSq = best; this.frzColor = them; this.frzLeft = 2; } else combo = null; }
-        else if (combo === 'ram') { const d = us === WHITE ? 8 : -8, land = m.a + 2 * d, ahead = land + d; if (ahead >= 0 && ahead < 64 && b[ahead] === (them << 3) + P && !foeShield(ahead)) { b[ahead] = 0; gone(ahead); } else combo = null; }
-        else if (combo === 'coldsteel') { this.shSq = m.b; this.shBy = them; this.shLeft = 1; }
-      }
-      m.combo = combo;
+      m.combo = combo && combo.apply(this, m, st) !== false ? combo.id : null;
       for (let q = 0; q < 64; q++) if ((b[q] & 7) === K) this.kings[b[q] >> 3] = q;
       if (k !== 'pass') this.half = 0; else this.half++;
       if (!Position.isFree(k)) {
@@ -3152,6 +3161,18 @@ function ENGINE() {
       this.lastFree = Position.isFree(k) ? k : null;
       this.computeHash();
     }
+    // a piece left this square: its shield, freeze and castling right go with it
+    dropMarks(q) {
+      if (this.shSq === q) { this.shSq = -1; this.shBy = -1; this.shLeft = 0; }
+      if (this.frzSq === q) { this.frzSq = -1; this.frzColor = -1; this.frzLeft = 0; }
+      this.castle &= CASTLE_MASK[q];
+    }
+    destroy(q) { this.b[q] = 0; this.dropMarks(q); }
+    shieldOwn(q) { this.shSq = q; this.shBy = this.turn ^ 1; this.shLeft = 1; }
+    isFoe(q, type) { const p = q >= 0 && q < 64 ? this.b[q] : 0; return !!p && (p >> 3) !== this.turn && (type === undefined || (p & 7) === type); }
+    foeFrozen(q) { return q >= 0 && this.frzSq === q && this.frzColor === (this.turn ^ 1) && this.frzLeft > 0; }
+    ownShielded(q) { return q >= 0 && this.shSq === q && this.shBy === (this.turn ^ 1) && this.shLeft > 0; }
+    killable(q) { return this.isFoe(q) && !this.isFoe(q, K) && !(this.shSq === q && this.shBy === this.turn && this.shLeft > 0); }
     // Is this power move allowed for the side to move? (the UI, the bot and the tests all use this)
     powerValid(m) {
       const b = this.b, us = this.turn, them = us ^ 1;
@@ -4580,7 +4601,14 @@ Object.assign(CHARACTERS, {
 });
 
 </script>
-<script>
+<script>// runs something decorative (sound, effect, popup): if it breaks, the game carries on and the console says what broke
+const guard = (label, fn) => { try { return fn(); } catch (e) { console.error(`[${label}]`, e); } };
+// saved data. Storage can be blocked or full (private windows, embeds): then the game plays on unsaved, and says so once
+let storageWarned = false;
+const storageFailed = (key, e) => { if (!storageWarned) console.warn(`[storage] ${key} not saved or read`, e); storageWarned = true; };
+const readSaved = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { storageFailed(key, e); return fallback; } };
+const writeSaved = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { storageFailed(key, e); } };
+
 // ===== Chess Roguelike: game screen, input, animation, sound, clocks =====
 (() => {
 'use strict';
@@ -4625,7 +4653,11 @@ const Stats = (() => {
   }
   const game = mode => { hit('games'); hit('g-' + mode); gc('game/' + mode); };
   // (hit and get are also used by the Daily Run scoreboard)
-  const get = key => fetch(`${API}/get/${NS}/${key}`, { mode: 'cors' }).then(r => r.ok ? r.json() : { value: 0 }).then(j => +j.value || 0).catch(() => null);
+  const get = key => fetch(`${API}/get/${NS}/${key}`, { mode: 'cors' }).then(r => {
+    if (r.status === 404) return { value: 0 };   // nobody has added to this counter yet
+    if (!r.ok) throw new Error(`counter answered ${r.status}`);
+    return r.json();
+  }).then(j => +j.value || 0).catch(e => { console.warn(`[counter] ${key}`, e); return null; });
   async function open() {
     let ov = document.getElementById('statsOv');
     if (!ov) { ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'statsOv'; document.body.appendChild(ov);
@@ -4816,8 +4848,15 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.7.2';
+const VERSION = '5.7.3';
 const CHANGELOG = [
+  { v: '5.7.3', date: '25 Dec 2026', title: 'Tidy up', items: [
+    'Your player bar now frames your icon evenly, and the match intro shows both players the same way',
+    'The Daily Run no longer shows a made-up percentage when the scoreboard is busy, and a run you left early is described properly',
+    'Older versions of the Android app are asked to update before saving a win clip, instead of showing a button that did nothing',
+    'The Champion screen now rains rose petals only',
+    'A lot of work under the hood, so problems are easier to find and fix',
+  ] },
   { v: '5.7.2', date: '25 Dec 2026', title: 'Hidden combos', items: [
     '12 hidden power combos: some powers do something extra when they meet. Find them in play; your discoveries fill the codex in the Powers tab',
     'The Groundskeeper\'s mask cracks and falls when you beat him, and in Adventure the real final fight begins',
@@ -5142,7 +5181,7 @@ const DEFAULTS = { haptics: 'on', hotFmt: 'random', hotN: '2', hotFlip: 'on', mo
   evalBar: 'off', music: 'on', musicVol: 65, showDests: 'on', showLast: 'on', coords: 'off', chat: 'on', premove: 'on', autoQueen: 'off',
   confirmResign: 'on', notation: 'figurine', voice: 'on', intro: 'on', chatBox: 'on', aiModel: 'gemini-3.1-flash-lite', aiTalk: 'normal', myPower: 'double', botPowers: 'on', devMode: 'off', rarity: 'on', scene: 'dusk', ambience: 'on', menuMusic: 'on', seen: '' };
 let S = { ...DEFAULTS };
-try { Object.assign(S, JSON.parse(localStorage.getItem('chess2.settings') || '{}')); } catch (e) {}
+Object.assign(S, readSaved('chess2.settings', {}));
 if (!['off', 'fast', 'normal'].includes(S.anim)) S.anim = 'normal';
 if (!['off', 'on'].includes(S.coords)) S.coords = 'off';   // v5.7.2: an old 'rim' value left the switch showing neither
 // v5.7.2: Developer mode (free gold, stage jumps) is for the owner's device only (open the game once with ?owner=1)
@@ -5153,7 +5192,7 @@ if (S.clock) {   // settings saved by v2: split the old "5+0" clock into base ti
   delete S.clock; delete S.level;
 }
 if (!S.aud53) { if (S.volume === 70) S.volume = 85; if (S.musicVol === 35) S.musicVol = 65; S.aud53 = 1; }
-const saveSettings = () => { try { localStorage.setItem('chess2.settings', JSON.stringify(S)); } catch (e) {} };
+const saveSettings = () => writeSaved('chess2.settings', S);
 
 // board themes: [light, dark, texture]
 // Ogg Opus plays almost everywhere; older Safari and iPhones get the AAC copies
@@ -5175,11 +5214,9 @@ const lookUnlocksAt = n => [...Object.entries(LOOK_LOCK.theme).filter(([, v]) =>
 if ((!THEMES[S.theme] && S.theme !== 'random') || (THEMES[S.theme] && lookLocked('theme', S.theme))) S.theme = 'parkstone';
 if (!PIECE_SETS[S.pieces] || lookLocked('pieces', S.pieces)) S.pieces = 'cburnett';
 const BOTAI = AI(E);
-const RATINGS = [400, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 'max'];
 const ratingCol = r => r === 'max' ? '#7d4bd8' : `hsl(${Math.round(115 - (r - 400) / 1600 * 115)} 55% 47%)`;
 const CHARS = CHARACTERS;
 if (!CHARS[S.char]) S.char = 'mo';
-const charOf = () => CHARS[G && G.charId || S.char] || CHARS.mo;
 // Powers: type 'turn' (uses your turn), 'free' (you still move), 'relic' (always on). Cooldowns from simulated games.
 const POWERS = {
   double: { name: 'Double Move', icon: 'i-double', color: '#e0a526', type: 'turn', cd: 50, desc: 'Move one piece twice in a row. Both steps may capture, but neither can take the king. Legendary: long cooldown.' },
@@ -5248,11 +5285,11 @@ const BOT_POWERS = () => Object.keys(POWERS).filter(k => k !== 'rewind');   // R
 const CAMPAIGN = Object.values(CHARACTERS).filter(c => c.rating !== 'max').sort((a, b) => a.rating - b.rating).map(c => c.id);
 const CAMP_LIVES = 2;   // v4.16: two lives; run out and the campaign starts over
 let CAMP = { stage: 0, lives: CAMP_LIVES, kit: [], over: false, champion: false, wins: 0, losses: 0 };
-try { Object.assign(CAMP, JSON.parse(localStorage.getItem('chess2.campaign') || '{}')); } catch (e) {}
+Object.assign(CAMP, readSaved('chess2.campaign', {}));
 // saves from before v4.2 had 3 lives for a 10-stage ladder: top them up to the new 5
-if (!CAMP.v42) { if (!CAMP.over) CAMP.lives = Math.min(5, (CAMP.lives || 0) + 2); CAMP.v42 = 1; try { localStorage.setItem('chess2.campaign', JSON.stringify(CAMP)); } catch (e) {} }
-if (!CAMP.v416) { if (!CAMP.over) CAMP.lives = Math.min(CAMP_LIVES, CAMP.lives || 0); CAMP.v416 = 1; try { localStorage.setItem('chess2.campaign', JSON.stringify(CAMP)); } catch (e) {} }
-const saveCamp = () => { try { localStorage.setItem('chess2.campaign', JSON.stringify(CAMP)); } catch (e) {} };
+if (!CAMP.v42) { if (!CAMP.over) CAMP.lives = Math.min(5, (CAMP.lives || 0) + 2); CAMP.v42 = 1; writeSaved('chess2.campaign', CAMP); }
+if (!CAMP.v416) { if (!CAMP.over) CAMP.lives = Math.min(CAMP_LIVES, CAMP.lives || 0); CAMP.v416 = 1; writeSaved('chess2.campaign', CAMP); }
+const saveCamp = () => writeSaved('chess2.campaign', CAMP);
 const ANIM_MS = { fast: 110, normal: 200, off: 0 };
 const pieceUrl = (p, set = S.pieces) => `pieces/${set}/${(p >> 3) ? 'b' : 'w'}${TYPE_CH[p & 7]}.svg`;
 const PIECE_NAME = ['', 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'];
@@ -5756,9 +5793,7 @@ const Music = (() => {
       [0, 1, 1.67, 2, 3, 3.67].forEach(x => ride(t0 + x * B, x % 1 ? 0.6 : 1));
     }
     for (const [b, bt, len, m] of MEL) vibNote(b * BAR + bt * B, m, len * B, rr(0.8, 1));
-    // the park outside: soft vinyl crackle and a bird now and then
-    { let y = 0; const lp = 1 - Math.exp(-TAU * 4500 / sr); let imp = 0;
-      for (let i = 0; i < N; i++) { if (rnd() < 0.00035) imp = (rnd() * 2 - 1) * 0.5; imp *= 0.85; y += lp * (imp - y); amb[i] += 0.0 * y; } }   // vinyl crackle muted in 5.7.2
+    // the park outside: a bird now and then
     for (const [bar, f0] of [[2.6, 3100], [9.1, 3500], [13.4, 2900]]) for (let k = 0; k < 3; k++) {
       const s0 = at(bar * BAR + k * 0.13), f = f0 * rr(0.95, 1.08); let ph = 0;
       for (let i = 0; i < at(0.15); i++) { const tt = i / sr; ph += f * (1 + 0.35 * Math.min(1, tt / 0.06)) / sr; amb[(s0 + i) % N] += 0.016 * Math.min(1, tt / 0.01) * Math.exp(-tt / 0.03) * sn(ph); } }
@@ -5884,6 +5919,11 @@ const Music = (() => {
     // keep the battle music fresh: alternate the two battle loops every few repeats
     else if (mood === 'battle' && !theme && ctx && ctx.currentTime - cur.t0 > META[cur.key].loopSec * 3 - 1) { battleIdx++; switchTo('battle'); }
   }, 1000);
+  function fadeOut(sec) {
+    if (!cur || !ctx) return;
+    const o = cur, t = ctx.currentTime; cur = null;
+    o.g.gain.cancelScheduledValues(t); o.g.gain.setValueAtTime(o.g.gain.value, t); o.g.gain.linearRampToValueAtTime(0, t + sec); o.src.stop(t + sec + 0.1);
+  }
   function stinger(name) {
     if (!ctx || S.music !== 'on') return;
     const b = bufs['stinger-' + name] || bufs[name]; if (!b) { if (ctx) load(META['stinger-' + name] ? 'stinger-' + name : name).then(x => x && stinger(name)); return; }
@@ -5898,8 +5938,11 @@ const Music = (() => {
     menu() { if (S.menuMusic === 'off') return; theme = null; wanted = true; pendingMood = null; ensure(); if (!cur || mood !== 'menu') switchTo('menu'); },
     // leaving the menu: the café fades out (a game starting hands over to the battle music by itself)
     stopMenu() { if (lastReq !== 'menu') return; swId++; wanted = false; lastReq = null; pendingMood = null;
-      if (!cur || !ctx || mood !== 'menu') { mood = null; return; } const o = cur; cur = null; mood = null;
-      o.g.gain.cancelScheduledValues(ctx.currentTime); o.g.gain.setValueAtTime(o.g.gain.value, ctx.currentTime); o.g.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2); o.src.stop(ctx.currentTime + 1.3); },
+      if (!cur || !ctx || mood !== 'menu') { mood = null; return; }
+      mood = null; fadeOut(1.2); },
+    // a silence for a dramatic scene; resume() brings the same music back
+    pause() { swId++; fadeOut(0.6); },
+    resume() { if (!cur && wanted) switchTo(mood || 'battle'); },
     start(t) { const changed = (t || null) !== theme; theme = t || null; bossX = 0; wanted = true; pendingMood = null; ensure();
       if (!changed && cur && cur.layer && ctx) { cur.layer.g.gain.setTargetAtTime(0, ctx.currentTime, 1.5); cur.cg.gain.setTargetAtTime(1, ctx.currentTime, 1.5); }   // rematch: same track, back to calm
       if (!cur || mood !== 'battle' || changed) switchTo('battle'); },
@@ -5916,7 +5959,7 @@ const Music = (() => {
       if (outcome === 'win') { stinger('win'); theme = null; wanted = true; switchTo('winning'); return; }   // v5.4.2: victory music keeps playing, bosses included
       // a loss or draw: the music simply fades away, nothing sad
       pendingMood = null; wanted = false;
-      if (cur && ctx) { const o = cur; cur = null; o.g.gain.cancelScheduledValues(ctx.currentTime); o.g.gain.setValueAtTime(o.g.gain.value, ctx.currentTime); o.g.gain.linearRampToValueAtTime(0, ctx.currentTime + 3); o.src.stop(ctx.currentTime + 3.1); }
+      fadeOut(3);
     },
     setVolume() {
       if (S.music !== 'on') { if (cur) { const o = cur; o.g.gain.setTargetAtTime(0, ctx.currentTime, 0.15); o.src.stop(ctx.currentTime + 0.8); cur = null; } return; }
@@ -6144,11 +6187,6 @@ function renderMarks() {
   boardEl.classList.toggle('targeting', !!G.arm);
   boardEl.classList.toggle('double', !!G.double && !G.over);
   renderArrows();
-}
-function fx(cls, s, color) {
-  const layer = boardEl.querySelector('.fx'), d = document.createElement('div'), [x, y] = xy(s);
-  d.className = cls; d.style.left = x * 12.5 + '%'; d.style.top = y * 12.5 + '%'; if (color) d.style.setProperty('--rc', color);
-  layer.appendChild(d); setTimeout(() => d.remove(), 800);
 }
 // ---------- v4.21: power FX. A canvas over (and a little past) the board draws light, shockwaves, sparks and smoke
 // with additive blending, so every power lands with a punch. Off with Animation: Off; calmer with Reduce Motion. ----------
@@ -6885,7 +6923,8 @@ function commit(m, dropSq = -1, o = {}) {
     blown.self = G.pos.b[m.a] & 7; }
   if (m.power === 'smite') blown = [G.pos.b[m.a]];
   G.pos.make(m);
-  if (m.combo) { if (m.combo === 'bulwark' && blown) blown.self = 0; try { Combos.fire(m, mover); } catch (e) {} }
+  if (m.combo) guard('combo', () => Combos.fire(m, mover));
+  if (m.combo === 'bulwark' && blown) blown.self = 0;   // the bomber survived
   if (!m.power && before) { const big = (before & 7) >= 4; setTimeout(() => PFX.capture(m.to, big), Math.max(40, ANIM_MS[S.anim] * 0.85)); }
   G.hist.push({ move: m, san, uci: G.pos.uci(m), snap, sacked, sackedBy: mover, mover, blown });
   if (isPlayer && m.power && m.power !== 'pass') { G.usedThisTurn = m.power; (G.usedNow = G.usedNow || []).push(m.power); }
@@ -6912,7 +6951,7 @@ function commit(m, dropSq = -1, o = {}) {
   clearSelection(); hideToast();
   if (passed && !G.haste) selectSq(G.dblSq);   // Double Move: the same piece is picked up for its second step
   const snd = moveSound(m, G.pos); if (snd) Sound.play(snd);
-  try { if (m.power && m.power !== 'pass') window.__chessApp.buzz(28); else if (before) window.__chessApp.buzz((before & 7) >= 4 ? 22 : 12); } catch (e) {}
+  if (m.power && m.power !== 'pass') App.buzz(28); else if (before) App.buzz((before & 7) >= 4 ? 22 : 12);
   renderAll({ dropSq });
   if (m.power === 'leap' || m.power === 'reinf') { const c = pieceEls.find(c => c.s === (m.power === 'leap' ? m.b : m.a)); if (c) { c.el.classList.add(m.power === 'leap' ? 'hop' : 'born'); setTimeout(() => c.el.classList.remove('hop'), 450); } }
   // banter about captures and checks
@@ -6944,7 +6983,6 @@ function playPremove() {
   if (!cands.length) { G.premoves = []; renderPieces(); renderMarks(); return; } // premove no longer legal: cancel the queue
   commit(cands.find(m => !m.promo || (m.promo & 7) === Q) || cands[0]);
 }
-function cancelPremoves() { if (G.premoves.length) { G.premoves = []; renderPieces(); renderMarks(); } }
 
 const botChar = () => CHARS[G.charId] || CHARS.mo;
 const botRating = () => G.ratingOverride || (botChar().rating === 'max' ? 2000 : botChar().rating);
@@ -7293,6 +7331,8 @@ function fillEvalGaps(done) {
   next();
 }
 
+// the last two bosses fall in a scene of their own, before the results
+const finalScene = () => G.charId === 'leafy' ? Champion : G.charId === 'keeper' && (G.campaign || G.adventure) ? Unmask : null;
 function endGame(result, reason) {
   if (G.over) return;
   if (G.net) Net.onEnd(result, reason);
@@ -7321,10 +7361,10 @@ function endGame(result, reason) {
   $('.end').classList.toggle('won', outcome === 'win'); $('.end').classList.toggle('lost', outcome === 'loss');
   // v5.7: the final capture plays in slow motion, then a boom, then the result
   const fin = result === '1/2-1/2' ? 0 : Finale.play(G.finMove, outcome); G.finMove = null;
-  try { window.__chessApp.buzz(outcome === 'loss' && !G.hot ? 90 : 45); } catch (e) {}
+  App.buzz(outcome === 'loss' && !G.hot ? 90 : 45);
   const slamOn = S.anim !== 'off', gid0 = G.gameId;
-  setTimeout(() => { try { if (G.over && G.gameId === gid0) Juice.slam(G.hot ? (result === '1/2-1/2' ? 'draw' : 'win') : outcome, G.hot && result !== '1/2-1/2' ? title.toUpperCase() + '!' : null, reason ? String(reason).replace(/^by /, '') : ''); } catch (e) {} }, 120 + fin);
-  try { QuickRate.show(outcome); } catch (e) {}
+  setTimeout(() => guard('win banner', () => { if (G.over && G.gameId === gid0) Juice.slam(G.hot ? (result === '1/2-1/2' ? 'draw' : 'win') : outcome, G.hot && result !== '1/2-1/2' ? title.toUpperCase() + '!' : null, reason ? String(reason).replace(/^by /, '') : ''); }), 120 + fin);
+  guard('quick rating', () => QuickRate.show(outcome));
   $('#eShare').hidden = !(outcome === 'win' && G.mode === 'bot' && !G.net && !G.hot);
   $('#eClip').hidden = !(outcome === 'win' && !G.net && G.hist.length > 0 && (WinClip.supported() || App.has('clipBegin')));
   if (G.net) { $('#eRematch').textContent = Net.rematchLabel(); }
@@ -7332,7 +7372,7 @@ function endGame(result, reason) {
   if (G.campaign) campaignResult(outcome);
   if (G.daily) dailyResult(outcome);
   if (G.adventure) advResult(outcome);
-  const fresh = G.hot ? [] : evalTrophies(outcome, reason); try { if (!G.hot) Profile.check(); } catch (e) {}
+  const fresh = G.hot ? [] : evalTrophies(outcome, reason); if (!G.hot) guard('profile unlocks', () => Profile.check());
   $('#endTroph').innerHTML = fresh.map(t => `<div class="tro-pop"><i>${EMB(t.ic)}</i><span><small>Trophy unlocked</small><b>${t.name}</b></span></div>`).join('');
   if (fresh.length) setTimeout(() => Sound.play('ready'), 900);
   $('#endTitle').textContent = title; $('#endReason').textContent = RESULT_TEXT[reason] || reason; $('#endIcon').innerHTML = icon;
@@ -7345,11 +7385,9 @@ function endGame(result, reason) {
   $('#endStats').classList.remove('on');
   const gid = G.gameId;
   fillEvalGaps(() => { if (G.gameId === gid) showStats(); });
-  const champ = outcome === 'win' && G.mode === 'bot' && !G.net && !G.hot && G.charId === 'leafy';
-  const unmask = outcome === 'win' && G.mode === 'bot' && !G.net && !G.hot && G.charId === 'keeper' && (G.campaign || G.adventure);
   const openEnd = () => { if (G.over && G.gameId === gid && !$('#menu').classList.contains('on')) $('#endOv').classList.add('on'); };
-  if (champ) setTimeout(() => { if (G.over && G.gameId === gid) Champion.show(openEnd); }, (slamOn ? 1700 : 500) + fin);
-  else if (unmask) setTimeout(() => { if (G.over && G.gameId === gid) Unmask.show(openEnd); }, (slamOn ? 1700 : 500) + fin);
+  const scene = outcome === 'win' && G.mode === 'bot' && !G.net && !G.hot ? finalScene() : null;
+  if (scene) setTimeout(() => { if (G.over && G.gameId === gid) scene.show(openEnd); }, (slamOn ? 1700 : 500) + fin);
   else setTimeout(openEnd, (slamOn ? 1650 : 700) + fin);
 }
 
@@ -7796,7 +7834,7 @@ function moveInk() { const tabs = $('#tabs'), on = $('#tabs button.on'); if (!ta
 function showTab(t) {
   const order = [...$$('#tabs button')].filter(b => b.offsetParent !== null).map(b => b.dataset.tab), dir = order.indexOf(t) < order.indexOf(curTab) ? 'slide-l' : 'slide-r';
   const changed = t !== curTab; curTab = t;
-  if (t === 'powers') { try { Combos.renderCodex(); Puzzles.renderMenu(); } catch (e) {} }   // v5.7.2: these modules load after the menu is built
+  if (t === 'powers') { Combos.renderCodex(); Puzzles.renderMenu(); }
   $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   moveInk();
   if (changed) { const sec = $(`.menu .tab[data-tab="${t}"]`); if (sec) { sec.classList.remove('slide-l', 'slide-r'); void sec.offsetWidth; sec.classList.add(dir); } }
@@ -7845,8 +7883,6 @@ function buildMenu() {
   const RANK = { legendary: 0, epic: 1, rare: 2, common: 3 };
   const pkeys = Object.keys(POWERS); if (rarityOn()) pkeys.sort((a, b) => RANK[rarityOf(a)] - RANK[rarityOf(b)]);
   const shortType = k => ({ turn: 'Turn', free: 'Free', relic: 'Relic', instant: 'Undo' })[POWERS[k].type];
-  try { Combos.renderCodex(); } catch (e) {}
-  try { Puzzles.renderMenu(); } catch (e) {}
   $('#powerCards').innerHTML = pkeys.map(k => { const pw = POWERS[k];
     const users = Object.values(CHARS).filter(c => c.power === k).map(c => c.name);
     return `<div class="pcard t-${pw.type}${rarCls(k)}" style="--pc:${pw.color}" data-k="${k}" role="button" tabindex="0" aria-expanded="false">
@@ -8212,10 +8248,17 @@ function advUseItem(i) {
   else { ADV.fx[k] = 1; toast(`${ITEMS[k].name}: ${ITEMS[k].desc}`, 2400); }
   ADV.items.splice(i, 1); Sound.play('ready'); saveAdv(); renderCamp();
 }
+// every gold award goes through here; awards made together fly as one burst, once the purse on screen has been redrawn
+let goldWon = 0;
+function addGold(n) {
+  ADV.gold += n;
+  if (!goldWon) setTimeout(() => { const won = goldWon; goldWon = 0; guard('coins', () => Juice.coins(won)); }, 120);
+  goldWon += n;
+}
 function advCrate() { let n = 0;   // up to three pawns, on the board where there is room, else on the bench
   for (let j = 0; j < 3 && advRoomFor('P'); j++) { const q = ADV.roster.filter(r => r.sq >= 0).length < advDeployMax() ? freeSquareFor('P', advTaken()) : -1; ADV.roster.push({ t: 'P', sq: q, paid: 5 }); n++; }
   return n; }
-function advGiveItem(k) { if (ADV.items.length >= ADV_ITEM_MAX) { ADV.gold += Math.floor(ITEMS[k].cost / 2); return `${ITEMS[k].name} (your bag is full: sold for ${Math.floor(ITEMS[k].cost / 2)} gold)`; } ADV.items.push(k); return ITEMS[k].name; }
+function advGiveItem(k) { if (ADV.items.length >= ADV_ITEM_MAX) { addGold(Math.floor(ITEMS[k].cost / 2)); return `${ITEMS[k].name} (your bag is full: sold for ${Math.floor(ITEMS[k].cost / 2)} gold)`; } ADV.items.push(k); return ITEMS[k].name; }
 // a card in the middle of the screen with a story and choices (events, rest, the merchant)
 function advModal(o) {
   let ov = $('#advEvOv'); if (!ov) { ov = document.createElement('div'); ov.className = 'overlay'; ov.id = 'advEvOv'; document.body.appendChild(ov); }
@@ -8230,16 +8273,16 @@ function advModal(o) {
 const advSay = (icon, title, text) => advModal({ icon, title, text, choices: [{ label: 'Continue', primary: true }] });
 const EVENTS = [
   { id: 'hustler', icon: 'coins', title: 'The coin-flip hustler', text: 'A man in a long coat spins a coin on the stone table. "Double or nothing, champ. Thirty gold."',
-    choices: () => [{ label: 'Bet 30 gold', sub: '50%: win 30 · 50%: lose 30', disabled: ADV.gold < 30, go: () => Math.random() < .5 ? (ADV.gold += 30, ['🪙', 'Heads!', 'You pocket 30 gold. He mutters something about beginner\'s luck.']) : (ADV.gold -= 30, ['🪙', 'Tails.', 'He grins and the 30 gold vanishes into his coat.']) },
+    choices: () => [{ label: 'Bet 30 gold', sub: '50%: win 30 · 50%: lose 30', disabled: ADV.gold < 30, go: () => Math.random() < .5 ? (addGold(30), ['🪙', 'Heads!', 'You pocket 30 gold. He mutters something about beginner\'s luck.']) : (ADV.gold -= 30, ['🪙', 'Tails.', 'He grins and the 30 gold vanishes into his coat.']) },
       { label: 'Walk away', go: () => null }] },
   { id: 'pawn', icon: 'pawn', title: 'A lost pawn', text: 'A small pawn wanders the paths, looking for an army to march with.',
     choices: () => [{ label: 'Take it in', sub: '+1 pawn', disabled: ADV.roster.length >= 15 || ADV.roster.filter(r => r.t === 'P').length >= 8, go: () => { const q = ADV.roster.filter(r => r.sq >= 0).length < advDeployMax() ? freeSquareFor('P', advTaken()) : -1; ADV.roster.push({ t: 'P', sq: q, paid: 0 }); return ['pawn', 'Welcome aboard', 'The pawn takes its place in your ranks.']; } },
-      { label: 'Point the way home', sub: '+15 gold, a grateful tip', go: () => { ADV.gold += 15; return ['heart', 'A good deed', 'Its family gives you 15 gold as thanks.']; } }] },
+      { label: 'Point the way home', sub: '+15 gold, a grateful tip', go: () => { addGold(15); return ['heart', 'A good deed', 'Its family gives you 15 gold as thanks.']; } }] },
   { id: 'vendor', icon: 'coupon', title: 'A shady vendor', text: 'Someone opens a coat lined with glowing cards. "One power. Half price. Don\'t ask where it\'s from."',
     pre: () => { ADV.evOffer = pick1(Object.keys(ADV_COST).filter(k => !ADV.powers.includes(k))); },
     choices: () => { const k = ADV.evOffer, c = Math.round(disc(ADV_COST[k]) / 2); return [{ label: `Buy ${POWERS[k].name} for ${c}`, sub: POWERS[k].desc, disabled: ADV.gold < c, primary: true, go: () => { ADV.gold -= c; ADV.powers.push(k); return [`<svg class="evp" style="--pc:${POWERS[k].color}"><use href="#${POWERS[k].icon}"/></svg>`, 'A bargain', `${POWERS[k].name} is yours.`]; } }, { label: 'No thanks', go: () => null }]; } },
   { id: 'cursed', icon: 'candle', title: 'The cursed board', text: 'An old chessboard hums under a lamp, with a pile of coins on it. Taking them feels like a bad idea.',
-    choices: () => [{ label: 'Take the 70 gold', sub: 'Curse: your next opponent brings an extra power', go: () => { ADV.gold += 70; ADV.fx.curse = 1; return ['candle', 'The lamp flickers', '70 gold richer. Somewhere, your next opponent smiles.']; } },
+    choices: () => [{ label: 'Take the 70 gold', sub: 'Curse: your next opponent brings an extra power', go: () => { addGold(70); ADV.fx.curse = 1; return ['candle', 'The lamp flickers', '70 gold richer. Somewhere, your next opponent smiles.']; } },
       { label: 'Leave it alone', go: () => null }] },
   { id: 'fountain', icon: 'fountain', title: 'The wishing fountain', text: 'Coins glitter at the bottom of the fountain. They say a wish here sometimes comes true.',
     choices: () => [{ label: 'Toss in 20 gold', sub: '50%: a free item', disabled: ADV.gold < 20, go: () => { ADV.gold -= 20; if (Math.random() < .5) { const n = advGiveItem(pick1(Object.keys(ITEMS))); return ['sparkles', 'Your wish comes true', `Something bobs up from the water: ${n}.`]; } return ['fountain', 'Ripples', 'Nothing happens. Maybe next time.']; } },
@@ -8248,12 +8291,12 @@ const EVENTS = [
     choices: () => [{ label: 'Pay 40 for drills', sub: '+1 piece on the board for the rest of the run', disabled: ADV.gold < 40, primary: true, go: () => { ADV.gold -= 40; ADV.train = (ADV.train || 0) + 1; return ['whistle', 'Drilled', 'You can now field one more piece in every battle.']; } },
       { label: 'Decline', go: () => null }] },
   { id: 'thief', icon: 'raccoon', title: 'Pickpocket!', text: 'A raccoon in a tiny hat snatches your coin purse and bolts across the grass.',
-    choices: () => [{ label: 'Chase it', sub: '60%: catch it and its stash (+25) · 40%: lose 20', go: () => Math.random() < .6 ? (ADV.gold += 25, ['🦝', 'Caught!', 'You get your purse back, plus 25 gold it had stolen earlier.']) : (ADV.gold = Math.max(0, ADV.gold - 20), ['🦝', 'Gone', 'It vanishes up a tree with 20 of your gold.']) },
+    choices: () => [{ label: 'Chase it', sub: '60%: catch it and its stash (+25) · 40%: lose 20', go: () => Math.random() < .6 ? (addGold(25), ['🦝', 'Caught!', 'You get your purse back, plus 25 gold it had stolen earlier.']) : (ADV.gold = Math.max(0, ADV.gold - 20), ['🦝', 'Gone', 'It vanishes up a tree with 20 of your gold.']) },
       { label: 'Let it go', sub: 'lose 10 gold', go: () => { ADV.gold = Math.max(0, ADV.gold - 10); return ['raccoon', 'Easy come, easy go', 'You lose 10 gold.']; } }] },
   { id: 'carver', icon: 'saw', title: 'The wood carver', text: 'A carver whittles chess pieces on a bench. "Give me a pawn and 25 gold, I\'ll make you a knight."',
-    choices: () => { const pi = ADV.roster.findIndex(r => r.t === 'P'); return [{ label: 'Pawn → Knight (25 gold)', sub: pi < 0 ? 'You have no pawn' : 'one of your pawns becomes a knight', disabled: pi < 0 || ADV.gold < 25, primary: true, go: () => { ADV.gold -= 25; ADV.roster[pi].t = 'N'; if (ADV.roster[pi].sq >= 0 && ADV.roster[pi].sq >= 8) { ADV.roster[pi].sq = -1; } return ['knight', 'Fine work', 'Your new knight is waiting on the bench or in its square.']; } }, { label: 'Not today', go: () => null }]; } },
+    choices: () => { const pi = ADV.roster.findIndex(r => r.t === 'P'); return [{ label: 'Pawn → Knight (25 gold)', sub: pi < 0 ? 'You have no pawn' : 'one of your pawns becomes a knight', disabled: pi < 0 || ADV.gold < 25, primary: true, go: () => { ADV.gold -= 25; ADV.roster[pi].t = 'N'; if (ADV.roster[pi].sq >= 8) { ADV.roster[pi].sq = -1; } return ['knight', 'Fine work', 'Your new knight is waiting on the bench or in its square.']; } }, { label: 'Not today', go: () => null }]; } },
   { id: 'busk', icon: 'violin', title: 'A street musician', text: 'A busker plays a song so good the whole street stops to listen.',
-    choices: () => [{ label: 'Tip 10 gold', sub: '40%: the crowd tips you back', disabled: ADV.gold < 10, go: () => { ADV.gold -= 10; if (Math.random() < .4) { ADV.gold += 40; return ['violin', 'Inspired', 'You join in for a verse and the crowd tips you 40 gold.']; } return ['violin', 'Lovely', 'A beautiful tune. Worth every coin.']; } },
+    choices: () => [{ label: 'Tip 10 gold', sub: '40%: the crowd tips you back', disabled: ADV.gold < 10, go: () => { ADV.gold -= 10; if (Math.random() < .4) { addGold(40); return ['violin', 'Inspired', 'You join in for a verse and the crowd tips you 40 gold.']; } return ['violin', 'Lovely', 'A beautiful tune. Worth every coin.']; } },
       { label: 'Keep walking', go: () => null }] },
   // ---- v5.7.2: choices with a real price ----
   { id: 'bargain', icon: 'skull', title: 'The blood bargain', text: 'A hooded figure blocks the path, a glowing card between two fingers. "Your finest piece for a legend. No refunds."',
@@ -8280,7 +8323,7 @@ async function advEvent() {
   const ev = advSeeded('ev' + advSpot(), () => { const e = pick1(EVENTS.filter(e => e.id !== ADV.lastEv)); ADV.lastEv = e.id; if (e.pre) e.pre(); return e; });
   const ch = ev.choices(), i = await advModal({ icon: ev.icon, kicker: `${ACTS[ADV.act].name} · event`, title: ev.title, text: ev.text, choices: ch });
   const r = ch[i].go();
-  if (ADV.econ.includes('interest')) { const g = Math.min(30, Math.floor(ADV.gold / 5)); if (g) { ADV.gold += g; toast(`Savings Jar: +${g} gold interest`, 1600); } }
+  if (ADV.econ.includes('interest')) { const g = Math.min(30, Math.floor(ADV.gold / 5)); if (g) { addGold(g); toast(`Savings Jar: +${g} gold interest`, 1600); } }
   saveAdv();
   if (r) await advSay(r[0], r[1], r[2]);
 }
@@ -8289,7 +8332,7 @@ async function advRest() {
     choices: [{ label: 'Sharpen a pawn', sub: ADV.roster.some(r => r.t === 'P') ? 'one of your pawns becomes a bishop' : 'you have no pawn', disabled: !ADV.roster.some(r => r.t === 'P'), primary: true },
       { label: 'Drill your army', sub: '+1 piece on the board for the rest of the run' }, { label: 'Odd jobs', sub: `+${advAsc() >= 1 ? 34 : 45} gold` }] });
   if (i === 0) { const r = ADV.roster.find(x => x.t === 'P'); r.t = 'B'; if (r.sq >= 8 && r.sq < 16) { const q = freeSquareFor('B', advTaken()); r.sq = q; } }
-  else if (i === 1) ADV.train = (ADV.train || 0) + 1; else ADV.gold += advAsc() >= 1 ? 34 : 45;
+  else if (i === 1) ADV.train = (ADV.train || 0) + 1; else addGold(advAsc() >= 1 ? 34 : 45);
   Sound.play(i === 2 ? 'ready' : 'promote'); saveAdv();
 }
 const PROMO = [['P', 'N', 35], ['N', 'R', 60], ['B', 'R', 60], ['R', 'Q', 110]];   // merchant training: piece → stronger piece, price
@@ -8308,7 +8351,7 @@ async function advShop() {
         <span class="price">${sold.has(o) ? 'sold' : full(o) ? (k === 'crate' ? 'no room' : 'bag full') : c}</span></button>`; };
   const body = () => `<div class="ev-shop"><div class="ev-gold"><svg><use href="#i-coin"/></svg><b>${ADV.gold}</b> gold</div>
     <div class="ev-sub">Pieces <small>(the price rises with each one you own)</small></div><div class="ev-pieces">${stock.filter(o => o[0] === 'k').map(card).join('')}</div>
-    <div class="ev-sub">Training <small>(turn one of your pieces into a stronger one)</small></div><div class="ev-train">${PROMO.map(([f, t, c]) => { const has = ADV.roster.some(r => r.t === f), cc = trainPrice(f), capped = advCount(t) >= ADV_CAP[t];
+    <div class="ev-sub">Training <small>(turn one of your pieces into a stronger one)</small></div><div class="ev-train">${PROMO.map(([f, t]) => { const has = ADV.roster.some(r => r.t === f), cc = trainPrice(f), capped = advCount(t) >= ADV_CAP[t];
       return `<button class="ev-tr" data-promo="${f}" ${!has || capped || ADV.gold < cc ? 'disabled' : ''} title="${capped ? 'Your army already has ' + ADV_CAP[t] + ' ' + PIECE_NAME[ADV_TYPE[t]] + (ADV_CAP[t] > 1 ? 's' : '') : has ? '' : 'You have no ' + PIECE_NAME[ADV_TYPE[f]]}"><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[f])}" alt="">→<img src="${pieceUrl((WHITE << 3) + ADV_TYPE[t])}" alt=""><span class="price">${capped ? `max ${ADV_CAP[t]}` : cc}</span></button>`; }).join('')}</div>
     <div class="ev-sub">Powers, relic and items</div>${stock.filter(o => o[0] !== 'k').map(card).join('')}</div>`;
   const wire = ov => { ov.querySelectorAll('[data-promo]').forEach(b => b.onclick = () => { const f = b.dataset.promo, pr = PROMO.find(x => x[0] === f), c = trainPrice(f); if (advCount(pr[1]) >= ADV_CAP[pr[1]]) return;
@@ -8542,7 +8585,7 @@ function advShowMap() {
     const sc = ov.querySelector('.map-scroll'), cur = ov.querySelector('.mnode.can, .mnode.chosen');
     if (sc && cur) requestAnimationFrame(() => { const r = cur.getBoundingClientRect(), sr = sc.getBoundingClientRect(); sc.scrollTop += r.top - sr.top - sr.height / 2; });
   };
-  if (!ov.classList.contains('on')) { try { Sound.play('paper'); } catch (e) {} }
+  if (!ov.classList.contains('on')) { guard('map sound', () => Sound.play('paper')); }
   paint(); ov.classList.add('on');
 }
 // ---- after a win: choose one of three pieces (and, after elites and bosses, a power or relic)
@@ -8557,13 +8600,13 @@ function advAddPiece(t, paid) { const room = ADV.roster.filter(r => r.sq >= 0).l
   ADV.roster.push({ t, sq: q, paid }); return room; }
 async function advPickPiece(title, text) {
   const opts = advSeeded('draft' + ADV.act + '.' + ADV.wins, () => advDraftPieces(ADV.econ.includes('clover') ? 4 : 3));
-  if (!opts.length) { ADV.gold += 15; saveAdv(); toast('Your army is full: the spoils are paid in gold instead (+15)', 2400); Sound.play('ready'); return; }
+  if (!opts.length) { addGold(15); saveAdv(); toast('Your army is full: the spoils are paid in gold instead (+15)', 2400); Sound.play('ready'); return; }
   const i = await advModal({ icon: 'knight', kicker: `${ACTS[ADV.spoilsAct != null ? ADV.spoilsAct : ADV.act].name} · spoils`, title, text,
     body: `<div class="draft">${opts.map((k, j) => `<button class="dpc" data-d="${j}"><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[k])}" alt=""><b class="cap">${PIECE_NAME[ADV_TYPE[k]]}</b><small>sells for ${Math.floor(ADV_PRICE[k] / 2)} gold</small></button>`).join('')}</div>`,
     onBody: ov => ov.querySelectorAll('.dpc').forEach(b => b.onclick = () => ov.querySelector(`.ev-c[data-i="${b.dataset.d}"]`).click()),
     choices: opts.map(k => ({ label: `Take the ${PIECE_NAME[ADV_TYPE[k]]}`, cls: 'hide' })).concat([{ label: 'Skip', sub: '+10 gold instead' }]) });
   if (i < opts.length) { const room = advAddPiece(opts[i], ADV_PRICE[opts[i]]); Sound.play('reinf'); if (!room) toast(`Deploy limit reached: the ${PIECE_NAME[ADV_TYPE[opts[i]]]} waits on your bench`, 2000); }
-  else ADV.gold += 10;
+  else addGold(10);
   saveAdv();
 }
 async function advPickGear(title, text, relics) {
@@ -8575,14 +8618,14 @@ async function advPickGear(title, text, relics) {
       return `<button class="ev-item${t === 'p' ? rarCls(k) : ''}" data-d="${j}" style="--pc:${it.color || '#d9a441'}"><span class="pic">${t === 'p' ? `<svg><use href="#${it.icon}"/></svg>` : EMB(it.ic)}</span><span class="ot"><b>${it.name}</b><small>${t === 'p' ? rarTag(k) + typeLabel(k) : 'relic · always on'}</small><em>${it.desc}</em></span><span class="price">free</span></button>`; }).join('')}</div>`,
     onBody: ov => ov.querySelectorAll('.ev-item').forEach(b => b.onclick = () => ov.querySelector(`.ev-c[data-i="${b.dataset.d}"]`).click()),
     choices: opts.map(() => ({ label: 'take', cls: 'hide' })).concat([{ label: 'Skip', sub: '+20 gold instead' }]) });
-  if (i < opts.length) { const [t, k] = opts[i].split(':'); (t === 'p' ? ADV.powers : ADV.econ).push(k); Sound.play('ready'); } else ADV.gold += 20;
+  if (i < opts.length) { const [t, k] = opts[i].split(':'); (t === 'p' ? ADV.powers : ADV.econ).push(k); Sound.play('ready'); } else addGold(20);
   saveAdv();
 }
 async function advTreasure() {
   const i = await advModal({ icon: 'chest', kicker: `${ACTS[ADV.act].name} · treasure`, title: 'A chest under the bench', text: 'Someone left a chest behind. Open it for a power or relic, or take the coins inside.',
     choices: [{ label: 'Open it', sub: 'choose a power or relic', primary: true }, { label: 'Take the coins', sub: `+${40 + ADV.act * 15} gold` }] });
   if (i === 0) await advPickGear('What\'s inside?', 'Take one. Relics work all the time; powers are buttons under the board in battle.', true);
-  else { ADV.gold += 40 + ADV.act * 15; Sound.play('ready'); saveAdv(); }
+  else { addGold(40 + ADV.act * 15); Sound.play('ready'); saveAdv(); }
 }
 // rewards waiting after a battle; shown when you come back to the camp
 async function advSpoils() {
@@ -8599,7 +8642,7 @@ async function advStart() {
   const played = rec && rec.day === today;
   const mode = await advModal({ icon: 'calendar', kicker: 'A new run', title: 'Which run?', text: 'A normal run is yours alone. The Daily Run is the same park for everyone today: same map, same foes, same shops. One try a day, and you see how far you got compared to everyone else.',
     choices: [{ label: `${EMB('map')} Normal run`, sub: top > 0 ? 'choose your Ascension next' : 'a fresh park, all yours', primary: true },
-      { label: `${EMB('calendar')} Daily Run · ${today}`, sub: played ? `done today: ${DailyRun.label(rec.score)}${rec.pct != null ? ` · beat ${rec.pct}% of players` : ''}` : 'one try today · Ascension 0', disabled: played }] });
+      { label: `${EMB('calendar')} Daily Run · ${today}`, sub: played ? `${rec.score === null ? 'started today, not finished' : `done today: ${DailyRun.label(rec.score)}`}${rec.pct != null ? ` · beat ${rec.pct}% of players` : ''}` : 'one try today · Ascension 0', disabled: played }] });
   if (mode === 1) {
     ADV.daily = today; ADV.seed = hashStr(today) % 1e9; ADV.asc = 0;
     DailyRun.begin();
@@ -8631,9 +8674,9 @@ const ADV_ACH = {
 const ADV_NEW = () => ({ v51: 1, asc: 0, seed: Math.floor(Math.random() * 1e9), act: 0, layer: 0, map: advMakeMap(0), pos: -1, next: null, trail: [], started: false, spoils: null, gold: 60, lives: 1, roster: [], powers: [], econ: [], items: [], fx: {}, train: 0,
   offers: null, rerolls: 0, over: false, champion: false, ach: {}, wins: 0, battles: 0, earned: 0 });
 let ADV = ADV_NEW();
-try { const old = JSON.parse(localStorage.getItem('chess2.adventure') || '{}'); if (old.v51) Object.assign(ADV, old); } catch (e) {}   // runs from before v5.1 start over (the map is new)
+{ const old = readSaved('chess2.adventure', {}); if (old.v51) Object.assign(ADV, old); }   // runs from before v5.1 start over (the map is new)
 ADV.fx = ADV.fx || {}; ADV.items = ADV.items || [];
-const saveAdv = () => { try { localStorage.setItem('chess2.adventure', JSON.stringify(ADV)); } catch (e) {} };
+const saveAdv = () => writeSaved('chess2.adventure', ADV);
 const advStage = () => { const i = advTier(), c = CHARS[ADV.foe], n = advNode(), up = n && (n.t === 'boss' || n.t === 'elite') ? 100 : 0;
   return { ...ADV_STAGES[i], id: ADV.foe || 'mo', army: ADV.foeArmy || '', rating: Math.max(300, Math.min(c && c.rating !== 'max' ? c.rating : 2000, ADV_PLAY[i] + up + (advAsc() >= 4 ? 80 : 0)) - (ADV.fx.bribe ? 150 : 0)) }; };
 const advBotPowers = () => advFoePowers();
@@ -8713,7 +8756,7 @@ async function openCamp() {
   $('#menu').classList.remove('on'); $('#endOv').classList.remove('on');
   renderCamp(); $('#advOv').classList.add('on');
   // the act's own music plays softly in the camp and on the map (the café stays a main-menu thing)
-  setTimeout(() => { try { if (S.music === 'on' && $('#advOv').classList.contains('on')) Music.start(['garden', 'dusk', 'night'][ADV.act]); } catch (e) {} }, 60);
+  setTimeout(() => guard('camp music', () => { if (S.music === 'on' && $('#advOv').classList.contains('on')) Music.start(['garden', 'dusk', 'night'][ADV.act]); }), 60);
   // a new run picks its first recruit; a win hands out its spoils; then the map, unless a battle is already chosen
   if (!ADV.started) await advStart();
   await advSpoils();
@@ -8747,10 +8790,6 @@ function renderCamp() {
   $('#advLives').innerHTML = `<span class="permadeath" title="Lose a battle and the run is over">☠ one life</span>${(ADV.econ.includes('phoenix') && !ADV.phoenixUsed ? '<span class="saver" title="Phoenix Feather: survives one lost battle">🔥</span>' : '') + (ADV.items.includes('charm') ? '<span class="saver" title="Lucky Charm: survives one lost battle">🍀</span>' : '')}`;
   $('#advCheat').hidden = S.devMode !== 'on';
   const placedCount = ADV.roster.filter(r => r.sq >= 0).length;
-  if (false) $('#shopPieces').innerHTML = Object.entries(ADV_PRICE).map(([t, c]) => {
-    const full = !advRoomFor(t);
-    c = advPrice(t);
-    return `<button class="buy" data-buy="${t}" ${ADV.gold < c || full ? 'disabled' : ''}><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[t])}" alt=""><b>${PIECE_NAME[ADV_TYPE[t]]}</b><span class="price">${c}</span></button>`; }).join('');
   if (ADV.offers) $('#advOffers').innerHTML = ADV.offers.length ? ADV.offers.map(o => {
     const [kind, k] = o.split(':'), it = kind === 'p' ? POWERS[k] : ECON[k], cost = kind === 'p' ? ADV_COST[k] : ECON[k].cost;
     const tag = kind === 'e' ? 'money-maker' : typeLabel(k) + (it.cd ? ` · cd ${it.cd}` : '');
@@ -8827,8 +8866,8 @@ $('#advTray').addEventListener('click', e => {
   if (advSel >= 0 && ADV.roster[advSel].sq >= 0) { ADV.roster[advSel].sq = -1; advSel = -1; Sound.play('move-opp'); saveAdv(); renderCamp(); }
 });
 $('#advAuto').onclick = () => { advAutoPlace(); advSel = -1; Sound.init(); Sound.play('castle'); saveAdv(); renderCamp(); };
-$('#advSell').onclick = () => { if (advSel < 0) return; const r = ADV.roster.splice(advSel, 1)[0]; ADV.gold += Math.floor((r.paid || ADV_PRICE[r.t]) / 2); advSel = -1; Sound.play('sac'); saveAdv(); renderCamp(); };
-$('#advCheat').onclick = () => { ADV.gold += 500; saveAdv(); renderCamp(); };
+$('#advSell').onclick = () => { if (advSel < 0) return; const r = ADV.roster.splice(advSel, 1)[0]; addGold(Math.floor((r.paid || ADV_PRICE[r.t]) / 2)); advSel = -1; Sound.play('sac'); saveAdv(); renderCamp(); };
+$('#advCheat').onclick = () => { addGold(500); saveAdv(); renderCamp(); };
 $('#advClose').onclick = () => { $('#advOv').classList.remove('on'); delete document.body.dataset.act; openMenu(false); };
 $('#advFight').onclick = () => advEnterNode();
 $('#advGear').addEventListener('click', e => { const b = e.target.closest('[data-item]'); if (b) { Sound.init(); advUseItem(+b.dataset.item); } });
@@ -8840,6 +8879,39 @@ function advGo() {
   dailyRun = false;
   $('#advOv').classList.remove('on'); Sound.init(); startGame(false);
 }
+// v5.7.2 veterans: every piece that fought in a victory earns a mark; 3 marks make a veteran, 5 give a pawn a field promotion
+function advVeterans() {
+  let vets = 0, promoted = 0;
+  for (const r of ADV.roster) {
+    if (r.sq < 0) continue;
+    r.v = (r.v || 0) + 1; if (r.v === 3) vets++;
+    if (r.t === 'P' && r.v >= 5 && advCount('N') < ADV_CAP.N) { r.t = 'N'; r.v = 3; promoted++; }
+  }
+  if (vets || promoted) setTimeout(() => guard('veteran sound', () => Sound.play('vet')), 2400);
+  const lines = [];
+  if (vets) lines.push([`★ ${vets} new veteran${vets > 1 ? 's' : ''} in your army`, 0]);
+  if (promoted) lines.push([`Field promotion: ${promoted} veteran pawn${promoted > 1 ? 's' : ''} became ${promoted > 1 ? 'knights' : 'a knight'}`, 0]);
+  return lines;
+}
+// the headline after a won battle; finishing a run also unlocks the next Ascension and its rewards
+function advWinText(node, wasAct, drop) {
+  if (ADV.over) {
+    const asc = ADV.asc || 0, next = Math.min(ASC_MAX, asc + 1);
+    let text = `🏆 <b>You came out of the Deep Dark Woods!</b> All three acts cleared${asc ? ` on <b>Ascension ${asc}</b>` : ''}. Adventure complete.`;
+    if (next > ascUnlocked()) {
+      const looks = lookUnlocksAt(next);
+      writeSaved('chess2.ascMax', next);
+      text += ` <b class="newbest">⬆ Ascension ${next} unlocked: ${ASCENSIONS[next].name}!</b>`;
+      if (looks.length) text += ` <b class="newbest">New look: ${looks.join(' and ')} (Board tab)</b>`;
+      buildMenu(); syncMenu();   // the new board and pieces can be picked straight away
+    }
+    if (asc > readSaved('chess2.ascBest', 0)) writeSaved('chess2.ascBest', asc);
+    return text;
+  }
+  if (ADV.leafyFight) return `🌹 <b>The mask is off.</b> The Groundskeeper was <b>Leafy Roseman</b> all along, and he won't go quietly. One more fight for the Deep Dark Woods.`;
+  if (node.t === 'boss') return `👑 <b>${ACTS[wasAct].name} is yours!</b> Next: <b>Act ${ADV.act + 1}, ${ACTS[ADV.act].name}</b>. ${ACTS[ADV.act].blurb}`;
+  return `Victory! ${drop ? `The elite dropped an item: <b>${drop}</b>. ` : ''}Your spoils are waiting at camp.`;
+}
 function advResult(outcome) {
   const lines = [], mov = G.hist.filter(h => h.mover === G.player && !h.move.power).length, node = advNode() || { t: 'fight' }, t = advTier();
   const V = [0, 1, 3, 3, 5, 9, 0], mat = [0, 0]; for (let q = 0; q < 64; q++) if (G.pos.b[q]) mat[G.pos.b[q] >> 3] += V[G.pos.b[q] & 7];
@@ -8849,20 +8921,14 @@ function advResult(outcome) {
   const got = [];
   ADV.battles++;
   if (outcome === 'win') {
-    const leafyWin = node.t === 'boss' && ADV.act === 2 && ADV.leafyFight, keeperWin = node.t === 'boss' && ADV.act === 2 && !ADV.leafyFight;
-    const base = Math.round((15 + 2 * t) * (node.t === 'elite' ? 1.6 : 1)); lines.push([leafyWin ? 'Leafy Roseman defeated' : node.t === 'boss' ? 'Boss defeated' : node.t === 'elite' ? 'Elite victory' : 'Victory', base]);
-    if (node.t === 'boss' && !keeperWin) lines.push(['Act cleared', 40]);   // the last act is cleared once, after the mask comes off
+    const actCleared = node.t === 'boss' && (ADV.act < 2 || !!ADV.leafyFight);   // the last act is cleared once, after the mask comes off
+    const base = Math.round((15 + 2 * t) * (node.t === 'elite' ? 1.6 : 1)); lines.push([ADV.foe === 'leafy' ? 'Leafy Roseman defeated' : { boss: 'Boss defeated', elite: 'Elite victory' }[node.t] || 'Victory', base]);
+    if (actCleared) lines.push(['Act cleared', 40]);
     const margin = mat[G.player] - mat[G.player ^ 1]; if (margin > 0) lines.push(['Dominance (+' + margin + ' material)', Math.min(15, margin)]);
     if (mov <= 15) lines.push([`Blitz (won in ${mov} move${mov === 1 ? '' : 's'})`, 8]);
     if (!lost) lines.push(['Untouchable (no pieces lost)', 10]);
-    ADV.spoils = node.t === 'boss' ? 'boss' : node.t === 'elite' ? 'elite' : 'win'; ADV.spoilsAct = ADV.act;
-    // v5.7.2 veterans: every piece that fought in a victory earns a mark; 3 marks make a veteran, 5 give a pawn a field promotion
-    let newVets = 0, promoted = 0;
-    for (const r of ADV.roster) { if (r.sq < 0) continue; r.v = (r.v || 0) + 1; if (r.v === 3) newVets++;
-      if (r.t === 'P' && r.v >= 5 && advCount('N') < ADV_CAP.N) { r.t = 'N'; r.v = 3; promoted++; } }
-    if (newVets || promoted) setTimeout(() => { try { Sound.play('vet'); } catch (e) {} }, 2400);
-    if (newVets) lines.push([`★ ${newVets} new veteran${newVets > 1 ? 's' : ''} in your army`, 0]);
-    if (promoted) lines.push([`Field promotion: ${promoted} veteran pawn${promoted > 1 ? 's' : ''} became ${promoted > 1 ? 'knights' : 'a knight'}`, 0]);
+    ADV.spoils = node.t === 'fight' ? 'win' : node.t; ADV.spoilsAct = ADV.act;
+    lines.push(...advVeterans());
     if (ADV.econ.includes('clover')) lines.push(['Lucky Clover (double pay)', base]);
     if (ADV.thorn) lines.push(['Thorned Crown (+50%)', Math.round(base / 2)]);
     ADV.wins++;
@@ -8871,7 +8937,7 @@ function advResult(outcome) {
     if (!lost) got.push(gainAch('flawless'));
     if (armyVal(army) < armyVal((ADV.foeArmy || '').split('').filter(Boolean))) got.push(gainAch('giant'));
     if (army.length <= 4) got.push(gainAch('minimal'));
-    if (node.t === 'boss' && !(ADV.act === 2 && !ADV.leafyFight)) got.push(gainAch(ADV.act === 0 ? 'act1' : ADV.act === 1 ? 'act2' : 'champion'));
+    if (actCleared) got.push(gainAch(['act1', 'act2', 'champion'][ADV.act]));
   } else if (outcome === 'loss') {
     // roguelike: a lost battle ends the run, unless a Phoenix Feather or a Lucky Charm saves you (then you retry the same battle)
     if (ADV.econ.includes('phoenix') && !ADV.phoenixUsed) { ADV.phoenixUsed = true; ADV.saved = 'phoenix'; lines.push(['🔥 Phoenix Feather burns up: you live on', 0]); }
@@ -8889,26 +8955,20 @@ function advResult(outcome) {
   for (const id of got) if (id) { lines.push([`🏅 Achievement: ${ADV_ACH[id][0]}`, 10]); gain += 10; }
   let drop = '';
   if (outcome === 'win' && node.t === 'elite' && Math.random() < 0.5) drop = advGiveItem(pick1(Object.keys(ITEMS)));
-  ADV.gold += gain; ADV.earned += gain;
+  addGold(gain); ADV.earned += gain;
   let head;
   if (outcome === 'win') {
     const wasAct = ADV.act;
     advAdvance();   // move along the map (a boss win opens the next act)
-    if (ADV.over) { head = `🏆 <b>You came out of the Deep Dark Woods!</b> All three acts cleared${ADV.asc ? ` on <b>Ascension ${ADV.asc}</b>` : ''}. Adventure complete.`;
-      const nx = Math.min(ASC_MAX, (ADV.asc || 0) + 1);
-      if (nx > ascUnlocked()) { try { localStorage.setItem('chess2.ascMax', String(nx)); } catch (e) {} head += ` <b class="newbest">⬆ Ascension ${nx} unlocked: ${ASCENSIONS[nx].name}!</b>`; const lk = lookUnlocksAt(nx); if (lk.length) head += ` <b class="newbest">New look: ${lk.join(' and ')} (Board tab)</b>`; try { buildMenu(); syncMenu(); } catch (e) {} }
-      try { const b = +localStorage.getItem('chess2.ascBest'); if (!(b >= ADV.asc)) localStorage.setItem('chess2.ascBest', String(ADV.asc || 0)); } catch (e) {} }
-    else if (node.t === 'boss' && ADV.leafyFight && !ADV.leafyDone) head = `🌹 <b>The mask is off.</b> The Groundskeeper was <b>Leafy Roseman</b> all along, and he won't go quietly. One more fight for the Deep Dark Woods.`;
-    else if (node.t === 'boss') head = `👑 <b>${ACTS[wasAct].name} is yours!</b> Next: <b>Act ${ADV.act + 1}, ${ACTS[ADV.act].name}</b>. ${ACTS[ADV.act].blurb}`;
-    else head = `Victory! ${drop ? `The elite dropped an item: <b>${drop}</b>. ` : ''}Your spoils are waiting at camp.`;
+    head = advWinText(node, wasAct, drop);
     ADV.offers = null; ADV.rerolls = 0;
   } else if (ADV.lives <= 0) { ADV.over = true; DailyRun.finish(); head = `☠ <b>Your run ends</b> in Act ${ADV.act + 1}, ${ACTS[ADV.act].name}, stop ${ADV.layer + 1}. ${ADV.wins} battle${ADV.wins === 1 ? '' : 's'} won. The next run starts from zero.`; }
   else head = outcome === 'loss' ? `Saved! ${ADV.saved === 'phoenix' ? 'The Phoenix Feather' : 'The Lucky Charm'} pulled you back. Regroup and try this battle again.` : 'A draw: nobody wins, nobody falls. Try the battle again.';
   saveAdv();
   // best run on this device: the deepest stop reached
-  let best = null; try { best = JSON.parse(localStorage.getItem('chess2.advBest') || 'null'); } catch (e) {}
+  const best = readSaved('chess2.advBest', null);
   const depth = ADV.champion ? 99 : ADV.act * 10 + ADV.layer, newBest = ADV.over && (!best || depth > best.depth);
-  if (newBest) { try { localStorage.setItem('chess2.advBest', JSON.stringify({ depth, act: ADV.act, layer: ADV.layer, wins: ADV.wins, champion: !!ADV.champion })); } catch (e) {} head += ' <b class="newbest">🏅 New best run!</b>'; }
+  if (newBest) { writeSaved('chess2.advBest', { depth, act: ADV.act, layer: ADV.layer, wins: ADV.wins, champion: !!ADV.champion }); head += ' <b class="newbest">🏅 New best run!</b>'; }
   if (ADV.over && !ADV.champion) { $('#endCamp').innerHTML = `${head}<div class="rw-lines"><div><span>Acts cleared</span><b>${ADV.act}</b></div><div><span>Battles won</span><b>${ADV.wins}</b></div><div><span>Army</span><b>${ADV.roster.length + 1} pieces</b></div><div><span>Gold earned</span><b>${ADV.earned}</b></div></div>`;
     $('#endCamp').classList.add('on'); $('#eRematch').textContent = 'Back to the menu'; return; }
   $('#endCamp').innerHTML = `${head}<div class="rw-lines">${lines.map(([n, v]) => `<div${v < 0 ? ' class="neg"' : ''}><span>${n}</span><b>${v < 0 ? '−' + -v : '+' + v}</b></div>`).join('')}<div class="tot"><span>Gold</span><b><svg><use href="#i-coin"/></svg>${ADV.gold}</b></div></div>`;
@@ -8922,7 +8982,7 @@ function renderAdvPanel() {
     <div class="acts-row">${ACTS.map((a, i) => `<div class="act-card${i === ADV.act && !ADV.over ? ' now' : i < ADV.act || ADV.champion ? ' done' : ''}"><span>${EMB(a.icon)}</span><b>Act ${i + 1}</b><small>${a.name}</small><img src="${portraitUrl(CHARS[a.boss])}" alt="" title="Boss: ${CHARS[a.boss].name}" style="--cbg:${CHARS[a.boss].colors.bg}"></div>`).join('')}</div>
     <div class="adv-sum"${ADV.over ? ' hidden' : ''}><span class="goldtag"><svg><use href="#i-coin"/></svg>${ADV.gold}</span><span>Act <b>${ADV.act + 1}</b>/3</span><span>Army <b>${ADV.roster.length}</b></span><span>Gear <b>${ADV.powers.length + ADV.econ.length + ADV.items.length}</b></span></div>
     <div class="foe small"><div class="mystery">${ADV.over ? (ADV.champion ? EMB('laurel') : '✖') : EMB(act.icon)}</div><div>${ADV.over ? (ADV.champion ? '<b>Run complete!</b>' : '<b>Run over</b>') : `<b>${act.name}</b>, stop ${ADV.layer + 1} of ${BOSS_ROW + 1}${n ? ` · next: ${NODE[n.t].name}` : ''}`}<small>${ADV.over ? 'Start a new run' : `You may field ${advDeployMax()} pieces`}</small></div></div>
-    ${(() => { let b = null; try { b = JSON.parse(localStorage.getItem('chess2.advBest') || 'null'); } catch (e) {}
+    ${(() => { const b = readSaved('chess2.advBest', null);
       return b ? `<div class="adv-best">🏅 Best run: ${b.champion ? '<b>escaped the Deep Dark Woods!</b>' : `<b>Act ${b.act + 1}, stop ${b.layer + 1}</b> (${ACTS[b.act].name})`} · ${b.wins} win${b.wins === 1 ? '' : 's'}</div>` : ''; })()}
     <div class="asc-box"><div class="asc-head"><b>⬆ Ascensions</b><span>${ascUnlocked() ? `${ascUnlocked()} of ${ASC_MAX} unlocked` : 'Finish a run to unlock Ascension 1'}${ADV.started && !ADV.over ? ` · this run: <b>A${ADV.asc || 0}</b>` : ''}</span></div>
       <div class="asc-row">${ASCENSIONS.map((a, n) => `<span class="asc-chip${n <= ascUnlocked() ? ' open' : ''}${ADV.started && !ADV.over && n === (ADV.asc || 0) ? ' now' : ''}" title="${n <= ascUnlocked() ? a.desc : 'Locked: finish a run on Ascension ' + (n - 1)}"><i>${n <= ascUnlocked() ? EMB(a.ic) : '<svg class="emb"><use href="#i-lock"/></svg>'}</i>A${n}<small>${a.name}</small></span>`).join('')}</div></div>
@@ -9031,8 +9091,8 @@ function dailySpec(n = dailyNo()) {
   return { n, foe: foe.id, side: rnd() < 0.5 ? WHITE : BLACK, powers: mine };
 }
 let DAILY = { last: 0, streak: 0, best: 0, results: {} };
-try { Object.assign(DAILY, JSON.parse(localStorage.getItem('chess2.daily') || '{}')); } catch (e) {}
-const saveDaily = () => { try { localStorage.setItem('chess2.daily', JSON.stringify(DAILY)); } catch (e) {} };
+Object.assign(DAILY, readSaved('chess2.daily', {}));
+const saveDaily = () => writeSaved('chess2.daily', DAILY);
 let dailyRun = false;   // true while the current game (and its rematches) is today's challenge
 function renderDaily() {
   const d = dailySpec(), ch = CHARS[d.foe], r = DAILY.results[d.n];
@@ -9187,7 +9247,7 @@ const WinClip = (() => {
     // the timeline: intro, quick replay of the last moves, then the final blow in slow motion and the title
     const steps = fr.moves.length, quick = steps - 1, T0 = 700, Q = 430, SLOW = 1500, OUT = 3000;
     const tFinal = T0 + quick * Q, tHit = tFinal + SLOW, total = tHit + OUT;
-    const parts = []; let shakeSeed = 1;
+    let shakeSeed = 1;
     const sparks = Array.from({ length: 70 }, (_, i) => { const a = (i / 70) * Math.PI * 2 + Math.random() * .2, v = 260 + Math.random() * 620; return { a, v, r: 2 + Math.random() * 5, hue: Math.random() < .7 ? '#ffd76a' : '#fff4d0' }; });
     const winner = G.result === '1-0' ? WHITE : BLACK;
     const sub = G.reason ? String(G.reason).replace(/^by /, 'by ') : '';
@@ -9221,6 +9281,34 @@ const WinClip = (() => {
       x.textAlign = 'left'; x.fillStyle = '#fbeed0'; x.font = '800 32px system-ui, sans-serif'; x.fillText('Chess with superpowers', 182, H - 96);
       x.fillStyle = '#cfe3d5'; x.font = '600 24px system-ui, sans-serif'; x.fillText('Play free: lazycodey314.github.io/chess-ii', 182, H - 58); x.textAlign = 'center';
     }
+    // the hit: the king flies off, sparks, a shockwave (d = ms since the blow)
+    function drawHit(d, fb, fa, target) {
+      board(fa);
+      const kingSq = fb.findIndex((pc, s) => pc && (pc & 7) === K && (pc >> 3) !== winner && !fa.some(q => q === pc));
+      if (kingSq >= 0 && d < 1100) { const [px, py] = sqXY(kingSq, flip), im = pieces[fb[kingSq]], k = d / 1100;
+        if (im) { x.save(); x.translate(px + SQ / 2 + k * 260 * (flip ? -1 : 1), py + SQ / 2 - k * 380 + k * k * 520); x.rotate(k * 7); x.globalAlpha = 1 - k; x.drawImage(im, -SQ / 2, -SQ / 2, SQ, SQ); x.restore(); x.globalAlpha = 1; } }
+      if (target >= 0 && d < 900) { const [px, py] = sqXY(target, flip), ox = px + SQ / 2, oy = py + SQ / 2, k = d / 900;
+        for (const s of sparks) { x.globalAlpha = 1 - k; x.fillStyle = s.hue; x.beginPath(); x.arc(ox + Math.cos(s.a) * s.v * k, oy + Math.sin(s.a) * s.v * k + 160 * k * k, s.r * (1 - k * .6), 0, 7); x.fill(); }
+        x.globalAlpha = Math.max(0, .55 - k); x.strokeStyle = '#fff2c0'; x.lineWidth = 10; x.beginPath(); x.arc(ox, oy, 30 + k * 420, 0, 7); x.stroke(); x.globalAlpha = 1; }
+    }
+    // the last few moves at speed (t = ms since the replay began)
+    function drawReplay(t) {
+      const i = Math.floor(t / Q), k = Math.min(1, (t % Q) / (Q * .55)), m = fr.moves[i], b0 = fr.boards[i], b1 = fr.boards[i + 1], s = slide(m, b0, b1);
+      if (s && k < 1) { board(b0, s[0]); const [ax, ay] = sqXY(s[0], flip), [bx, by] = sqXY(s[1], flip), e = ease(k), im = pieces[s[2]]; if (im) x.drawImage(im, ax + (bx - ax) * e + 3, ay + (by - ay) * e + 3, SQ - 6, SQ - 6); }
+      else if (!s && k < 1) { board(b0); x.globalAlpha = ease(k); board(b1); x.globalAlpha = 1; }
+      else board(b1);
+      if (m.power && POWERS[m.power] && k < 1) { const tg = [m.a, m.b, m.to].find(v => typeof v === 'number' && v >= 0); if (tg >= 0) { const [px, py] = sqXY(tg, flip); x.strokeStyle = POWERS[m.power].color; x.lineWidth = 6; x.globalAlpha = 1 - k; x.beginPath(); x.arc(px + SQ / 2, py + SQ / 2, SQ * (.3 + k * .6), 0, 7); x.stroke(); x.globalAlpha = 1; } }
+    }
+    // the slanted band, k = 0..1 as it slams in
+    function drawTitle(k) {
+      const s = 1.6 - .6 * (1 - Math.pow(1 - k, 3));
+        x.save(); x.translate(W / 2, BY + BS / 2); x.rotate(-7 * Math.PI / 180); x.scale(s, s); x.globalAlpha = k;
+        x.fillStyle = 'rgba(14,10,4,.88)'; x.fillRect(-W, -78, W * 2, 156); x.fillStyle = '#f2c14e'; x.fillRect(-W, -78, W * 2, 6); x.fillRect(-W, 72, W * 2, 6);
+        const gr = x.createLinearGradient(0, -50, 0, 40); gr.addColorStop(0, '#fff1c2'); gr.addColorStop(.5, '#f2c86b'); gr.addColorStop(1, '#b9822a');
+        x.font = '900 96px Cinzel, Georgia, serif'; x.lineWidth = 8; x.strokeStyle = '#1b1206'; x.strokeText('VICTORY', 0, 22); x.fillStyle = gr; x.fillText('VICTORY', 0, 22);
+        if (sub) { x.font = '700 26px system-ui, sans-serif'; x.fillStyle = '#eadfc3'; x.fillText(sub, 0, 60); }
+      x.restore(); x.globalAlpha = 1;
+    }
     function draw(t) {
       chrome(t);
       let zoom = 1, cx = W / 2, cy = BY + BS / 2, shake = [0, 0];
@@ -9231,39 +9319,20 @@ const WinClip = (() => {
       x.save(); x.beginPath(); x.rect(BX - 2, BY - 2, BS + 4, BS + 4); x.clip();
       x.translate(cx + shake[0], cy + shake[1]); x.scale(zoom, zoom); x.translate(-cx, -cy);
       if (t < T0) { board(fr.boards[0]); x.globalAlpha = 1 - t / T0; x.fillStyle = '#000'; x.fillRect(BX, BY, BS, BS); x.globalAlpha = 1; }
-      else if (t < tFinal) {
-        const i = Math.floor((t - T0) / Q), k = Math.min(1, ((t - T0) % Q) / (Q * .55)), m = fr.moves[i], b0 = fr.boards[i], b1 = fr.boards[i + 1], s = slide(m, b0, b1);
-        if (s && k < 1) { board(b0, s[0]); const [ax, ay] = sqXY(s[0], flip), [bx, by] = sqXY(s[1], flip), e = ease(k), im = pieces[s[2]]; if (im) x.drawImage(im, ax + (bx - ax) * e + 3, ay + (by - ay) * e + 3, SQ - 6, SQ - 6); }
-        else if (!s && k < 1) { board(b0); x.globalAlpha = ease(k); board(b1); x.globalAlpha = 1; }
-        else board(b1);
-        if (m.power && POWERS[m.power] && k < 1) { const tg = [m.a, m.b, m.to].find(v => typeof v === 'number' && v >= 0); if (tg >= 0) { const [px, py] = sqXY(tg, flip); x.strokeStyle = POWERS[m.power].color; x.lineWidth = 6; x.globalAlpha = 1 - k; x.beginPath(); x.arc(px + SQ / 2, py + SQ / 2, SQ * (.3 + k * .6), 0, 7); x.stroke(); x.globalAlpha = 1; } }
-      } else if (t < tHit) {
+      else if (t < tFinal) drawReplay(t - T0);
+      else if (t < tHit) {
         const k = (t - tFinal) / SLOW;
         if (fs) { board(fb, fs[0]); const [ax, ay] = sqXY(fs[0], flip), [bx, by] = sqXY(fs[1], flip), e = easeIn(k), im = pieces[fs[2]], lift = Math.sin(Math.PI * k) * 18;
           if (im) { x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 18; x.shadowOffsetY = 10; x.drawImage(im, ax + (bx - ax) * e + 3 - lift / 2, ay + (by - ay) * e + 3 - lift, SQ - 6 + lift, SQ - 6 + lift); x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0; } }
         else { board(fb); if (fm.power && POWERS[fm.power] && target >= 0) { const [px, py] = sqXY(target, flip); x.strokeStyle = POWERS[fm.power].color; x.lineWidth = 8; x.globalAlpha = k; x.beginPath(); x.arc(px + SQ / 2, py + SQ / 2, SQ * (1.4 - k * .9), 0, 7); x.stroke(); x.globalAlpha = 1; } }
       } else {
-        // the hit: the king flies off, sparks, a flash
-        const d = t - tHit; board(fa);
-        const kingSq = fb.findIndex((pc, s) => pc && (pc & 7) === K && (pc >> 3) !== winner && !fa.some(q => q === pc));
-        if (kingSq >= 0 && d < 1100) { const [px, py] = sqXY(kingSq, flip), im = pieces[fb[kingSq]], k = d / 1100;
-          if (im) { x.save(); x.translate(px + SQ / 2 + k * 260 * (flip ? -1 : 1), py + SQ / 2 - k * 380 + k * k * 520); x.rotate(k * 7); x.globalAlpha = 1 - k; x.drawImage(im, -SQ / 2, -SQ / 2, SQ, SQ); x.restore(); x.globalAlpha = 1; } }
-        if (target >= 0 && d < 900) { const [px, py] = sqXY(target, flip), ox = px + SQ / 2, oy = py + SQ / 2, k = d / 900;
-          for (const s of sparks) { x.globalAlpha = 1 - k; x.fillStyle = s.hue; x.beginPath(); x.arc(ox + Math.cos(s.a) * s.v * k, oy + Math.sin(s.a) * s.v * k + 160 * k * k, s.r * (1 - k * .6), 0, 7); x.fill(); }
-          x.globalAlpha = Math.max(0, .55 - k); x.strokeStyle = '#fff2c0'; x.lineWidth = 10; x.beginPath(); x.arc(ox, oy, 30 + k * 420, 0, 7); x.stroke(); x.globalAlpha = 1; }
+        drawHit(t - tHit, fb, fa, target);
       }
       x.restore();
       // slow motion: darker edges as the blow lands
       if (t >= tFinal && t < tHit + 600) { const k = t < tHit ? (t - tFinal) / SLOW : 1 - (t - tHit) / 600; const v = x.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${.55 * k})`); x.fillStyle = v; x.fillRect(0, 0, W, H); }
       if (t >= tHit && t < tHit + 160) { x.globalAlpha = 1 - (t - tHit) / 160; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
-      // the title band slams in
-      if (t > tHit + 260) { const k = Math.min(1, (t - tHit - 260) / 260), s = 1.6 - .6 * (1 - Math.pow(1 - k, 3));
-        x.save(); x.translate(W / 2, BY + BS / 2); x.rotate(-7 * Math.PI / 180); x.scale(s, s); x.globalAlpha = k;
-        x.fillStyle = 'rgba(14,10,4,.88)'; x.fillRect(-W, -78, W * 2, 156); x.fillStyle = '#f2c14e'; x.fillRect(-W, -78, W * 2, 6); x.fillRect(-W, 72, W * 2, 6);
-        const gr = x.createLinearGradient(0, -50, 0, 40); gr.addColorStop(0, '#fff1c2'); gr.addColorStop(.5, '#f2c86b'); gr.addColorStop(1, '#b9822a');
-        x.font = '900 96px Cinzel, Georgia, serif'; x.lineWidth = 8; x.strokeStyle = '#1b1206'; x.strokeText('VICTORY', 0, 22); x.fillStyle = gr; x.fillText('VICTORY', 0, 22);
-        if (sub) { x.font = '700 26px system-ui, sans-serif'; x.fillStyle = '#eadfc3'; x.fillText(sub, 0, 60); }
-        x.restore(); x.globalAlpha = 1; }
+      if (t > tHit + 260) drawTitle(Math.min(1, (t - tHit - 260) / 260));
     }
     // record in real time (the browser's recorder needs live frames)
     const stream = c.captureStream(FPS), mt = mime(), rec = new MediaRecorder(stream, mt ? { mimeType: mt, videoBitsPerSecond: 3500000 } : { videoBitsPerSecond: 3500000 }), chunks = [];
@@ -9300,12 +9369,16 @@ const WinClip = (() => {
     if (App.has('clipBegin')) add('Save to phone', 'primary', async () => {   // the Android app: saved to Movies, then the share sheet
       const ok = await appSave(blob, name); ov.querySelector('.clip-msg').textContent = ok ? 'Saved to Movies › Chess Roguelike' : 'Could not save it here: this needs Android 10 or newer.';
     });
+    else if (window.Chess2App) {   // an older app can't save files
+      ov.querySelector('.clip-msg').textContent = 'Update the app to save clips to your phone.';
+      add('Update the app', 'primary', () => Chess2App.checkForUpdate());
+    }
     else {
       let canFile = false; try { canFile = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
       if (canFile) add('Share', 'primary', async () => { try { await navigator.share({ files: [file], title: 'Chess Roguelike win', text: shareText() }); } catch (e) {} });
       add('Download', canFile ? '' : 'primary', () => { const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); });
     }
-    try { Stats.hit('clips'); } catch (e) {}
+    Stats.hit('clips');
   }
   async function appSave(blob, name) {
     try {
@@ -9377,8 +9450,14 @@ function applyScene() {
   } else if (!(S.ambience === 'on' && S.scene !== 'off')) L.innerHTML = '';
 }
 
+// the most battle-hardened officer starts behind a shield
+function shieldTopVeteran() {
+  const vet = ADV.roster.filter(r => r.sq >= 0 && r.t !== 'P' && (r.v || 0) >= 3).sort((a, b) => b.v - a.v)[0];
+  if (!vet || !G.pos.b[vet.sq]) return;
+  G.pos.shSq = vet.sq; G.pos.shBy = BLACK; G.pos.shLeft = 1; G.pos.computeHash(); G.legal = G.pos.legal();
+}
 function startGame(rematch) {
-  const puz = puzzleStart != null ? Puzzles.LIST[puzzleStart] && Object.assign({ i: puzzleStart, turns: 0 }, Puzzles.LIST[puzzleStart]) : null; puzzleStart = null;
+  const puz = Puzzles.take();
   if (puz) { netStart = null; hotStart = null; dailyRun = false; }
   G.puzzle = puz;
   const net = netStart; netStart = null;   // an online match: set up by Net.begin()
@@ -9390,14 +9469,15 @@ function startGame(rematch) {
   if (!net && G.net) Net.leave();
   G.net = net ? { mark: 0, remoteEnd: false, drawSent: -1, cfg: net.cfg, quick: !!net.quick } : null;
   if (net) dailyRun = false;
+  const special = !!(puz || net || hot || dailyRun);   // these set up their own match instead of the menu's
   const daily = dailyRun;   // the daily challenge overrides the menu's mode, opponent, side, powers and clock
-  if (!puz && !net && !daily && S.mode === 'bot' && S.variant === 'campaign' && !CAMP.over && !CAMP.kit.length) CAMP.rewardDue = true;   // a roguelike run never starts empty-handed
-  if (!puz && !net && !daily && S.mode === 'bot' && S.variant === 'campaign' && CAMP.rewardDue && !CAMP.over) { offerReward(() => startGame(rematch)); return; }
+  if (!special && S.mode === 'bot' && S.variant === 'campaign' && !CAMP.over && !CAMP.kit.length) CAMP.rewardDue = true;   // a roguelike run never starts empty-handed
+  if (!special && S.mode === 'bot' && S.variant === 'campaign' && CAMP.rewardDue && !CAMP.over) { offerReward(() => startGame(rematch)); return; }
   G.searchId++; SFBot.stop(); SF.stop(); Chat.hide();
-  G.mode = puz || daily || net || hot ? 'bot' : S.mode;
+  G.mode = special ? 'bot' : S.mode;
   G.hot = hot ? { fmt: hot.fmt } : null;
-  G.campaign = !puz && !net && !hot && !daily && G.mode === 'bot' && S.variant === 'campaign';
-  G.adventure = !puz && !net && !hot && !daily && G.mode === 'bot' && S.variant === 'adventure';
+  G.campaign = !special && G.mode === 'bot' && S.variant === 'campaign';
+  G.adventure = !special && G.mode === 'bot' && S.variant === 'adventure';
   if (G.campaign && CAMP.over) resetCampaign();
   G.daily = daily ? dailySpec() : null;
   G.charId = puz ? 'mo' : net ? 'net' : hot ? 'hot' : G.campaign ? CAMPAIGN[CAMP.stage] : G.adventure ? advStage().id : G.daily ? G.daily.foe : S.char;
@@ -9429,10 +9509,7 @@ function startGame(rematch) {
   relics[G.player] = G.myPowers.filter(isRelic); relics[G.player ^ 1] = G.botPowers.filter(isRelic);
   const rules = G.powersOn ? { kingCapture: true, relics } : {};
   G.startFen = puz ? puz.fen : G.adventure ? advBattleFen() : E.START_FEN; G.pos = new E.Position(G.startFen, rules); G.hist = []; G.legal = G.pos.legal();
-  if (G.adventure && rules.kingCapture) {   // the most battle-hardened officer starts behind a shield
-    const vet = ADV.roster.filter(r => r.sq >= 0 && r.t !== 'P' && (r.v || 0) >= 3).sort((a, b) => b.v - a.v)[0];
-    if (vet && G.pos.b[vet.sq]) { G.pos.shSq = vet.sq; G.pos.shBy = BLACK; G.pos.shLeft = 1; G.pos.computeHash(); G.legal = G.pos.legal(); }
-  }
+  if (G.adventure && rules.kingCapture) shieldTopVeteran();
   G.view = null; G.viewPos = null; G.over = false; G.result = null; G.thinking = false; G.premoves = []; G.hint = null;
   G.arrows = []; G.marks.clear(); G.openingName = ''; clearSelection(); hideToast(); banner('');
   G.cd = {}; G.botCd = {}; for (const k of G.myPowers) G.cd[k] = 0; for (const k of G.botPowers) G.botCd[k] = 0;
@@ -9462,7 +9539,7 @@ function startGame(rematch) {
     setTimeout(() => { if (sid === G.searchId && !G.over) toast('Tip: tap a power, then the piece or square it targets. Press ? for what every power does', 6000); }, (intro || 0) + 4200);
   }
   document.body.classList.toggle('boss-fight', isBoss());
-  try { RoseArena.set(G.mode === 'bot' && G.charId === 'leafy'); } catch (e) {}
+  guard('rose arena', () => RoseArena.set(G.mode === 'bot' && G.charId === 'leafy'));
   if (G.adventure) document.body.dataset.act = ADV.act; else delete document.body.dataset.act;
   if (!puz) Stats.game(G.net ? 'pvp' : G.hot ? 'friend' : G.daily ? 'daily' : G.adventure ? 'adventure' : G.campaign ? 'campaign' : G.mode === '2p' ? 'friend' : isPowers() ? 'powers' : 'classic');
   if (G.mode === 'bot' && !G.net && !puz) Coach.game();   // first power game on this device: the guide
@@ -9488,13 +9565,13 @@ const Unmask = (() => {
     document.body.appendChild(ov);
     requestAnimationFrame(() => ov.classList.add('on'));
     const T = (ms, f) => setTimeout(f, ms);
-    try { Music.stop && Music.stop(); } catch (e) {}
-    T(700, () => { ov.classList.add('crack'); try { Sound.play('crack'); } catch (e) {} });
-    T(1300, () => { ov.classList.add('crack2'); document.body.classList.add('shaking'); try { Sound.play('capture'); } catch (e) {} });
-    T(2000, () => { document.body.classList.remove('shaking'); ov.classList.add('split'); try { Sound.play('bossboom'); Music.stinger('garden-intro'); window.__chessApp && __chessApp.buzz(120); } catch (e) {} });
+    Music.pause();
+    T(700, () => { ov.classList.add('crack'); guard('mask crack', () => Sound.play('crack')); });
+    T(1300, () => { ov.classList.add('crack2'); document.body.classList.add('shaking'); guard('mask crack', () => Sound.play('capture')); });
+    T(2000, () => { document.body.classList.remove('shaking'); ov.classList.add('split'); guard('mask split', () => { Sound.play('bossboom'); Music.stinger('garden-intro'); }); App.buzz(120); });
     T(2600, () => ov.classList.add('reveal'));
     let closed = false;
-    const close = () => { if (closed) return; closed = true; ov.classList.add('off'); setTimeout(() => { ov.remove(); done && done(); }, 450); };
+    const close = () => { if (closed) return; closed = true; Music.resume(); ov.classList.add('off'); setTimeout(() => { ov.remove(); done(); }, 450); };
     ov.querySelector('.um-go').onclick = close;
   }
   return { show };
@@ -9509,7 +9586,7 @@ const Champion = (() => {
     <path d="M38,24 Q40,48 50,62" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="4" stroke-linecap="round"/></svg>`;
   function show(done) {
     const ov = document.createElement('div'); ov.className = 'champ-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Champion of the park');
-    let rain = ''; for (let i = 0; i < 70; i++) { const rose = i % 3 === 0; rain += `<i class="${rose ? 'p' : 'g'}" style="left:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random() * 3.2).toFixed(2)}s;animation-duration:${(2.8 + Math.random() * 2.6).toFixed(2)}s;--dx:${((Math.random() * 2 - 1) * 120).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg"></i>`; }
+    let rain = ''; for (let i = 0; i < 40; i++) { rain += `<i class="p" style="left:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random() * 3.2).toFixed(2)}s;animation-duration:${(2.8 + Math.random() * 2.6).toFixed(2)}s;--dx:${((Math.random() * 2 - 1) * 120).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg"></i>`; }
     ov.innerHTML = `<div class="ch-rays"></div><div class="ch-rain">${rain}</div>
       <div class="ch-box"><div class="ch-cupwrap">${CUP}</div>
         <div class="ch-kicker">The final boss has fallen</div>
@@ -9519,9 +9596,9 @@ const Champion = (() => {
         <button type="button" class="ch-go">Continue</button></div>`;
     document.body.appendChild(ov);
     requestAnimationFrame(() => ov.classList.add('on'));
-    try { Sound.play('fanfare'); setTimeout(() => Sound.play('fanfare'), 1900); window.__chessApp && __chessApp.buzz(140); } catch (e) {}
+    guard('champion fanfare', () => Sound.play('fanfare')); setTimeout(() => guard('champion fanfare', () => Sound.play('fanfare')), 1900); App.buzz(140);
     let closed = false;
-    const close = () => { if (closed) return; closed = true; ov.classList.add('off'); setTimeout(() => { ov.remove(); done && done(); }, 450); };
+    const close = () => { if (closed) return; closed = true; ov.classList.add('off'); setTimeout(() => { ov.remove(); done(); }, 450); };
     ov.querySelector('.ch-go').onclick = close;
     setTimeout(() => ov.addEventListener('click', e => { if (!e.target.closest('.ch-ach')) close(); }), 1500);
   }
@@ -9636,7 +9713,7 @@ function showVs() {
   const mode = G.daily ? `Daily Challenge #${G.daily.n}` : G.adventure ? `Adventure · Act ${ADV.act + 1}` : G.campaign ? `Campaign · stage ${CAMP.stage + 1} of ${CAMPAIGN.length}` : isPowers() ? 'Powers' : 'Classic';
   ov.innerHTML = `<div class="vs" style="--cac:${ch.colors.accent};--cbg:${ch.colors.bg}">
     <div class="vs-mode">${mode}</div>
-    <div class="vs-row"><div class="vs-side me"${PROF && !G.hot ? ` style="--banner:${Profile.banner()}"` : ''}><div class="vs-av you"><img src="${PROF && !G.hot ? Profile.url() : youUrl()}" alt=""></div><b>You</b><small>${G.player === WHITE ? 'White' : 'Black'}</small><div class="vs-gear">${isPowers() ? mine : ''}</div></div>
+    <div class="vs-row"><div class="vs-side me"><div class="vs-av you"><img src="${PROF && !G.hot ? Profile.url() : youUrl()}" alt=""></div><b>You</b><small>${G.player === WHITE ? 'White' : 'Black'}</small><div class="vs-gear">${isPowers() ? mine : ''}</div></div>
     <div class="vs-mid">VS</div>
     <div class="vs-side foe"><div class="vs-av"><img src="${portraitUrl(ch)}" alt=""></div><b>${god ? 'The Machine God' : ch.name}</b><small>${ch.title} · ${botLabel()[1]}</small><div class="vs-gear">${theirs}</div></div></div>
     <div class="vs-tap">${matchMedia('(pointer:coarse)').matches ? 'tap' : 'click'} to start</div></div>`;
@@ -9691,8 +9768,8 @@ const TROPHIES = [
   { id: 'grand',    ic: 'brain', name: 'Grand Strategist',      desc: 'Discover 6 hidden power combos' }
 ];
 let TRO = { got: {}, games: 0, wins: 0, losses: 0, draws: 0, ow: 0, ol: 0, od: 0, beaten: {} };
-try { const t = JSON.parse(localStorage.getItem('chess2.trophies') || 'null'); if (t && t.got) TRO = { ...TRO, ...t }; } catch (e) {}
-const saveTro = () => { try { localStorage.setItem('chess2.trophies', JSON.stringify(TRO)); } catch (e) {} };
+{ const t = readSaved('chess2.trophies', null); if (t && t.got) TRO = { ...TRO, ...t }; }
+const saveTro = () => writeSaved('chess2.trophies', TRO);
 // called from endGame: returns the trophies unlocked by this game
 function evalTrophies(outcome, reason) {
   if (G.mode !== 'bot') return [];
@@ -9741,7 +9818,7 @@ const Profile = (() => {
   const tro = id => !!(TRO.got && TRO.got[id]);
   const nTro = () => Object.keys(TRO.got || {}).length;
   const ascMax = () => { try { return +localStorage.getItem('chess2.ascMax') || 0; } catch (e) { return 0; } };
-  const actsCleared = () => { let b = null; try { b = JSON.parse(localStorage.getItem('chess2.advBest') || 'null'); } catch (e) {} return b ? (b.champion ? 3 : b.act || 0) : 0; };
+  const actsCleared = () => { const b = readSaved('chess2.advBest', null); return b ? (b.champion ? 3 : b.act || 0) : 0; };
   const beat = id => !!(TRO.beaten && TRO.beaten[id]);
   // an icon: a coloured disc with a piece or one of the power pictures on it
   const disc = (a, b, inner, ring = '#d9a441') => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><defs><radialGradient id='g' cx='.5' cy='.38' r='.78'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></radialGradient></defs><rect width='128' height='128' fill='url(#g)'/><circle cx='64' cy='64' r='54' fill='none' stroke='${ring}' stroke-opacity='.35' stroke-width='3'/>${inner}</svg>`);
@@ -10405,22 +10482,20 @@ const Combos = (() => {
     ram:       { name: 'Battering Ram', pair: ['shield', 'rocket'], desc: 'Rocket a shielded pawn: it smashes the enemy pawn in front of where it lands.', hint: 'An armoured pawn on a rocket.' },
     coldsteel: { name: 'Cold Steel', pair: ['freeze', 'leap'], desc: 'Knight Leap onto a frozen piece: your piece lands behind a shield.', hint: 'Leap onto the ice.' },
   };
-  let got = {}; try { got = JSON.parse(localStorage.getItem('chess2.combos') || '{}') || {}; } catch (e) {}
-  const save = () => { try { localStorage.setItem('chess2.combos', JSON.stringify(got)); } catch (e) {} };
+  const got = readSaved('chess2.combos', {}), save = () => writeSaved('chess2.combos', got);
   const count = () => Object.keys(got).filter(k => LIST[k]).length;
   const ic = k => `<span class="cb-ic" style="--pc:${POWERS[k].color}"><svg><use href="#${POWERS[k].icon}"/></svg></span>`;
   function fire(m, mover) {
     const c = LIST[m.combo]; if (!c) return;
-    const human = G.hot || G.mode === '2p' || (G.mode === 'bot' && mover === G.player);
-    const isNew = human && !got[m.combo];
-    if (human && !got[m.combo]) { got[m.combo] = Date.now(); save(); renderCodex(); }
-    const who = human ? (G.hot ? (mover === WHITE ? 'White' : 'Black') : '') : (G.mode === 'bot' ? botChar().name : '');
+    const human = G.hot || G.mode === '2p' || mover === G.player, isNew = human && !got[m.combo];
+    if (isNew) { got[m.combo] = Date.now(); save(); renderCodex(); }
+    const who = G.hot ? (mover === WHITE ? 'White' : 'Black') : human ? '' : botChar().name;
     document.querySelectorAll('.combo-pop').forEach(e => e.remove());
     const el = document.createElement('div'); el.className = 'combo-pop' + (isNew ? ' new' : '') + (human ? '' : ' foe');
     el.innerHTML = `<div class="cb-k">${isNew ? 'COMBO DISCOVERED' : who ? esc(who) + ' · COMBO' : 'COMBO'}</div><div class="cb-row">${ic(c.pair[0])}<b>+</b>${ic(c.pair[1])}</div><div class="cb-n">${c.name}</div><div class="cb-d">${c.desc}</div>`;
     document.body.appendChild(el); setTimeout(() => el.classList.add('out'), isNew ? 3200 : 2200); setTimeout(() => el.remove(), isNew ? 3700 : 2700);
-    try { Sound.play('combo'); window.__chessApp && __chessApp.buzz(isNew ? 60 : 35); } catch (e) {}
-    try { if (m.a >= 0) PFX.capture(m.power === 'leap' || m.power === 'blink' ? m.b : m.a, true); } catch (e) {}
+    guard('combo sound', () => Sound.play('combo')); App.buzz(isNew ? 60 : 35);
+    if (m.a >= 0) guard('combo effect', () => PFX.capture(m.power === 'leap' || m.power === 'blink' ? m.b : m.a, true));
     if (isNew) setTimeout(() => toast(`Combo ${count()} of ${Object.keys(LIST).length} found. See them all in the Powers tab.`, 2600), 900);
   }
   function renderCodex() {
@@ -10451,10 +10526,11 @@ const Puzzles = (() => {
       tip: 'Detonate blows up one of your pieces and everything next to it.', hint: 'Their king hides behind two pawns. Your knight stands right beside them.' },
   ];
   const KEY = 'chess2.puzzles';
-  let solved = {}; try { solved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(solved)); } catch (e) {} };
+  const solved = readSaved(KEY, {}), save = () => writeSaved(KEY, solved);
   const count = () => LIST.filter(z => solved[z.power]).length;
   function start(i) { Sound.init(); puzzleStart = i; $('#menu').classList.remove('on'); startGame(false); }
+  // the puzzle start() asked for, handed to startGame once
+  function take() { const i = puzzleStart; puzzleStart = null; return i === null ? null : { i, turns: 0, ...LIST[i] }; }
   function intro() {
     const z = G.puzzle; if (!z) return;
     const p = POWERS[z.power];
@@ -10498,55 +10574,52 @@ const Puzzles = (() => {
         return `<button type="button" class="pz-tile${solved[z.power] ? ' done' : ''}" data-pz="${i}" style="--pc:${p.color}"><svg><use href="#${p.icon}"/></svg><span><b>${i + 1}. ${z.title}</b><small>${p.name}</small></span>${solved[z.power] ? '<i class="pz-tick">✓</i>' : ''}</button>`; }).join('')}</div>`;
     el.querySelectorAll('[data-pz]').forEach(b => b.onclick = () => start(+b.dataset.pz));
   }
-  return { LIST, start, intro, check, end, renderMenu, count, get solved() { return solved; } };
+  return { LIST, start, take, intro, check, end, renderMenu, count, get solved() { return solved; } };
 })();
 if (window.__chess) window.__chess.Puzzles = Puzzles;
 
 // v5.7.2 the Daily Run's scoreboard: how far you got (stops cleared), and where that puts you among today's players
 const DailyRun = (() => {
   const KEY = 'chess2.dailyRun', MAXS = 25;   // 8 stops an act × 3, plus the fight after the mask
-  const record = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
-  const store = r => { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} };
+  const record = () => readSaved(KEY, null), store = r => writeSaved(KEY, r);
   const score = () => Math.min(MAXS, ADV.act * (BOSS_ROW + 1) + ADV.layer + (ADV.leafyFight ? 1 : 0) + (ADV.champion ? 1 : 0));
   const label = sc => sc >= MAXS ? 'the whole park, mask and all' : sc >= 24 ? 'all three acts' : `${sc} stop${sc === 1 ? '' : 's'} cleared`;
   const bucket = (day, sc) => `dr-${day.replace(/-/g, '')}-s${sc}`;
-  function begin() { store({ day: ADV.daily, score: null, pct: null, n: 0 }); try { Stats.hit && Stats.hit('g-dailyrun'); } catch (e) {} }
+  function begin() { store({ day: ADV.daily, score: null, pct: null, n: 0 }); Stats.hit('g-dailyrun'); }
   async function finish() {
     if (!ADV.daily) return; const r = record() || {}; if (r.day === ADV.daily && r.score != null) return;   // counted once
     const day = ADV.daily, sc = score(); store({ day, score: sc, pct: null, n: 0 });
-    try { Stats.hit && Stats.hit(bucket(day, sc)); } catch (e) {}
+    Stats.hit(bucket(day, sc));
     setTimeout(() => show(day, sc), 2600);
   }
   async function percentile(day, sc) {
-    if (!Stats.get) return null;
     const vals = await Promise.all(Array.from({ length: MAXS + 1 }, (_, i) => Stats.get(bucket(day, i))));
     if (vals.some(v => v === null)) return null;
     vals[sc] = Math.max(vals[sc], 1);   // you count, even before the server has caught up
     const n = vals.reduce((a, v) => a + v, 0), lower = vals.slice(0, sc).reduce((a, v) => a + v, 0);
-    return { n, pct: n > 1 ? Math.round(lower / (n - 1) * 100) : 100 };
+    return { n, pct: n > 1 ? Math.round(lower / (n - 1) * 100) : null };
   }
   async function show(day, sc) {
     const ov = document.createElement('div'); ov.className = 'pz-done dr-done';
     const paint = res => { ov.innerHTML = `<div class="pz-card"><div class="pz-ic" style="--pc:#f2c14e">${EMB('calendar')}</div>
-      <h3>Daily Run · ${day}</h3><p>You got through <b>${label(sc)}</b>.</p>
-      <div class="dr-pct">${res === undefined ? '<span class="dr-wait">Checking today\'s scoreboard…</span>' : res ? `<b>${res.pct}%</b><small>of today's ${res.n} player${res.n === 1 ? '' : 's'} got less far than you</small>` : '<small>The scoreboard is out of reach right now. Your result is saved.</small>'}</div>
+      <h3>Daily Run · ${day}</h3><p>Your run: <b>${label(sc)}</b>.</p>
+      <div class="dr-pct">${res === undefined ? '<span class="dr-wait">Checking today\'s scoreboard…</span>' : res && res.n === 1 ? "<small>You're the first to finish today's run. Come back later to see how you compare.</small>" : res ? `<b>${res.pct}%</b><small>of today's ${res.n - 1} other player${res.n === 2 ? '' : 's'} got less far than you</small>` : '<small>The scoreboard is out of reach right now. Your result is saved.</small>'}</div>
       <p class="dr-again">A new park opens tomorrow.</p><div class="pz-btns"><button type="button" class="dr-ok">OK</button></div></div>`;
       ov.querySelector('.dr-ok').onclick = () => { ov.classList.remove('on'); setTimeout(() => ov.remove(), 300); }; };
     paint(undefined); document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add('on'));
-    let res = null; try { res = await percentile(day, sc); } catch (e) {}
+    const res = await percentile(day, sc);
     if (res) { const r = record(); if (r && r.day === day) { r.pct = res.pct; r.n = res.n; store(r); } }
     if (ov.isConnected) paint(res);
   }
   return { record, begin, finish, label, score, show };
 })();
 if (window.__chess) window.__chess.DailyRun = DailyRun;
-try { Combos.renderCodex(); Puzzles.renderMenu(); } catch (e) {}
 
 // v5.7: the last capture in slow motion. The winning piece glides in, the victim trembles, then a boom.
 // crossed swords over a shield, in gold
 const VICTORY_EMB = `<div class="vs-emb"><img src="victory.webp" alt="" draggable="false"></div>`;
 // preload so the emblem is ready the moment a game is won
-try { const im = new Image(); im.src = 'victory.webp'; } catch (e) {}
+new Image().src = 'victory.webp';
 const Finale = (() => {
   const SLOW = 950;
   function at(el, s, dur, ease) { const [x, y] = xy(s); el.style.transition = dur ? `transform ${dur}ms ${ease}` : 'none'; el.style.transform = `translate(${x * 100}%, ${y * 100}%)`; el._at = s; }
@@ -10556,7 +10629,7 @@ const Finale = (() => {
     const to = m.power ? [m.to, m.b, m.a].find(v => typeof v === 'number' && v >= 0) : m.to;
     if (typeof to !== 'number' || to < 0) return 0;
     wrap.classList.add('finale'); wrap.dataset.fin = outcome;
-    try { Sound.play('slowmo'); } catch (e) {}
+    guard('slow motion sound', () => Sound.play('slowmo'));
     const vig = document.createElement('div'); vig.className = 'fin-vig'; document.body.appendChild(vig);
     requestAnimationFrame(() => vig.classList.add('on'));
     // the attacker slides in, slowly, gathering speed at the end
@@ -10576,7 +10649,7 @@ const Finale = (() => {
       const b = document.createElement('div'); b.className = 'piece fin-boom'; at(b, hit, 0); pcLayer.appendChild(b); setTimeout(() => b.remove(), 1100);
       const f = document.createElement('div'); f.className = 'fin-flash ' + outcome; document.body.appendChild(f); setTimeout(() => f.remove(), 700);
       wrap.classList.remove('quake2'); void wrap.offsetWidth; wrap.classList.add('quake2'); setTimeout(() => wrap.classList.remove('quake2'), 600);
-      try { Sound.play('finale'); window.__chessApp && __chessApp.buzz(90); } catch (e) {}
+      guard('final blow sound', () => Sound.play('finale')); App.buzz(90);
       vig.classList.remove('on'); setTimeout(() => vig.remove(), 600);
       setTimeout(() => { wrap.classList.remove('finale'); delete wrap.dataset.fin; }, 500);
     }, SLOW);
@@ -10598,8 +10671,7 @@ const Juice = (() => {
     if (outcome === 'loss' && wrap) { wrap.classList.remove('quake2'); void wrap.offsetWidth; wrap.classList.add('quake2'); setTimeout(() => wrap.classList.remove('quake2'), 600); }
     return true;
   }
-  // coins fly into the purse whenever Adventure gold goes up
-  let lastGold = null;
+  // coins fly into the purse (called by addGold)
   function coins(n) {
     if ((S.anim === 'off')) return;
     const dest = [...$$('.goldtag')].find(e => e.getClientRects().length && e.getBoundingClientRect().top > -10); if (!dest) return;
@@ -10612,11 +10684,10 @@ const Juice = (() => {
       const d = 420 + i * 45 + Math.random() * 80;
       c.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 }, { transform: `translate(-50%,-50%) translate(${(Math.random() - .5) * 60}px, -40px) scale(1.15)`, opacity: 1, offset: .3 },
         { transform: `translate(-50%,-50%) translate(${tx - sx}px, ${ty - sy}px) scale(.7)`, opacity: 1 }], { duration: d, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' });
-      setTimeout(() => { c.remove(); try { Sound.play('tick'); } catch (e) {} }, d);
+      setTimeout(() => { c.remove(); guard('coin sound', () => Sound.play('tick')); }, d);
     }
     setTimeout(() => { dest.classList.remove('bump'); void dest.offsetWidth; dest.classList.add('bump'); }, 520);
   }
-  setInterval(() => { try { const g = ADV && ADV.gold; if (typeof g !== 'number') return; if (lastGold !== null && g > lastGold) coins(g - lastGold); lastGold = g; } catch (e) {} }, 250);
   return { slam, coins };
 })();
 
