@@ -1566,7 +1566,19 @@ html.owner .st-pill { display: inline-flex; align-items: center; gap: 4px; borde
 .map-head .lives svg { width: 16px; height: 16px; fill: rgba(58,42,22,.25); } .map-head .lives svg.on { fill: #b3261e; }
 .map-hint { margin: 2px 14px 6px; font-size: 12px; opacity: .85; }
 .map-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; display: flex; justify-content: center; border-top: 1.5px dashed rgba(58,42,22,.35); border-bottom: 1.5px dashed rgba(58,42,22,.35); }
-.pmap { max-width: 100%; height: auto; display: block; }
+.pmap { width: 100%; max-width: 100%; height: auto; display: block; }
+.pmap .pm-place { text-anchor: middle; font: italic 600 10px Georgia, serif; fill: var(--ink); opacity: .75; letter-spacing: .04em; paint-order: stroke; stroke: rgba(240,228,190,.65); stroke-width: 3px; }
+.pmap.a2 .pm-place { stroke: rgba(200,184,140,.55); }
+.pmap .pm-fog { fill: none; stroke: #f4ecd6; stroke-width: 14; stroke-linecap: round; opacity: .2; animation: pmfog 14s ease-in-out infinite alternate; }
+@keyframes pmfog { to { transform: translateX(46px); } }
+.pmap .pm-eyes { animation: pmblink 6s infinite; filter: drop-shadow(0 0 2px #d8f26a); }
+@keyframes pmblink { 0%, 44%, 50%, 100% { opacity: 1; } 46%, 48% { opacity: 0; } 70%, 85% { opacity: .15; } }
+.pmap .pm-glow { filter: drop-shadow(0 0 3px #ffcf5a); }
+.pmap .mnode .nshadow { fill: var(--ink); opacity: .22; } .pmap .mnode .ring { fill: none; stroke: currentColor; stroke-width: .8; opacity: .3; color: var(--ink); }
+.pmap .mnode.t-boss .ring { stroke: #f2c14e; stroke-width: 1.6; opacity: .9; }
+.pmap .path { stroke: var(--ink) !important; fill: none; }
+.pmap.a2 .mnode .disc { stroke: #1d170f; }
+@media (prefers-reduced-motion: reduce) { .pmap .pm-fog, .pmap .pm-eyes { animation: none; } }
 .pmap .pm-title { text-anchor: middle; font: 900 15px/1 Georgia, serif; letter-spacing: .25em; fill: #3a2a16; } .pmap .pm-sub { text-anchor: middle; font: italic 11px Georgia, serif; fill: #5a4426; }
 .pmap .tree { fill: #3a2a16; opacity: .78; } .pmap .mtn { fill: none; stroke: #3a2a16; stroke-width: 1.4; opacity: .6; }
 .pmap .path { stroke: #3a2a16; stroke-width: 3; stroke-dasharray: 7 6; opacity: .45; stroke-linecap: round; } .pmap .path.walked { opacity: 1; stroke-width: 4; stroke-dasharray: none; }
@@ -4486,8 +4498,13 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.4.2';
+const VERSION = '5.4.3';
 const CHANGELOG = [
+  { v: '5.4.3', date: '25 Dec 2026', title: 'A map worth reading', items: [
+    'Every Adventure act now looks like its own place: a real pond with ducks and lily pads, a rose fountain and hedges in the Old Gardens, a wall of dark pines in the Woods',
+    'Trees and plants grow in groves on open ground and never sit on top of your route',
+    'Paths are hand-drawn curves, with landmarks to find: the last lamp post, the keeper\'s shack and eyes watching from the trees',
+  ] },
   { v: '5.4.2', date: '25 Dec 2026', title: 'Clear powers, rose garden', items: [
     'New power icons: each one now shows what the power does, like a piece frozen in ice, a knight leaping, a bomb or crosshairs',
     'Flat, bold power tiles instead of shiny ones, and bigger icons in your power bar',
@@ -7846,39 +7863,167 @@ function renderMap() {
     <div class="act-dots">${ACTS.map((a, i) => `<i class="${i < ADV.act ? 'done' : i === ADV.act ? 'now' : ''}" title="Act ${i + 1}: ${a.name}">${a.icon}</i>`).join('')}</div>
     <button class="map-btn" id="advMapBtn" type="button">🗺 Map</button></div>`;
 }
-// ---- the map screen: parchment, ink paths, pine trees
+// ---- the map screen (v5.4.3): each act is its own place. Hand-drawn curved paths, scenery that grows in groves
+// around clear ground (never over the route), and a few landmarks per act: the pond, the fountain, the keeper's shack.
 const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const MAP_PAL = [
+  { paper: ['#efe3bd', '#dccb98'], ink: '#2f3a26', tree: '#4c6236', shade: '#33452a', vig: 'rgba(60,70,40,.28)' },
+  { paper: ['#f1dfbc', '#dcc195'], ink: '#3a2716', tree: '#47613a', shade: '#2f4426', vig: 'rgba(90,40,30,.25)' },
+  { paper: ['#d9c79a', '#b9a271'], ink: '#1d170f', tree: '#26341f', shade: '#141d11', vig: 'rgba(12,14,8,.62)' },
+];
 function advMapSvg() {
-  const map = ADV.map, Wd = 360, rowH = 74, top = 96, H = top + BOSS_ROW * rowH + 60, act = ACTS[ADV.act];
-  const P = (r, n) => [Wd * ((n.c + 0.5 + (n.jx || 0)) / MAP_COLS), H - 50 - r * rowH + (r === BOSS_ROW ? -8 : (n.jy || 0) * rowH)];
-  const R = rng((ADV.seed || 7) * 31 + ADV.act * 977), pts = map.flatMap((row, r) => row.map(n => P(r, n)));
-  let deco = '';
-  for (let i = 0; i < (ADV.act === 2 ? 130 : 80); i++) { const x = R() * Wd, y = 30 + R() * (H - 40); if (y < 62 && Math.abs(x - Wd / 2) < 150) continue; if (pts.some(([px, py]) => Math.hypot(px - x, py - y) < 34)) continue;
-    const s = 7 + R() * 7, th = ADV.act;
-    if (th === 0 && R() < 0.45) { deco += R() < 0.5 ? `<path class="mtn" d="M${x - s * 1.6} ${y} Q${x} ${y - s * 0.7} ${x + s * 1.6} ${y} M${x - s} ${y + s * 0.5} Q${x} ${y} ${x + s} ${y + s * 0.5}"/>`
-      : `<path class="mtn" d="M${x} ${y + s} V${y - s} M${x - s * 0.5} ${y + s} Q${x - s * 0.6} ${y} ${x - s * 0.9} ${y - s * 0.6} M${x + s * 0.5} ${y + s} Q${x + s * 0.6} ${y} ${x + s * 0.9} ${y - s * 0.6}"/><ellipse class="tree" cx="${x}" cy="${y - s}" rx="${s * 0.18}" ry="${s * 0.45}"/>`; continue; }
-    if (th === 1 && R() < 0.55) { deco += `<path class="tree" d="M${x - s} ${y + s * 0.6} a${s * 0.55} ${s * 0.55} 0 0 1 ${s * 0.4} -${s * 0.9} a${s * 0.6} ${s * 0.6} 0 0 1 ${s * 1.1} -${s * 0.2} a${s * 0.55} ${s * 0.55} 0 0 1 ${s * 0.5} ${s * 1.1} Z"/>${R() < 0.4 ? `<circle cx="${x + s * 0.2}" cy="${y - s * 0.1}" r="${s * 0.16}" fill="#a33c3c"/>` : ''}`; continue; }
-    deco += th === 0 && R() < 0.5 ? '' : R() < (th === 2 ? 0.03 : 0.12) ? `<path class="mtn" d="M${x - s * 2} ${y + s} L${x} ${y - s * 1.6} L${x + s * 2} ${y + s} Z M${x - s * 0.5} ${y - s * 0.6} L${x} ${y - s * 1.6} L${x + s * 0.4} ${y - s * 0.8}"/>`
-      : `<path class="tree" d="M${x} ${y - s * 1.5} L${x - s * 0.7} ${y} L${x - s * 0.3} ${y} L${x - s * 0.8} ${y + s * 0.7} L${x + s * 0.8} ${y + s * 0.7} L${x + s * 0.3} ${y} L${x + s * 0.7} ${y} Z M${x} ${y + s * 0.7} V${y + s * 1.1}"/>`; }
+  const map = ADV.map, Wd = 400, MX = 42, rowH = 74, top = 96, H = top + BOSS_ROW * rowH + 60, act = ACTS[ADV.act], A = ADV.act, pal = MAP_PAL[A] || MAP_PAL[0];
+  const f = v => Math.round(v * 10) / 10;
+  const P = (r, n) => [MX + (Wd - 2 * MX) * ((n.c + 0.5 + (n.jx || 0)) / MAP_COLS), H - 50 - r * rowH + (r === BOSS_ROW ? -8 : (n.jy || 0) * rowH)];
+  const R = rng((ADV.seed || 7) * 31 + A * 977), rr = (a, b) => a + R() * (b - a), gauss = () => (R() + R() + R() - 1.5) / 1.5;
+  const pts = map.flatMap((row, r) => row.map(n => P(r, n)));
+  // --- the route: gentle hand-drawn curves; remember sample points so nothing grows on top of them
+  const segs = [], samp = [];
+  map.forEach((row, r) => row.forEach(n => { if (r === BOSS_ROW) return; const [x1, y1] = P(r, n);
+    const tgt = r === BOSS_ROW - 1 ? map[BOSS_ROW] : n.next.map(c => map[r + 1].find(m => m.c === c));
+    tgt.forEach(m => { const [x2, y2] = P(r + 1, m), len = Math.hypot(x2 - x1, y2 - y1) || 1, bend = rr(-9, 9);
+      const cx = (x1 + x2) / 2 - (y2 - y1) / len * bend, cy = (y1 + y2) / 2 + (x2 - x1) / len * bend;
+      segs.push({ r, n, m, d: `M${f(x1)} ${f(y1)} Q${f(cx)} ${f(cy)} ${f(x2)} ${f(y2)}` });
+      for (let i = 0; i <= 14; i++) { const t = i / 14, u = 1 - t; samp.push([u * u * x1 + 2 * u * t * cx + t * t * x2, u * u * y1 + 2 * u * t * cy + t * t * y2]); } }); }));
+  const room = (x, y) => { let d = 1e9; for (const [px, py] of samp) d = Math.min(d, Math.hypot(px - x, py - y) - 7);
+    for (const [px, py] of pts) d = Math.min(d, Math.hypot(px - x, py - y) - 22);
+    if (y < 60 && Math.abs(x - Wd / 2) < 150) d = Math.min(d, 0); if (y > H - 26 && Math.abs(x - Wd / 2) < 62) d = Math.min(d, 0); return d; };
+  // clearance grid: where is there open ground?
+  const grid = []; for (let y = 64; y < H - 10; y += 8) for (let x = 6; x < Wd - 6; x += 8) grid.push([x, y, room(x, y)]);
+  const best = (pred, need, k = 1.4) => { let b = null; for (const g of grid) { const e = Math.min(g[2], (g[0] - 16) / k, (Wd - 16 - g[0]) / k, H - 40 - g[1]);
+    if (pred(g[0], g[1]) && e >= need && (!b || e > b[2])) b = [g[0], g[1], e]; } return b; };
+  const used = [];   // landmarks reserve their ground
+  const freeOf = (x, y, s) => !used.some(([ux, uy, ur]) => Math.hypot(ux - x, uy - y) < ur + s);
+  const items = [], top_ = [];   // items are depth-sorted by their ground line
+  const add = (y, svg) => items.push([y, svg]);
+  const label = (x, y, t) => top_.push(`<text class="pm-place" x="${f(Math.max(16 + t.length * 2.7, Math.min(Wd - 16 - t.length * 2.7, x)))}" y="${f(y)}">${t}</text>`);
+  // --- drawing kit
+  const shadow = (x, y, w) => `<ellipse cx="${f(x)}" cy="${f(y + 1)}" rx="${f(w)}" ry="${f(w * 0.28)}" fill="${pal.ink}" opacity=".16"/>`;
+  const pine = (x, y, s) => { const T = (w, b, h) => `M${f(x - w)} ${f(b)} L${f(x)} ${f(b - h)} L${f(x + w)} ${f(b)} Z`, S = (w, b, h) => `M${f(x)} ${f(b - h)} L${f(x + w)} ${f(b)} L${f(x)} ${f(b)} Z`;
+    return shadow(x, y, s * 0.9) + `<path d="M${f(x - s * 0.11)} ${f(y)} V${f(y - s * 0.5)} H${f(x + s * 0.11)} V${f(y)} Z" fill="${pal.ink}"/>`
+      + `<path d="${T(s * 0.9, y - s * 0.3, s * 1.05)}${T(s * 0.72, y - s * 0.85, s * 1)}${T(s * 0.5, y - s * 1.4, s * 0.95)}" fill="${pal.tree}" stroke="${pal.ink}" stroke-width=".8" stroke-linejoin="round"/>`
+      + `<path d="${S(s * 0.9, y - s * 0.3, s * 1.05)}${S(s * 0.72, y - s * 0.85, s * 1)}${S(s * 0.5, y - s * 1.4, s * 0.95)}" fill="${pal.shade}" opacity=".7"/>`; };
+  const oak = (x, y, s, fruit) => shadow(x, y, s * 1.05) + `<path d="M${f(x - s * 0.13)} ${f(y)} L${f(x - s * 0.08)} ${f(y - s * 0.9)} H${f(x + s * 0.08)} L${f(x + s * 0.13)} ${f(y)} Z" fill="${pal.ink}"/>`
+    + `<g fill="${pal.tree}" stroke="${pal.ink}" stroke-width=".8"><circle cx="${f(x - s * 0.45)}" cy="${f(y - s * 1.1)}" r="${f(s * 0.55)}"/><circle cx="${f(x + s * 0.45)}" cy="${f(y - s * 1.15)}" r="${f(s * 0.55)}"/><circle cx="${f(x)}" cy="${f(y - s * 1.55)}" r="${f(s * 0.62)}"/></g>`
+    + `<path d="M${f(x + s * 0.1)} ${f(y - s * 2.05)} a${f(s * 0.62)} ${f(s * 0.62)} 0 0 1 ${f(s * 0.5)} ${f(s * 0.95)} a${f(s * 0.5)} ${f(s * 0.5)} 0 0 1 -${f(s * 0.25)} ${f(s * 0.55)} Z" fill="${pal.shade}" opacity=".55"/>`
+    + (fruit ? [[-0.45, -1.2], [0.3, -1.7], [0.5, -1.05], [-0.1, -1.4]].map(([a, b]) => `<circle cx="${f(x + s * a)}" cy="${f(y + s * b)}" r="${f(s * 0.12)}" fill="${fruit}"/>`).join('') : '');
+  const willow = (x, y, s) => shadow(x, y, s * 1.1) + `<path d="M${f(x)} ${f(y)} V${f(y - s * 1.4)}" stroke="${pal.ink}" stroke-width="${f(s * 0.18)}"/>`
+    + `<path d="M${f(x - s * 1.1)} ${f(y - s * 0.1)} Q${f(x - s * 1.2)} ${f(y - s * 2)} ${f(x)} ${f(y - s * 2.1)} Q${f(x + s * 1.2)} ${f(y - s * 2)} ${f(x + s * 1.1)} ${f(y - s * 0.1)} Q${f(x + s * 0.6)} ${f(y - s * 0.6)} ${f(x + s * 0.3)} ${f(y - s * 0.05)} Q${f(x)} ${f(y - s * 0.7)} ${f(x - s * 0.3)} ${f(y - s * 0.05)} Q${f(x - s * 0.6)} ${f(y - s * 0.6)} ${f(x - s * 1.1)} ${f(y - s * 0.1)} Z" fill="${pal.tree}" stroke="${pal.ink}" stroke-width=".8"/>`
+    + [-0.6, -0.2, 0.2, 0.6].map(k => `<path d="M${f(x + s * k)} ${f(y - s * 1.8)} Q${f(x + s * k * 1.3)} ${f(y - s)} ${f(x + s * k * 1.25)} ${f(y - s * 0.4)}" stroke="${pal.shade}" stroke-width=".9" fill="none" opacity=".8"/>`).join('');
+  const tuft = (x, y, s) => `<path d="M${f(x - s)} ${f(y)} Q${f(x - s * 0.7)} ${f(y - s)} ${f(x - s * 0.9)} ${f(y - s * 1.6)} M${f(x)} ${f(y)} V${f(y - s * 1.8)} M${f(x + s)} ${f(y)} Q${f(x + s * 0.7)} ${f(y - s)} ${f(x + s * 0.9)} ${f(y - s * 1.6)}" stroke="${pal.ink}" stroke-width=".9" fill="none" opacity=".55" stroke-linecap="round"/>`;
+  const reed = (x, y, s) => `<path d="M${f(x)} ${f(y)} Q${f(x + s * 0.2)} ${f(y - s)} ${f(x + s * 0.1)} ${f(y - s * 2.2)}" stroke="${pal.ink}" stroke-width=".9" fill="none"/><ellipse cx="${f(x + s * 0.12)}" cy="${f(y - s * 2)}" rx="${f(s * 0.17)}" ry="${f(s * 0.5)}" fill="#6b4a2b"/>`;
+  const rose = (x, y, s) => shadow(x, y, s) + `<g stroke="${pal.ink}" stroke-width=".7"><circle cx="${f(x - s * 0.45)}" cy="${f(y - s * 0.5)}" r="${f(s * 0.55)}" fill="${pal.tree}"/><circle cx="${f(x + s * 0.45)}" cy="${f(y - s * 0.5)}" r="${f(s * 0.55)}" fill="${pal.tree}"/><circle cx="${f(x)}" cy="${f(y - s * 0.95)}" r="${f(s * 0.6)}" fill="${pal.tree}"/></g>`
+    + [[-0.45, -0.6], [0.4, -0.45], [0.05, -1.1], [0.35, -1], [-0.3, -1.05]].map(([a, b], i) => `<circle cx="${f(x + s * a)}" cy="${f(y + s * b)}" r="${f(s * 0.2)}" fill="${i % 2 ? '#d14a5c' : '#a8243a'}" stroke="#5a0f1a" stroke-width=".5"/>`).join('');
+  const hedge = (x, y, w, h) => { const n = Math.max(2, Math.round(w / 9)); let d = `M${f(x - w / 2)} ${f(y)} V${f(y - h + 3)}`;
+    for (let i = 0; i < n; i++) d += ` a${f(w / n / 2)} ${f(w / n / 2.4)} 0 0 1 ${f(w / n)} 0`; d += ` V${f(y)} Z`;
+    return shadow(x, y, w * 0.55) + `<path d="${d}" fill="${pal.tree}" stroke="${pal.ink}" stroke-width=".9"/><path d="M${f(x - w / 2 + 2)} ${f(y - 2)} H${f(x + w / 2 - 2)}" stroke="${pal.shade}" stroke-width="2.5" opacity=".6"/>`; };
+  const topiary = (x, y, s) => shadow(x, y, s * 0.6) + `<path d="M${f(x - s * 0.45)} ${f(y)} L${f(x - s * 0.35)} ${f(y - s * 0.55)} H${f(x + s * 0.35)} L${f(x + s * 0.45)} ${f(y)} Z" fill="#a0603a" stroke="${pal.ink}" stroke-width=".8"/><path d="M${f(x)} ${f(y - s * 0.55)} V${f(y - s * 1)}" stroke="${pal.ink}" stroke-width="1.2"/><circle cx="${f(x)}" cy="${f(y - s * 1.45)}" r="${f(s * 0.55)}" fill="${pal.tree}" stroke="${pal.ink}" stroke-width=".8"/>`;
+  const shroom = (x, y, s) => `<path d="M${f(x - s * 0.18)} ${f(y)} V${f(y - s * 0.6)} H${f(x + s * 0.18)} V${f(y)} Z" fill="#efe3bd" stroke="${pal.ink}" stroke-width=".6"/><path d="M${f(x - s * 0.6)} ${f(y - s * 0.55)} Q${f(x)} ${f(y - s * 1.45)} ${f(x + s * 0.6)} ${f(y - s * 0.55)} Z" fill="#a8243a" stroke="${pal.ink}" stroke-width=".6"/><circle cx="${f(x - s * 0.15)}" cy="${f(y - s * 0.85)}" r="${f(s * 0.1)}" fill="#fff"/><circle cx="${f(x + s * 0.22)}" cy="${f(y - s * 0.75)}" r="${f(s * 0.08)}" fill="#fff"/>`;
+  const blob = (x, y, rad, k) => { const N = 11, ps = []; for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, q = rad * (0.8 + R() * 0.3); ps.push([x + Math.cos(a) * q * k, y + Math.sin(a) * q]); }
+    let d = ''; for (let i = 0; i < N; i++) { const p0 = ps[(i - 1 + N) % N], p1 = ps[i], p2 = ps[(i + 1) % N], p3 = ps[(i + 2) % N];
+      if (!i) d += `M${f(p1[0])} ${f(p1[1])}`; d += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`; } return d + 'Z'; };
+  // --- groves: clumps of one kind of plant on open ground, away from the route and the landmarks
+  const grove = (n, spread, size, draw, pref) => {
+    const cand = grid.filter(g => g[2] > 16 && freeOf(g[0], g[1], 20) && (!pref || pref(g[0], g[1])));
+    if (!cand.length) return; const c = cand[Math.floor(R() * cand.length)], mine = [];
+    for (let t = 0; t < n * 4 && mine.length < n; t++) { const s = size * rr(0.8, 1.25), x = c[0] + gauss() * spread, y = c[1] + gauss() * spread * 0.75;
+      if (x < -4 || x > Wd + 4 || y < 58 || y > H - 6 || room(x, y) < s * 0.8 || !freeOf(x, y, s) || mine.some(([mx, my]) => Math.hypot(mx - x, my - y) < s * 1.05)) continue;
+      mine.push([x, y]); add(y, draw(x, y, s)); }
+    used.push([c[0], c[1], 8]);
+  };
+  const edge = (x) => x < 70 || x > Wd - 70;
+  { const tint = ['#7d9a52', '#8a9a5a', '#203018'][A] || '#7d9a52';   // soft ground patches: meadow, lawn, moss
+    for (let i = 0; i < 9; i++) { const x = rr(0, Wd), y = rr(70, H - 20), q = rr(26, 60); top_.push(`<path d="${blob(x, y, q, rr(1.1, 1.8))}" fill="${tint}" opacity="${A === 2 ? .14 : .13}"/>`); } }
+  if (A === 0) {   // ---- the Duck Pond: a big pond, willows, reeds and ducks
+    const p = best((x, y) => y > 150 && y < H - 90, 22);
+    if (p) { const rad = Math.min(56, p[2] + 4), d = blob(p[0], p[1], rad, 1.35);
+      top_.unshift(`<path d="${d}" fill="#8fb4ae" stroke="${pal.ink}" stroke-width="1.6"/><path d="${blob(p[0], p[1] + 2, rad * 0.72, 1.35)}" fill="#7aa49f" opacity=".7"/>`
+        + [0.3, -0.25, 0.05].map((k, i) => `<path d="M${f(p[0] - rad * 0.5 + k * rad)} ${f(p[1] - rad * 0.2 + i * rad * 0.28)} q${f(rad * 0.12)} -3 ${f(rad * 0.24)} 0 t${f(rad * 0.24)} 0" stroke="#e8f2ee" stroke-width="1" fill="none" opacity=".8"/>`).join('')
+        + Array.from({ length: 4 }, () => { const a = R() * Math.PI * 2, q = rad * rr(0.35, 0.75), x = p[0] + Math.cos(a) * q * 1.3, y = p[1] + Math.sin(a) * q * 0.9, s = rr(3.5, 5.5);
+          return `<path d="M${f(x)} ${f(y)} L${f(x + s)} ${f(y - s * 0.35)} A${f(s)} ${f(s * 0.62)} 0 1 1 ${f(x + s)} ${f(y + s * 0.35)} Z" fill="#5f8a3f" stroke="${pal.ink}" stroke-width=".6"/>${R() < 0.4 ? `<circle cx="${f(x - s * 0.3)}" cy="${f(y)}" r="1.6" fill="#f3d2e0"/>` : ''}`; }).join('')
+        + (() => { const x = p[0] + rad * 0.25, y = p[1] - rad * 0.1; return `<g transform="translate(${f(x)} ${f(y)})"><path d="M-7 0 Q-8 -5 -2 -5 L3 -5 Q5 -10 8 -8 Q10 -7 9 -5 L12 -4 L9 -3 Q9 2 2 3 Q-6 3 -7 0 Z" fill="#f7f1e1" stroke="${pal.ink}" stroke-width=".9"/><circle cx="7" cy="-7" r=".9" fill="${pal.ink}"/><path d="M-5 5 q4 2 9 0" stroke="#e8f2ee" fill="none" stroke-width=".9"/></g>`; })());
+      for (let i = 0; i < 14; i++) { const a = R() * Math.PI * 2, x = p[0] + Math.cos(a) * rad * 1.3, y = p[1] + Math.sin(a) * rad * 0.95; if (room(x, y) > 3) add(y, reed(x, y, rr(4, 6))); }
+      used.push([p[0], p[1], rad * 1.35]); label(p[0], p[1] + rad + 16, 'the Duck Pond'); }
+    const q = best((x, y) => freeOf(x, y, 30) && y > 110, 16);
+    if (q) { const rad = Math.min(24, q[2]); top_.unshift(`<path d="${blob(q[0], q[1], rad, 1.4)}" fill="#8fb4ae" stroke="${pal.ink}" stroke-width="1.3"/>`); used.push([q[0], q[1], rad * 1.4]);
+      for (let i = 0; i < 6; i++) { const a = R() * Math.PI * 2, x = q[0] + Math.cos(a) * rad * 1.4, y = q[1] + Math.sin(a) * rad; if (room(x, y) > 2) add(y, reed(x, y, rr(3.5, 5))); } }
+    for (let i = 0; i < 5; i++) grove(5, 20, 9, willow, i < 3 ? edge : null);
+    for (let i = 0; i < 4; i++) grove(4, 16, 8, (x, y, s) => oak(x, y, s), edge);
+    for (let i = 0; i < 6; i++) grove(4, 14, 3.5, tuft);
+  } else if (A === 1) {   // ---- the Old Gardens: a fountain, hedges, roses and clipped trees
+    const p = best((x, y) => y > 160 && y < H - 120, 24);
+    if (p) { const rad = Math.min(34, p[2] + 4), [x, y] = p;
+      top_.unshift(`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rad * 1.25)}" ry="${f(rad * 0.95)}" fill="none" stroke="${pal.ink}" stroke-width="1" stroke-dasharray="1.5 3" opacity=".6"/>`);
+      add(y + rad * 0.5, `${shadow(x, y + rad * 0.45, rad * 0.9)}<ellipse cx="${f(x)}" cy="${f(y + 4)}" rx="${f(rad * 0.85)}" ry="${f(rad * 0.45)}" fill="#cfc4a8" stroke="${pal.ink}" stroke-width="1.3"/><ellipse cx="${f(x)}" cy="${f(y + 2)}" rx="${f(rad * 0.7)}" ry="${f(rad * 0.33)}" fill="#8fb4c2" stroke="${pal.ink}" stroke-width=".8"/>`
+        + `<path d="M${f(x - 3)} ${f(y + 2)} V${f(y - rad * 0.55)} H${f(x + 3)} V${f(y + 2)} Z" fill="#cfc4a8" stroke="${pal.ink}" stroke-width="1"/><ellipse cx="${f(x)}" cy="${f(y - rad * 0.55)}" rx="${f(rad * 0.32)}" ry="${f(rad * 0.12)}" fill="#cfc4a8" stroke="${pal.ink}" stroke-width="1"/>`
+        + [-1, -0.5, 0.5, 1].map(k => `<path d="M${f(x)} ${f(y - rad * 0.62)} Q${f(x + k * rad * 0.35)} ${f(y - rad * 1.05)} ${f(x + k * rad * 0.62)} ${f(y - rad * 0.05)}" stroke="#7fb4d0" stroke-width="1.2" fill="none"/>`).join('') + `<path d="M${f(x)} ${f(y - rad * 0.62)} V${f(y - rad * 0.95)}" stroke="#7fb4d0" stroke-width="1.4"/>`);
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + 0.3, xx = x + Math.cos(a) * rad * 1.25, yy = y + Math.sin(a) * rad * 0.95 + 6; if (room(xx, yy) > 3) add(yy, rose(xx, yy, 5)); }
+      used.push([x, y, rad * 1.35]); label(x, y + rad + 22, 'the Rose Fountain'); }
+    const q = best((x, y) => freeOf(x, y, 34) && y > 90, 16);
+    if (q) { const [x, y] = q, w = Math.min(24, q[2] * 0.9);   // a rose arbour
+      add(y, `${shadow(x, y, w)}<path d="M${f(x - w)} ${f(y)} V${f(y - w * 0.9)} A${f(w)} ${f(w)} 0 0 1 ${f(x + w)} ${f(y - w * 0.9)} V${f(y)}" fill="none" stroke="${pal.ink}" stroke-width="2.4"/><path d="M${f(x - w)} ${f(y)} V${f(y - w * 0.9)} A${f(w)} ${f(w)} 0 0 1 ${f(x + w)} ${f(y - w * 0.9)} V${f(y)}" fill="none" stroke="${pal.tree}" stroke-width="5" stroke-dasharray="3 2.5" opacity=".9"/>`
+        + Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (i / 8), xx = x - Math.cos(a) * w, yy = y - w * 0.9 - Math.sin(a) * w; return `<circle cx="${f(xx)}" cy="${f(yy)}" r="2.2" fill="${i % 2 ? '#d14a5c' : '#a8243a'}" stroke="#5a0f1a" stroke-width=".4"/>`; }).join(''));
+      used.push([x, y, w * 1.4]); }
+    for (let i = 0; i < 6; i++) grove(4, 20, 24, (x, y, s) => hedge(x, y, s, rr(9, 12)), edge);
+    for (let i = 0; i < 8; i++) grove(6, 15, 6, rose);
+    for (let i = 0; i < 3; i++) grove(3, 16, 9, topiary, edge);
+    for (let i = 0; i < 3; i++) grove(3, 18, 9, (x, y, s) => oak(x, y, s, '#b8323e'), edge);
+  } else {   // ---- the Deep Dark Woods: a wall of pines on both sides, mist, eyes, the last lamp post and the keeper's shack
+    for (let y = 70; y < H + 10; y += 15) for (const side of [0, 1]) for (let k = 0; k < 4; k++) {
+      const x = side ? Wd - 4 - k * 15 - rr(0, 8) : 4 + k * 15 + rr(0, 8), yy = y + rr(-6, 6), s = rr(9, 13) - k;
+      if (room(x, yy) > s * 0.7 && freeOf(x, yy, s * 0.5)) add(yy, pine(x, yy, s)); }
+    const sh = best((x, y) => y < 260 && y > 80, 18);
+    if (sh) { const [x, y] = sh, s = Math.min(15, sh[2] * 0.7);
+      add(y, `${shadow(x, y, s * 1.3)}<path d="M${f(x - s)} ${f(y)} V${f(y - s * 0.95)} H${f(x + s)} V${f(y)} Z" fill="#6b4a2b" stroke="${pal.ink}" stroke-width="1"/><path d="M${f(x - s * 1.25)} ${f(y - s * 0.9)} L${f(x)} ${f(y - s * 1.75)} L${f(x + s * 1.25)} ${f(y - s * 0.9)} Z" fill="#3b2a1c" stroke="${pal.ink}" stroke-width="1"/>`
+        + `<rect x="${f(x + s * 0.5)}" y="${f(y - s * 1.75)}" width="${f(s * 0.28)}" height="${f(s * 0.5)}" fill="#3b2a1c" stroke="${pal.ink}" stroke-width=".8"/><rect x="${f(x - s * 0.7)}" y="${f(y - s * 0.7)}" width="${f(s * 0.5)}" height="${f(s * 0.38)}" fill="#ffd36b" stroke="${pal.ink}" stroke-width=".8" class="pm-glow"/><rect x="${f(x + s * 0.1)}" y="${f(y - s * 0.62)}" width="${f(s * 0.45)}" height="${f(s * 0.62)}" fill="#2a1d12"/>`
+        + `<path d="M${f(x + s * 0.64)} ${f(y - s * 1.85)} q-4 -5 1 -9 t0 -9" stroke="#8a7f6a" stroke-width="1.4" fill="none" opacity=".7" stroke-linecap="round"/>`);
+      used.push([x, y, s * 1.6]); label(x, y + 13, "the keeper's shack"); }
+    const lp = best((x, y) => y > H - 140, 12);
+    if (lp) { const [x, y] = lp;
+      top_.unshift(`<circle cx="${f(x)}" cy="${f(y - 26)}" r="30" fill="url(#lampGlow)"/>`);
+      add(y, `${shadow(x, y, 5)}<path d="M${f(x)} ${f(y)} V${f(y - 24)}" stroke="${pal.ink}" stroke-width="2"/><path d="M${f(x - 4)} ${f(y)} H${f(x + 4)}" stroke="${pal.ink}" stroke-width="2.4"/><path d="M${f(x - 4)} ${f(y - 24)} L${f(x - 3)} ${f(y - 31)} H${f(x + 3)} L${f(x + 4)} ${f(y - 24)} Z" fill="#ffd36b" stroke="${pal.ink}" stroke-width="1" class="pm-glow"/><path d="M${f(x - 4.5)} ${f(y - 31)} L${f(x)} ${f(y - 35)} L${f(x + 4.5)} ${f(y - 31)} Z" fill="${pal.ink}"/>`);
+      used.push([x, y, 14]); label(x, y + 12, 'the last lamp post'); }
+    for (let i = 0; i < 7; i++) grove(6, 16, 8, pine);
+    for (let i = 0; i < 6; i++) grove(3, 10, 4, shroom);
+    for (let i = 0; i < 5; i++) { const side = i % 2, x = side ? rr(Wd - 34, Wd - 10) : rr(10, 34), y = rr(110, H - 60);   // eyes in the trees
+      top_.push(`<g class="pm-eyes" style="animation-delay:${f(rr(0, 5))}s"><ellipse cx="${f(x - 3)}" cy="${f(y)}" rx="1.8" ry="1.2" fill="#d8f26a"/><ellipse cx="${f(x + 3)}" cy="${f(y)}" rx="1.8" ry="1.2" fill="#d8f26a"/></g>`); }
+    for (let i = 0; i < 4; i++) { const y = 140 + i * (H - 220) / 3 + rr(-20, 20), x = rr(-40, 120);
+      top_.push(`<path class="pm-fog" d="M${f(x)} ${f(y)} q40 -10 80 0 t80 0 t80 0 t80 0" style="animation-delay:${f(-i * 3)}s"/>`); }
+  }
+  items.sort((a, b) => a[0] - b[0]);
+  // a compass in the corner
+  const cx = Wd - 34, cy = H - 40, compass = room(cx, cy) > 20 ? `<g class="pm-compass" transform="translate(${cx} ${cy})"><circle r="15" fill="none" stroke="${pal.ink}" stroke-width=".8" opacity=".5"/><path d="M0 -17 L3 -3 L0 0 Z M0 17 L-3 3 L0 0 Z M17 0 L3 3 L0 0 Z M-17 0 L-3 -3 L0 0 Z" fill="${pal.ink}"/><path d="M0 -17 L-3 -3 L0 0 Z M0 17 L3 3 L0 0 Z M17 0 L3 -3 L0 0 Z M-17 0 L-3 3 L0 0 Z" fill="${pal.paper[0]}" stroke="${pal.ink}" stroke-width=".5"/><text y="-20" text-anchor="middle" font-size="8" font-family="Georgia,serif" font-weight="700" fill="${pal.ink}">N</text></g>` : '';
   const trail = new Set((ADV.trail || []).map(([r, c]) => r + ':' + c)), done = (r, c) => trail.has(r + ':' + c);
   let lines = '';
-  map.forEach((row, r) => row.forEach(n => { const [x1, y1] = P(r, n);
-    const tgt = r === BOSS_ROW - 1 ? map[BOSS_ROW] : n.next.map(c => map[r + 1].find(m => m.c === c));
-    tgt.forEach(m => { const [x2, y2] = P(r + 1, m), walked = done(r, n.c) && (done(r + 1, m.c) || (r + 1 === ADV.layer && ADV.next !== null && map[r + 1][ADV.next] === m));
-      lines += `<line class="path${walked ? ' walked' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }); }));
+  segs.forEach(({ r, n, m, d }) => { const walked = done(r, n.c) && (done(r + 1, m.c) || (r + 1 === ADV.layer && ADV.next !== null && map[r + 1][ADV.next] === m));
+    lines += `<path class="path${walked ? ' walked' : ''}" d="${d}"/>`; });
   let nodes = '';
   map.forEach((row, r) => row.forEach((n, j) => { const [x, y] = P(r, n), can = !ADV.over && r === ADV.layer && advCanPick(j), chosen = r === ADV.layer && ADV.next === j, was = done(r, n.c);
     const boss = n.t === 'boss', ch = boss ? CHARS[act.boss] : null, rad = boss ? 30 : 15;
-    nodes += `<g class="mnode t-${n.t}${can ? ' can' : ''}${chosen ? ' chosen' : ''}${was ? ' was' : ''}${r < ADV.layer && !was ? ' gone' : ''}" data-j="${j}" data-r="${r}" transform="translate(${x} ${y})">
-      <title>${boss ? `Boss: ${ch.name}` : NODE[n.t].name + ': ' + NODE[n.t].tip}</title>${can ? `<circle class="halo" r="${rad + 7}"/>` : ''}<circle class="disc" r="${rad}"/>
+    nodes += `<g class="mnode t-${n.t}${can ? ' can' : ''}${chosen ? ' chosen' : ''}${was ? ' was' : ''}${r < ADV.layer && !was ? ' gone' : ''}" data-j="${j}" data-r="${r}" transform="translate(${f(x)} ${f(y)})">
+      <title>${boss ? `Boss: ${ch.name}` : NODE[n.t].name + ': ' + NODE[n.t].tip}</title><ellipse class="nshadow" cy="${rad * 0.75}" rx="${rad}" ry="${f(rad * 0.32)}"/>${can ? `<circle class="halo" r="${rad + 7}"/>` : ''}<circle class="disc" r="${rad}"/><circle class="ring" r="${rad - 3.5}"/>
       ${boss ? `<clipPath id="bclip"><circle r="${rad - 4}"/></clipPath><image href="${portraitUrl(ch)}" x="${-rad + 4}" y="${-rad + 4}" width="${(rad - 4) * 2}" height="${(rad - 4) * 2}" clip-path="url(#bclip)"/>`
         : `<text class="glyph" y="5.5">${NODE[n.t].ic}</text>`}${was && !boss ? '<path class="tick" d="M-7 1 L-2 6 L8 -6"/>' : ''}</g>`; }));
   let you = '';
-  if (ADV.layer > 0 && ADV.pos >= 0 && !ADV.over) { const prev = map[ADV.layer - 1].find(n => n.c === ADV.pos); if (prev) { const [x, y] = P(ADV.layer - 1, prev); you = `<g class="you" transform="translate(${x + 17} ${y - 14})"><circle r="9"/><text y="4">♚</text></g>`; } }
+  if (ADV.layer > 0 && ADV.pos >= 0 && !ADV.over) { const prev = map[ADV.layer - 1].find(n => n.c === ADV.pos); if (prev) { const [x, y] = P(ADV.layer - 1, prev); you = `<g class="you" transform="translate(${f(x + 17)} ${f(y - 14)})"><circle r="9"/><text y="4">♚</text></g>`; } }
   else if (!ADV.over) you = `<g class="you start" transform="translate(${Wd / 2} ${H - 12})"><text y="4">▲ start here</text></g>`;
-  return `<svg class="pmap" viewBox="0 0 ${Wd} ${H}" width="${Wd}" height="${H}" role="img" aria-label="Map of ${act.name}">
-    <text class="pm-title" x="${Wd / 2}" y="26">${act.name.toUpperCase()}</text><text class="pm-sub" x="${Wd / 2}" y="44">${CHARS[act.boss].name} waits at the top</text>
-    <g class="deco">${deco}</g><g>${lines}</g><g>${nodes}</g>${you}</svg>`;
+  const [bx, by] = P(BOSS_ROW, map[BOSS_ROW][0]);
+  return `<svg class="pmap a${A}" viewBox="0 0 ${Wd} ${H}" width="${Wd}" height="${H}" role="img" aria-label="Map of ${act.name}" style="--ink:${pal.ink}">
+    <defs><linearGradient id="pmPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal.paper[0]}"/><stop offset="1" stop-color="${pal.paper[1]}"/></linearGradient>
+      <radialGradient id="pmVig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="${pal.vig}" stop-opacity="0"/><stop offset="1" stop-color="${pal.vig}"/></radialGradient>
+      <radialGradient id="lampGlow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".75"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+      <radialGradient id="bossGlow"><stop offset="0" stop-color="${A === 2 ? '#7dff6a' : A === 1 ? '#ff5a6e' : '#ffd36b'}" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <filter id="pmGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="${A + 3}"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .08  0 0 0 .22 0"/></filter></defs>
+    <rect width="${Wd}" height="${H}" fill="url(#pmPaper)"/><rect width="${Wd}" height="${H}" filter="url(#pmGrain)" opacity=".5"/>
+    <circle cx="${f(bx)}" cy="${f(by)}" r="62" fill="url(#bossGlow)"/>
+    <g class="deco">${top_.filter(t => !/pm-eyes|pm-fog|pm-place/.test(t)).join('')}${items.map(i => i[1]).join('')}</g>
+    ${top_.filter(t => /pm-fog/.test(t)).join('')}
+    <rect width="${Wd}" height="${H}" fill="url(#pmVig)" pointer-events="none"/>
+    ${top_.filter(t => /pm-eyes/.test(t)).join('')}
+    <rect x="5" y="5" width="${Wd - 10}" height="${H - 10}" fill="none" stroke="${pal.ink}" stroke-width="1.4" opacity=".55"/><rect x="9" y="9" width="${Wd - 18}" height="${H - 18}" fill="none" stroke="${pal.ink}" stroke-width=".6" opacity=".45"/>
+    <text class="pm-title" x="${Wd / 2}" y="30">${act.name.toUpperCase()}</text><text class="pm-sub" x="${Wd / 2}" y="47">${CHARS[act.boss].name} waits at the top</text>
+    ${top_.filter(t => /pm-place/.test(t)).join('')}${compass}
+    <g>${lines}</g><g>${nodes}</g>${you}</svg>`;
 }
 function advShowMap() {
   let ov = $('#advMapOv');

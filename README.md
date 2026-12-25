@@ -60,6 +60,7 @@ Chess II installs like an app: its own icon, full screen, no browser bar, and it
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **5.4.3**: Hand-drawn Adventure maps: a pond, a rose fountain and a dark pine forest, scenery that stays off your route.
 - **5.4.2**: Clear power icons, rose garden boss arena, Champion of the Park finale, smoother pieces.
 - **5.4**: Play with friends: Quick Match a random online opponent in one tap, Pass &amp; Play with powers on one phone, louder and punchier sound, a new phone layout with a bottom bar, victory slams and shareable win cards. The Android app gets a proper "No connection" screen with a Retry button.
 - **5.1**: Into the park: Adventure becomes a full roguelike (parchment map, branching paths, three park acts, one life, free piece rewards, rare merchants), stronger money-makers, Transform made Epic.
