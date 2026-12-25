@@ -1,12 +1,19 @@
 package io.github.lazycodey314.chess2;
 
 import android.app.Activity;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.widget.Toast;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.view.Window;
@@ -37,6 +44,8 @@ public class MainActivity extends Activity {
       + "<button id='r' onclick=\"this.textContent='Loading\u2026';try{Chess2App.retry()}catch(e){location.href='" + HOME + "'}\">Retry</button>"
       + "</div></body></html>";
   private WebView web;
+  private ByteArrayOutputStream clip;   // a win clip on its way from the page
+  private String clipName, clipMime;
   private Updater updater;
   private String failedUrl;          // the page that couldn't load; Retry goes back to it
   private boolean offline;           // the offline screen is showing
@@ -69,6 +78,29 @@ public class MainActivity extends Activity {
     /** Opens Android's share sheet with this text (navigator.share is unreliable in a WebView). */
     @JavascriptInterface public void share(final String text) {
       runOnUiThread(() -> shareText(text));
+    }
+
+    /** Win clips: the page sends the video in base64 pieces, then clipEnd saves it to Movies/Chess Roguelike and opens the share sheet. Android 10+. */
+    @JavascriptInterface public void clipBegin(String name, String mime) { synchronized (MainActivity.this) { clip = new ByteArrayOutputStream(); clipName = name; clipMime = mime; } }
+    @JavascriptInterface public void clipChunk(String b64) {
+      synchronized (MainActivity.this) { if (clip == null) return; byte[] d = Base64.decode(b64, Base64.DEFAULT); clip.write(d, 0, d.length); }
+    }
+    @JavascriptInterface public boolean clipEnd() {
+      final byte[] data; final String name, mime;
+      synchronized (MainActivity.this) { if (clip == null) return false; data = clip.toByteArray(); name = clipName; mime = clipMime; clip = null; }
+      if (Build.VERSION.SDK_INT < 29) return false;
+      Uri uri = saveMedia(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, Environment.DIRECTORY_MOVIES, name, mime, data);
+      if (uri == null) uri = saveMedia(MediaStore.Downloads.EXTERNAL_CONTENT_URI, Environment.DIRECTORY_DOWNLOADS, name, mime, data);
+      if (uri == null) return false;
+      final Uri saved = uri;
+      runOnUiThread(() -> {
+        Toast.makeText(MainActivity.this, "Saved to your phone", Toast.LENGTH_SHORT).show();
+        try {
+          Intent s = new Intent(Intent.ACTION_SEND); s.setType(mime); s.putExtra(Intent.EXTRA_STREAM, saved); s.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+          startActivity(Intent.createChooser(s, "Share your win"));
+        } catch (Exception e) { /* nothing to share with: the clip is still saved */ }
+      });
+      return true;
     }
 
     /** Used by the offline screen's Retry button. */
@@ -143,6 +175,21 @@ public class MainActivity extends Activity {
       if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createOneShot(len, VibrationEffect.DEFAULT_AMPLITUDE));
       else v.vibrate(len);
     } catch (Exception e) { /* no vibrator or not allowed: stay silent */ }
+  }
+
+  /** Writes a file into a shared media folder (Android 10+, no permission needed). Returns its uri, or null. */
+  @android.annotation.TargetApi(29)
+  private Uri saveMedia(Uri collection, String dir, String name, String mime, byte[] data) {
+    try {
+      ContentValues v = new ContentValues();
+      v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+      v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+      v.put(MediaStore.MediaColumns.RELATIVE_PATH, dir + "/Chess Roguelike");
+      Uri uri = getContentResolver().insert(collection, v);
+      if (uri == null) return null;
+      try (OutputStream o = getContentResolver().openOutputStream(uri)) { if (o == null) return null; o.write(data); }
+      return uri;
+    } catch (Exception e) { return null; }
   }
 
   private void shareText(String text) {
