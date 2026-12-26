@@ -60,6 +60,7 @@ Chess Roguelike installs like an app: its own icon, full screen, no browser bar,
 This is a playtest and every message is read. Press the **feedback** button beside the board in the game, or [open an issue](https://github.com/LazyCodey314/chess-ii/issues/new/choose) (bug report or idea).
 
 ## What's new
+- **5.9.0**: All rivals redrawn as illustrated portraits, Ascension banners and frames in oak, silver, gold, roses and crystal, and new faces for Burrito Hank and XDD.
 - **5.8.1**: Opponents hold real conversations, and Leafy Roseman's garden is redrawn with lifelike roses and leaves.
 - **5.8.0**: Recorded sounds, new music, and opponents who answer what you say, on phones too.
 - **5.7.3**: Neater player bar and match intro, Daily Run and win clip fixes.
