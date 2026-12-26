@@ -11,7 +11,7 @@ Piece sets (via Lichess, https://github.com/lichess-org/lila/tree/master/public/
   Fantasy - Maurizio Monge, MIT
 
 Music: Makai-symphony, MUSIC4VIDEO (credited in the game's menu).
-  HoliznaCC0 - "City In The Rearview", "Puppy Love", "Sleep", "Dancing"; CleytonKauffman - "Buy Something!". Published on OpenGameArt under CC0 1.0, cut into loops for this game.
+  HoliznaCC0 - "City In The Rearview", "Puppy Love", "Sleep", "Dancing"; CleytonKauffman - "Buy Something!". TAD - "Vampire's Piano" (rearranged). Published on OpenGameArt under CC0 1.0, cut into loops for this game.
 
 Sound effects: Kenney (kenney.nl), SFX Kit by Wyzowl, and recordings shared on OpenGameArt and Freesound, all CC0 1.0.
   "Unlock game notification" - Mixkit, Mixkit Sound Effects Free License (https://mixkit.co/license/#sfxFree).

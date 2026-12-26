@@ -1888,24 +1888,29 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
 /* v5.4.2 Leafy Roseman's arena: still dark and gritty, but swarming with roses */
 .rose-field { position: absolute; inset: 0; display: none; }
 body.leafy-fight .rose-field { display: block; animation: roseIn 1.6s ease-out both; }
-.rose-field > svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: saturate(.9) brightness(.9) contrast(1.1); }
+.rose-field > canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @keyframes roseIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
 body.leafy-fight .scene-img { filter: saturate(.3) brightness(.38) hue-rotate(-20deg); }
 body.leafy-fight .scene .vignette { background: radial-gradient(ellipse 52% 60% at 50% 48%, rgba(30,4,8,.15), rgba(26,3,8,.5) 62%, rgba(0,0,0,.88)); }
 body.leafy-fight .leaves { display: none; }
 .rose-field .petals { position: absolute; inset: 0; }
-.rose-field .petals i { position: absolute; top: -40px; width: 18px; height: 18px; opacity: .85; animation: leaffall 18s linear infinite; filter: hue-rotate(var(--h));
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1C16 4 19 11 14 17C11 20 6 19 4 15C1 10 4 3 10 1Z' fill='%23a3162a'/%3E%3Cpath d='M10 1C7 6 7 12 4 15C1 10 4 3 10 1Z' fill='%236d0c1c'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* a falling petal or leaf: the outer box drifts down, the picture inside tumbles */
+.fl { position: absolute; top: -110px; opacity: 0; animation: flfall linear infinite; perspective: 260px; will-change: transform; }
+.fl b { display: block; width: 100%; height: 100%; opacity: var(--b); background: center / contain no-repeat; animation: fltumble ease-in-out infinite alternate; }
+@keyframes flfall { 0% { opacity: 0; transform: translate(0, 0); } 6% { opacity: 1; } 50% { transform: translate(var(--dx), 56vh); } 92% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--dx) * -.3), 118vh); } }
+@keyframes fltumble { from { transform: rotate(var(--t)) rotateX(-50deg) rotateY(-25deg); } to { transform: rotate(calc(var(--t) + 150deg)) rotateX(48deg) rotateY(40deg); } }
+.spray { position: absolute; width: 100%; aspect-ratio: 1; pointer-events: none; }
+.spray img { position: absolute; height: auto; filter: drop-shadow(0 3px 5px rgba(0,0,0,.6)); }
 .rose-corners { display: none; }
 body.leafy-fight .rose-corners { display: block; position: absolute; inset: 0; pointer-events: none; z-index: -1; }
 body.leafy-fight .board-wrap { isolation: isolate; }
-.rose-corners .rc { position: absolute; width: clamp(64px, calc(var(--board, 500px) * .17), 130px); height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)) brightness(.95); }
+.rose-corners .spray { width: clamp(76px, calc(var(--board, 500px) * .2), 160px); }
 .rose-corners .tl { left: 0; top: 0; transform: translate(-45%, -45%); }
 .rose-corners .tr { right: 0; top: 0; transform: translate(45%, -45%) scaleX(-1); }
 .rose-corners .bl { left: 0; bottom: 0; transform: translate(-45%, 45%) scaleY(-1); }
 .rose-corners .br { right: 0; bottom: 0; transform: translate(45%, 45%) scale(-1, -1); }
-@media (max-width: 640px) { .rose-corners .rc { width: 58px; } }
-@media (prefers-reduced-motion: reduce) { .rose-field .petals { display: none; } }
+@media (max-width: 640px) { .rose-corners .spray { width: 66px; } }
+@media (prefers-reduced-motion: reduce) { .rose-field .petals, .um-petals { display: none; } }
 
 /* v5.4.2 champion of the park: the biggest moment in the game */
 .champ-ov { position: fixed; inset: 0; z-index: 160; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, rgba(70,40,4,.9), rgba(10,6,2,.96) 70%); opacity: 0; transition: opacity .45s; cursor: pointer; }
@@ -1914,9 +1919,6 @@ body.leafy-fight .board-wrap { isolation: isolate; }
   background: repeating-conic-gradient(from 0deg, rgba(255,210,90,.16) 0 7deg, transparent 7deg 18deg); animation: chspin 24s linear infinite; mask-image: radial-gradient(circle, #000 8%, transparent 52%); -webkit-mask-image: radial-gradient(circle, #000 8%, transparent 52%); }
 @keyframes chspin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 .ch-rain { position: absolute; inset: 0; pointer-events: none; }
-.ch-rain i { position: absolute; top: -30px; width: 14px; height: 14px; animation: chfall 4s linear infinite both; }
-.ch-rain i.p { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1C16 4 19 11 14 17C11 20 6 19 4 15C1 10 4 3 10 1Z' fill='%23c4283a'/%3E%3Cpath d='M10 1C7 6 7 12 4 15C1 10 4 3 10 1Z' fill='%238a1022'/%3E%3C/svg%3E") center / contain no-repeat; width: 18px; height: 18px; }
-@keyframes chfall { from { transform: translate(0, -5vh) rotate(0); } to { transform: translate(var(--dx), 110vh) rotate(var(--r)); } }
 .ch-box { position: relative; text-align: center; padding: 20px; max-width: 560px; color: #fff; transform: scale(.6); opacity: 0; transition: transform .7s cubic-bezier(.2,1.5,.4,1) .15s, opacity .4s .15s; }
 .champ-ov.on .ch-box { transform: none; opacity: 1; }
 .ch-cupwrap { width: min(42vw, 200px); margin: 0 auto -6px; filter: drop-shadow(0 0 28px rgba(255,200,60,.8)) drop-shadow(0 10px 18px rgba(0,0,0,.6)); animation: chbob 2.6s ease-in-out infinite; }
@@ -2123,10 +2125,10 @@ body.leafy-fight .board-wrap { isolation: isolate; }
 .um-glow { position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(circle, rgba(255,60,80,.75), rgba(255,40,60,.15) 45%, transparent 70%); opacity: 0; scale: .4; }
 .unmask.split .um-glow { transition: opacity .3s, scale 1s cubic-bezier(.2,1,.3,1); opacity: 1; scale: 1; }
 .unmask.split { background: radial-gradient(circle at 50% 42%, #3a0810, #050102 70%); transition: background 1s; }
-.um-petals { position: absolute; inset: -40% -60%; pointer-events: none; overflow: hidden; }
-.um-petals i { position: absolute; left: var(--x); top: -10%; width: 10px; height: 7px; border-radius: 60% 10%; background: #e5383b; opacity: 0; rotate: var(--r); }
-.unmask.reveal .um-petals i { animation: umpetal 3.4s var(--d) linear infinite; }
-@keyframes umpetal { 0% { opacity: 0; transform: translateY(0) rotate(0); } 10% { opacity: 1; } 100% { opacity: 0; transform: translate(40px, 140vh) rotate(540deg); } }
+.um-stage, .um-text { z-index: 1; } .um-text { position: relative; }
+.um-petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 1.2s; } .unmask.reveal .um-petals { opacity: 1; }
+.um-stage .spray { width: 46%; opacity: 0; scale: .7; transition: opacity .7s, scale .9s cubic-bezier(.2,1.1,.3,1); } .unmask.reveal .um-stage .spray { opacity: 1; scale: 1; }
+.um-stage .spray.tl { left: -20%; top: -18%; } .um-stage .spray.br { right: -20%; bottom: -18%; transform: rotate(180deg); }
 .um-text { text-align: center; color: #f4e8e8; min-height: 150px; }
 .um-text p, .um-name, .um-go { opacity: 0; transform: translateY(8px); transition: opacity .6s, transform .6s; margin: 4px 0; }
 .um-l1 { font-size: 15px; color: #b8d8bf; } .unmask.on .um-l1 { opacity: 1; transform: none; transition-delay: .2s; }
@@ -2507,7 +2509,7 @@ body { --bfull: var(--board); }
 
     <button class="play" id="bPlay">Play</button>
     <div class="menu-credits">Engine: Stockfish 10 (GPLv3, stockfish.js by Nathan Rugg) · Pieces via Lichess: Cburnett (GPLv2+), Merida (GPLv2+),
-      Chessnut (Apache 2.0), Fantasy (MIT) · Icons: game-icons.net by Lorc, Delapouite, Skoll and others (CC BY 3.0) · Music: Makai-symphony, MUSIC4VIDEO, HoliznaCC0, CleytonKauffman · Sounds: Kenney, Wyzowl, Mixkit and OpenGameArt artists · <a href="#" id="creditsVer"></a> · <a href="#" id="creditsFb">Send feedback</a><span id="installWrap" hidden> · <a href="#" id="creditsInstall">📱 Install on Android</a></span></div>
+      Chessnut (Apache 2.0), Fantasy (MIT) · Icons: game-icons.net by Lorc, Delapouite, Skoll and others (CC BY 3.0) · Music: Makai-symphony, MUSIC4VIDEO, HoliznaCC0, CleytonKauffman, TAD · Sounds: Kenney, Wyzowl, Mixkit and OpenGameArt artists · <a href="#" id="creditsVer"></a> · <a href="#" id="creditsFb">Send feedback</a><span id="installWrap" hidden> · <a href="#" id="creditsInstall">📱 Install on Android</a></span></div>
   </div>
 </div>
 
@@ -4306,6 +4308,7 @@ const CHARACTERS = {
       think: ["*petals drift across the board*", "Every rose has a plan. Most of them are thorns.", "Mm. Pruning season.", "*somewhere, a hedge rearranges itself*", "Roots first. Then the bloom."],
       botCapture: ["Your {piece} wilted. They always do.", "Plucked from {square}. A lovely stem.", "Into the compost, {piece}.", "Deadheaded. The garden thanks you."],
       botLosesPiece: ["A thorn in my side. It grows back.", "My {piece}. I have a greenhouse full of them.", "Cut. Not uprooted.", "You trimmed a branch. The tree laughs."],
+      botSac: ["And he sacrifices the {piece}! Let it fall. Roses grow best over buried things.", "He sacrifices... the {piece}! Did you hear the garden gasp?", "He gives up the {piece}. On purpose. Watch what blooms on {square}.", "The {piece}? A petal. I dropped it so you would look down.", "A gardener cuts his finest flower. He sacrifices the {piece}!"],
       botCheck: ["Check. The roses are closing in.", "Your king is standing in my flowerbed. Check.", "Check, on {square}. Mind the thorns.", "The ivy reaches {square}. Check."],
       playerCheck: ["A check. Like a bee. Busy, small, brave.", "On {square}? The soil there is softer than you think.", "Bold. The garden noticed.", "Hm. A weed with a crown."],
       playerBlunder: ["There. The bloom I was waiting for.", "You walked into the bramble.", "Careless gardening. Very careless.", "That move will feed my roses."],
@@ -4698,7 +4701,7 @@ const TALK = {
       insult: ["The wind says ruder things. It also passes.", "You throw stones in a garden. They become the path."], praise: "Do not water me. I am not the one growing.", thanks: "Thank the season.", sorry: "Leaves do not apologise for falling.", hurry: "Winter has never once been late.", joke: "A man once ran from me. The park is a circle.", love: "I have loved one garden. It is enough to be buried in.",
       food: "Nothing here is for eating. Do not touch the berries.", resign: "Then lie down. The grass is kind.", bot: "Look at my hands. That is earth.", bye: "Leave, if you can find the gate.", laugh: "Laughter carries far at dusk. Mind what hears it.", fav: "The pawns. Plant eight. See which one flowers.", cheat: "I made these paths. I need not cheat on them.", again: "Everything returns in spring. Sit.", draw: "The hedge does not make deals.", name: "{name}. I will need to know how to spell it. For the stone.", other: ["Mm. Another leaf. It lands where it lands.", "You talk to keep the quiet away. The quiet is patient.", "*the rake stops, for just a moment*"] } },
   leafy: {
-    who: "Leafy Roseman, the living spirit of the park, unmasked. Roses, vines and old wood in the shape of a man. Serene, poetic, amused, faintly dangerous. Speaks in garden images of thorns, petals and seasons. Planted every rival as a test and is proud of how far the player grew. Never cruel; beautiful and inevitable. Admires being surprised.",
+    who: "Leafy Roseman, the living spirit of the park, unmasked. Roses, vines and old wood in the shape of a man. Serene, poetic, amused, faintly dangerous. Speaks in garden images of thorns, petals and seasons. Planted every rival as a test and is proud of how far the player grew. Never cruel; beautiful and inevitable. Admires being surprised. Loves a dramatic sacrifice and narrates his own in the third person (he sacrifices the rook, and so on), always as gardening.",
     say: { hi: "So you found the garden inside the garden.", how: "In bloom. I am always in bloom, down here.", who: "I was the bench. The hedge. The hat. I am Leafy Roseman.", why: "A {piece} on {square}. Watch it open.", even: "Two vines, one trellis. Let us see who climbs.", help: "Even now you ask the rose about its thorns. I like that.",
       insult: ["Bees have said worse, on their way to work.", "Prickly. We may be related."], praise: "Careful. Roses believe compliments.", thanks: "Thank the rain. I only drink it.", sorry: "Bent stems straighten.", hurry: "You cannot pull a petal open.", joke: "I was a gardener who was a garden. Nobody laughed but the ivy.", love: "I love everything that grows. Even toward me. Even against me.",
       food: "Sunlight. A little rain. The occasional knight.", resign: "To wilt here is no shame. Something will grow from it.", bot: "Do machines smell of roses after rain?", bye: "Seeds travel. I will find you.", laugh: "Ah. The garden heard that. It leaned in.", fav: "The one you forgot about. It always has thorns.", cheat: "I grew the board, dear seed. I need not cheat.", again: "Another season. Yes.", draw: "Entwined? A pretty thought. No.", name: "{name}. I planted that name long before you arrived.", other: ["Words are seeds. That one may take.", "Mm. The roses turned to look at you just now.", "You came so far to say so. I am glad you did."] } },
@@ -4711,65 +4714,65 @@ const TALK = {
 </script>
 <script>// Recorded sound effects: where each one sits in audio/sfx.mp3, as [start, length, gain] per take. Built by the audio script; do not edit by hand.
 const SFX = {
-  'move': [[0.2, 0.158, 1.149], [0.4177, 0.197, 1.1969], [0.6742, 0.179, 0.9936], [0.9135, 0.193, 1.1919], [1.1662, 0.214, 1.27]],
-  'move-opp': [[1.4404, 0.175, 1.1148], [1.6756, 0.226, 1.1458], [1.9617, 0.199, 0.9572], [2.2209, 0.219, 1.1153], [2.5003, 0.238, 1.2706]],
-  'capture': [[2.7983, 0.225, 1.0612], [3.0837, 0.384, 0.9701], [3.5275, 0.412, 0.7381], [3.9999, 0.393, 1.0507]],
-  'castle': [[4.4532, 0.349, 1.1355]],
-  'check': [[4.8619, 0.618, 1.364], [5.5399, 0.287, 1.3743]],
-  'promote': [[5.8868, 1.081, 0.7383]],
-  'premove': [[7.028, 0.091, 0.0452]],
-  'illegal': [[7.179, 0.3, 0.2548]],
-  'ui': [[7.539, 0.01, 0.1853], [7.6095, 0.014, 0.1944]],
+  'move': [[0.2, 0.158, 1.1636], [0.4177, 0.197, 1.2122], [0.6742, 0.179, 1.0063], [0.9135, 0.193, 1.2071], [1.1662, 0.214, 1.2862]],
+  'move-opp': [[1.4404, 0.175, 1.1135], [1.6756, 0.226, 1.1445], [1.9617, 0.199, 0.9561], [2.2209, 0.219, 1.114], [2.5003, 0.238, 1.2691]],
+  'capture': [[2.7983, 0.225, 1.0859], [3.0837, 0.384, 0.9927], [3.5275, 0.412, 0.7553], [3.9999, 0.393, 1.0752]],
+  'castle': [[4.4532, 0.349, 1.15]],
+  'check': [[4.8619, 0.618, 1.3719], [5.5399, 0.287, 1.3823]],
+  'promote': [[5.8868, 1.081, 0.7349]],
+  'premove': [[7.028, 0.091, 0.0451]],
+  'illegal': [[7.179, 0.3, 0.2545]],
+  'ui': [[7.539, 0.01, 0.1861], [7.6095, 0.014, 0.1953]],
   'blip': [[7.6835, 0.027, 0.8809]],
-  'tick': [[7.7704, 0.125, 0.0292]],
-  'flick': [[7.955, 0.097, 0.3782], [8.1117, 0.496, 0.3887]],
+  'tick': [[7.7704, 0.125, 0.0294]],
+  'flick': [[7.955, 0.097, 0.3791], [8.1117, 0.496, 0.3896]],
   'unflick': [[8.6677, 0.377, 0.0813]],
   'paper': [[9.1051, 0.527, 0.1659]],
-  'step': [[9.6924, 0.66, 0.2052], [10.412, 0.592, 0.1861]],
-  'notify': [[11.0636, 0.323, 0.22]],
+  'step': [[9.6924, 0.66, 0.204], [10.412, 0.592, 0.1851]],
+  'notify': [[11.0636, 0.323, 0.2195]],
   'ready': [[11.4461, 0.776, 0.2144]],
   'unlock': [[12.2816, 0.965, 0.2167]],
-  'start': [[13.3066, 1.565, 0.3301]],
+  'start': [[13.3066, 1.565, 0.3294]],
   'end': [[14.9315, 0.709, 0.8491]],
   'solved': [[15.7002, 0.615, 0.4378]],
-  'fanfare': [[16.3754, 0.474, 0.4514]],
+  'fanfare': [[16.3754, 0.474, 0.4525]],
   'vet': [[16.9092, 0.528, 0.5356]],
-  'combo': [[17.497, 1.113, 2.2053]],
-  'slowmo': [[18.6698, 0.805, 0.7667]],
-  'finale': [[19.5349, 1.935, 1.7694]],
+  'combo': [[17.497, 1.113, 2.2644]],
+  'slowmo': [[18.6698, 0.805, 0.7658]],
+  'finale': [[19.5349, 1.935, 1.8656]],
   'crack': [[21.53, 0.594, 0.8773]],
-  'vs': [[22.1838, 1.809, 1.1966]],
-  'bossboom': [[24.0531, 1.879, 3.5165]],
+  'vs': [[22.1838, 1.809, 1.2008]],
+  'bossboom': [[24.0531, 1.879, 3.8292]],
   'power': [[25.9922, 0.633, 1.7292]],
-  'sac': [[26.6856, 1.034, 1.237]],
-  'shield': [[27.7796, 0.881, 1.1698]],
+  'sac': [[26.6856, 1.034, 1.2428]],
+  'shield': [[27.7796, 0.881, 1.182]],
   'swap': [[28.7208, 0.497, 1.0297]],
-  'double': [[29.2773, 0.529, 0.562]],
-  'haste': [[29.8666, 0.184, 0.903]],
-  'freeze': [[30.111, 1.077, 0.334]],
+  'double': [[29.2773, 0.529, 0.5614]],
+  'haste': [[29.8666, 0.184, 0.9092]],
+  'freeze': [[30.111, 1.077, 0.3343]],
   'leap': [[31.2478, 0.454, 0.8706]],
-  'boom': [[31.762, 1.938, 6.3823]],
-  'reinf': [[33.7601, 0.193, 1.2581]],
+  'boom': [[31.762, 1.938, 6.9499]],
+  'reinf': [[33.7601, 0.193, 1.2553]],
   'transform': [[34.0128, 0.769, 0.2452]],
-  'blink': [[34.8419, 0.571, 0.3549]],
-  'ascend': [[35.4728, 1.446, 0.3676]],
-  'magnet': [[36.9792, 0.867, 0.6887]],
-  'royal': [[37.906, 0.531, 0.7639]],
-  'escape': [[38.4968, 0.287, 0.5643]],
-  'rally': [[38.8441, 0.866, 0.4994]],
-  'smite': [[39.7702, 1.879, 2.6854]],
-  'demote': [[41.709, 0.86, 0.3058]],
-  'recall': [[42.6285, 0.658, 0.5864]],
-  'rocket': [[43.3462, 0.819, 0.5993]],
-  'shove': [[44.2256, 0.615, 0.5794]],
+  'blink': [[34.8419, 0.571, 0.3561]],
+  'ascend': [[35.4728, 1.446, 0.3689]],
+  'magnet': [[36.9792, 0.867, 0.6879]],
+  'royal': [[37.906, 0.531, 0.7648]],
+  'escape': [[38.4968, 0.287, 0.565]],
+  'rally': [[38.8441, 0.866, 0.4999]],
+  'smite': [[39.7702, 1.879, 2.7638]],
+  'demote': [[41.709, 0.86, 0.3066]],
+  'recall': [[42.6285, 0.658, 0.5871]],
+  'rocket': [[43.3462, 0.819, 0.6]],
+  'shove': [[44.2256, 0.615, 0.584]],
   'split': [[44.9002, 0.199, 1.6476]],
   'snipe': [[45.1587, 0.588, 1.3551]],
   'convert': [[45.8072, 1.287, 0.2511]],
-  'firewall': [[47.1539, 1.44, 3.4865]],
+  'firewall': [[47.1539, 1.44, 3.5595]],
   'confuse': [[48.6542, 1.068, 0.633]],
   'whirl': [[49.782, 0.564, 0.2412]],
-  'quake': [[50.4064, 1.392, 2.6717]],
-  'gust': [[51.8582, 0.886, 0.3092]]
+  'quake': [[50.4064, 1.392, 2.8366]],
+  'gust': [[51.8582, 0.886, 0.3096]]
 };
 </script>
 <script>// runs something decorative (sound, effect, popup): if it breaks, the game carries on and the console says what broke
@@ -5019,8 +5022,14 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.8.0';
+const VERSION = '5.8.1';
 const CHANGELOG = [
+  { v: '5.8.1', date: '26 Dec 2026', title: 'Roses, thorns and real conversation', items: [
+    'Your opponents are alive: they now make up their own answers to whatever you type, and stay in character while they do it',
+    'Leafy Roseman\'s garden is redrawn with lifelike roses, big tumbling petals, green leaves and red maple',
+    'Leafy has his own fight music: dark, slow and smooth',
+    'Leafy likes to sacrifice his big pieces, and he will tell you all about it',
+  ] },
   { v: '5.8.0', date: '26 Dec 2026', title: 'Real sound, real talk', items: [
     'New sound: pieces, captures, powers and wins now use real recordings instead of computer-made sounds. Prefer the old set? Sound tab, Sound set, Classic',
     'New music: a mellow song for the menu, plus four new songs for the park regulars, played all the way through',
@@ -5918,9 +5927,9 @@ function stepEvalBar(now) {
 // ---------- music: beat-cut loops that follow the (hidden) evaluation ----------
 // Loops are decoded with Web Audio and repeat gaplessly; mood changes wait for the next bar line, then crossfade.
 const Music = (() => {
-  const META = {"battle1": {"loopSec": 24.0, "barSec": 2.0, "beatsPerBar": 4}, "battle2": {"loopSec": 44.3084375, "barSec": 1.846185, "beatsPerBar": 4}, "winning": {"loopSec": 24.000541666666667, "barSec": 1.500034, "beatsPerBar": 3}, "battle1b": {"loopSec": 40.0, "barSec": 2.0, "beatsPerBar": 4}, "stinger-good": {"durationSec": 2.6}, "stinger-win": {"durationSec": 3.4}, "night-calm": {"loopSec": 26.18181818181818, "barSec": 2.1818181818181817, "beatsPerBar": 4}, "night-tense": {"loopSec": 26.18181818181818, "barSec": 2.1818181818181817, "beatsPerBar": 4}, "machine-calm": {"loopSec": 29.09090909090909, "barSec": 1.8181818181818181, "beatsPerBar": 4}, "machine-tense": {"loopSec": 29.09090909090909, "barSec": 1.8181818181818181, "beatsPerBar": 4}, "boss-calm": {"loopSec": 26.666666666666668, "barSec": 3.3333333333333335, "beatsPerBar": 4}, "boss-tense": {"loopSec": 26.666666666666668, "barSec": 3.3333333333333335, "beatsPerBar": 4}, "boss-intro": {"durationSec": 4.0}, "garden-intro": {"durationSec": 2.2}, "cafe": {"loopSec": 46.82927, "barSec": 2.92683, "beatsPerBar": 4, "pre": 0.15}, "garden": {"loopSec": 48.0, "barSec": 3.0, "beatsPerBar": 4, "pre": 0.15}, "market": {"loopSec": 48.0, "barSec": 2.0, "beatsPerBar": 4, "pre": 0.15}, "noir": {"loopSec": 48.0, "barSec": 2.0, "beatsPerBar": 4, "pre": 0.15}, "dusk": {"loopSec": 48.48478, "barSec": 2.42424, "beatsPerBar": 4, "pre": 0.15}};
+  const META = {"battle1": {"loopSec": 24.0, "barSec": 2.0, "beatsPerBar": 4}, "battle2": {"loopSec": 44.3084375, "barSec": 1.846185, "beatsPerBar": 4}, "winning": {"loopSec": 24.000541666666667, "barSec": 1.500034, "beatsPerBar": 3}, "battle1b": {"loopSec": 40.0, "barSec": 2.0, "beatsPerBar": 4}, "stinger-good": {"durationSec": 2.6}, "stinger-win": {"durationSec": 3.4}, "night-calm": {"loopSec": 26.18181818181818, "barSec": 2.1818181818181817, "beatsPerBar": 4}, "night-tense": {"loopSec": 26.18181818181818, "barSec": 2.1818181818181817, "beatsPerBar": 4}, "machine-calm": {"loopSec": 29.09090909090909, "barSec": 1.8181818181818181, "beatsPerBar": 4}, "machine-tense": {"loopSec": 29.09090909090909, "barSec": 1.8181818181818181, "beatsPerBar": 4}, "boss-calm": {"loopSec": 26.666666666666668, "barSec": 3.3333333333333335, "beatsPerBar": 4}, "boss-tense": {"loopSec": 26.666666666666668, "barSec": 3.3333333333333335, "beatsPerBar": 4}, "boss-intro": {"durationSec": 4.0}, "garden-intro": {"durationSec": 2.2}, "cafe": {"loopSec": 46.82927, "barSec": 2.92683, "beatsPerBar": 4, "pre": 0.15}, "garden": {"loopSec": 48.0, "barSec": 3.0, "beatsPerBar": 4, "pre": 0.15}, "market": {"loopSec": 48.0, "barSec": 2.0, "beatsPerBar": 4, "pre": 0.15}, "noir": {"loopSec": 48.0, "barSec": 2.0, "beatsPerBar": 4, "pre": 0.15}, "dusk": {"loopSec": 48.48478, "barSec": 2.42424, "beatsPerBar": 4, "pre": 0.15}, "rose": {"loopSec": 49.70834, "barSec": 1.65694, "beatsPerBar": 4, "pre": 0.15}};
   let ctx = null, master = null, bufs = {}, loading = null, mood = null, cur = null, wanted = false, swId = 0, lastReq = null;
-  const LEVEL = {"cafe": 0.741, "battle1": 1.712, "battle1b": 1.875, "battle2": 1.756, "boss-calm": 1.212, "boss-intro": 1.206, "boss-tense": 1.056, "garden-intro": 1.29, "machine-calm": 1.197, "machine-tense": 1.034, "night-calm": 1.209, "night-tense": 1.047, "stinger-good": 1.881, "stinger-win": 1.62, "winning": 1.489, "garden": 0.759, "market": 1.396, "noir": 0.871, "dusk": 1.413};
+  const LEVEL = {"cafe": 0.741, "battle1": 1.712, "battle1b": 1.875, "battle2": 1.756, "boss-calm": 1.212, "boss-intro": 1.206, "boss-tense": 1.056, "garden-intro": 1.29, "machine-calm": 1.197, "machine-tense": 1.034, "night-calm": 1.209, "night-tense": 1.047, "stinger-good": 1.881, "stinger-win": 1.62, "winning": 1.489, "garden": 0.759, "market": 1.396, "noir": 0.871, "dusk": 1.413, "rose": 1.245};
   let battleIdx = Math.floor(Math.random() * 2), lastSwitch = 0, pendingMood = null;
   const BATTLE = ['battle1', 'battle1b'];
   const vol = () => S.music === 'on' ? Math.pow(S.musicVol / 100, 1.3) : 0;
@@ -7057,7 +7066,7 @@ function commit(m, dropSq = -1, o = {}) {
   if (G.mode === 'bot' && !m.power) {
     const capt = m.captured & 7, sq = E.sqName(m.to);
     if (capt && mover !== G.player) Chat.say('botCapture', { piece: PIECE_NAME[capt], square: sq }, capt >= R ? 0.9 : 0.35);
-    else if (capt && mover === G.player) Chat.say('botLosesPiece', { piece: PIECE_NAME[capt], square: sq }, capt >= R ? 0.9 : 0.35);
+    else if (capt && mover === G.player) Chat.say(capt >= R && botChar().lines.botSac && povCp() < 150 ? 'botSac' : 'botLosesPiece', { piece: PIECE_NAME[capt], square: sq }, capt >= R ? 0.9 : 0.35);
     else if (G.pos.inCheck() && !isPowers()) Chat.say(mover === G.player ? 'playerCheck' : 'botCheck', { square: sq }, 0.4);
   }
   const st = G.pos.status(G.legal);
@@ -7177,11 +7186,11 @@ function followUpMove() {
 
 
 // ---------- talking opponents: the chat server plays each character; their own written answers take over whenever it is away ----------
-const CHAT_URL = '';
+const CHAT_URL = 'https://chess-chat.lazycodey314.workers.dev/';
 const Brain = (() => {
   const EVENT = {
     greet: () => 'the game starts',
-    botCapture: v => `you captured their ${v.piece} on ${v.square}`, botLosesPiece: v => `they captured your ${v.piece} on ${v.square}`,
+    botCapture: v => `you captured their ${v.piece} on ${v.square}`, botLosesPiece: v => `they captured your ${v.piece} on ${v.square}`, botSac: v => `you sacrificed your ${v.piece} on ${v.square} on purpose, and you are proud of it`,
     playerBlunder: () => 'they made a bad mistake', botBlunder: () => 'you made a mistake',
     botWinning: () => 'you are now clearly winning', botLosing: () => 'you are now clearly losing',
     botPower: v => `you used your special power ${v.power}`, playerPower: v => `they used the special power ${v.power} against you`,
@@ -7210,7 +7219,7 @@ const Brain = (() => {
   async function ask(what, history) {
     if (!CHAT_URL) throw new Error('no chat server');
     busy = true; lastCall = performance.now();
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 14000);
     try {
       const chat = history.filter(m => m.who !== 'sys').slice(-10).map(m => ({ me: m.who === 'you', text: m.text }));
       const r = await fetch(CHAT_URL, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ who: G.charId, game: situation(), chat, ...what }) });
@@ -7361,8 +7370,8 @@ const VOICES = {
 // which musical aura each opponent brings
 const CHAR_THEME = { bao: 'garden', pidge: 'garden', jen: 'garden', timmy: 'garden', hank: 'market', mei: 'market', bo: 'market', mo: 'market',
   sal: 'noir', ines: 'noir', okafor: 'noir', kai: 'noir', marco: 'dusk', vex: 'dusk', ana: 'dusk', ray: 'dusk',
-  knightfall: 'night', statue: 'night', owl: 'night', machine: 'machine', keeper: 'boss', leafy: 'boss' };
-const VOICE_MOOD = { greet: 'talk', think: 'think', botCapture: 'smug', botLosesPiece: 'hurt', botCheck: 'smug', playerCheck: 'hurt', playerBlunder: 'surprise',
+  knightfall: 'night', statue: 'night', owl: 'night', machine: 'machine', keeper: 'boss', leafy: 'rose' };
+const VOICE_MOOD = { greet: 'talk', think: 'think', botCapture: 'smug', botLosesPiece: 'hurt', botSac: 'smug', botCheck: 'smug', playerCheck: 'hurt', playerBlunder: 'surprise',
   botBlunder: 'hurt', botWinning: 'smug', botLosing: 'lose', botPower: 'power', playerPower: 'surprise', botWin: 'win', botLose: 'lose', draw: 'talk' };
 const Chat = (() => {
   let last = 0, timer = null;
@@ -9660,6 +9669,24 @@ function startGame(rematch) {
 }
 // ---------- v5.4.2 beating the final boss: the biggest moment in the game ----------
 // v5.7.2: the Groundskeeper's mask cracks, splits and falls away: it was Leafy Roseman all along
+// ---------- roses and leaves: rendered pictures (play/flora) used by Leafy's scenes ----------
+const Flora = (() => {
+  const url = n => `flora/${n}.webp`, PETALS = [0, 1, 2, 3, 4, 5].map(i => 'petal' + i), LEAVES = ['leaf0', 'leaf1', 'maple'], ROSES = ['rose0', 'rose1'];
+  const R = (a, b) => a + Math.random() * (b - a), one = a => a[Math.floor(Math.random() * a.length)];
+  let ready = null;
+  const load = () => ready || (ready = Promise.all([...LEAVES, ...ROSES].map(n => new Promise(res => { const im = new Image(); im.onload = () => res([n, im]); im.onerror = () => res([n, null]); im.src = url(n); }))).then(Object.fromEntries));
+  // petals and leaves drifting down the screen, each tumbling at its own pace and depth
+  function falling(n) {
+    return Array.from({ length: n }, (_, i) => {
+      const leaf = i % 4 === 3, near = R(0, 1), size = (leaf ? 44 : 34) + near * (leaf ? 52 : 50);
+      return `<i class="fl" style="left:${R(-4, 100).toFixed(1)}%;width:${size.toFixed(0)}px;height:${size.toFixed(0)}px;--dx:${R(-190, 190).toFixed(0)}px;--b:${(0.55 + near * 0.45).toFixed(2)};animation-duration:${(15 - near * 7 + R(0, 4)).toFixed(1)}s;animation-delay:${R(-18, 0).toFixed(1)}s"><b style="background-image:url(${url(one(leaf ? LEAVES : PETALS))});animation-duration:${R(4, 8).toFixed(1)}s;animation-delay:${R(-8, 0).toFixed(1)}s;--t:${R(0, 360).toFixed(0)}deg"></b></i>`;
+    }).join('');
+  }
+  // a small arrangement: leaves underneath, roses on top (x, y and size in % of the box)
+  const spray = cls => `<div class="spray ${cls}" aria-hidden="true">${[['leaf0', 4, 34, 46, -70], ['leaf1', 40, 2, 44, 30], ['maple', 50, 34, 36, 100], ['leaf1', 16, 58, 38, 170], ['rose1', 30, 28, 44, 20], ['rose0', 2, 4, 58, 0], ['petal0', 66, 62, 17, 40], ['petal3', 40, 78, 15, 200]]
+    .map(([n, x, y, w, a]) => `<img src="${url(n)}" alt="" style="left:${x}%;top:${y}%;width:${w}%;rotate:${a}deg">`).join('')}</div>`;
+  return { load, falling, spray, R, one, LEAVES, ROSES };
+})();
 const Unmask = (() => {
   function show(done) {
     const kp = portraitUrl(CHARS.keeper), lf = portraitUrl(CHARS.leafy);
@@ -9668,7 +9695,7 @@ const Unmask = (() => {
       <div class="um-glow"></div><img class="um-leafy" src="${lf}" alt="">
       <img class="um-half l" src="${kp}" alt=""><img class="um-half r" src="${kp}" alt="">
       <svg class="um-crack" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0 L47 14 L53 25 L46 38 L52 50 L45 63 L51 76 L48 88 L50 100"/><path d="M47 14 L36 20 M53 25 L66 29 M46 38 L32 44 M52 50 L67 56 M45 63 L35 70 M51 76 L62 84"/></svg>
-      <div class="um-petals">${Array.from({ length: 26 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * .18}s;--r:${(i * 53) % 360}deg"></i>`).join('')}</div></div>
+      ${['tl', 'br'].map(Flora.spray).join('')}</div><div class="um-petals">${Flora.falling(26)}</div>
       <div class="um-text"><p class="um-l1">The Groundskeeper falls…</p><p class="um-l2">…and his mask falls with him.</p>
       <h2 class="um-name">LEAFY ROSEMAN</h2><p class="um-title">The true keeper of the park</p>
       <button type="button" class="um-go">${adv ? 'Face him' : 'Continue'}</button></div>`;
@@ -9696,7 +9723,7 @@ const Champion = (() => {
     <path d="M38,24 Q40,48 50,62" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="4" stroke-linecap="round"/></svg>`;
   function show(done) {
     const ov = document.createElement('div'); ov.className = 'champ-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Champion of the park');
-    let rain = ''; for (let i = 0; i < 40; i++) { rain += `<i class="p" style="left:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random() * 3.2).toFixed(2)}s;animation-duration:${(2.8 + Math.random() * 2.6).toFixed(2)}s;--dx:${((Math.random() * 2 - 1) * 120).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg"></i>`; }
+    const rain = Flora.falling(26);
     ov.innerHTML = `<div class="ch-rays"></div><div class="ch-rain">${rain}</div>
       <div class="ch-box"><div class="ch-cupwrap">${CUP}</div>
         <div class="ch-kicker">The final boss has fallen</div>
@@ -9717,68 +9744,42 @@ const Champion = (() => {
 window.__champion = Champion;
 
 // ---------- v5.4.2 Leafy Roseman's arena: a dark garden swarming with roses ----------
+// Leafy's arena: hedges of roses and leaves close in from every side, dim at the back and bright in front
 const RoseArena = (() => {
+  const { R, one } = Flora;
   let built = false;
-  const R = (a, b) => a + Math.random() * (b - a);
-  const PAL = [['#3a050c', '#6b0b18', '#9a1626', '#c4283a'], ['#2e0410', '#5c0a22', '#8d1236', '#b8254f'], ['#3b1018', '#6e2030', '#9c3a48', '#c9636c'], ['#2a1a22', '#5a3846', '#8a6676', '#b8949f']];
-  function rose(x, y, sc, rot, pal) {
-    const [d, m, l, h] = pal;
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${sc.toFixed(2)})">` +
-      `<path d="M-15,4 C-24,-2 -18,-14 -10,-10 Z" fill="#12261a"/><path d="M14,6 C24,2 22,-11 12,-8 Z" fill="#0f2116"/>` +
-      `<circle r="13" fill="${d}"/><path d="M-12,3 C-13,-10 12,-12 12,1 C11,10 -2,13 -9,8 Z" fill="${m}"/>` +
-      `<path d="M-8,1 C-8,-8 9,-9 8,0 C7,6 -1,8 -5,4 Z" fill="${l}"/><path d="M-4,0 C-4,-5 5,-5 4,0 C3,3 -1,4 -2,2" fill="${h}"/>` +
-      `<path d="M-1,-1 C0,-3 2,-2 1,0" fill="none" stroke="${d}" stroke-width="1.4" stroke-linecap="round"/>` +
-      `<path d="M-12,3 C-6,9 6,9 12,1" fill="none" stroke="${d}" stroke-width="1.2" opacity=".7"/></g>`;
+  function put(ctx, im, x, y, w, shadow) {
+    if (!im) return;
+    const h = w * im.height / im.width; ctx.save(); ctx.translate(x, y); ctx.rotate(R(0, 6.3));
+    if (shadow) { ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = w * 0.14; ctx.shadowOffsetY = w * 0.06; }
+    ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
   }
-  function blossom(x, y, sc, col) {
-    let p = ''; for (let i = 0; i < 5; i++) p += `<ellipse cx="0" cy="-6" rx="3.6" ry="6" fill="${col}" transform="rotate(${i * 72})"/>`;
-    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${sc.toFixed(2)})">${p}<circle r="2.4" fill="#d9a441"/></g>`;
+  function hedge(ctx, art, W, H, n, reach, size, shadow) {
+    const plants = Array.from({ length: n }, () => {
+      const d = Math.abs(R(-1, 1)) ** 1.35 * reach, side = Math.random();   // most of them hug the edge
+      return side < 0.34 ? [R(0, W), H - d * 0.8] : side < 0.62 ? [d * 1.25, R(0, H)] : side < 0.9 ? [W - d * 1.25, R(0, H)] : [R(0, W), d * 0.45];
+    });
+    for (const [x, y] of plants) for (let k = 0; k < 2; k++) put(ctx, art[one(Flora.LEAVES)], x + R(-size, size) * 0.7, y + R(-size, size) * 0.7, size * R(0.7, 1.1), shadow);
+    for (const [x, y] of plants) if (Math.random() < 0.72) put(ctx, art[one(Flora.ROSES)], x, y, size * R(0.75, 1.25), shadow);
   }
-  function vine(x0, y0, x1, y1) {
-    const cx = (x0 + x1) / 2 + R(-120, 120), cy = (y0 + y1) / 2 + R(-120, 120);
-    let out = `<path d="M${x0},${y0} Q${cx.toFixed(0)},${cy.toFixed(0)} ${x1},${y1}" fill="none" stroke="#0d1a12" stroke-width="${R(5, 9).toFixed(1)}" stroke-linecap="round"/>`;
-    for (let t = 0.12; t < 0.95; t += R(0.08, 0.16)) {   // thorns along the vine
-      const x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
-      out += `<path d="M${x.toFixed(0)},${y.toFixed(0)} l${R(-9, 9).toFixed(0)},${R(-12, -6).toFixed(0)} l${R(3, 6).toFixed(0)},${R(5, 9).toFixed(0)} Z" fill="#0b150f"/>`;
-    }
-    return out;
+  function paint(cv, art) {
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const dusk = a => { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = `rgba(16,3,8,${a})`; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; };
+    hedge(ctx, art, W, H, 170, 620, 90, false); dusk(0.62);
+    hedge(ctx, art, W, H, 110, 430, 135, false); dusk(0.42);
+    hedge(ctx, art, W, H, 64, 250, 190, true); dusk(0.1);
   }
-  function svgField(w, h) {
-    let g = '';
-    for (let i = 0; i < 16; i++) { const side = i % 4; // vines climbing in from every edge
-      const [x0, y0] = side === 0 ? [R(0, w), h + 20] : side === 1 ? [-20, R(0, h)] : side === 2 ? [w + 20, R(0, h)] : [R(0, w), -20];
-      g += vine(x0, y0, x0 + R(-260, 260) + (side === 1 ? 300 : side === 2 ? -300 : 0), y0 + R(-260, 260) + (side === 0 ? -320 : side === 3 ? 300 : 0)); }
-    const band = (n, fx, fy) => { for (let i = 0; i < n; i++) { const [x, y] = [fx(), fy()]; const pal = PAL[Math.random() < 0.72 ? (Math.random() < 0.6 ? 0 : 1) : Math.random() < 0.6 ? 2 : 3];
-        g += Math.random() < 0.82 ? rose(x, y, R(0.9, 2.6), R(0, 360), pal) : blossom(x, y, R(0.9, 1.8), Math.random() < 0.5 ? '#6d4a6b' : '#7c3a4a'); } };
-    band(150, () => R(-30, w + 30), () => h - Math.abs(R(-1, 1)) * 300);        // a hedge of roses along the bottom
-    band(80, () => Math.abs(R(-1, 1)) * 420 - 20, () => R(0, h));             // left edge
-    band(80, () => w - Math.abs(R(-1, 1)) * 420 + 20, () => R(0, h));         // right edge
-    band(60, () => R(-30, w + 30), () => Math.abs(R(-1, 1)) * 200 - 10);      // top edge
-    band(40, () => R(0, w), () => R(0, h));                                    // strays everywhere
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">${g}</svg>`;
-  }
-  function corner(flip) {
-    let g = vine(0, 0, 70, 30) + vine(0, 0, 30, 70);
-    [[16, 14, 1.25], [40, 10, 0.95], [12, 40, 1.0], [34, 34, 0.8], [62, 20, 0.7], [20, 64, 0.7]].forEach(([x, y, sc], i) => { g += rose(x, y, sc, i * 57, PAL[i % 3 === 2 ? 1 : 0]); });
-    g += blossom(52, 44, 0.7, '#7c3a4a');
-    return `<svg class="rc ${flip}" viewBox="-8 -8 96 96" aria-hidden="true">${g}</svg>`;
+  function build(scene) {
+    built = true;
+    const f = document.createElement('div'), wrap = $('.board-wrap'), c = document.createElement('div');
+    f.id = 'roseField'; f.className = 'rose-field'; f.innerHTML = `<canvas width="1920" height="1080"></canvas><div class="petals">${Flora.falling(20)}</div>`;
+    scene.insertBefore(f, scene.querySelector('.vignette'));
+    c.className = 'rose-corners'; c.innerHTML = ['tl', 'tr', 'bl', 'br'].map(Flora.spray).join(''); wrap.appendChild(c);
+    Flora.load().then(art => paint(f.querySelector('canvas'), art));
   }
   function set(on) {
     document.body.classList.toggle('leafy-fight', !!on);
-    const scene = $('#scene'); if (!scene) return;
-    let f = $('#roseField');
-    if (on && !built) {
-      f = document.createElement('div'); f.id = 'roseField'; f.className = 'rose-field';
-      f.innerHTML = svgField(1920, 1080) + '<div class="petals"></div>';
-      const P = f.querySelector('.petals');
-      for (let i = 0; i < 46; i++) { const e = document.createElement('i');
-        e.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(-Math.random() * 26).toFixed(1)}s;animation-duration:${(11 + Math.random() * 13).toFixed(1)}s;--s:${(0.5 + Math.random() * 0.9).toFixed(2)};--dx:${((Math.random() * 2 - 1) * 220).toFixed(0)}px;--h:${(Math.random() * 30 - 15).toFixed(0)}deg`;
-        P.appendChild(e); }
-      scene.insertBefore(f, scene.querySelector('.vignette')); built = true;
-      const wrap = $('.board-wrap');
-      if (wrap && !wrap.querySelector('.rose-corners')) { const c = document.createElement('div'); c.className = 'rose-corners'; c.setAttribute('aria-hidden', 'true');
-        c.innerHTML = corner('tl') + corner('tr') + corner('bl') + corner('br'); wrap.appendChild(c); }
-    }
+    const scene = $('#scene'); if (on && !built && scene) build(scene);
   }
   return { set };
 })();
@@ -10476,7 +10477,7 @@ if (/[?&]daily\b/.test(location.search)) {
   setTimeout(() => { Sound.init(); dailyRun = true; $('#menu').classList.remove('on'); startGame(false); }, 300);
 } else if (S.seen !== VERSION) setTimeout(showNews, 350);
 // console helper for testing: __chess.loadFen('<fen>')
-window.__chess = { Stats, Dev, advShowMap: () => advShowMap(), advMakeMap: (a, asc) => advMakeMap(a, asc), ASCENSIONS, ascUnlocked, Profile: () => Profile, advFoePowers: () => advFoePowers(), advStage: () => advStage(), setAdv: o => Object.assign(ADV, o), drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, Talk, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
+window.__chess = { Unmask, Stats, Dev, advShowMap: () => advShowMap(), advMakeMap: (a, asc) => advMakeMap(a, asc), ASCENSIONS, ascUnlocked, Profile: () => Profile, advFoePowers: () => advFoePowers(), advStage: () => advStage(), setAdv: o => Object.assign(ADV, o), drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, Talk, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
   pieceEls: () => pieceEls, loadFen(fen) {
   G.searchId++; G.pos = new E.Position(fen, G.pos.rules); G.startFen = fen; G.hist = []; G.legal = G.pos.legal(); G.over = false;
   G.view = null; G.premoves = []; G.openingName = ''; G.eval = null; G.evalHist = []; clearSelection(); replaceAllPieces(); renderAll({ instant: true }); requestEval();
