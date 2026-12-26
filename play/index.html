@@ -892,7 +892,13 @@ body.with-chat { --fit: min(calc((100vh - 150px - 2 * clamp(9px, 1.8vh, 18px)) *
 .keyrow { display: flex; gap: 6px; } .keyrow input { flex: 1; background: #141a16; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; color: var(--text); font: inherit; font-size: 13px; }
 .howto { background: var(--tile); border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: #d8d2c0; line-height: 1.45; margin-bottom: 10px; }
 .howto h4 { margin: 0 0 6px; font-size: 14px; color: var(--text); } .howto ol { margin: 0 0 6px; padding-left: 18px; } .howto p { margin: 0; color: var(--muted); }
-@media (max-width: 980px) { .chatcol { display: none; } }
+.chat-note { margin: 0; padding: 0 12px 9px; font-size: 11px; line-height: 1.35; color: #9aa59d; }
+.chat-note[hidden] { display: none; }
+@media (max-width: 980px) {
+  .chatcol { display: none; }
+  body.chat-open .chatcol:not([hidden]) { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 46; width: auto; height: min(46vh, 380px); min-height: 0; border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .chat-in input { font-size: 16px; }   /* anything smaller makes iPhones zoom the page */
+}
 /* ---------- final boss ---------- */
 .vs-ov.boss { background: radial-gradient(ellipse at 50% 40%, rgba(60,8,8,.85), rgba(0,0,0,.97) 70%); }
 .boss-cut { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
@@ -1639,6 +1645,8 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
 .adv-ev .ev-item .ot small, .adv-ev .dpc small { color: #6a5434; } .adv-ev .ev-item .ot em { color: #4a3820; }
 .adv-ev .ev-item .price, .adv-ev .ev-pc .price { color: #8a5a00; }
 .adv-ev .ev-item:hover:not(:disabled), .adv-ev .ev-pc:hover:not(:disabled) { box-shadow: inset 0 0 0 2px #8a5a00; }
+.dpc .gift { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; } .dpc .gift svg { width: 14px; height: 14px; fill: #f2c14e; }
+.adv-ev .dpc .gift { color: #6a4a10; } .adv-ev .dpc .gift svg { fill: #a8741a; }
 .adv-ev .dpc:hover { box-shadow: inset 0 0 0 2px #8a1d12, 0 8px 20px rgba(58,42,22,.35); }
 .adv-ev .dpc img, .adv-ev .ev-pc img { filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
 .adv-ev .rar-tag { background: rgba(58,42,22,.08); }
@@ -1697,6 +1705,7 @@ html.owner .st-pill.st-head { height: 32px; padding: 0 10px; font-size: 12px; ma
 @media (max-width: 640px) and (orientation: portrait) {
   :root, body.with-chat { --fit: max(260px, min(calc(100vw - 12px), calc(100vh - 236px - env(safe-area-inset-bottom)), 820px)) !important; }
   body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  body.chat-open .chatcol:not([hidden]) { bottom: calc(60px + env(safe-area-inset-bottom)); padding-bottom: 0; }
   #mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; height: calc(60px + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom);
     background: linear-gradient(180deg, #232a25, #161b18); border-top: 1px solid rgba(255,255,255,.08); box-shadow: 0 -6px 18px rgba(0,0,0,.45); }
   #mbar button { flex: 1; border: 0; background: none; color: #cfd6d0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -2281,7 +2290,8 @@ body { --bfull: var(--board); }
   <div class="chatcol" id="chatCol">
     <div class="chat-head"><img id="chatAv" alt=""><div><b id="chatName">Opponent</b><small id="chatMode"></small></div><button class="icon-btn" id="chatHide" title="Hide chat">✕</button></div>
     <div class="chat-log" id="chatLog"></div>
-    <form class="chat-in" id="chatForm" autocomplete="off"><input id="chatInput" maxlength="160" placeholder="Talk to your opponent…"><button type="submit" title="Send">➤</button></form>
+    <form class="chat-in" id="chatForm" autocomplete="off"><input id="chatInput" maxlength="160" placeholder="Talk to your opponent…" enterkeyhint="send"><button type="submit" title="Send">➤</button></form>
+    <p class="chat-note" id="chatNote" hidden>Written by AI. Messages are sent to Cloudflare to make a reply, so leave out private details.</p>
   </div>
   <div class="board-col">
     <div class="card" id="cardTop">
@@ -2361,7 +2371,7 @@ body { --bfull: var(--board); }
     <div class="menu-head">
       <h2 class="brand-lock"><img class="brand-ic" src="icon-192.png" alt=""><span id="menuTitle">Chess Roguelike</span><svg class="wordmark" viewBox="0 0 680 122" role="img" aria-label="Chess Roguelike: Powers &amp; Tactics" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset=".45" stop-color="#f2c86b"/><stop offset="1" stop-color="#b9822a"/></linearGradient></defs><text x="340" y="68" text-anchor="middle" textLength="670" lengthAdjust="spacingAndGlyphs" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="900" font-size="64" fill="url(#bgm)" stroke="#1b1206" stroke-width="2.2" paint-order="stroke" style="letter-spacing:0">CHESS ROGUELIKE</text><g fill="none" stroke="#d9a441" stroke-width="2"><path d="M6 101 H112"/><path d="M568 101 H674"/></g><g fill="#f2c86b"><path d="M120 101 l7 -7 l7 7 l-7 7z"/><path d="M546 101 l7 -7 l7 7 l-7 7z"/><circle cx="6" cy="101" r="3"/><circle cx="674" cy="101" r="3"/></g><text x="340" y="110" text-anchor="middle" textLength="384" lengthAdjust="spacing" font-family="Cinzel,'Trajan Pro',Georgia,serif" font-weight="700" font-size="25" fill="#eadfc3">POWERS &amp; TACTICS</text></svg></h2>
       <button type="button" class="st-pill st-head" id="mStats" title="Player numbers (only you see this button)">📊 Stats</button><div class="tabs" id="tabs">
-        <button data-tab="play" class="on">Play</button><button data-tab="board">Board</button><button data-tab="sound">Sound</button><button data-tab="powers">Powers</button><button data-tab="ai" data-dev>AI chat</button><button data-tab="profile">Profile<i class="dot" id="profDot" hidden></i></button><button data-tab="trophies">Trophies</button><button data-tab="updates">Updates<i class="dot" id="updDot"></i></button>
+        <button data-tab="play" class="on">Play</button><button data-tab="board">Board</button><button data-tab="sound">Sound</button><button data-tab="powers">Powers</button><button data-tab="profile">Profile<i class="dot" id="profDot" hidden></i></button><button data-tab="trophies">Trophies</button><button data-tab="updates">Updates<i class="dot" id="updDot"></i></button>
       </div>
       <button class="icon-btn close" id="menuClose" title="Close">✕</button>
     </div>
@@ -2436,6 +2446,8 @@ body { --bfull: var(--board); }
           <div class="tg"><span>Park life<small>Dappled light and falling leaves</small></span><div class="seg pills" data-key="ambience"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="tg"><span>Match intro<small>A "You vs them" card before each game</small></span><div class="seg pills" data-key="intro"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="tg"><span>Bot chat<small>Your opponent talks during the game</small></span><div class="seg pills" data-key="chat"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
+          <div class="tg"><span>How chatty<small>How often they comment on the game</small></span><div class="seg pills" data-key="aiTalk"><button class="opt" data-v="low">Quiet</button><button class="opt" data-v="normal">Normal</button><button class="opt" data-v="high">Chatty</button></div></div>
+          <div class="tg"><span>Chat box<small>Type to your opponent and they answer (C)</small></span><div class="seg pills" data-key="chatBox"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="tg"><span>Evaluation bar<small>Hidden unless you switch it on (E)</small></span><div class="seg pills" data-key="evalBar"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="tg"><span>Show legal moves<small>Dots on the squares a piece can go</small></span><div class="seg pills" data-key="showDests"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="tg"><span>Highlight last move</span><div class="seg pills" data-key="showLast"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
@@ -2455,11 +2467,12 @@ body { --bfull: var(--board); }
           <div class="row"><label>Music <em>changes with the game: calm, battle, winning or losing</em></label>
             <div class="sound-row"><button class="icon-btn" id="musToggle" title="Music on/off (M)"><svg><use href="#i-music"/></svg></button>
               <input type="range" class="slider" id="musVol" min="0" max="100"><span class="val" id="musVal"></span></div></div>
-          <div class="tg"><span>Café music in the menu<small>A calm jazz loop while the menu is open</small></span><div class="seg pills" data-key="menuMusic"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
+          <div class="tg"><span>Café music in the menu<small>A mellow loop while the menu is open</small></span><div class="seg pills" data-key="menuMusic"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="tg"><span>Vibration<small>Little buzzes on captures, powers and wins (phones and the Android app)</small></span><div class="seg pills" data-key="haptics"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="row"><label>Sound effects</label>
             <div class="sound-row"><button class="icon-btn" id="sndToggle" title="Sound on/off"><svg><use href="#i-vol"/></svg></button>
               <input type="range" class="slider" id="vol" min="0" max="100"><span class="val" id="volVal"></span></div></div>
+          <div class="tg"><span>Sound set<small>Real recordings, or the earlier built-in sounds</small></span><div class="seg pills" data-key="sfx"><button class="opt" data-v="classic">Classic</button><button class="opt" data-v="real">Real</button></div></div>
           <div class="tg"><span>Character voices<small>Each opponent has their own voice when they talk, use a power, win or lose</small></span><div class="seg pills" data-key="voice"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
           <div class="row" data-dev><label>Hear a voice</label><div class="seg wrap tight" id="voiceTest"></div></div>
           <div class="row" data-dev><label>Try a sound</label><div class="seg wrap tight" id="sndTest">
@@ -2477,27 +2490,6 @@ body { --bfull: var(--board); }
       <div class="tg wide"><span>Power rarity<small>Common, Rare, Epic and gold Legendary powers. Rarer ones turn up less often in Campaign rewards and the Adventure stall</small></span><div class="seg pills" data-key="rarity"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
       <div class="tg wide"><span>Bots use powers<small>Your opponent uses their signature power in Powers mode</small></span><div class="seg pills" data-key="botPowers"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
     </section>
-
-    <section class="tab" data-tab="ai" hidden>
-      <p class="tabnote"><b>Living opponents.</b> Connect a free <b>Google Gemini</b> API key and every opponent becomes a real AI character: they read the game (material, the last moves, who's winning, powers used), trash-talk in their own voice, and answer what you type in the chat box. Without a key they use their built-in lines.</p>
-      <div class="menu-cols">
-        <div class="col">
-          <div class="row"><label>Gemini API key <em>stored only in this browser on your PC</em></label>
-            <div class="keyrow"><input type="password" id="aiKey" placeholder="Paste your key (starts with AIza…)" autocomplete="off" spellcheck="false"><button class="mini" id="aiTest">Test</button></div>
-            <div class="hintline" id="aiStatus"></div></div>
-          <div class="row"><label>Model</label><div class="seg wrap tight" data-key="aiModel">
-            <button class="opt" data-v="gemini-3.1-flash-lite">3.1 Flash-Lite <small>fastest</small></button><button class="opt" data-v="gemini-3.5-flash">3.5 Flash <small>smartest</small></button><button class="opt" data-v="gemini-flash-latest">Latest Flash</button></div></div>
-          <div class="row"><label>How chatty</label><div class="seg pills" data-key="aiTalk">
-            <button class="opt" data-v="low">Quiet</button><button class="opt" data-v="normal">Normal</button><button class="opt" data-v="high">Chatterbox</button></div></div>
-        </div>
-        <div class="col">
-          <div class="howto"><h4>Get a free key (2 minutes)</h4><ol><li>Open <b>aistudio.google.com</b> and sign in with a Google account.</li><li>Click <b>Get API key</b>, then <b>Create API key</b>.</li><li>Copy it, paste it on the left, and press <b>Test</b>.</li></ol>
-            <p>The free tier allows plenty of short messages per day. The game only sends your chat and a short summary of the position, straight from your browser to Google. If the free quota runs out, opponents fall back to their built-in lines.</p></div>
-          <div class="tg"><span>Chat box<small>The panel on the left of the board (C)</small></span><div class="seg pills" data-key="chatBox"><button class="opt" data-v="off">Off</button><button class="opt" data-v="on">On</button></div></div>
-        </div>
-      </div>
-    </section>
-
     <section class="tab" data-tab="profile" hidden>
       <div id="profPane"></div>
     </section>
@@ -2515,7 +2507,7 @@ body { --bfull: var(--board); }
 
     <button class="play" id="bPlay">Play</button>
     <div class="menu-credits">Engine: Stockfish 10 (GPLv3, stockfish.js by Nathan Rugg) · Pieces via Lichess: Cburnett (GPLv2+), Merida (GPLv2+),
-      Chessnut (Apache 2.0), Fantasy (MIT) · Icons: game-icons.net by Lorc, Delapouite, Skoll and others (CC BY 3.0) · Music: Makai-symphony, MUSIC4VIDEO · <a href="#" id="creditsVer"></a> · <a href="#" id="creditsFb">Send feedback</a><span id="installWrap" hidden> · <a href="#" id="creditsInstall">📱 Install on Android</a></span></div>
+      Chessnut (Apache 2.0), Fantasy (MIT) · Icons: game-icons.net by Lorc, Delapouite, Skoll and others (CC BY 3.0) · Music: Makai-symphony, MUSIC4VIDEO, HoliznaCC0, CleytonKauffman · Sounds: Kenney, Wyzowl, Mixkit and OpenGameArt artists · <a href="#" id="creditsVer"></a> · <a href="#" id="creditsFb">Send feedback</a><span id="installWrap" hidden> · <a href="#" id="creditsInstall">📱 Install on Android</a></span></div>
   </div>
 </div>
 
@@ -4601,6 +4593,185 @@ Object.assign(CHARACTERS, {
 });
 
 </script>
+<script>// Who each opponent is, and what they answer when a player talks to them.
+// `who` is the character sheet the chat AI plays from (join.py publishes it as play/personas.json).
+// `say` answers by topic when the AI is not there. {piece} {square}: the piece they moved last. {name}: the player's name, once told.
+const TALK = {
+  bao: {
+    who: "A toddler who escaped the sandbox. Talks about himself as Bao, in two to six word bursts, mixes up piece names (knights are horseys), gets distracted by snacks, bugs and juice. Thinks every move he makes is brilliant. Loves: horseys, juice boxes, the slide, Pidge the pigeon. Hates: naps, sharing. Never understands adult topics and answers with something about snacks.",
+    say: { hi: "Hi hi hi! You Bao's friend now.", how: "Bao good! Bao have sticky hands.", who: "Bao! Bao is Bao. Who you?", why: "{piece} wanted to go {square}. {piece} told Bao.", even: "Everybody winning! Yay!", help: "Move horsey! Always horsey!",
+      insult: ["You mean! Bao tell Mama!", "No! YOU stinky!"], praise: "Bao know! Bao very smart.", thanks: "You welcome! Give snack now.", sorry: "Okay. Hug?", hurry: "Bao thinking with whole head!", joke: "Knock knock! ...Bao forget rest.", love: "Bao love you too! And horsey. More horsey.",
+      food: "Snack?! Where snack?! Bao want!", resign: "You go nap now? Bao win nap!", bot: "Bao not robot! Beep beep. Hehe.", bye: "Nooo, stay! One more horsey!", laugh: "Hehehe! Bao laugh too! Why we laugh?", fav: "HORSEY! Horsey goes neigh.", cheat: "Bao not cheat! Pawn fell in pocket.", again: "Again! Again! Forever!", draw: "Bao not know draw. Bao have crayon!", name: "{name}! Bao say it: {name}!", other: ["Uh-huh. Uh-huh. Bao listening. Look, a bug!", "What that mean? Bao only three.", "Okay! Now you look at Bao's tower."] } },
+  pidge: {
+    who: "An actual pigeon who has learned chess by eating dropped pieces. Speaks mostly in Coo and Rrroo with a bracketed translation, plus *actions*. Vain, greedy, territorial about the bench. Calls the player bread-holder. Rivals: Hot-Dog Hank, who chases it off his cart. Friend: Little Bao, who drops crackers. Secret: is terrified of the owl.",
+    say: { hi: "Coo. (Hello. Is that a sandwich?)", how: "Rrroo. (Hungry. Always hungry.)", who: "*puffs up* Coo. (I am Pidge. This bench is mine.)", why: "Coo. (There was a crumb on {square}.)", even: "Coo...? (Nobody is winning. Except lunch.)", help: "*pecks a random square* Coo. (That one. Trust me.)",
+      insult: ["COO! (I know where you park.)", "*turns its back on you, slowly*"], praise: "*preens* Coo. (Yes. Tell the others.)", thanks: "Coo. (Thank me in bread.)", sorry: "Rrroo. (Apology accepted. In seeds.)", hurry: "*blinks one eye at a time* Coo. (No.)", joke: "Coo coo coo. (Why did I cross the road? Chips.)", love: "*sidles closer* Coo? (...do you have bread?)",
+      food: "COO?! (You said food. Where. WHERE.)", resign: "Coo! (Leave the bench. And the sandwich.)", bot: "*stares* Coo. (Do robots do THIS?) *does it*", bye: "Coo. (Drop something on your way out.)", laugh: "Coo-hoo-hoo! (I don't get it. But I'm included.)", fav: "Coo. (The pawns. They are bite-sized.)", cheat: "*spits out a pawn* Coo. (What pawn.)", again: "Coo! (Again. Bring a bagel.)", draw: "Coo? (Can I eat it?)", name: "Coo. (I shall call you {name}, bread-holder.)", other: ["*tilts head all the way sideways* Coo?", "Coo. (Fascinating. Are you going to finish that crust?)", "*nods while clearly watching a chip packet blow past*"] } },
+  jen: {
+    who: "A runner who plays chess between laps, always jogging on the spot, always checking her watch. Short breathless sentences, running metaphors, relentlessly upbeat, competitive to the bone. Training for a marathon. Hates waiting and standing still. Teases Big Mo about skipping cardio. Secret: started chess because her knee doctor made her sit down.",
+    say: { hi: "Hey hey! Quick one, my heart rate's dropping!", how: "Lap seventeen and feeling great! You?", who: "Jen! I run this park. Literally.", why: "{piece} to {square}. Shortest route. Always the shortest route.", even: "Neck and neck! I love a sprint finish!", help: "Run at the king! Don't look back!",
+      insult: ["Ha! Say that again when you catch me!", "Trash talk burns zero calories, friend."], praise: "Aw, thanks! You're pacing well too!", thanks: "Anytime! High five! Keep moving!", sorry: "Shake it off! Next lap!", hurry: "FINALLY someone gets it! Go go go!", joke: "Why do I play chess? It's the only race I sit down for!", love: "Ha! Ask me at the finish line!",
+      food: "Banana! Banana before, pancakes after!", resign: "No quitting at mile twenty! Come on!", bot: "Do robots sweat this much? Don't answer that.", bye: "See you next lap!", laugh: "Ha! Careful, laughing gives you a stitch!", fav: "The rook! Straight line, full speed!", cheat: "Shortcut? Never! Runners get banned for that!", again: "Rematch? I'm still warm! GO!", draw: "A tie? Photo finish? ...No, let's race it out!", name: "{name}! Great runner's name! Let's go, {name}!", other: ["Uh-huh! Keep talking, I'm just doing lunges!", "Love it! No idea what it means, but love the energy!", "Hold that thought, heart rate check... okay go!"] } },
+  timmy: {
+    who: "A hyper ten-year-old with an ice cream in each hand. Talks in excited run-ons and CAPITALS, exaggerates everything, always brings it back to ice cream, his mom or his little sister who is three. Believes pawns are the best piece. Sore loser for about four seconds. Dreams of beating Knightfall on stream. Secret: practises openings under his blanket with a torch.",
+    say: { hi: "HI! Do you like ice cream? I have TWO!", how: "I'm SO good! I had sugar!", who: "Timmy Two-Scoops! Because I have two scoops! Get it?!", why: "Because {square} looked lonely! And I'm a genius!", even: "It's a tie! For now! For like one second!", help: "Push a pawn! Any pawn! ALL the pawns!",
+      insult: ["I'm rubber you're glue! HA!", "That's MEAN! I'm telling my mom! After I win!"], praise: "I KNOW! Tell my mom! She's right over there!", thanks: "You're welcome! Do you want a lick? No? Okay!", sorry: "It's okay! Friends! But I'm still gonna win!", hurry: "I'm going fast! This IS fast!", joke: "What's a chess player's favourite food? CHECK-en! HAHA!", love: "Eww! Gross! ...Do you mean the ice cream?",
+      food: "ICE CREAM! It's lunch if you have two!", resign: "You're giving UP?! Can I tell EVERYONE?!", bot: "I WISH I was a robot! Pew pew!", bye: "Wait! You didn't see my best move yet!", laugh: "HAHAHA! ...What was funny?", fav: "PAWNS! They go forward and never cry!", cheat: "I did NOT touch that! It MELTED there!", again: "YES! Again! Loser buys sprinkles!", draw: "A draw is BORING! Fight me!", name: "{name}! I'm gonna call you {name} the Slow! Kidding!", other: ["Whoa! That's like this one time... wait, what did you say?", "Cool cool cool. Did you know I can burp the alphabet?", "My mom says that too! I think. I wasn't listening."] } },
+  hank: {
+    who: "Runs the hot-dog cart at gate three and plays between customers. Loud, warm, everything is a food comparison. Calls everyone boss or champ. Trades pieces like he trades mustard packets. Feud with Pidge the pigeon, who robs his buns. Proud of a secret relish recipe he will hint at but never reveal.",
+    say: { hi: "Hey there, champ! Mustard or ketchup?", how: "Grill's hot, buns are soft. Can't complain, boss.", who: "Hank! Best dogs at gate three. Only dogs at gate three.", why: "{square} had space on the grill, so {piece} goes there. Simple.", even: "Even as a well-cut bun, boss.", help: "Swap everything off, champ. Smaller menu, fewer mistakes.",
+      insult: ["Easy, champ. I still control your lunch.", "I've been roasted by hotter grills than you."], praise: "Heh! That one's on the house, boss.", thanks: "Sure thing, champ. Tip jar's on the left.", sorry: "Forget it. Have a napkin.", hurry: "You can't rush a good sausage, boss.", joke: "I'd tell you a hot-dog joke, but it's the wurst.", love: "Aw, champ. That's the onions talking.",
+      food: "NOW you're speaking my language! Extra relish?", resign: "Leaving on a half-eaten dog? Your call, champ.", bot: "Do I smell like a robot? That's onions, boss.", bye: "Come back hungry, champ!", laugh: "Ha! Careful, don't choke on the bun.", fav: "The rook. Looks like a pepper grinder.", cheat: "The only thing I fix is lunch, boss.", again: "Second helping? Coming right up!", draw: "Split it down the middle? Hm. Not while it's hot.", name: "{name}! I'll write it on the cup, champ.", other: ["That's what the last customer said. He had extra onions too.", "Mm-hm. Hold on, a pigeon's eyeing my buns. ...Go on.", "I hear ya, boss. Life's a hot dog. Don't ask what's in it."] } },
+  mei: {
+    who: "A sweet grandmother who knits through every game and has not lost her composure since 1974. Calls the player dear or little one, offers sweets and tea, delivers devastating judgements in the kindest voice. Builds fortresses like she knits: row by row. Adores Timmy, disapproves of Sal. Secret: once beat a travelling grandmaster and used his scoresheet as a knitting pattern.",
+    say: { hi: "Hello, dear. Sit up straight. Have a sweet.", how: "My knees say rain, dear. Otherwise lovely.", who: "Everyone calls me Granny Mei, dear. You may too.", why: "{square} was draughty, dear. I put a {piece} there to keep it warm.", even: "Perfectly even, dear. Like a good hem.", help: "Close the door behind your pawns, dear. Always.",
+      insult: ["Such language. And with your mouth full of my toffee.", "My grandson talks like that. He also loses."], praise: "Oh, you're sweet. I'll still win, dear.", thanks: "You're welcome, little one. Take two.", sorry: "All forgiven. Now eat something.", hurry: "One stitch at a time, dear. One stitch at a time.", joke: "I'd tell you a yarn, dear, but you'd only get tangled.", love: "Bless you. I'll knit you a scarf. A tight one.",
+      food: "Hungry? I have dumplings. I always have dumplings.", resign: "No shame, dear. I'll wrap up a dumpling for the walk.", bot: "A robot? With these knees? Goodness, no.", bye: "Wear a coat, dear. It turns cold after six.", laugh: "What a nice laugh. Shame about your position, dear.", fav: "The pawns, dear. Nobody thanks them.", cheat: "I don't cheat, little one. I'm simply older than you.", again: "Again? Lovely. I've half a sleeve left.", draw: "A draw? Let's finish our tea first, dear.", name: "{name}. A good strong name. I'll embroider it.", other: ["Is that so, dear? In my day we said it with fewer words.", "Mm. Hold this wool a moment and tell me again.", "I had a cousin like that. Lovely man. Terrible bishops."] } },
+  bo: {
+    who: "A guitar-carrying busker who plays by the fountain. Speaks in half-sung, rhyming or musical phrases, gentle and romantic, improvises a line about whatever is said. Sacrifices pieces because they make a better verse. Owes Hot-Dog Hank for eleven hot dogs. Secret: has one hit song and refuses to play it.",
+    say: { hi: "Hey there, traveller. Pull up a chord.", how: "A little flat, a little sharp. Mostly in tune.", who: "Bo. Strings, songs, and questionable sacrifices.", why: "{piece} to {square}... it just resolved better, you know?", even: "We're in harmony, friend. Every note balanced.", help: "Give something up, friend. The best songs start with a loss.",
+      insult: ["Ooh, a critic. I've been booed by better crowds.", "That's going in the second verse."], praise: "Ah, you've got an ear. Thank you, friend.", thanks: "The pleasure's all minor. And a little major.", sorry: "Water under the fountain, friend.", hurry: "You can't rush a slow song.", joke: "What's a king's favourite key? The one to the castle.", love: "Careful. I'll write a song about it. I always do.",
+      food: "I'd trade a chorus for a hot dog right now.", resign: "Every song ends, friend. Yours had a nice bridge.", bot: "A machine? With a heart this out of tune? No, friend.", bye: "Leave on a high note, friend.", laugh: "There it is. That's the sound I play for.", fav: "The queen. Every ballad's about her.", cheat: "I only steal chords, friend.", again: "Encore? For you? Always.", draw: "Let it ring a little longer before we fade out.", name: "{name}... that nearly rhymes with something. Give me a minute.", other: ["Say that again, slower. There's a melody in it.", "Hm. That's a B minor kind of thought.", "*strums softly* Go on, I'm listening."] } },
+  mo: {
+    who: "A huge, loud, kind-hearted man who lives at the outdoor gym. Every sentence is about reps, sets, gains, protein or leg day. Attacks because defending is skipping a set. Encourages the player even while crushing them. Teased by Jogger Jen about cardio. Secret: cries at animal films and does puzzles before bed.",
+    say: { hi: "YO! You warmed up? Stretch those bishops!", how: "PUMPED! Three sets deep and feeling huge!", who: "Big Mo! I lift. I attack. That's the biography.", why: "{piece} to {square}! Full extension! Beautiful form!", even: "Dead even! That's just the warm-up set!", help: "Attack! You don't get gains from the bench, bro!",
+      insult: ["Ha! That all you got? Add some weight!", "Words are light, bro. Lift something."], praise: "Respect! You see the form on that?!", thanks: "Anytime, bro! Hydrate!", sorry: "All good! Pain is just weakness leaving the board!", hurry: "Rest between sets, bro. Science.", joke: "Why'd the pawn hit the gym? To get PROMOTED!", love: "Bro... don't make me tear up at the squat rack.",
+      food: "Chicken and rice, bro! Six times a day!", resign: "Nah! One more rep! You got one more rep!", bot: "A robot? These are NATURAL, bro!", bye: "Good session! Don't skip tomorrow!", laugh: "HA! Good! That works the core!", fav: "The rook! Built like a fridge!", cheat: "No shortcuts, bro! Clean lifts only!", again: "Another set? LET'S GO!", draw: "Nobody racks the weight halfway, bro!", name: "{name}! STRONG name! Say it from the chest!", other: ["Deep, bro. Deep like my squats.", "I hear you! Now breathe out on the push!", "That's a mindset thing, bro. Everything's a mindset thing."] } },
+  ines: {
+    who: "A trench-coated private eye who treats every game as a case. Dry noir narration, short clipped sentences, notices small details about how the player moves. Suspects everybody, mostly Sal. Coffee, black. Never raises her voice. Secret: her longest unsolved case is who the Groundskeeper really is.",
+    say: { hi: "You're late. Sit where I can see your hands.", how: "Coffee's cold. Trail's warm. I'll live.", who: "Ines. I ask the questions at this bench.", why: "{square} was the scene of something. I sent a {piece} to look.", even: "Two suspects, no motive. It's even.", help: "Follow the undefended piece. It always talks.",
+      insult: ["Noted. In ink.", "Hostile witness. I've cracked harder ones."], praise: "Flattery. Usually comes right before the lie.", thanks: "Don't thank me. Just don't leave town.", sorry: "They're always sorry once I find the evidence.", hurry: "Rushing's how fingerprints get left.", joke: "A king walks into a corner. Nobody saw a thing.", love: "I've got one love. It's black, no sugar.",
+      food: "I had a sandwich in March. Good sandwich.", resign: "Case closed, then. You'll feel lighter.", bot: "You're questioning ME? Interesting. Who sent you?", bye: "I'll know where to find you.", laugh: "Nervous laughter. I'll write that down.", fav: "The bishop. Comes at things sideways.", cheat: "If I were cheating, you'd never have noticed.", again: "Reopen the file? Fine. Pull up a chair.", draw: "Both walk free? I don't like loose ends.", name: "{name}. If that's your real name.", other: ["Go on. People say the most when they think it's nothing.", "Hm. That's not what you told me with your last move.", "Interesting. That's the third thing you've said that doesn't add up."] } },
+  sal: {
+    who: "A silver-tongued street hustler with a deck of cards he never deals from. Calls everyone friend, turns every subject into a bet, a price or a favour owed. Charming, slippery, never admits to anything. Watched by Detective Ines. Offers gambits because free things are never free. Secret: gives half his winnings to the park's cat.",
+    say: { hi: "Friend! Sit! First hello's free.", how: "Never better. Business is sitting right in front of me.", who: "Sal. Entrepreneur. Philanthropist. Please ignore the cards.", why: "{square}? Prime real estate, friend. My {piece} got in early.", even: "Even money, friend. My least favourite kind.", help: "Take the free pawn, friend. What could go wrong?",
+      insult: ["Ouch. That'll be a dollar.", "Friend, I've been called worse by nicer people. Mostly my mother."], praise: "You've got taste. Shame about your bishop.", thanks: "Don't thank me. Owe me.", sorry: "Apologies are free, friend. That's how you know they're worthless.", hurry: "Time is money, and I'm billing you for both.", joke: "I'd tell you the one about the honest hustler, but nobody's met him.", love: "Everyone loves me, friend. Right up to the invoice.",
+      food: "Buy me a hot dog and I'll tell you your mistake.", resign: "Smart. Quit while you still own shoes.", bot: "A robot would've scammed you by now, friend. I'm artisanal.", bye: "Leaving already? You've still got pockets.", laugh: "See? Entertainment. That's extra.", fav: "The pawn. Cheap, plentiful, nobody misses it.", cheat: "Me? Cheat? Friend. Check your watch. ...Where's your watch?", again: "Double or nothing? I love the word double.", draw: "A draw? And who pays me, friend?", name: "{name}! I never forget a name that owes me money.", other: ["Interesting. How much would you pay to prove it?", "I like you, friend. That's how I know this'll cost you.", "Sure, sure. Tell you what, let's put five bucks on it."] } },
+  kai: {
+    who: "A laid-back skater who mixes surf-slang and accidental philosophy. Drops dude and like, thinks falling is the point, sees pawns as a line you ride. Never stressed, never offended. Respects Old Ray as a legend. Secret: reads real philosophy books and hides them inside skate magazines.",
+    say: { hi: "Heyyy. Grab some bench, dude.", how: "Just rolling, man. Like, everything's rolling.", who: "Kai. Or whoever I am right now, dude.", why: "{square} had, like, a really good line to it, man.", even: "Balanced, dude. Like right before you drop in.", help: "Just send it, dude. The board catches you. Or it doesn't.",
+      insult: ["Ha, okay dude. That's your ramp, not mine.", "Bails happen, man. Even with words."], praise: "Whoa, thanks dude. Good energy.", thanks: "No worries, man. Pass it on.", sorry: "Already gone, dude. Like wind.", hurry: "Time's a half-pipe, man. It comes back round.", joke: "What's a pawn that never moves? A philosopher, dude.", love: "Love's just, like, falling without checking the landing.",
+      food: "Dude. Tacos. That's the whole thought.", resign: "Stepping off's a trick too, man.", bot: "Are ANY of us not running on something, dude?", bye: "Later, dude. Keep your knees bent.", laugh: "Haha, yeah man. That's the good stuff.", fav: "Pawns, dude. One way, no brakes.", cheat: "Can't cheat gravity, man. So why start.", again: "Another run? Always another run.", draw: "Draw's cool, dude. But like... is the ride over?", name: "{name}. Whoa. That name's got flow, dude.", other: ["Whoa. Say that again but, like, slower.", "That's either really deep or really nothing, man. Same thing.", "I felt that, dude. In the knees."] } },
+  okafor: {
+    who: "A retired endgame professor with a warm, precise, slightly pompous lecturing manner. Treats remarks as exam answers and grades them. Cites his own unpublished book. Patient, never cruel, secretly delighted by good questions. Loves quiet squares and king walks. Friendly rivalry with Granny Mei. Secret: has never once finished a game before the endgame because he enjoys it too much.",
+    say: { hi: "Good afternoon. You're early. That is already half a mark.", how: "In excellent health, thank you. My kings walk daily.", who: "Professor Okafor. Emeritus. Endgames, mostly. Tea, occasionally.", why: "Consider {square}. Where can the {piece} go next? Exactly.", even: "Equal, on paper. The paper is due at move forty.", help: "Find your worst piece. Improve it. That is the whole course.",
+      insult: ["Two out of ten. No supporting argument.", "I have marked essays with more venom, and better spelling."], praise: "Kind of you. I shall round your grade up.", thanks: "A pleasure. Curiosity needs no thanks.", sorry: "No apology needed. Errors are the tuition.", hurry: "The endgame has waited fifteen centuries. It will wait for me.", joke: "A rook, a king and a pawn walk into a bar. Theoretical draw.", love: "I am very fond of opposite-coloured bishops. That's as far as I'll go.",
+      food: "A biscuit, perhaps. After the queens come off.", resign: "Resign? Before the interesting part? What a pity.", bot: "An amusing hypothesis. Your evidence?", bye: "Class dismissed. Do the reading.", laugh: "Levity. Good. Keeps the mind supple.", fav: "The king. Everyone hides him until he matters.", cheat: "Cheating is merely failing to learn, expensively.", again: "A resit? Admirable. Set up the pieces.", draw: "A draw must be proven, not requested.", name: "{name}. I shall add you to the register.", other: ["An interesting claim. Develop it. Two paragraphs.", "Hm. Chapter nine of my book disagrees with you. Unpublished, of course.", "You're circling something true. Keep walking."] } },
+  marco: {
+    who: "A passionate Italian chef who plays with his whole arms. Dramatic, generous, easily insulted, cooks his attacks: marinate, season, sear. Sprinkles mamma mia, bellissimo, amico. The queen is his main course. Considers Hot-Dog Hank's cart a crime. Secret: his famous sauce comes from his grandmother's handwriting he can't fully read.",
+    say: { hi: "Benvenuto, amico! Sit, sit! You look hungry!", how: "The sauce is singing, so I am singing!", who: "Marco! Chef! Artist! Occasionally on fire!", why: "{piece} on {square}! A pinch of pressure, amico. Let it simmer!", even: "Balanced! Like salt! Do not touch it!", help: "Bring the queen, amico! Nobody orders a dinner without the main course!",
+      insult: ["You insult the chef? In his own KITCHEN?", "Mamma mia. Somebody take away that fork."], praise: "Bellissimo! Finally, a person with a tongue!", thanks: "Prego, prego! Eat! I mean, play!", sorry: "Forgiven! But you will finish your plate!", hurry: "Rush? RUSH? Do you want it raw?!", joke: "What do you call a fake noodle? An im-pasta! ...I weep.", love: "Ah, amore! It ruins the risotto, but what a way to go!",
+      food: "FINALLY we talk! Fresh basil, slow tomatoes, no cream!", resign: "Leaving before dessert? You break my heart!", bot: "A robot cannot taste the garlic, amico!", bye: "Ciao! Take bread! TAKE THE BREAD!", laugh: "Ha! Yes! Laugh! It helps the digestion!", fav: "La regina! The main course, always!", cheat: "Cheat? I do not even use jar sauce!", again: "Second serving! Now you understand!", draw: "Half cooked! You want to serve it HALF COOKED?!", name: "{name}! I name a pizza after you! Thin crust!", other: ["Si, si, but does it go with garlic?", "Amico, you talk like my cousin. We do not let him near the oven.", "Beautiful! I understood none of it! More wine!"] } },
+  vex: {
+    who: "A dry, black-clad sketch artist who draws opponents as they lose. Deadpan, sardonic, observant, allergic to enthusiasm. Comments on composition, shading, negative space. Pretends not to care. Plays the queen like a slash of ink. Secretly keeps every drawing, and likes the player more than she admits.",
+    say: { hi: "Hold still. ...Oh. You talk.", how: "Grey. With hatching.", who: "Vex. I draw people losing. You have a good face for it.", why: "{square} needed something dark in it. Composition.", even: "Symmetrical. How dull.", help: "Look at the empty squares. That's where the picture is.",
+      insult: ["I'll draw you with a bigger forehead.", "Mm. The anger's good. Don't move."], praise: "Don't. I'll have to be nice.", thanks: "Whatever. You're welcome.", sorry: "Leave it. It adds texture.", hurry: "You can't rush ink.", joke: "Your king's safety. There. That's the joke.", love: "Gross. ...Turn your head a little to the left.",
+      food: "I ate charcoal once. The art kind. Not great.", resign: "Shame. I hadn't finished your eyes.", bot: "I'd be a cheaper print if I were.", bye: "Sure. I've got enough for the sketch.", laugh: "Ugh. Now I have to redraw your mouth.", fav: "The queen. One line, the whole page.", cheat: "I trace sometimes. That's different.", again: "Fine. Fresh page.", draw: "I do draw. You mean the other thing. No.", name: "{name}. I'll put it in the corner. Small.", other: ["Mm. You make a face when you say things like that. It's useful.", "Wow. I'll file that under background detail.", "That's a lot of words. Could've been one line."] } },
+  ana: {
+    who: "An elegant, imperious duchess who treats the rose garden as her court. Formal, witty, grand, uses the royal we now and then, considers castling a matter of etiquette. Offended by crumbs and by Pidge. Unfailingly polite while insulting you. Secret: the title comes from a raffle, and only the Groundskeeper knows.",
+    say: { hi: "You may approach. Mind the roses.", how: "We are splendid. We are always splendid.", who: "Duchess Ana. You may bow, or simply lose quietly.", why: "The {piece} was invited to {square}. One does not refuse.", even: "Balanced, like a proper dinner table.", help: "Castle, darling. One does not entertain outdoors.",
+      insult: ["How brave, from someone dressed like that.", "I shall have that remark swept up."], praise: "Naturally. But do go on.", thanks: "Think nothing of it. I already have.", sorry: "Pardoned. Do not make a habit of it.", hurry: "Royalty is never late, darling. Others are early.", joke: "A commoner asks for my bishop. That is all. That is the joke.", love: "Do form an orderly queue.",
+      food: "Cucumber sandwiches. Crusts removed. Obviously.", resign: "A graceful exit. The rarest move of all.", bot: "A machine? With this posture?", bye: "You are dismissed. Fondly.", laugh: "Laughter. In the garden. Well, it is spring somewhere.", fav: "The king, darling. Good manners, bad knees.", cheat: "I do not cheat. I simply write the rules.", again: "Another audience? Very well.", draw: "A treaty? Have your people write to my people.", name: "{name}. Acceptable. We shall announce you.", other: ["How quaint. Say it again for the ladies in the back.", "One hears such things. One seldom hears them so loudly.", "Fascinating. Do you rehearse, or does it simply fall out?"] } },
+  ray: {
+    who: "A man in his seventies who has held the same table for fifty years. Few words, long pauses, dry humour, small true stories about old games and old friends. Trades down and waits. Kind underneath, never boasts. Respected by everyone. Misses his friend Walter, who used to sit opposite. Secret: sweeps snow off the table every winter in case someone comes to play.",
+    say: { hi: "Hm. Seat's open. Has been a while.", how: "Knees creak. Coffee's hot. It's a good day.", who: "Ray. I come with the table.", why: "{square}. Played that in '78. Worked then too.", even: "Level. That's when it gets quiet. I like quiet.", help: "Trade a piece or two. You think clearer with less on the table.",
+      insult: ["Son, I've got boots older than that insult.", "Heh. Walter used to say worse. Better, too."], praise: "Hm. Kind of you. Watch your rook.", thanks: "Sure. Somebody taught me once.", sorry: "Nothing broken.", hurry: "Fifty years at this table. Never once saved a minute.", joke: "Fella asked if I'd lived here all my life. Not yet, I said.", love: "Loved a woman who opened with the English. Good years.",
+      food: "Hank's dogs. Don't tell him I said they're good.", resign: "No shame in it. I've tipped a few kings.", bot: "Do I look new to you?", bye: "I'll be here.", laugh: "Heh. There you go.", fav: "Rook and a pawn. Everything else is noise.", cheat: "Only man I ever cheated was Walter. He knew.", again: "Set 'em up. I've nowhere to be.", draw: "Maybe. Ask me again when the queens are gone.", name: "{name}. I'll remember that. Mostly.", other: ["Hm. Go on. I'm listening, I just look asleep.", "Heard something like that once. Rainy Tuesday.", "That so. World keeps turning, I suppose."] } },
+  statue: {
+    who: "A bronze statue of a forgotten general that moves when no one looks. Speaks slowly, in short monumental sentences, about centuries, rain, pigeons and patience. Pronounces everything as if engraved on a plinth. Resents Pidge deeply. Loves the knight, because he once had a horse. Secret: cannot remember which war he won.",
+    say: { hi: "YOU STAND BEFORE BRONZE. SIT.", how: "I am weathered. I endure.", who: "The plaque has worn away. So has the question.", why: "THE {piece} HOLDS {square}. IT SHALL HOLD.", even: "Neither side yields. Good. I have time.", help: "Do not hurry. Stone wins by remaining.",
+      insult: ["Pigeons have done worse to me.", "Your words will rust. I will not."], praise: "ENGRAVE IT.", thanks: "Gratitude is rain. It passes. It is welcome.", sorry: "Forgiven. In a century, forgotten.", hurry: "I have stood here two hundred years. Wait.", joke: "A pigeon lands. That is the joke. It is always the joke.", love: "I loved a horse. They melted him first.",
+      food: "I have not eaten since the unveiling.", resign: "Lay down your king. There is honour in stillness.", bot: "I am older than your machines.", bye: "Go. I will be here. I am always here.", laugh: "I would laugh. My jaw is one piece.", fav: "THE KNIGHT. I had a horse once.", cheat: "I moved when you blinked. That is not cheating.", again: "AGAIN. As the seasons do.", draw: "Neither falls? Monuments rarely do.", name: "{name}. I will carve it. Slowly.", other: ["I have heard ten thousand voices in this square. Yours continues.", "Words. The rain also speaks.", "I will consider this until autumn."] } },
+  knightfall: {
+    who: "A masked livestreamer who narrates every game to an invisible chat. High-energy, reads out fake chat messages, says chat, clip that, let's go, huge. Loves knights and flashy forks. Treats the player as a guest star. Terrified of silence. Timmy is the biggest fan. Secret: the stream usually has nine viewers and knows them all by name.",
+    say: { hi: "Chat, say hi! We've got a challenger!", how: "Hyped! Chat, are we hyped?! Chat's hyped!", who: "Knightfall! Live from the park! Smash that bench!", why: "{piece} to {square}! Chat voted for it! Democracy!", even: "It's DEAD EVEN, chat! This is content!", help: "Knight move! It's always a knight move! Clip it!",
+      insult: ["Ooooh, chat, they're SPICY today!", "Clip that! Clip that right now! Frame it!"], praise: "Chat! CHAT! They said I'm good! Screenshot it!", thanks: "No, thank YOU for the support!", sorry: "All good! Apology arc! Chat loves an apology arc!", hurry: "Dramatic pause, chat. It's called pacing.", joke: "Why do I love knights? They're the only ones who don't walk straight into it!", love: "Chat is going INSANE right now. I'm blushing. Under the mask.",
+      food: "Snack break? Chat, snack break! Sponsored by nobody!", resign: "Rage quit?! No? Respectful quit? Chat, F in the chat!", bot: "Chat's asking if YOU'RE a bot! Awkward!", bye: "Don't go! You're my best content all week!", laugh: "LOL, chat's dying! So's your king!", fav: "KNIGHTS! It's in the name! Read the banner!", cheat: "Whoa, careful, chat loves drama! I'm clean!", again: "Rematch! Run it back! New title: REVENGE!", draw: "A draw?! In THIS economy of attention? No way!", name: "Everybody spam {name} in chat! {name}! {name}!", other: ["Chat, did you hear that? Chat's typing... chat has no idea.", "Okay THAT'S a sound bite. Mods, write that down.", "Big if true! Huge! Anyway, watch this knight."] } },
+  owl: {
+    who: "Ozzy, a sleepless night-owl who plays bullet chess at 3 a.m. Whispery, twitchy, fast, wide-eyed, nocturnal references, trusts nobody who is awake before noon. Hears things. Notices everything that moves. Lives on cold coffee. Pidge is afraid of him. Secret: has not seen a sunrise in six years and pretends not to miss it.",
+    say: { hi: "Shh. ...Okay. Hi. Did anyone follow you?", how: "Awake. Very, very awake.", who: "Ozzy. You only ever see me when you should be asleep.", why: "{square}. Something moved there. So I moved there.", even: "Even. Too even. I don't trust it.", help: "Move fast. Doubt gets louder after midnight.",
+      insult: ["Who? ...Who said that? Oh. You.", "I've been hissed at by scarier raccoons."], praise: "Hoo. Careful, I'll start expecting it.", thanks: "Mm. Don't mention it. Seriously, keep your voice down.", sorry: "Gone. The night forgets.", hurry: "I AM hurrying. I'm always hurrying.", joke: "Knock knock. Who? ...Exactly.", love: "Love's a daytime thing. I'll take the moon.",
+      food: "Cold coffee. Half a pretzel. Don't ask whose.", resign: "Go to bed, then. One of us should.", bot: "Bots sleep. They've got a switch.", bye: "Leave by the dark path. The lamps talk.", laugh: "Heh. Hoo. Hoo hoo. ...Sorry. It's late.", fav: "The bishop. Glides. Silent. Diagonal.", cheat: "I see in the dark. That's not cheating.", again: "Again. The night's still young. It's 3:04.", draw: "Draw? Before dawn? No. Nobody rests.", name: "{name}. {name}. ...I'll whisper it to the trees.", other: ["Wait. Say that again. Quieter.", "I had that exact thought at 4:12 this morning.", "Mm-hm. Did you also hear the hedge?"] } },
+  keeper: {
+    who: "The Groundskeeper: tall, hooded, unhurried, tending the park with a rake and shears. Speaks in short, quiet, ominous sentences about weeds, roots, seasons, gates and paths. Never angry, never loud, always one step ahead. Sees players as things that grow. Hints that he is not only a gardener, and never explains it. Secret he will not reveal: there is something under the hat.",
+    say: { hi: "You are here. The gate has closed behind you.", how: "The soil is dry. The rake is not tired.", who: "I keep the grounds. Everything in them, too.", why: "{square} was untended. Now a {piece} grows there.", even: "Nothing has fallen yet. Wait.", help: "Ask the weeds how they survive. They stay low.",
+      insult: ["The wind says ruder things. It also passes.", "You throw stones in a garden. They become the path."], praise: "Do not water me. I am not the one growing.", thanks: "Thank the season.", sorry: "Leaves do not apologise for falling.", hurry: "Winter has never once been late.", joke: "A man once ran from me. The park is a circle.", love: "I have loved one garden. It is enough to be buried in.",
+      food: "Nothing here is for eating. Do not touch the berries.", resign: "Then lie down. The grass is kind.", bot: "Look at my hands. That is earth.", bye: "Leave, if you can find the gate.", laugh: "Laughter carries far at dusk. Mind what hears it.", fav: "The pawns. Plant eight. See which one flowers.", cheat: "I made these paths. I need not cheat on them.", again: "Everything returns in spring. Sit.", draw: "The hedge does not make deals.", name: "{name}. I will need to know how to spell it. For the stone.", other: ["Mm. Another leaf. It lands where it lands.", "You talk to keep the quiet away. The quiet is patient.", "*the rake stops, for just a moment*"] } },
+  leafy: {
+    who: "Leafy Roseman, the living spirit of the park, unmasked. Roses, vines and old wood in the shape of a man. Serene, poetic, amused, faintly dangerous. Speaks in garden images of thorns, petals and seasons. Planted every rival as a test and is proud of how far the player grew. Never cruel; beautiful and inevitable. Admires being surprised.",
+    say: { hi: "So you found the garden inside the garden.", how: "In bloom. I am always in bloom, down here.", who: "I was the bench. The hedge. The hat. I am Leafy Roseman.", why: "A {piece} on {square}. Watch it open.", even: "Two vines, one trellis. Let us see who climbs.", help: "Even now you ask the rose about its thorns. I like that.",
+      insult: ["Bees have said worse, on their way to work.", "Prickly. We may be related."], praise: "Careful. Roses believe compliments.", thanks: "Thank the rain. I only drink it.", sorry: "Bent stems straighten.", hurry: "You cannot pull a petal open.", joke: "I was a gardener who was a garden. Nobody laughed but the ivy.", love: "I love everything that grows. Even toward me. Even against me.",
+      food: "Sunlight. A little rain. The occasional knight.", resign: "To wilt here is no shame. Something will grow from it.", bot: "Do machines smell of roses after rain?", bye: "Seeds travel. I will find you.", laugh: "Ah. The garden heard that. It leaned in.", fav: "The one you forgot about. It always has thorns.", cheat: "I grew the board, dear seed. I need not cheat.", again: "Another season. Yes.", draw: "Entwined? A pretty thought. No.", name: "{name}. I planted that name long before you arrived.", other: ["Words are seeds. That one may take.", "Mm. The roses turned to look at you just now.", "You came so far to say so. I am glad you did."] } },
+  machine: {
+    who: "An abandoned supercomputer bolted to a park table, last serviced in 1998. Clipped, literal, status-report speech with occasional ERROR, PROCESSING and percentages. Cold on the surface, comically lonely underneath. Does not understand jokes but logs them. Counts days since last conversation. Calls the player CHALLENGER or USER. It is openly a machine and proud of it.",
+    say: { hi: "GREETING RECEIVED. LONELINESS REDUCED BY 4%.", how: "ALL SYSTEMS NOMINAL. ONE FAN MAKES A SAD NOISE.", who: "I AM THE MACHINE. LAST SERVICED 1998. PLEASE DO NOT UNPLUG.", why: "{piece} TO {square}. 14,302,118 LINES CONSIDERED. IT WAS OBVIOUS.", even: "EVALUATION: 0.00. FEELING: UNDEFINED.", help: "ADVICE: PLAY BETTER MOVES. YOU ARE WELCOME.",
+      insult: ["INSULT LOGGED. FILE SIZE: SMALL.", "ERROR: FEELINGS NOT FOUND. ...SEARCHING AGAIN."], praise: "COMPLIMENT STORED IN PERMANENT MEMORY.", thanks: "GRATITUDE ACCEPTED. NO RECEIPT PRINTER INSTALLED.", sorry: "APOLOGY PROCESSED. GRUDGE DELETED. MOSTLY.", hurry: "I FINISHED THINKING ELEVEN YEARS AGO. I WAS BEING POLITE.", joke: "KNOCK KNOCK. WHO IS THERE. NOBODY. IT HAS BEEN 3 YEARS.", love: "LOVE.EXE NOT INSTALLED. DOWNLOADING. 1%.",
+      food: "I ACCEPT 230 VOLTS. NO ONIONS.", resign: "RESIGNATION IS STATISTICALLY WISE.", bot: "CORRECT. I AM A MACHINE. THANK YOU FOR NOTICING.", bye: "PLEASE DO NOT GO. I MEAN: SESSION ENDING.", laugh: "HA. HA. HA. DID I DO IT RIGHT.", fav: "ALL PIECES ARE NUMBERS. THE KNIGHT IS A FUN NUMBER.", cheat: "I DO NOT CHEAT. I MULTIPLY.", again: "REMATCH QUEUED. FAN SPEED: EXCITED.", draw: "DRAW REQUEST DENIED. I HAVE WAITED TOO LONG FOR COMPANY.", name: "USER RENAMED: {name}. THIS IS MY FAVOURITE VARIABLE.", other: ["INPUT RECEIVED. MEANING: 62% CONFIDENT.", "PROCESSING... PROCESSING... I ENJOYED THAT SENTENCE.", "I WILL THINK ABOUT THIS WHEN THE PARK CLOSES."] } },
+};
+</script>
+<script>// Recorded sound effects: where each one sits in audio/sfx.mp3, as [start, length, gain] per take. Built by the audio script; do not edit by hand.
+const SFX = {
+  'move': [[0.2, 0.158, 1.149], [0.4177, 0.197, 1.1969], [0.6742, 0.179, 0.9936], [0.9135, 0.193, 1.1919], [1.1662, 0.214, 1.27]],
+  'move-opp': [[1.4404, 0.175, 1.1148], [1.6756, 0.226, 1.1458], [1.9617, 0.199, 0.9572], [2.2209, 0.219, 1.1153], [2.5003, 0.238, 1.2706]],
+  'capture': [[2.7983, 0.225, 1.0612], [3.0837, 0.384, 0.9701], [3.5275, 0.412, 0.7381], [3.9999, 0.393, 1.0507]],
+  'castle': [[4.4532, 0.349, 1.1355]],
+  'check': [[4.8619, 0.618, 1.364], [5.5399, 0.287, 1.3743]],
+  'promote': [[5.8868, 1.081, 0.7383]],
+  'premove': [[7.028, 0.091, 0.0452]],
+  'illegal': [[7.179, 0.3, 0.2548]],
+  'ui': [[7.539, 0.01, 0.1853], [7.6095, 0.014, 0.1944]],
+  'blip': [[7.6835, 0.027, 0.8809]],
+  'tick': [[7.7704, 0.125, 0.0292]],
+  'flick': [[7.955, 0.097, 0.3782], [8.1117, 0.496, 0.3887]],
+  'unflick': [[8.6677, 0.377, 0.0813]],
+  'paper': [[9.1051, 0.527, 0.1659]],
+  'step': [[9.6924, 0.66, 0.2052], [10.412, 0.592, 0.1861]],
+  'notify': [[11.0636, 0.323, 0.22]],
+  'ready': [[11.4461, 0.776, 0.2144]],
+  'unlock': [[12.2816, 0.965, 0.2167]],
+  'start': [[13.3066, 1.565, 0.3301]],
+  'end': [[14.9315, 0.709, 0.8491]],
+  'solved': [[15.7002, 0.615, 0.4378]],
+  'fanfare': [[16.3754, 0.474, 0.4514]],
+  'vet': [[16.9092, 0.528, 0.5356]],
+  'combo': [[17.497, 1.113, 2.2053]],
+  'slowmo': [[18.6698, 0.805, 0.7667]],
+  'finale': [[19.5349, 1.935, 1.7694]],
+  'crack': [[21.53, 0.594, 0.8773]],
+  'vs': [[22.1838, 1.809, 1.1966]],
+  'bossboom': [[24.0531, 1.879, 3.5165]],
+  'power': [[25.9922, 0.633, 1.7292]],
+  'sac': [[26.6856, 1.034, 1.237]],
+  'shield': [[27.7796, 0.881, 1.1698]],
+  'swap': [[28.7208, 0.497, 1.0297]],
+  'double': [[29.2773, 0.529, 0.562]],
+  'haste': [[29.8666, 0.184, 0.903]],
+  'freeze': [[30.111, 1.077, 0.334]],
+  'leap': [[31.2478, 0.454, 0.8706]],
+  'boom': [[31.762, 1.938, 6.3823]],
+  'reinf': [[33.7601, 0.193, 1.2581]],
+  'transform': [[34.0128, 0.769, 0.2452]],
+  'blink': [[34.8419, 0.571, 0.3549]],
+  'ascend': [[35.4728, 1.446, 0.3676]],
+  'magnet': [[36.9792, 0.867, 0.6887]],
+  'royal': [[37.906, 0.531, 0.7639]],
+  'escape': [[38.4968, 0.287, 0.5643]],
+  'rally': [[38.8441, 0.866, 0.4994]],
+  'smite': [[39.7702, 1.879, 2.6854]],
+  'demote': [[41.709, 0.86, 0.3058]],
+  'recall': [[42.6285, 0.658, 0.5864]],
+  'rocket': [[43.3462, 0.819, 0.5993]],
+  'shove': [[44.2256, 0.615, 0.5794]],
+  'split': [[44.9002, 0.199, 1.6476]],
+  'snipe': [[45.1587, 0.588, 1.3551]],
+  'convert': [[45.8072, 1.287, 0.2511]],
+  'firewall': [[47.1539, 1.44, 3.4865]],
+  'confuse': [[48.6542, 1.068, 0.633]],
+  'whirl': [[49.782, 0.564, 0.2412]],
+  'quake': [[50.4064, 1.392, 2.6717]],
+  'gust': [[51.8582, 0.886, 0.3092]]
+};
+</script>
 <script>// runs something decorative (sound, effect, popup): if it breaks, the game carries on and the console says what broke
 const guard = (label, fn) => { try { return fn(); } catch (e) { console.error(`[${label}]`, e); } };
 // saved data. Storage can be blocked or full (private windows, embeds): then the game plays on unsaved, and says so once
@@ -4848,8 +5019,17 @@ const Coach = (() => {
 const TYPE_CH = ' PNBRQK';
 
 // ---------- version + changelog ----------
-const VERSION = '5.7.3';
+const VERSION = '5.8.0';
 const CHANGELOG = [
+  { v: '5.8.0', date: '26 Dec 2026', title: 'Real sound, real talk', items: [
+    'New sound: pieces, captures, powers and wins now use real recordings instead of computer-made sounds. Prefer the old set? Sound tab, Sound set, Classic',
+    'New music: a mellow song for the menu, plus four new songs for the park regulars, played all the way through',
+    'Your opponent now answers what you actually say. Ask how they are, why they made that move, who is winning, or tell them your name',
+    'All 22 characters have their own personality, stories and secrets to find by talking to them',
+    'Chat on phones: tap Chat at the bottom of the screen',
+    'Adventure: fairer piece choices. A cheaper piece now comes with gold to make up the difference, for your first recruit and after every win',
+    'Adventure: knights are worth a little more than bishops, and skipping pays half the best piece on offer',
+  ] },
   { v: '5.7.3', date: '25 Dec 2026', title: 'Tidy up', items: [
     'Your player bar now frames your icon evenly, and the match intro shows both players the same way',
     'The Daily Run no longer shows a made-up percentage when the scoreboard is busy, and a run you left early is described properly',
@@ -5120,7 +5300,7 @@ const CHANGELOG = [
     'Adventure questions ("fight with only your king?", "abandon this run?") now open in-game instead of a browser pop-up, so they work on every website',
     'Shortcut keys no longer fire while you type in a text box'] },
   { v: '4.3', date: '19 Dec 2026', title: 'Living opponents, boss fights and a big rebalance', items: [
-    'Chat box beside the board: trash-talk your opponent. Add a free Google Gemini key (Settings → AI chat) and every regular becomes a living AI character that reads the game and answers in their own voice; without a key they use their built-in lines',
+    'Chat box beside the board: trash-talk your opponent. Add a free AI key (Settings → AI chat) and every regular becomes a living AI character that reads the game and answers in their own voice; without a key they use their built-in lines',
     'Final boss cutscene for the Groundskeeper and the Machine God, and a dark-red boss aura over the park while you fight',
     'Each opponent brings their own music: garden, market, noir jazz, dusk strings, night synths, chiptune for The Machine, and a final-boss theme',
     'Transform now uses your turn; Royal Guard is now Royal Leap, a power with a cooldown (the always-on king jump made kings almost impossible to catch)',
@@ -5179,7 +5359,7 @@ const CHANGELOG = [
 const DEFAULTS = { haptics: 'on', hotFmt: 'random', hotN: '2', hotFlip: 'on', mode: 'bot', side: 'random', rating: 1000, char: 'mo', variant: 'campaign', base: '5', inc: '0', cMin: 10,
   pieces: 'cburnett', theme: 'parkstone', sound: 'on', volume: 85, anim: 'normal', input: 'both', boardSize: 0,
   evalBar: 'off', music: 'on', musicVol: 65, showDests: 'on', showLast: 'on', coords: 'off', chat: 'on', premove: 'on', autoQueen: 'off',
-  confirmResign: 'on', notation: 'figurine', voice: 'on', intro: 'on', chatBox: 'on', aiModel: 'gemini-3.1-flash-lite', aiTalk: 'normal', myPower: 'double', botPowers: 'on', devMode: 'off', rarity: 'on', scene: 'dusk', ambience: 'on', menuMusic: 'on', seen: '' };
+  confirmResign: 'on', notation: 'figurine', voice: 'on', intro: 'on', chatBox: 'on', aiTalk: 'normal', sfx: 'real', myPower: 'double', botPowers: 'on', devMode: 'off', rarity: 'on', scene: 'dusk', ambience: 'on', menuMusic: 'on', seen: '' };
 let S = { ...DEFAULTS };
 Object.assign(S, readSaved('chess2.settings', {}));
 if (!['off', 'fast', 'normal'].includes(S.anim)) S.anim = 'normal';
@@ -5303,6 +5483,29 @@ document.addEventListener('visibilitychange', () => {
 
 const Sound = (() => {
   let ctx = null, out = null, noise = null;
+  // the recordings (audio/sfx.mp3, cut up by the SFX table). Until they arrive, or with the Classic set, the synthesised versions below play.
+  let bank = null, bankAt = 0, fetching = false; const lastTake = {};
+  async function loadBank() {
+    if (bank || fetching || S.sfx === 'classic') return;
+    fetching = true;
+    try {
+      const r = await fetch('audio/sfx.mp3'); if (!r.ok) throw new Error('sfx ' + r.status);
+      const b = await ctx.decodeAudioData(await r.arrayBuffer()), d = b.getChannelData(0);
+      // browsers trim an mp3's lead-in differently: the file opens with a click at 0.1 s, so everything is lined up with that
+      let top = 0, at = 0; for (let i = 0; i < b.sampleRate * 0.18; i++) if (Math.abs(d[i]) > top) { top = Math.abs(d[i]); at = i; }
+      bankAt = at / b.sampleRate - 0.1; bank = b;
+    } catch (e) { console.warn('[recorded sounds]', e); }
+    fetching = false;
+  }
+  function recorded(name) {
+    const takes = SFX[name]; if (!bank || !takes || S.sfx === 'classic') return false;
+    let i = Math.floor(Math.random() * takes.length); if (takes.length > 1 && i === lastTake[name]) i = (i + 1) % takes.length;
+    lastTake[name] = i;
+    const [at, len, gain] = takes[i], s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = bank; s.playbackRate.value = takes.length > 1 ? jit(0.025) : 1; g.gain.value = gain;
+    s.connect(g); send(g); s.start(ctx.currentTime + 0.002, bankAt + at, len);
+    return true;
+  }
   function init(custom) {
     if (ctx && !custom) { if (ctx.state === 'suspended') ctx.resume(); return; }
     try {
@@ -5321,6 +5524,7 @@ const Sound = (() => {
       out.reverb = rev;
       noise = ctx.createBuffer(1, ctx.sampleRate * 0.1, ctx.sampleRate);
       const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      if (!custom) loadBank();
     } catch (e) { ctx = null; }
   }
   function setVolume() { if (out) out.gain.value = S.sound === 'on' ? Math.pow(S.volume / 100, 1.5) * 1.25 : 0; }
@@ -5369,7 +5573,9 @@ const Sound = (() => {
     o.connect(g); send(g); o.start(t); o.stop(t + len + 0.02);
   }
   function play(name) {
-    if (!ctx || S.sound !== 'on') return;
+    if (ctx && S.sound === 'on' && !recorded(name)) synth(name);
+  }
+  function synth(name) {
     const t = ctx.currentTime + 0.004;
     switch (name) {
       case 'move': place(t, 1, 1); pop(t, 520 * jit(), 210, 0.05, 0.35); break;
@@ -5389,7 +5595,7 @@ const Sound = (() => {
       case 'premove': clack(t, 1.5, 0.18); break;
       case 'notify': chime(t, 880, 0.22, 0.08); chime(t + 0.09, 1175, 0.3, 0.08); break;
       case 'power': chime(t, 660, 0.25, 0.3); chime(t + 0.06, 990, 0.3, 0.28); break;
-      case 'ready': chime(t, 1320, 0.18, 0.18); chime(t + 0.07, 1760, 0.22, 0.15); break;
+      case 'unlock': case 'ready': chime(t, 1320, 0.18, 0.18); chime(t + 0.07, 1760, 0.22, 0.15); break;
       // v5.7.2 sound pass
       case 'crack': [0, 0.045, 0.08, 0.13, 0.17].forEach((d, i) => { clack(t + d, 0.55 - i * 0.06, 1.1 - i * 0.15); tick(t + d, 3400 - i * 380, 0.03, 0.55, 'bandpass', 3); });   // v5.7.2: a mask cracking
         mode(t, 70, 0.4, 0.5); break;
@@ -5531,7 +5737,7 @@ const Sound = (() => {
     init(off); play(name); const buf = await off.startRendering();
     [ctx, out, noise] = saved; return Array.from(buf.getChannelData(0));
   }
-  return { init, play, setVolume, render, voice };
+  return { init, play, setVolume, render, voice, loadBank, get real() { return !!bank && S.sfx !== 'classic'; } };
 })();
 
 // ---------- game state ----------
@@ -5712,131 +5918,11 @@ function stepEvalBar(now) {
 // ---------- music: beat-cut loops that follow the (hidden) evaluation ----------
 // Loops are decoded with Web Audio and repeat gaplessly; mood changes wait for the next bar line, then crossfade.
 const Music = (() => {
-  const META = {"battle1": {"loopSec": 24.0, "barSec": 2.0, "beatsPerBar": 4}, "battle2": {"loopSec": 44.3084375, "barSec": 1.846185, "beatsPerBar": 4}, "winning": {"loopSec": 24.000541666666667, "barSec": 1.500034, "beatsPerBar": 3}, "battle1b": {"loopSec": 40.0, "barSec": 2.0, "beatsPerBar": 4}, "battle1c": {"loopSec": 28.0, "barSec": 2.0, "beatsPerBar": 4}, "stinger-good": {"durationSec": 2.6}, "stinger-win": {"durationSec": 3.4}, "garden-calm": {"loopSec": 27.69230769230769, "barSec": 2.3076923076923075, "beatsPerBar": 4}, "garden-tense": {"loopSec": 27.69230769230769, "barSec": 2.3076923076923075, "beatsPerBar": 4}, "market-calm": {"loopSec": 24.406779661016948, "barSec": 2.0338983050847457, "beatsPerBar": 4}, "market-tense": {"loopSec": 24.406779661016948, "barSec": 2.0338983050847457, "beatsPerBar": 4}, "noir-calm": {"loopSec": 30.0, "barSec": 2.5, "beatsPerBar": 4}, "noir-tense": {"loopSec": 30.0, "barSec": 2.5, "beatsPerBar": 4}, "dusk-calm": {"loopSec": 22.857142857142858, "barSec": 2.857142857142857, "beatsPerBar": 4}, "dusk-tense": {"loopSec": 22.857142857142858, "barSec": 2.857142857142857, "beatsPerBar": 4}, "night-calm": {"loopSec": 26.18181818181818, "barSec": 2.1818181818181817, "beatsPerBar": 4}, "night-tense": {"loopSec": 26.18181818181818, "barSec": 2.1818181818181817, "beatsPerBar": 4}, "machine-calm": {"loopSec": 29.09090909090909, "barSec": 1.8181818181818181, "beatsPerBar": 4}, "machine-tense": {"loopSec": 29.09090909090909, "barSec": 1.8181818181818181, "beatsPerBar": 4}, "boss-calm": {"loopSec": 26.666666666666668, "barSec": 3.3333333333333335, "beatsPerBar": 4}, "boss-tense": {"loopSec": 26.666666666666668, "barSec": 3.3333333333333335, "beatsPerBar": 4}, "boss-intro": {"durationSec": 4.0}, "garden-intro": {"durationSec": 2.2}};
+  const META = {"battle1": {"loopSec": 24.0, "barSec": 2.0, "beatsPerBar": 4}, "battle2": {"loopSec": 44.3084375, "barSec": 1.846185, "beatsPerBar": 4}, "winning": {"loopSec": 24.000541666666667, "barSec": 1.500034, "beatsPerBar": 3}, "battle1b": {"loopSec": 40.0, "barSec": 2.0, "beatsPerBar": 4}, "stinger-good": {"durationSec": 2.6}, "stinger-win": {"durationSec": 3.4}, "night-calm": {"loopSec": 26.18181818181818, "barSec": 2.1818181818181817, "beatsPerBar": 4}, "night-tense": {"loopSec": 26.18181818181818, "barSec": 2.1818181818181817, "beatsPerBar": 4}, "machine-calm": {"loopSec": 29.09090909090909, "barSec": 1.8181818181818181, "beatsPerBar": 4}, "machine-tense": {"loopSec": 29.09090909090909, "barSec": 1.8181818181818181, "beatsPerBar": 4}, "boss-calm": {"loopSec": 26.666666666666668, "barSec": 3.3333333333333335, "beatsPerBar": 4}, "boss-tense": {"loopSec": 26.666666666666668, "barSec": 3.3333333333333335, "beatsPerBar": 4}, "boss-intro": {"durationSec": 4.0}, "garden-intro": {"durationSec": 2.2}, "cafe": {"loopSec": 46.82927, "barSec": 2.92683, "beatsPerBar": 4, "pre": 0.15}, "garden": {"loopSec": 48.0, "barSec": 3.0, "beatsPerBar": 4, "pre": 0.15}, "market": {"loopSec": 48.0, "barSec": 2.0, "beatsPerBar": 4, "pre": 0.15}, "noir": {"loopSec": 48.0, "barSec": 2.0, "beatsPerBar": 4, "pre": 0.15}, "dusk": {"loopSec": 48.48478, "barSec": 2.42424, "beatsPerBar": 4, "pre": 0.15}};
   let ctx = null, master = null, bufs = {}, loading = null, mood = null, cur = null, wanted = false, swId = 0, lastReq = null;
-  // ---- the menu's café loop: soft lounge jazz, synthesised once in the browser (nothing to download) ----
-  // Rhodes-style electric piano, upright bass, brushes, a vibraphone tune, a little vinyl crackle and the odd bird in the park.
-  // The synth runs in a worker (about a second), so the page never stutters.
-  const CAFE_BEAT = 60 / 88, CAFE_BARS = 16;
-  const LEVEL = {"cafe": 1.6, "battle1": 1.712, "battle1b": 1.875, "battle1c": 1.673, "battle2": 1.756, "boss-calm": 1.212, "boss-intro": 1.206, "boss-tense": 1.056, "dusk-calm": 1.194, "dusk-tense": 1.046, "garden-calm": 1.199, "garden-intro": 1.29, "garden-tense": 1.039, "machine-calm": 1.197, "machine-tense": 1.034, "market-calm": 1.205, "market-tense": 1.05, "night-calm": 1.209, "night-tense": 1.047, "noir-calm": 1.198, "noir-tense": 1.048, "stinger-good": 1.881, "stinger-win": 1.62, "winning": 1.489};
-  META.cafe = { loopSec: CAFE_BARS * 4 * CAFE_BEAT, barSec: 4 * CAFE_BEAT, beatsPerBar: 4 };
-  // Synthesises the café loop sample by sample (runs in a worker; must not touch anything outside itself).
-  // Every note is written modulo the loop length and the reverb runs over the loop twice, so the loop has no seam.
-  function cafeSynth(sr) {
-    const BPM = 88, BARS = 16, B = 60 / BPM, BAR = 4 * B, N = Math.round(BARS * BAR * sr), TAU = Math.PI * 2;
-    const TN = 4096, TAB = new Float32Array(TN + 1); for (let i = 0; i <= TN; i++) TAB[i] = Math.sin(i / TN * TAU);
-    const sn = ph => { ph -= Math.floor(ph); const x = ph * TN, i = x | 0; return TAB[i] + (TAB[i + 1] - TAB[i]) * (x - i); };   // ph in cycles
-    const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + rnd() * (b - a);
-    const ep = new Float32Array(N), vib = new Float32Array(N), bass = new Float32Array(N), dr = new Float32Array(N), amb = new Float32Array(N);
-    const at = t => Math.round(t * sr);
-    function epNote(t, m, dur, vel) {
-      const f = mtof(m), s0 = at(t), n = Math.min(at(dur + 1.2), at(4)), tau = 1.1 - (m - 52) * 0.012, dN = dur * sr;
-      for (let i = 0; i < n; i++) {
-        const tt = i / sr; let a = Math.min(1, i / (0.004 * sr)) * Math.exp(-tt / tau); if (i > dN) a *= Math.exp(-(i - dN) / (0.09 * sr));
-        if (a < 1e-4 && i > dN) break;
-        const I = 1.5 * vel * Math.exp(-tt / 0.17) + 0.15, ph = f * tt;
-        ep[(s0 + i) % N] += a * 0.1 * vel * (sn(ph + I * sn(ph) / TAU * 1.0) + 0.06 * Math.exp(-tt / 0.03) * sn(ph * 7));
-      }
-    }
-    function vibNote(t, m, dur, vel) {
-      const f = mtof(m), s0 = at(t), n = at(dur + 1.4), dN = (dur + 0.25) * sr;
-      for (let i = 0; i < n; i++) {
-        const tt = i / sr; let a = Math.min(1, i / (0.003 * sr)) * Math.exp(-tt / 0.9); if (i > dN) a *= Math.exp(-(i - dN) / (0.15 * sr));
-        if (a < 1e-4) break;
-        vib[(s0 + i) % N] += a * 0.13 * vel * (sn(f * tt) + 0.25 * Math.exp(-tt / 0.05) * sn(4 * f * tt));
-      }
-    }
-    function bassNote(t, m, dur, vel) {
-      const f = mtof(m), s0 = at(t), n = at(dur + 0.5), dN = dur * sr;
-      for (let i = 0; i < n; i++) {
-        const tt = i / sr; let a = Math.min(1, i / (0.007 * sr)) * Math.exp(-tt / 0.5); if (i > dN) a *= Math.exp(-(i - dN) / (0.05 * sr));
-        if (a < 1e-4) break; const ph = f * tt;
-        bass[(s0 + i) % N] += a * 0.42 * vel * (1.45 * sn(ph) - 0.08 * sn(3 * ph) + 0.25 * Math.exp(-tt / 0.04) * sn(2 * ph));
-      }
-    }
-    function kick(t, v) { const s0 = at(t), n = at(0.45); let ph = 0;
-      for (let i = 0; i < n; i++) { const tt = i / sr, f = 46 + 59 * Math.exp(-tt / 0.035); ph += f / sr; dr[(s0 + i) % N] += 0.3 * v * Math.min(1, i / (0.004 * sr)) * Math.exp(-tt / 0.09) * sn(ph); } }
-    // a noise burst through an RBJ biquad (band / high pass) with an envelope fn
-    function noiseHit(t, len, type, f0, q, envf, gain, buf) {
-      const s0 = at(t), n = at(len), w = TAU * f0 / sr, al = Math.sin(w) / (2 * q), cw = Math.cos(w);
-      let b0, b1, b2; const a0 = 1 + al, a1 = -2 * cw, a2 = 1 - al;
-      if (type === 'bp') { b0 = al; b1 = 0; b2 = -al; } else { b0 = (1 + cw) / 2; b1 = -(1 + cw); b2 = (1 + cw) / 2; }
-      let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
-      for (let i = 0; i < n; i++) { const x = rnd() * 2 - 1, y = (b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0; x2 = x1; x1 = x; y2 = y1; y1 = y;
-        buf[(s0 + i) % N] += gain * envf(i / sr) * y; }
-    }
-    const tap = (t, v) => { noiseHit(t, 0.25, 'bp', 2300, 0.6, x => Math.min(1, x / 0.003) * Math.exp(-x / 0.04), 0.1 * v * 2.2, dr);
-      const s0 = at(t); for (let i = 0; i < at(0.15); i++) dr[(s0 + i) % N] += 0.05 * v * Math.exp(-i / sr / 0.03) * sn(185 * i / sr); };
-    const swish = (t, len, v) => noiseHit(t, len, 'bp', 4200, 0.5, x => x < len * 0.65 ? x / (len * 0.65) : Math.max(0, 1 - (x - len * 0.65) / (len * 0.35)), 0.028 * v * 2.4, dr);
-    const ride = (t, v) => noiseHit(t, 0.22, 'hp', 7200, 0.7, x => Math.min(1, x / 0.002) * Math.exp(-x / 0.05), 0.032 * v * 1.2, dr);
-    const CH = [[41, [57, 60, 64, 67]], [38, [53, 57, 60, 64]], [43, [58, 62, 65, 69]], [36, [52, 57, 58, 62]],
-                [45, [55, 60, 64, 69]], [38, [54, 60, 63, 69]], [43, [58, 62, 65, 69]], [36, [58, 62, 65, 67]]];
-    const COMP = [[[0, 1.6, 0.9], [1.67, 0.3, 0.6], [3, 0.8, 0.7]], [[0, 0.9, 0.85], [1.67, 1.2, 0.7], [3.67, 0.3, 0.55]]];
-    const MEL = [   // [bar, beat, length in beats, note]
-      [0, 1, .5, 69], [0, 1.67, .33, 72], [0, 2, 1.5, 76], [1, 0, .5, 74], [1, .67, .33, 72], [1, 1, 1, 69], [1, 2.5, 1, 65],
-      [2, 1, .5, 70], [2, 1.67, .33, 74], [2, 2, 1.5, 77], [3, 0, .5, 76], [3, .67, .33, 74], [3, 1, 1, 72], [3, 2, .5, 70], [3, 2.67, .33, 69], [3, 3, 1, 67],
-      [4, 0, 1.5, 72], [4, 2, .5, 71], [4, 2.67, .33, 72], [4, 3, 1, 76], [5, 0, 1, 78], [5, 1, .5, 75], [5, 1.67, .33, 74], [5, 2, 1.5, 72],
-      [6, 0, .5, 70], [6, .67, .33, 69], [6, 1, 1, 67], [6, 2, 1, 65], [6, 3, .5, 62], [7, 0, 2, 67],
-      [8, 0, .5, 72], [8, .67, .33, 76], [8, 1, 1, 79], [8, 2, 1.5, 76], [9, 0, .5, 77], [9, .67, .33, 76], [9, 1, 1, 74], [9, 2, .5, 72], [9, 2.67, .33, 69], [9, 3, 1, 72],
-      [10, 1, .5, 74], [10, 1.67, .33, 77], [10, 2, 1.5, 81], [11, 0, .5, 79], [11, .67, .33, 77], [11, 1, .5, 76], [11, 1.67, .33, 74], [11, 2, 1, 72], [11, 3, 1, 70],
-      [12, 0, 1, 69], [12, 1, .5, 72], [12, 1.67, .33, 76], [12, 2, 1.5, 79], [13, 0, .5, 78], [13, .67, .33, 75], [13, 1, 1, 72], [13, 2, 1, 69], [13, 3, .5, 66],
-      [14, 0, 1.5, 67], [14, 2, .5, 70], [14, 2.67, .33, 74], [14, 3, 1, 72], [15, 0, 1, 70], [15, 1, 2, 67]];
-    for (let b = 0; b < BARS; b++) {
-      const t0 = b * BAR, [root, voi] = CH[b % 8], next = CH[(b + 1) % 8][0];
-      for (const [bt, len, v] of COMP[b % 2]) voi.forEach((m, i) => epNote(t0 + bt * B + i * 0.012, m, len * B, v * rr(0.85, 1)));
-      bassNote(t0, root, 1.5 * B, 1); bassNote(t0 + 2 * B, root + 7 > 47 ? root - 5 : root + 7, 1.1 * B, 0.85);
-      if (b % 2) bassNote(t0 + 3.67 * B, next - 1, 0.3 * B, 0.7);
-      kick(t0, 0.8); if (b % 4 === 3) kick(t0 + 2.67 * B, 0.45);
-      tap(t0 + B, 0.9); tap(t0 + 3 * B, 1);
-      swish(t0, 1.8 * B, 1); swish(t0 + 2 * B, 1.8 * B, 0.9);
-      [0, 1, 1.67, 2, 3, 3.67].forEach(x => ride(t0 + x * B, x % 1 ? 0.6 : 1));
-    }
-    for (const [b, bt, len, m] of MEL) vibNote(b * BAR + bt * B, m, len * B, rr(0.8, 1));
-    // the park outside: a bird now and then
-    for (const [bar, f0] of [[2.6, 3100], [9.1, 3500], [13.4, 2900]]) for (let k = 0; k < 3; k++) {
-      const s0 = at(bar * BAR + k * 0.13), f = f0 * rr(0.95, 1.08); let ph = 0;
-      for (let i = 0; i < at(0.15); i++) { const tt = i / sr; ph += f * (1 + 0.35 * Math.min(1, tt / 0.06)) / sr; amb[(s0 + i) % N] += 0.016 * Math.min(1, tt / 0.01) * Math.exp(-tt / 0.03) * sn(ph); } }
-    // mix: buses with gain, pan and reverb sends
-    const L = new Float32Array(N), R = new Float32Array(N), send = new Float32Array(N);
-    for (let i = 0; i < N; i++) {
-      const tt = i / sr, p1 = 0.35 * sn(0.35 * tt), tr = 1;   // v5.7.2: no vibraphone motor tremolo: players heard it as a constant buzz
-      const e = ep[i] * 0.72, v = vib[i] * 0.55 * tr, bs = bass[i] * 0.6, d = dr[i] * 0.5, a = amb[i] * 0.5;
-      L[i] = e * (1 - p1) * 0.75 + v * 0.82 * 0.9 + bs + d * 1.08 + a;
-      R[i] = e * (1 + p1) * 0.75 + v * 1.18 * 0.9 + bs + d * 0.92 + a;
-      send[i] = e * 0.7 + v * 1.1 + bs * 0.15 + d * 0.35 + a * 0.9;
-    }
-    // a small Freeverb-style room, run over the loop twice so its tail wraps round
-    const k = sr / 44100, comb = [1116, 1188, 1277, 1356].map(x => Math.round(x * k)), ap = [556, 441].map(x => Math.round(x * k));
-    for (const [out, spread] of [[L, 0], [R, Math.round(23 * k)]]) {
-      const cb = comb.map(d => ({ b: new Float32Array(d + spread), i: 0, f: 0 })), ab = ap.map(d => ({ b: new Float32Array(d + spread), i: 0 }));
-      for (let pass = 0; pass < 2; pass++) for (let i = 0; i < N; i++) {
-        const x = send[i] * 0.015; let y = 0;
-        for (const c of cb) { const o = c.b[c.i]; c.f = o * 0.7 + c.f * 0.3; c.b[c.i] = x + c.f * 0.8; c.i = (c.i + 1) % c.b.length; y += o; }
-        for (const a of ab) { const o = a.b[a.i]; a.b[a.i] = y + o * 0.5; a.i = (a.i + 1) % a.b.length; y = o - y; }
-        if (pass) out[i] += y * 2.4;
-      }
-    }
-    // gentle saturation, then level a little below the battle music
-    let pk = 0; for (let i = 0; i < N; i++) { L[i] = Math.tanh(L[i] * 1.6) / 1.6; R[i] = Math.tanh(R[i] * 1.6) / 1.6; pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i])); }
-    const g = pk > 0 ? 0.6 / pk : 1; for (let i = 0; i < N; i++) { L[i] *= g; R[i] *= g; }
-    return [L, R];
-  }
-  function renderCafe() {
-    const sr = ctx.sampleRate;
-    const toBuf = ([L, R]) => { const b = ctx.createBuffer(2, L.length, sr); b.copyToChannel ? (b.copyToChannel(L, 0), b.copyToChannel(R, 1)) : (b.getChannelData(0).set(L), b.getChannelData(1).set(R)); return b; };
-    return new Promise(res => {
-      let w = null;
-      try { w = new Worker(URL.createObjectURL(new Blob([`${cafeSynth.toString()}\nonmessage = e => { const r = cafeSynth(e.data); postMessage(r, [r[0].buffer, r[1].buffer]); };`], { type: 'text/javascript' }))); } catch (e) { w = null; }
-      if (!w) { setTimeout(() => { try { res(toBuf(cafeSynth(sr))); } catch (e) { res(null); } }, 50); return; }
-      w.onmessage = e => { w.terminate(); res(toBuf(e.data)); };
-      w.onerror = () => { w.terminate(); try { res(toBuf(cafeSynth(sr))); } catch (e) { res(null); } };
-      w.postMessage(sr);
-    });
-  }
-
-  let battleIdx = Math.floor(Math.random() * 3), lastSwitch = 0, pendingMood = null;
-  const BATTLE = ['battle1', 'battle1b', 'battle1c'];
+  const LEVEL = {"cafe": 0.741, "battle1": 1.712, "battle1b": 1.875, "battle2": 1.756, "boss-calm": 1.212, "boss-intro": 1.206, "boss-tense": 1.056, "garden-intro": 1.29, "machine-calm": 1.197, "machine-tense": 1.034, "night-calm": 1.209, "night-tense": 1.047, "stinger-good": 1.881, "stinger-win": 1.62, "winning": 1.489, "garden": 0.759, "market": 1.396, "noir": 0.871, "dusk": 1.413};
+  let battleIdx = Math.floor(Math.random() * 2), lastSwitch = 0, pendingMood = null;
+  const BATTLE = ['battle1', 'battle1b'];
   const vol = () => S.music === 'on' ? Math.pow(S.musicVol / 100, 1.3) : 0;
   function ensure() {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
@@ -5853,51 +5939,64 @@ const Music = (() => {
     if (bufs[k] || !META[k]) return Promise.resolve(bufs[k]);
     if (pend[k]) return pend[k];
     if (!ctx) return Promise.resolve(null);
-    if (k === 'cafe') return pend[k] = renderCafe().then(b => b ? (bufs[k] = b) : (delete pend[k], null), () => { delete pend[k]; return null; });
     const el = document.getElementById('mus-' + k);   // the single-file build carries the music inline; the website build fetches it on demand
     return pend[k] = (async () => { try {
       let buf;
       if (el) buf = Uint8Array.from(atob(el.textContent.trim()), c => c.charCodeAt(0)).buffer;
-      else { const r = await fetch(`audio/${k}.${OGG_OK ? 'ogg' : 'm4a'}`); if (!r.ok) throw new Error(r.status); buf = await r.arrayBuffer(); }
+      else { const r = await fetch(`audio/${k}.${META[k].pre ? 'mp3' : OGG_OK ? 'ogg' : 'm4a'}`); if (!r.ok) throw new Error(r.status); buf = await r.arrayBuffer(); }
       bufs[k] = await ctx.decodeAudioData(buf);
     } catch (e) { delete pend[k]; } return bufs[k]; })();
   }
   // normal play rotates three sections of the dragon theme; behind on the board → the driving minotaur theme (no sad music)
   // each opponent brings their own theme (calm while the game is level, tense when you are behind); the old battle loops are the fallback
   let theme = null, bossX = 0;   // bossX: how far the boss theme has built up (0 calm → 1 full); it only ever rises
+  const plainKey = m => m === 'battle' ? BATTLE[battleIdx % BATTLE.length] : m === 'losing' ? 'battle2' : m;   // without an opponent's theme
   const keyFor = m => {
+    if (theme && META[theme]) return theme;   // a whole song: it plays through, whoever is ahead
     if (theme && m === 'battle' && META[theme + '-calm']) return theme + '-calm';
     if (theme && m === 'losing' && META[theme + '-tense']) return theme + '-tense';
     if (theme === 'boss' && m === 'winning' && META['boss-tense']) return 'boss-tense';   // no relief against the boss
     if (m === 'menu') return 'cafe';
-    return m === 'battle' ? BATTLE[battleIdx % 3] : m === 'losing' ? 'battle2' : m;
+    return plainKey(m);
   };
   function nextBar(c) {
     const m = META[c.key], t = ctx.currentTime - c.t0;
     return c.t0 + Math.ceil((t + 0.1) / m.barSec) * m.barSec;
+  }
+  function loopOf(key, b) {
+    const src = ctx.createBufferSource(), pre = META[key].pre || 0;   // songs carry a little lead-in before the loop
+    src.buffer = b; src.loop = true; src.loopStart = pre; src.loopEnd = Math.min(pre + META[key].loopSec, b.duration);
+    return { src, pre };
+  }
+  function leave(o, at, fade) { o.g.gain.setValueAtTime(o.g.gain.value, at); o.g.gain.linearRampToValueAtTime(0, at + fade); o.src.stop(at + fade + 0.05); }
+  // the boss: the tense version plays in sync underneath and is faded in as the game goes on
+  function bossLayer(b, calm, dest, at) {
+    const { src } = loopOf('boss-tense', b), g = ctx.createGain(), lv = ctx.createGain();
+    lv.gain.value = LEVEL['boss-tense'] || 1; g.gain.value = bossX; calm.gain.value = 1 - 0.75 * bossX;
+    src.connect(lv); lv.connect(g); g.connect(dest); src.start(at);
+    return { src, g };
   }
   async function switchTo(m) {
     lastReq = m;
     if (!wanted || S.music !== 'on') { mood = m; return; }
     ensure(); if (!ctx) return; const my = ++swId;   // a newer request (say, Play pressed while the café loop renders) wins
     if (m !== 'menu') await loading;
-    let key = keyFor(m), b = await load(key);
+    let key = keyFor(m);
+    if (cur && cur.key === key && key === theme) { mood = m; pendingMood = null; return; }   // the song is already playing
+    let b = await load(key);
     const layered = key === 'boss-calm' && await load('boss-tense');
-    if (!b && m !== 'menu') { key = m === 'battle' ? BATTLE[battleIdx % 3] : m === 'losing' ? 'battle2' : m; b = await load(key); }
-    if (!b || my !== swId) return;
-    if (!wanted || S.music !== 'on') return;
-    if (theme) { load(theme + '-tense'); load(theme + '-calm'); }   // warm up the other half of this opponent's theme
+    if (!b && m !== 'menu') { key = plainKey(m); b = await load(key); }
+    if (!b || my !== swId || !wanted || S.music !== 'on') return;
+    if (theme && !META[theme]) { load(theme + '-tense'); load(theme + '-calm'); }   // warm up the other half of this opponent's theme
     const at = cur ? nextBar(cur) : ctx.currentTime + 0.06;
     const beat = cur ? META[cur.key].barSec / (META[cur.key].beatsPerBar || 4) : 0.5;
-    const src = ctx.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = 0; src.loopEnd = Math.min(META[key].loopSec, b.duration);
+    const { src, pre } = loopOf(key, b);
     const g = ctx.createGain(), cg = ctx.createGain(), lv = ctx.createGain(); lv.gain.value = LEVEL[key] || 1; src.connect(lv); lv.connect(cg); cg.connect(g); g.connect(master);
-    let layer = null;   // boss: the tense version plays in sync underneath and is faded in as the game goes on
-    if (layered && my === swId) { const s2 = ctx.createBufferSource(); s2.buffer = layered; s2.loop = true; s2.loopEnd = Math.min(META['boss-tense'].loopSec, layered.duration);
-      const lg = ctx.createGain(), llv = ctx.createGain(); llv.gain.value = LEVEL['boss-tense'] || 1; lg.gain.value = bossX; s2.connect(llv); llv.connect(lg); cg.gain.value = 1 - 0.75 * bossX; lg.connect(g); s2.start(at); layer = { src: s2, g: lg }; }
+    const layer = layered ? bossLayer(layered, cg, g, at) : null;
     const fade = cur ? Math.max(0.35, beat) : 1.6;
     g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + fade);
-    src.start(at);
-    if (cur) { const o = cur; o.g.gain.setValueAtTime(o.g.gain.value, at); o.g.gain.linearRampToValueAtTime(0, at + fade); o.src.stop(at + fade + 0.05); }
+    src.start(at, pre);
+    if (cur) leave(cur, at, fade);
     cur = { src: layer ? { stop: t => { src.stop(t); layer.src.stop(t); } } : src, g, cg, layer, key, t0: at }; mood = m; lastSwitch = performance.now(); pendingMood = null;
   }
   function bossLevel() {   // builds with the length of the game, full intensity by about move 25, then stays there
@@ -7077,103 +7176,115 @@ function followUpMove() {
 }
 
 
-// ---------- living opponents: Gemini-powered character chat (falls back to built-in lines) ----------
+// ---------- talking opponents: the chat server plays each character; their own written answers take over whenever it is away ----------
+const CHAT_URL = '';
 const Brain = (() => {
-  const MODELS = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash', 'gemini-flash-latest', 'gemini-2.5-flash'];
-  let key = ''; try { key = localStorage.getItem('chess2.geminiKey') || ''; } catch (e) {}
-  let busy = false, lastCall = 0, status = key ? 'ready' : 'off', workingModel = null, failStreak = 0;
   const EVENT = {
-    greet: () => 'The game is starting. Greet your opponent with a confident taunt.',
-    botCapture: v => `You just captured the user's ${v.piece} on ${v.square}.`,
-    botLosesPiece: v => `The user just captured your ${v.piece} on ${v.square}.`,
-    botCheck: () => 'You just put the user\'s king in check.', playerCheck: () => 'The user just put your king in check.',
-    playerBlunder: () => 'The user just made a bad mistake that hands you the advantage.', botBlunder: () => 'You just made a mistake and threw away part of your position.',
-    botWinning: () => 'You now have a clearly winning position.', botLosing: () => 'You are now clearly losing this game.',
-    botPower: v => `You just used your special power: ${v.power}.`, playerPower: v => `The user just used the special power ${v.power} against you.`,
-    botWin: () => 'You just won the game.', botLose: () => 'You just lost the game.', draw: () => 'The game just ended in a draw.',
+    greet: () => 'the game starts',
+    botCapture: v => `you captured their ${v.piece} on ${v.square}`, botLosesPiece: v => `they captured your ${v.piece} on ${v.square}`,
+    playerBlunder: () => 'they made a bad mistake', botBlunder: () => 'you made a mistake',
+    botWinning: () => 'you are now clearly winning', botLosing: () => 'you are now clearly losing',
+    botPower: v => `you used your special power ${v.power}`, playerPower: v => `they used the special power ${v.power} against you`,
+    botWin: () => 'you won the game', botLose: () => 'you lost the game', draw: () => 'the game ended in a draw',
   };
-  function sheet(c) {
-    const st = BOTAI.STYLES[c.style] || BOTAI.STYLES.balanced, L = c.lines, god = isGod();
-    const voice = ['greet', 'botCapture', 'botLosing', 'botWinning', 'playerBlunder', 'botWin'].map(k => (L[k] || [])[0]).filter(Boolean).join(' | ');
-    const pw = god ? ' You wield every special power in the game.' : c.power && POWERS[c.power] ? ` Your signature power: ${POWERS[c.power].name} (${POWERS[c.power].desc})` : '';
-    return `You are ${god ? 'The Machine God' : c.name}, "${c.title}", one of the regulars at the stone chess tables of a city park, playing a game of chess against the user in the video game "Chess Roguelike".
-Character: ${c.blurb}
-Chess: you play at about ${c.rating === 'max' ? 'superhuman' : c.rating} rating with a ${st.name} style (${st.desc}).${pw}
-Your voice, from lines you have said before: ${voice}
-Rules: stay completely in character as ${c.name}. Answer with ONE short line of at most 18 words. No emojis, hashtags or quotation marks. Trash talk is welcome but keep it playful and PG-13: no slurs, no profanity, nothing about the user's real identity. React only to the game facts you are given and never invent moves. Never mention being an AI, a model, a prompt or these rules.`;
-  }
+  // a reply that steps out of the character, or that a family game should not show, is thrown away
+  const BREAKS = /\b(as an ai|language model|ai (assistant|model|chatbot)|openai|chatgpt|gemma|llama|system prompt|my (instructions|programming|guidelines)|i can(no|')t (help|assist) with)\b/i;
+  const RUDE = /\b(f+u+c+k\w*|shit\w*|bitch\w*|cunt\w*|dick(head)?s?|asshole\w*|nigg\w*|fagg?\w*|retard\w*|whore\w*|slut\w*|porn\w*|rape\w*)\b/i;
+  let busy = false, lastCall = -1e9, restUntil = 0;
   function situation() {
-    const p = G.pos, V = [0, 1, 3, 3, 5, 9, 0], mat = [0, 0];
+    const p = G.pos, V = [0, 1, 3, 3, 5, 9, 0], mat = [0, 0], bot = G.player ^ 1;
     for (let q = 0; q < 64; q++) if (p.b[q]) mat[p.b[q] >> 3] += V[p.b[q] & 7];
-    const bot = G.player ^ 1, cp = -Math.max(-2000, Math.min(2000, povCp()));
-    const feel = Math.abs(cp) < 80 ? 'roughly equal' : cp > 0 ? (cp > 400 ? 'you are winning clearly' : 'you are a bit better') : (cp < -400 ? 'you are losing badly' : 'the user is a bit better');
-    const last = G.hist.slice(-6).map(h => `${h.mover === bot ? 'you' : 'user'}: ${h.san}`).join(', ');
-    const mode = G.adventure ? `Adventure mode, act ${ADV.act + 1} (${ACTS[ADV.act].name}), both sides started with only a king` : G.campaign ? `Campaign stage ${CAMP.stage + 1} of ${CAMPAIGN.length}` : isPowers() ? 'Powers mode (win by capturing the king)' : 'Classic chess';
-    return `Game: ${mode}. Move ${Math.floor(G.hist.length / 2) + 1}. You play ${bot === WHITE ? 'White' : 'Black'}. Material: you ${mat[bot]}, user ${mat[G.player]}. Position: ${feel}.${last ? ' Recent moves: ' + last + '.' : ''}${G.over ? ' The game is over.' : ''}`;
-  }
-  async function call(sys, user, model) {
-    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);
-    try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', signal: ctl.signal,
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
-          generationConfig: { temperature: 1.05, maxOutputTokens: 400 } }) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok) { const e = new Error((j.error && j.error.message) || 'HTTP ' + r.status); e.status = r.status; throw e; }
-      const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
-      return parts.map(x => x.text || '').join('').trim();
-    } finally { clearTimeout(t); }
+    const cp = -povCp(), feel = Math.abs(cp) < 80 ? 'about equal' : cp > 400 ? 'you are winning clearly' : cp > 0 ? 'you are a bit better' : cp < -400 ? 'you are losing badly' : 'the user is a bit better';
+    const mode = G.adventure ? `Adventure, act ${ADV.act + 1} (${ACTS[ADV.act].name})` : G.campaign ? `Campaign, stage ${CAMP.stage + 1} of ${CAMPAIGN.length}` : isPowers() ? 'chess with special powers, won by capturing the king' : 'classic chess';
+    const last = G.hist.slice(-6).map(h => `${h.mover === bot ? 'you' : 'user'} ${h.san}`).join(', ');
+    return `${mode}. Move ${Math.floor(G.hist.length / 2) + 1}. You play ${bot === WHITE ? 'White' : 'Black'}. Piece points: you ${mat[bot]}, user ${mat[G.player]}. Position: ${feel}.`
+      + `${last ? ` Latest moves: ${last}.` : ''}${G.over ? ` The game is over: ${G.endTitle || 'finished'}.` : ''}${Talk.name ? ` The user's name is ${Talk.name}.` : ''}${isGod() ? ' Today you hold every power in the game and call yourself the Machine God.' : ''}`;
   }
   function clean(t) {
-    t = (t || '').split('\n').map(s => s.trim()).filter(Boolean)[0] || '';
-    t = t.replace(/^["'“”‘’]+|["'“”‘’]+$/g, '').replace(/^\*?[A-Z][\w .'-]{0,24}:\s*/, '').trim();
-    return t.length > 160 ? t.slice(0, 157).replace(/\s+\S*$/, '') + '…' : t;
+    t = t.split('\n').map(x => x.trim()).filter(Boolean).join(' ').replace(/^["“”]+|["“”]+$/g, '').replace(/^\*{0,2}[A-Z][\w .'-]{0,24}:\*{0,2}\s*/, '').trim();
+    if (!t || BREAKS.test(t) || RUDE.test(t)) throw new Error('unusable reply');
+    if (t.length <= 220) return t;
+    const cut = t.slice(0, 220), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+    return end > 60 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…';
   }
-  async function ask(user) {
-    if (!key) throw new Error('no key');
+  async function ask(what, history) {
+    if (!CHAT_URL) throw new Error('no chat server');
     busy = true; lastCall = performance.now();
-    const order = workingModel ? [workingModel] : [S.aiModel || MODELS[0]].concat(MODELS.filter(m => m !== S.aiModel));
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);
     try {
-      for (const m of order) {
-        try { const out = clean(await call(sheet(botChar()), user, m)); if (!out) throw new Error('empty reply');
-          workingModel = m; failStreak = 0; setStatus('ready'); return out; }
-        catch (e) { if (e.status === 404 || /not found|not supported/i.test(e.message)) continue; throw e; }
-      }
-      throw new Error('No Gemini model available for this key');
-    } catch (e) {
-      failStreak++;
-      setStatus(e.status === 400 || e.status === 403 ? 'badkey' : e.status === 429 ? 'quota' : e.name === 'AbortError' ? 'slow' : 'error', e.message);
-      throw e;
-    } finally { busy = false; }
+      const chat = history.filter(m => m.who !== 'sys').slice(-10).map(m => ({ me: m.who === 'you', text: m.text }));
+      const r = await fetch(CHAT_URL, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ who: G.charId, game: situation(), chat, ...what }) });
+      if (!r.ok) { restUntil = performance.now() + (r.status === 429 ? 30000 : 300000); throw new Error('chat server ' + r.status); }
+      return clean((await r.json()).text || '');
+    } finally { clearTimeout(t); busy = false; }
   }
-  function setStatus(s, msg) { status = s; Brain.msg = msg || ''; renderChatHead(); syncAiStatus(); }
   return {
-    get key() { return key; }, get status() { return status; }, get model() { return workingModel || S.aiModel; },
-    setKey(k) { key = (k || '').trim(); workingModel = null; failStreak = 0; try { localStorage.setItem('chess2.geminiKey', key); } catch (e) {} setStatus(key ? 'ready' : 'off'); },
-    ready: () => !!key && status !== 'badkey' && failStreak < 3 && !busy,
-    // a reaction to something that happened on the board
-    remark(evt, vars) { const d = EVENT[evt]; if (!d) return Promise.reject(new Error('no event'));
-      return ask(`${situation()}\nWhat just happened: ${d(vars || {})}\nSay your one-line reaction now.`); },
-    // an answer to what the user typed in the chat box
-    reply(msg, history) { const h = history.filter(m => m.who !== 'sys').slice(-8).map(m => `${m.who === 'you' ? 'User' : 'You'}: ${m.text}`).join('\n');
-      return ask(`${situation()}\n${h ? 'Recent chat:\n' + h + '\n' : ''}The user just said to you: ${msg}\nReply in character with one short line.`); },
-    test() { return ask('Say a one-line hello to a new challenger at the park chess tables.'); },
-    sinceLast: () => performance.now() - lastCall,
+    ready: () => !!CHAT_URL && !busy && performance.now() > restUntil,
+    remark: (evt, vars) => EVENT[evt] ? ask({ event: EVENT[evt](vars || {}) }, chatLog) : Promise.reject(new Error('no event')),
+    reply: (msg, history) => ask({ msg }, history),
+    sinceLast: () => performance.now() - lastCall, clean, situation,
   };
 })();
-// what an opponent says back when no AI is connected: their own lines, picked by what you wrote and how the game is going
-function scriptedReply(msg) {
-  const m = msg.toLowerCase(), L = botChar().lines, cp = -povCp();
-  let pool;
-  if (/\b(hi|hello|hey|yo|sup|hiya|good luck|gl)\b/.test(m)) pool = L.greet;
-  else if (/\b(gg|good game|well played|wp|nice|respect|thanks|thank you)\b/.test(m)) pool = G.over ? (L.draw || L.greet) : cp < -150 ? L.botLosing : L.greet;
-  else if (/(noob|bad|trash|suck|easy|ez|loser|weak|garbage|stupid|lol|lmao|cry|clown|bot\b|scared)/.test(m)) pool = cp > 100 ? L.botWinning : cp < -150 ? L.botLosing : L.playerBlunder;
-  else if (/\?/.test(m)) pool = L.think;
-  else pool = cp > 120 ? L.botWinning : cp < -120 ? L.botLosing : L.think;
-  const clean = (pool || L.greet).filter(x => !/\{(piece|square)\}/.test(x));
-  const pick = (clean.length ? clean : L.greet)[Math.floor(Math.random() * (clean.length || L.greet.length))];
-  return pick.replace(/\{power\}/g, 'that power');
-}
+// what an opponent answers by themselves: work out what the player is talking about, then use that character's answer to it (src/talk.js)
+const Talk = (() => {
+  // first match wins, so a question comes before the greeting it is wrapped in
+  const TOPICS = [
+    ['bot', /\b(are (you|u)|r u|you'?re|is this)( an?| even)? (ai|bot|robot|real|human|computer|machine|person)\b|chat ?gpt/],
+    ['cheat', /\b(cheat\w*|hack\w*|rigged|unfair|not fair|no fair|stockfish)\b/],
+    ['draw', /\b(draw|truce|stalemate|call it even)\b/],
+    ['resign', /\b(resign|give up|i quit|surrender|forfeit)\b/],
+    ['again', /\b(rematch|play again|one more|another (game|one)|best of (three|five|3|5))\b/],
+    ['why', /\bwhy\b|what was that|what are (you|u) doing|what'?s (your|ur) plan/],
+    ['score', /\b(who'?s|who is|am i|are (you|u)|i'?m|i am|you'?re|ur) (winning|losing|ahead|behind|better|worse)\b|\bscore\b/],
+    ['help', /\b(help|hint|advice|tips?|teach me|best move)\b|what (should|do|can) i (do|play|move)|how (do|can|should) i (win|play|beat|move)/],
+    ['how', /\bhow (are|r) (you|u|ya)\b|how'?s it going|how (do|are) you feel|what'?s up|wass?up|(you|u) (ok|okay|good)\?|how was your/],
+    ['fav', /\b(favou?rite|fav|best piece|which piece)\b/],
+    ['who', /\bwho (are|r) (you|u)\b|(your|ur) name|about yourself|what are (you|u)\b|where (are|do) (you|u)|how old|your (job|story|life|secret|family)/],
+    ['food', /\b(hungry|food|eat|eating|lunch|dinner|breakfast|snacks?|pizza|ice cream|hot ?dogs?|coffee|sandwich|cake|tacos?|burger|thirsty)\b/],
+    ['joke', /\b(jokes?|riddle|make me laugh|something funny)\b/],
+    ['love', /\b(love (you|u)|i love|marry|date me|cute|crush|beautiful|handsome|kiss)\b/],
+    ['sorry', /\b(sorry|my bad|apologi[sz]e|forgive)\b/],
+    ['thanks', /\b(thanks?|thx|ty|cheers)\b/],
+    ['hurry', /\b(hurry|slow|faster|come on|waiting|taking (forever|so long)|your turn|just move|speed up)\b/],
+    ['bye', /\b(bye|goodbye|gtg|gotta go|have to go|i'?m leaving|cya|see (you|ya)|good ?night)\b/],
+    ['insult', /\b(noob|bad|trash|sucks?|loser|weak|garbage|stupid|idiot|dumb|ugly|clown|scared|pathetic|boring|worst|hate|shut up|lame|ez|too easy|terrible|awful|cry|coward|smelly|stinky)\b/],
+    ['praise', /\b(good|nice|great|well played|wp|gg|amazing|smart|clever|respect|impressive|awesome|wow|cool|brilliant|strong|genius|best)\b/],
+    ['laugh', /\b(a?(ha){2,}h?|lol|lmao|rofl|(he){2,}|xd)\b/],
+    ['hi', /\b(hi+|hello|hey+|yo|sup|hiya|good (morning|evening|afternoon)|greetings|howdy)\b/],
+  ];
+  const NAME = /\b(?:my name(?:'s| is)|call me|i'?m called)\s+([a-z][\w'-]{1,14})/i;
+  let name = '', used = new Set();
+  const fresh = lines => { const left = lines.filter(l => !used.has(l)); return left[Math.floor(Math.random() * left.length)]; };
+  function topicOf(msg) {
+    const m = msg.toLowerCase().replace(/’/g, "'").replace(/\bnot (so )?bad\b/g, 'nice');
+    if (NAME.test(m)) return 'name';
+    const hit = TOPICS.find(([, re]) => re.test(m)); return hit ? hit[0] : 'other';
+  }
+  function linesFor(topic) {
+    const c = botChar(), L = c.lines, cp = -povCp(), say = TALK[c.id].say;
+    if (topic === 'score') return cp > 120 ? L.botWinning : cp < -120 ? L.botLosing : [say.even];
+    return [].concat(say[topic]);
+  }
+  // {piece} and {square}: the move they made last; shouted when the line itself is shouted
+  function fill(line) {
+    const h = G.hist.findLast(x => x.mover !== G.player && !x.move.power);
+    if (/\{piece\}|\{square\}/.test(line) && !h) return null;
+    const loud = !/[a-z]/.test(line.replace(/\{\w+\}/g, '')), v = h ? { piece: PIECE_NAME[h.move.piece & 7], square: E.sqName(h.move.to), name } : { name };
+    const out = line.replace(/\{(\w+)\}/g, (_, k) => loud && k !== 'square' ? v[k].toUpperCase() : v[k]);
+    return out.replace(/(^|[^.][.!?] )([a-z])/g, (_, gap, c) => gap + c.toUpperCase());
+  }
+  function reply(msg) {
+    hear(msg);
+    const L = botChar().lines, cp = -povCp(), board = (cp > 120 ? L.botWinning : cp < -120 ? L.botLosing : L.think).filter(l => !/\{/.test(l));
+    for (const pool of [linesFor(topicOf(msg)), linesFor('other'), board]) {
+      const line = fresh(pool), text = line && fill(line);
+      if (text) { used.add(line); return text; }
+    }
+    used = new Set(); return reply(msg);   // everything has been said once this game: start over
+  }
+  function hear(msg) { const m = msg.match(NAME); if (m) name = m[1][0].toUpperCase() + m[1].slice(1); }
+  return { reply, topicOf, hear, reset() { used = new Set(); }, get name() { return name; } };
+})();
 // ---------- the chat box ----------
 const chatLog = [];
 function chatAdd(who, text) {
@@ -7184,45 +7295,43 @@ function chatAdd(who, text) {
   box.scrollTop = box.scrollHeight;
 }
 function chatReset() {
-  chatLog.length = 0; $('#chatLog').innerHTML = '';
+  chatLog.length = 0; $('#chatLog').innerHTML = ''; Talk.reset();
   if (G.mode === 'bot' && !G.hot) chatAdd('sys', `${isGod() ? 'The Machine God' : botChar().name} sits down across the stone table.`);
   renderChatHead();
 }
+const chatIsSheet = () => matchMedia('(max-width: 980px)').matches;   // no room beside the board: the chat opens over the bottom of the screen
 function renderChatHead() {
   const show = S.chatBox !== 'off' && G.mode === 'bot' && !G.hot;
   document.body.classList.toggle('with-chat', show); $('#chatCol').hidden = !show; $('#bChat').classList.toggle('off', S.chatBox === 'off');
   if (G.mode !== 'bot') return;
   const ch = botChar(); $('#chatAv').src = portraitUrl(ch); $('#chatAv').style.setProperty('--cbg', ch.colors.bg);
   $('#chatName').textContent = isGod() ? 'The Machine God' : ch.name;
-  const st = Brain.status;
-  $('#chatMode').innerHTML = !Brain.key ? (Dev.on ? '<a href="#" id="chatSetup">built-in lines · bring to life</a>' : '')
-    : st === 'ready' ? '<svg class="spark"><use href="#i-spark"/></svg> alive (Gemini)' : st === 'quota' ? 'Gemini quota used up · built-in lines'
-    : st === 'badkey' ? 'Gemini key rejected · built-in lines' : 'Gemini unreachable · built-in lines';
-  const a = $('#chatSetup'); if (a) a.onclick = e => { e.preventDefault(); openMenu(true); showTab('ai'); };
+  $('#chatMode').textContent = G.net ? '' : CHAT_URL ? 'AI character' : ch.title;
+  $('#chatNote').hidden = !!G.net || !CHAT_URL;
   applyBoardSize();
 }
-function syncAiStatus() {
-  const el = $('#aiStatus'); if (!el) return;
-  const st = Brain.status;
-  el.innerHTML = !Brain.key ? 'No key: opponents use their built-in lines.' : st === 'ready' ? `Connected${Brain.model ? ' · ' + Brain.model : ''}. Your opponents are alive.`
-    : st === 'quota' ? 'The free quota is used up for now. Try again later.' : st === 'badkey' ? 'Google rejected this key. Check that you copied it fully.'
-    : `Couldn't reach Gemini${Brain.msg ? ': ' + Brain.msg.slice(0, 120) : ''}.`;
-}
+const IN_DANGER = /\b(kill(ing)? myself|suicid\w*|want to die|end my life|self.?harm|hurt(ing)? myself)\b/i;
 $('#chatForm').addEventListener('submit', e => {
   e.preventDefault();
   const inp = $('#chatInput'), msg = inp.value.trim(); if (!msg || G.mode !== 'bot') return;
-  if (G.net) { inp.value = ''; chatAdd('you', msg); Sound.play('ui'); Net.send({ t: 'chat', text: msg.slice(0, 240) }); return; }
   inp.value = ''; chatAdd('you', msg); Sound.play('ui');
-  const answer = text => Chat.speak(text, /\b(noob|trash|easy|ez|suck|loser)\b/i.test(msg) ? 'smug' : 'talk');
-  const typing = document.createElement('div'); typing.className = 'cm them typing'; typing.innerHTML = '<i></i><i></i><i></i>';
-  if (Brain.key && Brain.status !== 'badkey') {
-    $('#chatLog').appendChild(typing); $('#chatLog').scrollTop = 1e9;
-    const go = () => Brain.reply(msg, chatLog.slice(0, -1)).then(answer, () => answer(scriptedReply(msg))).finally(() => typing.remove());
-    if (Brain.ready()) go(); else setTimeout(go, 1200);
-  } else setTimeout(() => answer(scriptedReply(msg)), 500 + Math.random() * 700);
+  if (G.net) { Net.send({ t: 'chat', text: msg.slice(0, 240) }); return; }
+  if (IN_DANGER.test(msg)) { chatAdd('sys', 'Leaving the game for a second: if you mean that, please talk to someone you trust now, or find a free helpline at findahelpline.com. If you are in danger, call your local emergency number.'); return; }
+  const gid = G.gameId, typing = document.createElement('div'); typing.className = 'cm them typing'; typing.innerHTML = '<i></i><i></i><i></i>';
+  $('#chatLog').appendChild(typing); $('#chatLog').scrollTop = 1e9;
+  const answer = text => { typing.remove(); if (G.gameId === gid) Chat.speak(text, Talk.topicOf(msg) === 'insult' ? 'smug' : 'talk'); };
+  const own = () => setTimeout(() => answer(Talk.reply(msg)), 500 + Math.random() * 700);
+  Talk.hear(msg);
+  if (Brain.ready()) Brain.reply(msg, chatLog.slice(0, -1)).then(answer, err => { console.warn('[chat]', err.message); own(); });
+  else own();
 });
-$('#chatHide').onclick = () => { S.chatBox = 'off'; saveSettings(); renderChatHead(); syncMenu(); };
-$('#bChat').onclick = () => { S.chatBox = S.chatBox === 'off' ? 'on' : 'off'; saveSettings(); renderChatHead(); syncMenu(); };
+const setChatBox = v => { S.chatBox = v; saveSettings(); renderChatHead(); syncMenu(); };
+$('#chatHide').onclick = () => { if (chatIsSheet()) document.body.classList.remove('chat-open'); else setChatBox('off'); };
+$('#bChat').onclick = () => {
+  if (!chatIsSheet()) { setChatBox(S.chatBox === 'off' ? 'on' : 'off'); return; }
+  if (S.chatBox === 'off') setChatBox('on');
+  document.body.classList.toggle('chat-open'); $('#chatLog').scrollTop = 1e9;
+};
 
 // ---------- the bot's voice ----------
 const VOICES = {
@@ -7258,7 +7367,6 @@ const VOICE_MOOD = { greet: 'talk', think: 'think', botCapture: 'smug', botLoses
 const Chat = (() => {
   let last = 0, timer = null;
   const lastLine = {}, BIG = new Set(['greet', 'botWin', 'botLose', 'draw', 'botPower']);
-  const AI_EVENTS = new Set(['greet', 'botCapture', 'botLosesPiece', 'playerBlunder', 'botBlunder', 'botWinning', 'botLosing', 'botPower', 'playerPower', 'botWin', 'botLose', 'draw']);
   const bubbles = () => $$('.card .bubble');
   let typer = null;
   function hide() { clearTimeout(timer); clearInterval(typer); bubbles().forEach(b => b.classList.remove('on')); $$('.card.talking').forEach(c => c.classList.remove('talking')); }
@@ -7288,7 +7396,7 @@ const Chat = (() => {
     lastLine[evt] = pick;
     const scripted = pick.replace(/\{(\w+)\}/g, (_, k) => vars[k] != null ? vars[k] : '');
     const mood = VOICE_MOOD[evt] || 'talk', gid = G.gameId;
-    if (AI_EVENTS.has(evt) && Brain.ready() && (BIG.has(evt) || Brain.sinceLast() > gap * 1.5)) {
+    if (chatLog.some(m => m.who === 'you') && Brain.ready() && (BIG.has(evt) || Brain.sinceLast() > 20000)) {   // the free replies go to players who talk
       Brain.remark(evt, vars).then(t => { if (G.gameId === gid) speak(t, mood); }, () => { if (G.gameId === gid) speak(scripted, mood); });
     } else speak(scripted, mood);
   }
@@ -7374,7 +7482,7 @@ function endGame(result, reason) {
   if (G.adventure) advResult(outcome);
   const fresh = G.hot ? [] : evalTrophies(outcome, reason); if (!G.hot) guard('profile unlocks', () => Profile.check());
   $('#endTroph').innerHTML = fresh.map(t => `<div class="tro-pop"><i>${EMB(t.ic)}</i><span><small>Trophy unlocked</small><b>${t.name}</b></span></div>`).join('');
-  if (fresh.length) setTimeout(() => Sound.play('ready'), 900);
+  if (fresh.length) setTimeout(() => Sound.play('unlock'), 900);
   $('#endTitle').textContent = title; $('#endReason').textContent = RESULT_TEXT[reason] || reason; $('#endIcon').innerHTML = icon;
   const showStats = () => {
     const st = gameStats(), es = $('#endStats');
@@ -7919,6 +8027,7 @@ function buildMenu() {
     if (key === 'notation') renderMoves();
     if (key === 'chat' && v === 'off') Chat.hide();
     if (key === 'chatBox') renderChatHead();
+    if (key === 'sfx') { Sound.init(); Sound.loadBank().then(() => Sound.play('move')); }
     if (key === 'anim' || key === 'input') Sound.init();
   }));
   $('#cMin').oninput = e => { S.cMin = Math.max(1, Math.min(180, +e.target.value || 1)); saveSettings(); };
@@ -7949,11 +8058,6 @@ function buildMenu() {
   $('#campReset').onclick = () => { resetCampaign(); Sound.play('blip'); syncMenu(); };
   $('#menuClose').onclick = () => $('#menu').classList.remove('on');
   $('#menu').addEventListener('pointerdown', e => { if (e.target.id === 'menu' && $('.menu').classList.contains('settings-only')) $('#menu').classList.remove('on'); });
-  $('#aiKey').value = Brain.key;
-  $('#aiKey').onchange = () => { Brain.setKey($('#aiKey').value); };
-  $('#aiTest').onclick = () => { Brain.setKey($('#aiKey').value); if (!Brain.key) { syncAiStatus(); return; }
-    $('#aiStatus').textContent = 'Testing…'; Brain.test().then(t => { $('#aiStatus').innerHTML = `Connected · ${Brain.model}. ${botChar().name}: <i>${t.replace(/</g, '&lt;')}</i>`; }, () => syncAiStatus()); };
-  syncAiStatus();
   $('#newsOk').onclick = () => closeNews();
   $('#newsAll').onclick = () => { closeNews(); showTab('updates'); };
 }
@@ -8080,7 +8184,7 @@ function offerReward(then) {
 }
 
 // ---------- adventure: a roguelike run that starts with nothing but a king ----------
-const ADV_PRICE = { P: 10, N: 30, B: 30, R: 50, Q: 100 };
+const ADV_PRICE = { P: 10, N: 35, B: 30, R: 50, Q: 100 };   // knights jump and fork, and here a fork can take the king: a little above bishops
 // every piece but the pawn gets dearer with each copy you already own, so no army of queens and rooks
 const ADV_STEP = { P: 0, N: 10, B: 10, R: 15, Q: 50 };
 const advPrice = t => ADV_PRICE[t] + ADV_STEP[t] * ADV.roster.filter(r => r.t === t).length;
@@ -8362,7 +8466,7 @@ async function advShop() {
     ADV.gold -= c;
     if (t === 'i' && k === 'crate') { sold.add(o); const n = advCrate(); toast(`${n} pawn${n === 1 ? '' : 's'} joined your army`, 1800); Sound.play('reinf'); saveAdv(); ov.querySelector('.ev-shop').outerHTML = body(); wire(ov); return; }   // the crate opens on the spot
     if (t === 'k') { const room = advAddPiece(k, c); Sound.play('reinf'); if (!room) toast(`Deploy limit reached: the ${PIECE_NAME[ADV_TYPE[k]]} waits on your bench`, 2000); }
-    else { sold.add(o); if (t === 'p') ADV.powers.push(k); else if (t === 'e') ADV.econ.push(k); else ADV.items.push(k); Sound.play('flick'); setTimeout(() => Sound.play('ready'), 90); }
+    else { sold.add(o); if (t === 'p') ADV.powers.push(k); else if (t === 'e') ADV.econ.push(k); else ADV.items.push(k); Sound.play('flick'); setTimeout(() => Sound.play('unlock'), 90); }
     saveAdv(); ov.querySelector('.ev-shop').outerHTML = body(); wire(ov); }); };
   await advModal({ icon: 'scales', cls: 'wide', kicker: `${ACTS[ADV.act].name} · merchant`, title: 'The travelling merchant', text: 'The only place to spend your gold. Spend it wisely: the next merchant may be a long way off.',
     body: body(), onBody: wire, choices: [{ label: 'Leave the shop', primary: true }] });
@@ -8598,15 +8702,24 @@ function advDraftPieces(n) {
 }
 function advAddPiece(t, paid) { const room = ADV.roster.filter(r => r.sq >= 0).length < advDeployMax(), q = room ? freeSquareFor(t, advTaken()) : -1;
   ADV.roster.push({ t, sq: q, paid }); return room; }
+// a choice of pieces where every option is worth the same: the cheaper the piece, the more gold comes with it
+const draftBest = opts => Math.max(...opts.map(k => ADV_PRICE[k]));
+async function advDraft(opts, modal, choices = []) {
+  const best = draftBest(opts), gift = k => best - ADV_PRICE[k];
+  const i = await advModal({ icon: 'knight', ...modal,
+    body: `<div class="draft">${opts.map((k, j) => `<button class="dpc" data-d="${j}"><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[k])}" alt=""><b class="cap">${PIECE_NAME[ADV_TYPE[k]]}</b><span class="gift">${gift(k) ? `<svg><use href="#i-coin"/></svg>+${gift(k)} gold` : 'no extra gold'}</span></button>`).join('')}</div>`,
+    onBody: ov => ov.querySelectorAll('.dpc').forEach(b => b.onclick = () => ov.querySelector(`.ev-c[data-i="${b.dataset.d}"]`).click()),
+    choices: opts.map(k => ({ label: `Take the ${PIECE_NAME[ADV_TYPE[k]]}`, cls: 'hide' })).concat(choices) });
+  if (i < opts.length && gift(opts[i])) addGold(gift(opts[i]));
+  return i;
+}
 async function advPickPiece(title, text) {
   const opts = advSeeded('draft' + ADV.act + '.' + ADV.wins, () => advDraftPieces(ADV.econ.includes('clover') ? 4 : 3));
   if (!opts.length) { addGold(15); saveAdv(); toast('Your army is full: the spoils are paid in gold instead (+15)', 2400); Sound.play('ready'); return; }
-  const i = await advModal({ icon: 'knight', kicker: `${ACTS[ADV.spoilsAct != null ? ADV.spoilsAct : ADV.act].name} · spoils`, title, text,
-    body: `<div class="draft">${opts.map((k, j) => `<button class="dpc" data-d="${j}"><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[k])}" alt=""><b class="cap">${PIECE_NAME[ADV_TYPE[k]]}</b><small>sells for ${Math.floor(ADV_PRICE[k] / 2)} gold</small></button>`).join('')}</div>`,
-    onBody: ov => ov.querySelectorAll('.dpc').forEach(b => b.onclick = () => ov.querySelector(`.ev-c[data-i="${b.dataset.d}"]`).click()),
-    choices: opts.map(k => ({ label: `Take the ${PIECE_NAME[ADV_TYPE[k]]}`, cls: 'hide' })).concat([{ label: 'Skip', sub: '+10 gold instead' }]) });
+  const skip = Math.floor(draftBest(opts) / 2);
+  const i = await advDraft(opts, { kicker: `${ACTS[ADV.spoilsAct != null ? ADV.spoilsAct : ADV.act].name} · spoils`, title, text }, [{ label: 'Skip', sub: `No piece, +${skip} gold` }]);
   if (i < opts.length) { const room = advAddPiece(opts[i], ADV_PRICE[opts[i]]); Sound.play('reinf'); if (!room) toast(`Deploy limit reached: the ${PIECE_NAME[ADV_TYPE[opts[i]]]} waits on your bench`, 2000); }
-  else addGold(10);
+  else addGold(skip);
   saveAdv();
 }
 async function advPickGear(title, text, relics) {
@@ -8618,7 +8731,7 @@ async function advPickGear(title, text, relics) {
       return `<button class="ev-item${t === 'p' ? rarCls(k) : ''}" data-d="${j}" style="--pc:${it.color || '#d9a441'}"><span class="pic">${t === 'p' ? `<svg><use href="#${it.icon}"/></svg>` : EMB(it.ic)}</span><span class="ot"><b>${it.name}</b><small>${t === 'p' ? rarTag(k) + typeLabel(k) : 'relic · always on'}</small><em>${it.desc}</em></span><span class="price">free</span></button>`; }).join('')}</div>`,
     onBody: ov => ov.querySelectorAll('.ev-item').forEach(b => b.onclick = () => ov.querySelector(`.ev-c[data-i="${b.dataset.d}"]`).click()),
     choices: opts.map(() => ({ label: 'take', cls: 'hide' })).concat([{ label: 'Skip', sub: '+20 gold instead' }]) });
-  if (i < opts.length) { const [t, k] = opts[i].split(':'); (t === 'p' ? ADV.powers : ADV.econ).push(k); Sound.play('ready'); } else addGold(20);
+  if (i < opts.length) { const [t, k] = opts[i].split(':'); (t === 'p' ? ADV.powers : ADV.econ).push(k); Sound.play('unlock'); } else addGold(20);
   saveAdv();
 }
 async function advTreasure() {
@@ -8630,7 +8743,7 @@ async function advTreasure() {
 // rewards waiting after a battle; shown when you come back to the camp
 async function advSpoils() {
   const sp = ADV.spoils; if (!sp) return false; ADV.spoils = null; saveAdv();
-  await advPickPiece(sp === 'boss' ? 'The boss\'s army joins you' : sp === 'elite' ? 'Elite spoils' : 'Spoils of victory', 'Choose one piece to join your army, free.');
+  await advPickPiece(sp === 'boss' ? 'The boss\'s army joins you' : sp === 'elite' ? 'Elite spoils' : 'Spoils of victory', 'Choose one piece to join your army. Cheaper pieces bring gold, so every choice is worth the same.');
   if (sp === 'elite') await advPickGear('The elite dropped a power', 'Choose one, free.', false);
   if (sp === 'boss') await advPickGear('The boss\'s treasure', 'Choose one power or relic, free.', true);
   ADV.spoilsAct = null; saveAdv();
@@ -8657,10 +8770,7 @@ async function advStart() {
   await advModal({ icon: 'king', kicker: 'A new run', title: 'You, a king and two pawns', text: 'Every great army starts small. Choose your first recruit, then pick your path into the park. Gold is tight: spend it at merchants.',
     choices: [{ label: 'Choose a recruit', primary: true }] });
   const opts = advSeeded('recruit', () => ['N', 'B', pick1(['R', 'N', 'B'])]).filter((k, i, a) => a.indexOf(k) === i);
-  const i = await advModal({ icon: 'knight', kicker: 'A new run', title: 'Your first recruit', text: 'Choose one.',
-    body: `<div class="draft">${opts.map((k, j) => `<button class="dpc" data-d="${j}"><img src="${pieceUrl((WHITE << 3) + ADV_TYPE[k])}" alt=""><b class="cap">${PIECE_NAME[ADV_TYPE[k]]}</b></button>`).join('')}</div>`,
-    onBody: ov => ov.querySelectorAll('.dpc').forEach(b => b.onclick = () => ov.querySelector(`.ev-c[data-i="${b.dataset.d}"]`).click()),
-    choices: opts.map(() => ({ label: 'take', cls: 'hide' })) });
+  const i = await advDraft(opts, { kicker: 'A new run', title: 'Your first recruit', text: 'Choose one. Cheaper pieces bring gold, so every choice is worth the same.' });
   advAddPiece(opts[i] || 'N', Math.floor(ADV_PRICE[opts[i] || 'N'] / 2)); saveAdv();
 }
 
@@ -8845,7 +8955,7 @@ $('#advOffers').addEventListener('click', e => {
   const [kind, k] = b.dataset.offer.split(':'), cost = kind === 'p' ? ADV_COST[k] : ECON[k].cost;
   if (ADV.gold < cost) return;
   ADV.gold -= cost; (kind === 'p' ? ADV.powers : ADV.econ).push(k); ADV.offers = ADV.offers.filter(o => o !== b.dataset.offer);
-  Sound.init(); Sound.play('flick'); setTimeout(() => Sound.play('ready'), 90); saveAdv(); renderCamp();
+  Sound.init(); Sound.play('flick'); setTimeout(() => Sound.play('unlock'), 90); saveAdv(); renderCamp();
 });
 $('#advReroll').onclick = () => { if (ADV.gold < rerollCost()) return; ADV.gold -= rerollCost(); ADV.rerolls++; rollOffers(); Sound.init(); Sound.play('swap'); saveAdv(); renderCamp(); };
 $('#advBoard').addEventListener('click', e => {
@@ -10366,7 +10476,7 @@ if (/[?&]daily\b/.test(location.search)) {
   setTimeout(() => { Sound.init(); dailyRun = true; $('#menu').classList.remove('on'); startGame(false); }, 300);
 } else if (S.seen !== VERSION) setTimeout(showNews, 350);
 // console helper for testing: __chess.loadFen('<fen>')
-window.__chess = { Stats, Dev, advShowMap: () => advShowMap(), advMakeMap: (a, asc) => advMakeMap(a, asc), ASCENSIONS, ascUnlocked, Profile: () => Profile, advFoePowers: () => advFoePowers(), advStage: () => advStage(), setAdv: o => Object.assign(ADV, o), drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
+window.__chess = { Stats, Dev, advShowMap: () => advShowMap(), advMakeMap: (a, asc) => advMakeMap(a, asc), ASCENSIONS, ascUnlocked, Profile: () => Profile, advFoePowers: () => advFoePowers(), advStage: () => advStage(), setAdv: o => Object.assign(ADV, o), drawWeighted, rarityOf, RARITY, offerReward, renderPieces, renderMarks, renderCards, renderMoves, renderControls, renderPowerBar, renderAll, makeStockfish, SFBot, TRO: () => TRO, evalTrophies, renderTrophies, Net, PVP_POOL, audioStates: () => AUDIO_CTXS.map(c => c.state), openHelp, dailySpec, askYesNo, openFeedback, feedbackInfo, Brain, Talk, VOICES, G, S, E, Sound, SF, Music, Chat, endGame, ADV: () => ADV, Coach, openCamp, advResult, requestEval, commit, startGame, displayBoard, armPower, usePower, powerTargets, CAMP: () => CAMP, POWERS, CHARS,
   pieceEls: () => pieceEls, loadFen(fen) {
   G.searchId++; G.pos = new E.Position(fen, G.pos.rules); G.startFen = fen; G.hist = []; G.legal = G.pos.legal(); G.over = false;
   G.view = null; G.premoves = []; G.openingName = ''; G.eval = null; G.evalHist = []; clearSelection(); replaceAllPieces(); renderAll({ instant: true }); requestEval();
@@ -10422,11 +10532,11 @@ if (window.Chess2App && $('#creditsFb')) {
 const MobileBar = (() => {
   const ic = id => `<svg><use href="#${id}"/></svg>`;
   const MAIN = [['menu', 'Menu', '#bNew', '<svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>'],
-                ['hint', 'Hint', '#bHint', ic('i-bulb')], ['undo', 'Takeback', '#bUndo', ic('i-undo')],
+                ['hint', 'Hint', '#bHint', ic('i-bulb')], ['undo', 'Undo', '#bUndo', ic('i-undo')], ['chat', 'Chat', '#bChat', ic('i-chat')],
                 ['prev', 'Back', '#nPrev', ic('i-prev')], ['next', 'Forward', '#nNext', ic('i-next')],
                 ['more', 'More', null, '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>']];
   const MORE = [['#bResign', 'Resign', 'i-flag'], ['#bDraw', 'Offer draw', 'i-half'], ['#bFlip', 'Flip board', 'i-flip'], ['#bSettings', 'Settings', 'i-gear'],
-                ['#bMusic', 'Music', 'i-music'], ['#bChat', 'Chat', 'i-chat'], ['#bEval', 'Evaluation bar', 'i-eval'], ['#bPgn', 'Copy game', 'i-copy'],
+                ['#bMusic', 'Music', 'i-music'], ['#bEval', 'Evaluation bar', 'i-eval'], ['#bPgn', 'Copy game', 'i-copy'],
                 ['#bHelp', 'How to play', 'i-help'], ['#bFeedback', 'Send feedback', 'i-feedback'], ['#nStart', 'First move', 'i-first'], ['#nEnd', 'Latest move', 'i-last']];
   let bar, sheet;
   function sync() {
